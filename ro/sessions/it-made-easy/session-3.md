@@ -6,10 +6,14 @@
 
 ---
 
-## Capitolul 1: Sistemul Binar și Hexazecimal — Cum numără mașinile 🔢
+## Capitolul 1: Sistemul Binar și Hexazecimal - Cum numără mașinile 🔢
 
 ::: info 🧠 Perspectivă
-Am lăsat în urmă siliciul și condensatorii. Știm că la nivel fizic, un computer are doar miliarde de tranzistori care pot fi închiși sau deschiși (Curent / Fără curent). Dar cum se transformă această rețea imensă de întrerupătoare într-un text, o imagine sau un joc video? Răspunsul stă în cel mai simplu, dar puternic limbaj din univers: Sistemul Binar.
+Am lăsat în urmă siliciul și condensatorii.
+
+Știm că la nivel fizic, un computer are doar miliarde de tranzistori care pot fi închiși sau deschiși (Curent / Fără curent).
+
+Dar cum se transformă această rețea imensă de întrerupătoare într-un text, o imagine sau un joc video? Răspunsul stă în cel mai simplu, dar puternic limbaj din univers: Sistemul Binar.
 :::
 
 ### 1.1 De ce folosesc mașinile Sistemul Binar? (Baza 2)
@@ -18,125 +22,137 @@ Noi, oamenii, folosim Sistemul Zecimal (Baza 10) cu zece cifre (0-9). De ce? Pro
 
 Un computer, în schimb, are doar „două degete”: tranzistorul PORNIT (trece curentul) sau OPRIT (nu trece curentul).
 
-* **Binar (Baza 2):** Are doar două „cifre” posibile: **0** și **1**.
-* Fiecare 0 sau 1 se numește **Bit** (de la *Binary Digit*). Acesta este atomul informației. Nu există o unitate mai mică de date.
-* **Byte-ul (Octetul):** Pentru că un singur bit nu poate exprima mare lucru, computerele le grupează mereu câte 8. Un grup de 8 biți se numește Byte (sau Octet).
+- **Binar (Baza 2):** Are doar două „cifre” posibile: **0** și **1**.
+- Fiecare 0 sau 1 se numește **Bit** (de la *Binary Digit*). Acesta este atomul informației. Nu există o unitate mai mică de date.
+- **Byte-ul (Octetul):** Pentru că un singur bit nu poate exprima mare lucru, computerele le grupează mereu câte 8. Un grup de 8 biți se numește Byte (sau Octet).
 
 ### 1.2 Cum numărăm în Binar? (Valoarea poziției)
 
-În sistemul nostru cu baza 10, fiecare poziție a unui număr este o putere a lui 10 (Unități, Zeci, Sute, Mii). Exemplu: numărul 105 înseamnă 1 Sută + 0 Zeci + 5 Unități.
+În sistemul nostru cu baza 10, fiecare poziție a unui număr este o putere a lui 10 (Unități, Zeci, Sute, Mii). Exemple: numărul 105 înseamnă 1 Sută + 0 Zeci + 5 Unități.
 
 În sistemul binar (baza 2), pozițiile se dublează de la dreapta la stânga: 1, 2, 4, 8, 16, 32, 64, 128.
 
-* Dacă pe o poziție avem **1**, adunăm acea valoare.
-* Dacă avem **0**, o ignorăm.
+- Dacă pe o poziție avem **1**, adunăm acea valoare.
+- Dacă avem **0**, o ignorăm.
 
-![Conversie binar în zecimal](/images/sessions/it-made-easy/session-3/image1.png)
-<span class="image-caption">**Fig. 1** — Această diagramă ilustrează modul în care numărul binar **01001001** este convertit în numărul zecimal **73** folosind valorile poziționale pe 8 biți (1 octet):</span>
+![Fig. 1 — Această diagramă ilustrează modul în care numărul binar 01001001 este convertit în numărul zecimal 73…](/images/sessions/it-made-easy/s3_orig/p04_Image148.png)
+<span class="image-caption">**Fig. 1** — Această diagramă ilustrează modul în care numărul binar 01001001 este convertit în numărul zecimal 73 folosind valorile poziționale pe 8 biți (1 octet):</span>
 
-* **Valorile Poziționale:** Fiecare bit dintr-un octet are o valoare zecimală specifică (de la stânga la dreapta: 128, 64, 32, 16, 8, 4, 2, 1).
-* **Starea Bitului:** Biții pot fi activați (**1 — Aprins**, evidențiați cu fundal portocaliu) sau dezactivați (**0 — Stins**).
-* **Procesul de Calcul:** Se iau în considerare doar valorile poziționale corespunzătoare biților care au valoarea 1. În acest caz, adunăm valorile pentru pozițiile activate: **64 + 8 + 1 = 73**.
-* **Rezultatul Final:** Suma acestor valori oferă echivalentul zecimal, adică **73**.
+- **Valorile Poziționale:** Fiecare bit dintr-un octet are o valoare zecimală specifică (de la stânga la dreapta: 128, 64, 32, 16, 8, 4, 2, 1).
+- **Starea Bitului:** Biții pot fi activați (**1 - Aprins**, evidențiați cu fundal portocaliu) sau dezactivați (**0 - Stins**).
+- **Procesul de Calcul:** Se iau în considerare doar valorile poziționale corespunzătoare biților care au valoarea 1. În acest caz, adunăm valorile pentru pozițiile activate: 64+ 8+1.
+- **Rezultatul Final:** Suma acestor valori oferă echivalentul zecimal, adică **73**.
 
-### 1.3 Hexazecimal (Baza 16) — Prietenul Programatorului
+### 1.3 Hexazecimal (Baza 16) - Prietenul Programatorului
 
-Să scrii numere mari în binar este un coșmar pentru ochiul uman. De exemplu, un banal cod de culoare albastru deschis este `01100100 10010101 11101101`. Este greu de citit și ușor de greșit.
+Să scrii numere mari în binar este un coșmar pentru ochiul uman. De exemplu, un banal cod de culoare albastru deschis este 01100100 10010101 11101101. Este greu de citit și ușor de greșit.
 
 Pentru a simplifica lucrurile, informaticienii au inventat o „scurtătură”: Sistemul **Hexazecimal**.
 
-* **Ce este?** Este un sistem cu baza 16. Folosește cifrele de la **0 la 9**, iar pentru valorile de la 10 la 15 împrumută primele 6 litere din alfabet: **A, B, C, D, E, F** *(A=10, B=11, C=12, D=13, E=14, F=15)*.
-* **Superputerea Hexazecimalului:** Exact 4 biți de informație pot fi comprimați într-un singur caracter hexazecimal. Un Byte întreg (8 biți) se scrie mereu folosind doar **două** caractere Hex (ex: `11111111` în binar = `FF` în hexazecimal).
+- **Ce este?** Este un sistem cu baza 16. Folosește cifrele de la **0 la 9**, iar pentru valorile de la 10 la 15 împrumută primele 6 litere din alfabet: **A, B, C, D, E, F**. *(A=10, B=11, C=12, D=13, E=14, F=15)*
+- **Superputerea Hexazecimalului:** Exact 4 biți de informație pot fi comprimați într-un singur caracter hexazecimal. Un Byte întreg (8 biți) se scrie mereu folosind doar **două** caractere Hex (ex: 11111111 în binar = FF în hexazecimal).
 
-![Conversie binar în hexazecimal](/images/sessions/it-made-easy/session-3/image2.png)
-<span class="image-caption">**Fig. 2** — Această diagramă ilustrează procesul de comprimare și conversie a unui număr binar de 8 biți (**11011010**) în sistemul hexazecimal (**DA**):</span>
+![Fig. 2 — Această diagramă ilustrează procesul de comprimare și conversie a unui număr binar de 8 biți (11011010) în…](/images/sessions/it-made-easy/s3_orig/p05_Image150.png)
+<span class="image-caption">**Fig. 2** — Această diagramă ilustrează procesul de comprimare și conversie a unui număr binar de 8 biți (11011010) în sistemul hexazecimal (DA):</span>
 
-* **Segmentarea (Nibbles):** Numărul binar este împărțit de la dreapta la stânga în grupuri de câte 4 biți. Astfel, obținem **1101** (Grupul 1) și **1010** (Grupul 2).
-* **Conversia Zecimală:** Fiecare grup este convertit individual în valoarea sa zecimală: 8 + 4 + 0 + 1 = 13 pentru primul grup și 8 + 0 + 2 + 0 = 10 pentru al doilea.
-* **Transpunerea în Hexazecimal:** În sistemul hexazecimal, numerele de la 10 la 15 sunt reprezentate prin litere de la A la F. Prin urmare, zecimalul **13** devine **D**, iar zecimalul **10** devine **A**.
-* **Rezultatul Final:** Prin alăturarea celor două caractere obținem codul hexazecimal final: **DA**.
+- **Segmentarea (Nibbles):** Numărul binar este împărțit de la dreapta la stânga în grupuri de câte 4 biți. Astfel, obținem **1101** (Grupul 1) și **1010** (Grupul 2).
+- **Conversia Zecimală:** Fiecare grup este convertit individual în valoarea sa zecimală: 8+ 4+0+1=13 pentru primul grup și 8+0+2+0=10 pentru al doilea.
+- **Transpunerea în Hexazecimal:** În sistemul hexazecimal, numerele de la 10 la 15 sunt reprezentate prin litere de la A la F. Prin urmare, zecimalul **13** devine **D**, iar zecimalul **10** devine **A**.
+- **Rezultatul Final:** Prin alăturarea celor două caractere obținem codul hexazecimal final: **DA**.
 
-::: tip 💡 Analogia QualiAdept: Tabloul cu 8 întrerupătoare (Byte-ul)
-Imaginează-ți că în fața ta ai un tablou cu 8 întrerupătoare (becuri). Fiecare bec are un număr scris deasupra lui: 1, 2, 4, 8, 16, 32, 64, 128. Regula jocului este simplă: poți crea absolut orice număr de la 0 la 255 aprinzând combinația corectă de becuri și adunând numerele lor.
+::: tip 💡 Analogia QualiAdept: „Tabloul cu 8 întrerupătoare (Byte-ul)”
+**Imaginează-ți că în fața ta ai un tablou cu 8 întrerupătoare (becuri).** Fiecare bec are un număr scris deasupra lui: 1, 2, 4, 8, 16, 32, 64, 128.
 
-Vrei să reprezinți numărul 0? Toate becurile sunt stinse (`00000000`). Vrei numărul 3? Aprinzi becul „2” și becul „1” (`00000011`). Vrei numărul maxim, 255? Aprinzi toate becurile (`11111111`). Aceasta este limita absolută a unui singur Byte!
+Regula jocului este simplă: poți crea absolut orice număr de la **0 la 255** aprinzând combinația corectă de becuri și adunând numerele lor.
+
+- Vrei să reprezinți numărul **0**? Toate becurile sunt stinse (00000000).
+- Vrei numărul **3**? Aprinzi becul „2” și becul „1” (00000011).
+- Vrei numărul maxim, **255**? Aprinzi toate becurile (11111111). Aceasta este limita absolută a unui singur Byte!
 :::
 
 ::: warning 🕵️ Ochiul de Tester: Boundary Value Analysis și „Numerele Magice”
 Pentru un Software Tester, înțelegerea limitelor binare este esențială. Bug-urile se ascund adesea la granițele memoriei.
 
-* **„Numerele Magice” din IT:** Ca tester, vei vedea des anumite numere care cauzează erori în aplicații: **255** (limita unui byte), **65.535** (limita a doi bytes), **2.147.483.647** (limita a patru bytes / 32-bit integer).
-* **Aplicație practică (BVA):** Dacă testezi un câmp dintr-un formular unde utilizatorul trebuie să introducă vârsta, un tester educat nu va testa doar valorile 18 și 99. Va testa neapărat **255** și **256**. De ce? Pentru că dacă programatorul a alocat un singur Byte în baza de date pentru vârstă, introducerea numărului 256 va provoca o eroare de tip *Integer Overflow* (aplicația se va reseta la 0, făcând utilizatorul un „nou-născut”).
+- **„Numerele Magice” din IT:** Ca tester, vei vedea des anumite numere care cauzează erori în aplicații: **255** (limita unui byte), **65.535** (limita a doi bytes), **2.147.483.647** (limita a patru bytes / 32-bit integer).
+- **Aplicație practică (BVA):** Dacă testezi un câmp dintr-un formular unde utilizatorul trebuie să introducă vârsta, un tester educat nu va testa doar valorile 18 și 99. Va testa neapărat **255** și **256**. De ce? Pentru că dacă programatorul a alocat un singur Byte în baza de date pentru vârstă, introducerea numărului 256 va provoca o eroare de tip *Integer Overflow* (aplicația se va reseta la 0, făcând utilizatorul un „nou-născut”).
 :::
 
 ::: info 🧪 Exercițiu de reflexie
-Uită-te la routerul tău de internet sau la setările telefonului tău. Vei vedea ceva numit **Adresa MAC** (ex: `00:1A:2B:3C:4D:5E`).
+Uită-te la routerul tău de internet sau la setările telefonului tău. Vei vedea ceva numit **Adresa MAC** (ex: 00:1A:2B:3C:4D:5E).
 
-De asemenea, dacă folosești un program de grafică (Paint, Photoshop), vei vedea că albul perfect are codul de culoare `#FFFFFF`.
+De asemenea, dacă folosești un program de grafică (Paint, Photoshop), vei vedea că albul perfect are codul de culoare #FFFFFF.
 
-*Ce sistem de numerație folosesc ambele exemple de mai sus? De ce crezi că industria a ales acest format în locul zecimalului obișnuit sau al binarului uriaș?*
+- *Ce sistem de numerație folosesc ambele exemple de mai sus? De ce crezi că industria a ales acest format în locul zecimalului obișnuit sau al binarului uriaș?*
 :::
 
 ---
 
-## Capitolul 2: Reprezentarea Textului — De la ASCII la Unicode și Emoji-uri 📝
+## Capitolul 2: Reprezentarea Textului - De la ASCII la Unicode și Emoji-uri 📝
 
 ::: info 🧠 Perspectivă
 Știm că la nivel fundamental, un procesor înțelege doar zerouri și de unari. El nu știe ce este o literă, un cuvânt sau o propoziție. Prin urmare, pentru a procesa text, primii informaticieni au trebuit să inventeze un sistem universal de traducere: un dicționar uriaș în care fiecare literă din alfabet este asociată cu un număr unic.
 :::
 
-### 2.1 ASCII — Standardul American (Alfabetul pe 7 biți)
+### 2.1 ASCII - Standardul American (Alfabetul pe 7 biți)
 
-În anii '60, computerele aveau nevoie de un limbaj comun pentru a face schimb de texte. Așa a apărut **ASCII** (*American Standard Code for Information Interchange*).
+În anii '60, computerele aveau nevoie de un limbaj comun pentru a face schimb de texte. Așa a apărut **ASCII** (American Standard Code for Information Interchange).
 
-* **Cum funcționează:** Folosește exact **7 biți** pentru fiecare caracter. Deoarece 2<sup>7</sup> = 128, tabelul ASCII conține exact 128 de poziții unice (de la 0 la 127).
-* **Ce conține?** Alfabetul englezesc (litere mari și mici), cifrele de la 0 la 9, semnele de punctuație de bază (virgulă, punct, spațiu) și câteva comenzi invizibile de control (cum ar fi „Enter” / New Line).
-* **Exemplu:** Când apeși litera **„A”** pe tastatură, computerul nu vede o literă. El caută în tabelul ASCII, vede că litera „A” corespunde numărului **65**, și o salvează în memorie sub forma octetului binar `01000001`.
+- **Cum funcționează:** Folosește exact **7 biți** pentru fiecare caracter. Deoarece 2<sup>7</sup> = 128, tabelul ASCII conține exact 128 de poziții unice (de la 0 la 127).
+- **Ce conține?** Alfabetul englezesc (litere mari și mici), cifrele de la 0 la 9, semnele de punctuație de bază (virgulă, punct, spațiu) și câteva comenzi invizibile de control (cum ar fi „Enter” / New Line).
+- **Exemplu:** Când apeși litera **„A”** pe tastatură, computerul nu vede o literă. El caută în tabelul ASCII, vede că litera „A” corespunde numărului **65**, și o salvează în memorie sub forma octetului binar 01000001.
 
-![Traducerea unei taste în cod ASCII și memorie](/images/sessions/it-made-easy/session-3/image3.png)
-<span class="image-caption">**Fig. 3** — Această diagramă explică modul în care calculatorul traduce o acțiune fizică (apăsarea unei taste) în date codificate pe care procesorul și memoria RAM le pot înțelege, folosind standardul **ASCII**:</span>
+![Fig. 3 — Această diagramă explică modul în care calculatorul traduce o acțiune fizică (apăsarea unei taste) în date…](/images/sessions/it-made-easy/s3_orig/p08_Image161.png)
+<span class="image-caption">**Fig. 3** — Această diagramă explică modul în care calculatorul traduce o acțiune fizică (apăsarea unei taste) în date codificate pe care procesorul și memoria RAM le pot înțelege, folosind standardul ASCII:</span>
 
-* **Evenimentul de Intrare:** Utilizatorul apasă tasta **A** (majusculă) pe tastatură. Controlerul tastaturii trimite un semnal către sistem.
-* **Căutarea în Tabelul ASCII:** Sistemul de operare traduce acest semnal folosind tabelul standard ASCII, unde fiecărui caracter îi corespunde un număr unic. Pentru caracterul A, valoarea zecimală asociată este **65**.
-* **Stocarea în Memorie:** Deoarece circuitele electronice funcționează doar cu stări de tip „pornit/oprit”, numărul zecimal 65 este convertit instantaneu în cod binar pe 8 biți (1 octet): **`01000001`**, formă sub care este salvat în memoria RAM.
+- **Evenimentul de Intrare:** Utilizatorul apasă tasta **A** (majusculă) pe tastatură. Controlerul tastaturii trimite un semnal către sistem.
+- **Căutarea în Tabelul ASCII:** Sistemul de operare traduce acest semnal folosind tabelul standard ASCII, unde fiecărui caracter îi corespunde un număr unic. Pentru caracterul A, valoarea zecimală asociată este **65**.
+- **Stocarea în Memorie:** Deoarece circuitele electronice funcționează doar cu stări de tip „pornit/oprit”, numărul zecimal 65 este convertit instantaneu în cod binar pe 8 biți (1 octet): **01000001**, formă sub care este salvat în memoria RAM.
 
 ### 2.2 Problema Globalizării și „Turnul Babel”
 
-ASCII a fost perfect pentru limba engleză. Dar ce facem cu francezii care aveau nevoie de `é`, cu românii care aveau nevoie de `ș` și `ț`, sau cu rușii care foloseau alfabetul chirilic? Aceștia nu încăpeau în cele 128 de spații ASCII.
+ASCII a fost perfect pentru limba engleză. Dar ce facem cu francezii care aveau nevoie de é, cu românii care aveau nevoie de ș și ț, sau cu rușii care foloseau alfabetul chirilic? Aceștia nu încăpeau în cele 128 de spații ASCII.
 
-* **Code Pages (Paginile de Cod):** Pentru a rezolva problema, s-a folosit și al 8-lea bit din Byte (crescând spațiile la 256). Primele 128 au rămas ASCII standard, dar următoarele 128 au fost personalizate în funcție de țară.
-* **Haosul:** Un document rusesc deschis pe un computer francez arăta ca niște hieroglife indescifrabile, pentru că poziția 150 însemna o literă chirilică în Rusia, dar o literă cu accent în Franța. Internetul era plin de texte stricate.
+- **Code Pages (Paginile de Cod):** Pentru a rezolva problema, s-a folosit și al 8-lea bit din Byte (crescând spațiile la 256). Primele 128 au rămas ASCII standard, dar următoarele 128 au fost personalizate în funcție de țară.
+- **Haosul:** Un document rusesc deschis pe un computer francez arăta ca niște hieroglife indescifrabile, pentru că poziția 150 însemna o literă chirilică în Rusia, dar o literă cu accent în Franța. Internetul era plin de texte stricate.
 
-### 2.3 Unicode și UTF-8 — Soluția Supremă
+### 2.3 Unicode și UTF-8 - Soluția Supremă
 
-Pentru a opri acest război digital, la sfârșitul anilor '80 s-a creat consorțiul **Unicode**.
+Pentru a repara acest haos global, giganții tehnologici s-au unit și au creat **Unicode**.
 
-* **Misiunea Unicode:** Un singur tabel universal care să ofere un cod unic pentru fiecare caracter scris vreodată de omenire (alfabete latine, chirilice, chinezești, hieroglife egiptene, simboluri matematice și chiar **Emoji-uri**). Unicode are peste 1.1 milioane de poziții!
-* **UTF-8 (Formatul de Aur):** Este modul inteligent prin care salvăm caracterele Unicode pe disc:
-  * Dacă scrii un caracter din engleză (ASCII), UTF-8 folosește doar **1 Byte**.
-  * Dacă scrii o literă cu diacritice românești (ex: `ș`), folosește **2 Bytes**.
-  * Dacă scrii un caracter chinezesc, folosește **3 Bytes**.
-  * Dacă pui un Emoji (ex: 🚀 sau 🔥), folosește **4 Bytes**.
+- **Unicode:** Este un dicționar universal masiv. Scopul lui este să asigneze un identificator numeric unic (numit *Code Point*) pentru absolut fiecare caracter din absolut orice limbă umană (trecută și prezentă), plus simboluri matematice și **Emoji-uri** (🚀, 😂).
 
-![Comparație ASCII vs UTF-8](/images/sessions/it-made-easy/session-3/image4.png)
-<span class="image-caption">**Fig. 4** — Diferența arhitecturală dintre spațiul limitat al standardului ASCII pe 7 biți și universul extensibil UTF-8, capabil să encodeze diacritice, alfabete globale și emoji-uri pe 1 până la 4 octeți.</span>
+Dar cum salvăm aceste numere uriașe în memorie fără a irosi spațiu? Aici intervine **UTF-8**.
+
+- **UTF-8 (Unicode Transformation Format - 8-bit):** Este un sistem de codare inteligent, de *lungime variabilă*. Este standardul absolut pe internetul de astăzi.
+  - Dacă un caracter este o literă englezească standard (cum ar fi 'A'), UTF-8 folosește doar **1 Byte** (rămâne perfect compatibil retroactiv cu vechiul ASCII).
+  - Dacă este un caracter special (precum 'ș', '€' sau o literă arabă), folosește dinamic **2 sau 3 Bytes**.
+  - Dacă este un Emoji complex (precum '🚀'), folosește **4 Bytes**.
+
+![Fig. 4 — Această diagramă ilustrează caracteristica principală a standardului UTF-8, și anume codarea cu lungime…](/images/sessions/it-made-easy/s3_orig/p10_Image169.png)
+<span class="image-caption">**Fig. 4** — Această diagramă ilustrează caracteristica principală a standardului UTF-8, și anume codarea cu lungime variabilă (folosind între 1 și 4 octeți pentru fiecare caracter):</span>
+
+- **1 Byte (ASCII):** Caracterele din alfabetul englez de bază, cifrele și simbolurile standard ocupă doar 8 biți (1 octet). Sunt identice cu vechiul standard ASCII, asigurând compatibilitate retroactivă completă.
+- **2 Bytes:** Folosiți pentru caractere din alfabete europene extinse, inclusiv diacriticele limbii române (cum este litera ă).
+- **3 Bytes:** Alocați pentru majoritatea limbilor asiatice (chineza, japoneza, koreana) și pentru simboluri matematice sau monetare complexe (precum simbolul Euro €).
+- **4 Bytes:** Rezervați pentru caractere foarte rare, scrieri istorice și colecția modernă de simboluri grafice folosite zilnic (cum este emoji-ul rachetă 🚀).
+
+***Notă:*** Spre deosebire de diagramele anterioare, valorile numerice din paranteze au fost înlocuite cu **Code Points (ex: U+0103)**, reprezentarea hexazecimală oficială din standardul Unicode pentru fiecare caracter.
 
 ::: tip 💡 Analogia QualiAdept: „Meniul Restaurantului Global”
-Imaginează-ți ASCII ca pe un meniu cu doar 128 de feluri de mâncare americane (burger, cartofi, cola). Când au venit clienți din Italia, România sau Japonia, patronul a încercat să lipească abțibilduri peste pagini (Code Pages), dar chelnerii încurcau comenzile (un român cerea sarmale și primea sushi).
-
-Unicode a venit și a creat un catalog uriaș de 1 milion de pagini, unde fiecare fel de mâncare din fiecare cultură a primit codul lui garantat. Iar **UTF-8** este chelnerul inteligent: dacă ceri apă, folosește un bilet mic de 1 byte; dacă ceri un fel tradițional exotic sau un emoji, folosește un bilet mai mare de 3-4 bytes.
+**Imaginează-ți un meniu uriaș într-un restaurant global (Unicode).** Fiecare preparat are un număr unic. Numărul 65 este mereu un Burger ('A'). Numărul 128640 este mereu un Platou Sushi ('🚀'). **UTF-8 este carnețelul ospătarului.** Dacă comanzi un Burger (număr mic), scrie pe o singură foicică de hârtie (1 Byte). Dacă comanzi Platoul Sushi (număr uriaș), prinde cu capsatorul 4 foicele împreună pentru a avea loc să scrie tot codul (4 Bytes). Astfel, nu irosește niciodată hârtie degeaba pentru comenzile simple!
 :::
 
 ::: warning 🕵️ Ochiul de Tester: Mojibake și Limitele de Caractere
-Codarea textului este o mină de aur pentru bug-uri și terenul de joacă preferat al unui Software Tester:
+**Codarea textului este o mină de aur pentru bug-uri și terenul de joacă preferat al unui Software Tester.**
 
-* **Dezastrul „Mojibake”:** Când vezi pe un site cuvinte precum `MĂ¢ncare` în loc de `Mâncare` sau semne de întrebare ``, ai prins un bug clasic de codare: baza de date trimite date în UTF-8, dar browserul încearcă să le citească folosind un charset vechi precum ISO-8859-1 (sau invers).
-* **Testul cu Emoji-uri:** Un tester de top testează mereu formularele de înregistrare introducând emoji-uri (ex: 🚀, 💻, 🦄) sau diacritice rare în câmpul de nume. De ce? Un caracter normal are 1 octet, dar un emoji are 4 octeți! Dacă baza de date nu este configurată pe `utf8mb4` în loc de `utf8` simplu, aplicația va arunca o eroare 500 sau va tăia textul utilizatorului.
-* **Limita de caractere:** Dacă un câmp acceptă „10 caractere”, asigură-te că testezi dacă dezvoltatorul a numărat caractere sau bytes! 10 litere englezești au 10 bytes, dar 10 emoji-uri au 40 de bytes.
+- **Mojibake (Textul Stricat):** Dacă vezi vreodată un site unde textul arată gen **SalutÃ£lume** în loc de **Salută lume**, este un bug de codare. Baza de date a salvat textul în UTF-8 (folosind 2 bytes pentru 'ă'), dar browserul web a încercat să îl citească folosind un format vechi (care citește byte cu byte). Este datoria testerului să verifice că encodarea este setată uniform pe UTF-8 pe tot stack-ul (Bază de date -> Backend -> Frontend).
+- **Bug-ul de Twitter (Lungimea Emoji-urilor):** Dacă un câmp din baza de date are o limită de „10 caractere”, ce se întâmplă dacă utilizatorul introduce 10 Emoji-uri? Deoarece un Emoji ocupă 4 Bytes, 10 Emoji-uri înseamnă 40 Bytes de date. Dacă programatorul nu a anticipat asta și a alocat doar 10 Bytes, baza de date va da eroare sau va trunchia (tăia) datele. Un tester cu experiență inserează mereu emoji-uri în câmpurile de text pentru a vedea cum gestionează sistemul datele cu lungime variabilă!
 :::
 
 ::: info 🧪 Exercițiu de reflexie
-Copiază acest caracter special: `ș` și acest emoji: `🔥`. Câți bytes ocupă fiecare dintre ele dacă le salvăm într-un fișier text cu codificare UTF-8? De ce nu ocupă ambele doar 1 byte ca litera „a”?
+Știai că mesajele SMS standard au o limită strictă de 160 de caractere? Totuși, dacă scrii un SMS lung și introduci o singură literă cu diacritice (precum ș sau ț), telefonul te va avertiza brusc că limita a scăzut la 70 de caractere.
+
+- *Pe baza a ceea ce am învățat despre ASCII vs. Unicode (care folosește mai mulți biți per caracter), de ce crezi că rețeaua de telecomunicații îți scade drastic limita de caractere în secunda în care folosești o diacritică?*
 :::
 
 ---
@@ -144,320 +160,381 @@ Copiază acest caracter special: `ș` și acest emoji: `🔥`. Câți bytes ocup
 ## Capitolul 3: Reprezentarea Imaginilor și Sunetului (Pixeli, Culori, Eșantionare) 🎨🎵
 
 ::: info 🧠 Perspectivă
-Textul este format din simboluri discrete, dar lumea reală este continuă și analogică: un apus de soare conține o infinitate de nuanțe, iar o chitară generează o undă sonoră lină. Cum reușește o mașină care știe doar 0 și 1 să redea un film 4K sau o piesă pe Spotify? Printr-un proces numit digitalizare.
+Știm cum să salvăm text în binar. Dar ce facem cu lumea fizică din jurul nostru? Lumea reală (o pictură, vocea ta) este continuă, infinit de complexă. Computerele, în schimb, sunt mașinării finite, discrete (folosesc doar 0 și 1). Pentru a aduce lumea reală în computer, trebuie să o „tăiem” în bucățele foarte mici. Acesta este procesul de digitalizare.
 :::
 
-### 3.1 Reprezentarea Imaginilor — Lumea redusă la puncte (Pixeli)
+### 3.1 Reprezentarea Imaginilor - Lumea redusă la puncte (Pixeli)
 
-Dacă mărești foarte mult o fotografie pe ecran, vei observa că imaginea începe să se „rupă” în mici pătrățele colorate. Acestea se numesc **Pixeli** (*Picture Elements*).
+O fotografie tipărită pare perfect netedă. Dar dacă o pui sub un microscop, vei vedea o tranziție continuă de culori (informație *analogică*). Pentru a o pune pe ecran, trebuie să o transformăm în informație *digitală*.
 
-* **Ce este un Bitmap (Raster)?** Este o hartă de biți. Imaginea este împărțită într-o grilă rectangulară (linii și coloane).
-* **Cea mai simplă imagine (Alb-Negru pur):** Fiecare pixel are nevoie de un singur bit:
-  * **0** = Negru (Stins)
-  * **1** = Alb (Aprins)
-* Dacă avem o imagine mică de 8 × 8 pixeli, ea poate fi stocată în exact 64 de biți (8 Bytes de memorie).
+- **Pixelul (Picture Element):** Soluția este să suprapunem o grilă (un tabel) invizibilă peste imagine. Fiecare pătrățel minuscul rezultat se numește **Pixel**. Aceasta este cea mai mică unitate a unei imagini digitale.
+- **Regula de Aur:** Spre deosebire de un tablou real, un pixel nu poate avea două culori sau nuanțe diferite în interiorul său. **Un pixel poate avea o singură culoare perfect uniformă.**
 
-![Grila de pixeli și reprezentarea imaginilor](/images/sessions/it-made-easy/session-3/image5.png)
-<span class="image-caption">**Fig. 5** — Structura unei imagini digitale de tip Bitmap (hartă de biți): divizarea imaginii într-o matrice rectangulară de pixeli, unde fiecare punct primește o valoare binară corespunzătoare stării sau culorii sale.</span>
+![Fig. 5 — Această diagramă ilustrează conceptul de rezoluție și modul în care o imagine din lumea reală este…](/images/sessions/it-made-easy/s3_orig/p13_Image175.png)
+<span class="image-caption">**Fig. 5** — Această diagramă ilustrează conceptul de rezoluție și modul în care o imagine din lumea reală este transformată în date digitale prin procesul de eșantionare spațială (pixelare):</span>
+
+- **Lumea Reală (Imagine Analogică):** În natură, formele și culorile sunt continue și perfect netede (analogice). Un măr sau un peisaj nu are „margini zimțate” sau puncte vizibile, oricât de aproape am privi.
+- **Conversia Digitală:** În momentul în care facem o fotografie sau scanăm un obiect, senzorul aparatului împarte acea scenă continuă prin suprapunerea unei grile imaginare de linii verticale și orizontale.
+- **Imaginea Digitală (Pixeli):** Rezultatul final este o matrice de **pixeli** (picture elements). Fiecare pătrățel din grilă poate stoca doar o singură culoare solidă, calculată ca o medie a zonei respective. Rezoluția imaginii este determinată de densitatea acestei grile: cu cât grila are mai multe pătrățele (pixeli), cu atât imaginea digitală va fi mai fidelă și mai apropiată de realitate.
 
 ### 3.2 Cum dăm culoare unui Pixel? (Modelul RGB)
 
-Pentru a trece de la alb-negru la o imagine color realistă, folosim **Modelul RGB** (*Red, Green, Blue*).
+Am obținut o grilă de pixeli, dar cum salvăm culoarea fiecărui pătrățel folosind doar 0 și 1? Inginerii au inventat o metodă bazată pe modul în care ochiul uman percepe lumina.
 
-Orice culoare pe care o vezi pe monitorul tău este creată prin combinarea luminii roșii, verzi și albastre la intensități diferite.
+- **RGB (Red, Green, Blue - Roșu, Verde, Albastru):** Acestea sunt culorile primare în spectrul luminos. Aproape orice culoare pe care o vezi pe un ecran este formată dintr-un amestec al acestor trei lumini.
+- **Cât spațiu ocupă o culoare?** Standardul industriei este de a folosi **1 Byte (8 biți)** pentru fiecare culoare primară, dintr-un singur pixel.
+  - Deoarece un Byte are 256 de valori posibile (de la 0 la 255), înseamnă că putem avea 256 de intensități de Roșu, 256 de Verde și 256 de Albastru.
+- **Culoarea finală a unui pixel ocupă 3 Bytes (24 de biți).**
+  - Exemplu: (Roșu: 255, Verde: 0, Albastru: 0) înseamnă Roșu Pur.
+  - Exemplu: (Roșu: 0, Verde: 0, Albastru: 0) înseamnă Negru Absolut.
+  - Exemplu: (Roșu: 255, Verde: 255, Albastru: 255) înseamnă Alb Pur.
+- **Matematica Culorilor:** Dacă înmulțim intensitățile ( *256 × 256 × 256*), descoperim că modelul standard RGB poate genera **peste 16,7 milioane de culori diferite**, toate salvate ca simple numere binare!
 
-* **Adâncimea de culoare (Color Depth — 24 biți / TrueColor):**
-  * Fiecare pixel conține 3 sub-pixeli minusculi (unul roșu, unul verde, unul albastru).
-  * Fiecărei culori i se alocă exact **1 Byte (8 biți)** de informație.
-  * Deoarece 8 biți pot reprezenta valori de la 0 la 255, avem 256 de niveluri de intensitate pentru Roșu, 256 pentru Verde și 256 pentru Albastru.
-* **Matematica Culorilor:** Dacă înmulțim intensitățile (256 × 256 × 256 = 16.777.216 culori), descoperim că modelul standard RGB poate genera **peste 16,7 milioane de culori diferite**!
-* **Exemple în Hexazecimal:**
-  * `#000000` = Toate luminile stinse = **Negru pur**
-  * `#FFFFFF` = Toate luminile la maxim (255, 255, 255) = **Alb pur**
-  * `#FF0000` = Roșu maxim, fără verde, fără albastru = **Roșu pur**
+![Fig. 6 — Această diagramă ilustrează modul în care ecranele digitale folosesc modelul RGB (Red, Green, Blue) pentru…](/images/sessions/it-made-easy/s3_orig/p15_Image180.png)
+<span class="image-caption">**Fig. 6** — Această diagramă ilustrează modul în care ecranele digitale folosesc modelul RGB (Red, Green, Blue) pentru a genera o culoare specifică pentru fiecare pixel, utilizând 3 octeți (24 de biți) de date:</span>
 
-![Amestecul culorilor în modelul RGB](/images/sessions/it-made-easy/session-3/image6.png)
-<span class="image-caption">**Fig. 6** — Modelul aditiv de culoare RGB (Red, Green, Blue): intensitatea fiecărui canal este controlată pe un interval de la 0 la 255 (1 octet), generând prin combinare peste 16.7 milioane de culori distincte.</span>
+- **Stocarea în RAM (Canalele de Culoare):** Fiecare pixel de pe ecran este controlat de 3 sub-pixeli (fizici sau logici). Memoria alocă exact 1 octet (8 biți) pentru fiecare culoare primară, oferind o plajă de valori de la 0 (stins complet) la 255 (intensitate maximă). In exemplul nostru:
+  - **Roșu:** Activat la maximum (255 sau binar 11111111).
+  - **Verde:** Activat la o intensitate medie-înaltă (165 sau binar 10100101).
+  - **Albastru:** Oprit complet (0 sau binar 00000000).
+- **Mixul Fizic:** Lumina emisă de cele trei canale se combină direct pe ecran.
+- **Rezultatul Vizual:** Combinația hardware a acestor intensități specifice pixelului generează pentru ochiul uman culoarea **Portocaliu**.
 
-### 3.3 Reprezentarea Sunetului — „Felierea” timpului (Eșantionarea)
+### 3.3 Reprezentarea Sunetului - „Felierea” timpului (Eșantionarea)
 
-Sunetul din natură este o undă de presiune continuă (analogică) care călătorește prin aer. Un computer nu poate stoca o curbă infinită și continuă, așa că trebuie să o „măsoare” la intervale regulate de timp. Acest proces se numește **Eșantionare** (*Sampling*), realizat de un cip numit **ADC** (*Analog-to-Digital Converter*).
+Lumina poate fi împărțită într-o grilă statică (pixeli). Dar sunetul este o undă fizică (presiunea aerului) care vibrează continuu în timp. Cum o „băgăm” într-un fișier mp3?
 
-1. **Rata de Eșantionare (Sample Rate):** Cât de des măsurăm sunetul pe secundă.
-   * *Standardul CD Audio:* **44.100 Hz** (adică sunetul este măsurat de 44.100 de ori în fiecare secundă!).
-2. **Adâncimea de Biți (Bit Depth):** Cu câtă precizie măsurăm înălțimea undei la fiecare moment.
-   * *Standardul CD:* **16 biți** (adică 65.536 (2<sup>16</sup>) de niveluri posibile de volum pentru fiecare eșantion).
+- **ADC (Analog-to-Digital Converter):** Când vorbești la microfon, unda sonoră generează un voltaj variabil, continuu. Computerul trebuie să „înghețe” acel voltaj și să-l transforme într-un număr.
+- **Eșantionarea (Sampling Rate):** Deoarece computerul nu poate salva o undă continuă, el o „pozează” (ia o mostră sau un *eșantion*) de mii de ori pe secundă.
+  - Gândește-te la cum este făcut un film dintr-o rolă cu mii de poze statice rulate rapid. Același lucru se întâmplă cu sunetul.
+- **Standardul CD-ului:** Pentru ca sunetul digital să pară perfect continuu urechii umane, industria (pe CD-urile audio obișnuite) a decis să ia **44.100 de eșantioane în fiecare secundă (44.1 kHz)**.
 
-![Eșantionarea sunetului analogic în digital](/images/sessions/it-made-easy/session-3/image7.png)
-<span class="image-caption">**Fig. 7** — Conversia unei unde sonore analogice continue în semnal digital prin eșantionare temporală (Sample Rate, ex: 44.1 kHz) și cuantizare a amplitudinii (Bit Depth, ex: 16 biți).</span>
+![Fig. 7 — Această diagramă ilustrează conceptul de eșantionare (sampling), procesul prin care o undă acustică din…](/images/sessions/it-made-easy/s3_orig/p16_Image182.png)
+<span class="image-caption">**Fig. 7** — Această diagramă ilustrează conceptul de eșantionare (sampling), procesul prin care o undă acustică din lumea fizică este transformată în date audio digitale (cum ar fi un fișier MP3 sau WAV):</span>
+
+- **Sunetul Analogic:** În natură, sunetul (cum este cel produs de o vioară) circulă sub formă de unde de presiune continue și fluide. Nu există pauze sau trepte abrupte în aerul care vibrează.
+- **Procesul de Eșantionare:** Deoarece calculatorul nu poate stoca o infinitate de stări fluide, procesul de digitalizare folosește un microfon și un convertor analog-digital (ADC). Acesta „fotografiază” sau măsoară înălțimea undei de mii de ori pe secundă. Standardul pentru calitate CD este de **44.100 de ori pe secundă (44.1 kHz)**.
+- **Sunetul Digital:** Rezultatul final salvat în memorie nu mai este o undă, ci o simplă listă de numere binare (0 și 1). La redare, placa de sunet va uni aceste puncte numerice pentru a reconstitui unda originală și a o trimite către difuzoare.
 
 ::: tip 💡 Analogia QualiAdept: „Peisajul prin plasa de țânțari”
-Imaginează-ți că privești un peisaj de munte printr-o plasă de țânțari de la fereastră. Fiecare mic pătrățel din plasă este un pixel. Dacă plasa are ochiuri foarte mari și rare, vei vedea doar niște blocuri mari de culoare și nu vei distinge detaliile (rezoluție mică).
+**Imaginile (Pixeli):** Imaginează-ți că te uiți la un munte perfect prin gaura cheii (Lumea analogică). Acum, pune o plasă de țânțari în fața acelui peisaj. Pentru a-l redesena pe caiet, trebuie să umpli fiecare pătrățel al plasei cu o singură culoare dominantă. Cu cât plasa este mai deasă (Rezoluție mai mare), cu atât desenul din caiet va semăna mai mult cu muntele real.
 
-Dacă plasa are milioane de ochiuri microscopice, creierul tău nu va mai distinge grila și va percepe o imagine continuă, perfect clară (ecranele moderne Retina sau 4K).
+**Sunetul (Eșantionarea):** Imaginează-ți un dirijor care mișcă bagheta continuu și fluid sus-jos. Pentru a te învăța mișcarea prin mesaje text, el nu-ți poate trimite un videoclip. Așa că el îți trimite un SMS în fiecare milisecundă: *"Acum mâna e la 10cm! Acum e la 12cm! Acum la 14cm!"*. Dacă citești acele numere (eșantioane) foarte repede, mintea ta va reconstitui mișcarea fluidă a baghetei. Acesta este un fișier audio!
 :::
 
 ::: warning 🕵️ Ochiul de Tester: Artefactele Digitale (Compresia)
-Pentru un QA, fișierele media necomprimate reprezintă o provocare masivă de performanță și stocare:
+Un tester cu ochi aprofundat știe că transformarea din analog în digital ocupă un spațiu enorm.
 
-* **Volumul brut de date:** O imagine needitată 4K are 3840 × 2160 pixeli × 3 bytes per pixel = aproximativ **25 MB per poză**! O secundă de video 4K la 60 cadre/secundă ar ocupa 1.5 GB!
-* **Compresia Lossless vs. Lossy:** De aceea folosim formate comprimate. În testare, trebuie să validezi comportamentul aplicației la upload:
-  * Formate fără pierderi (*Lossless* — PNG, FLAC): imaginea se decomprimă exact bit cu bit.
-  * Formate cu pierderi (*Lossy* — JPEG, MP3): algoritmul elimină detaliile imperceptibile ochiului uman pentru a reduce dimensiunea de 10-20 de ori.
-* **Bug-uri frecvente de upload:** Testerul trebuie să verifice dacă backend-ul re-comprimă excesiv pozele de profil (generând blur și artefacte urâte de blocuri de pixeli) sau dacă uploadul unui fișier necomprimat de mari dimensiuni blochează serverul (*Out of Memory*).
+- **Problema Fișierelor RAW:** O poză 4K are peste 8 milioane de pixeli. Dacă fiecare are nevoie de 3 Bytes, o singură poză nefăcută (Raw) ocupă 24 de Megabytes! O melodie necrompresată ocupă 10 Megabytes pentru fiecare minut.
+- **Compresia (JPEG, MP3):** Pentru ca internetul să funcționeze, algoritmii intervin și „aruncă” (șterg) inteligent din pixeli sau din nuanțele sunetului (compresie *Lossy*), ghicind că ochiul/urechea umană nu va observa.
+- **Atenția la Detalii:** Un QA de frontend va depista imediat „artefactele de compresie” (pixeli pătrățoși și urâți în jurul textului pe un banner web), care apar atunci când poza a fost micșorată prea agresiv de programatori pentru a face site-ul să se încarce mai repede.
 :::
 
 ::: info 🧪 Exercițiu de reflexie
-De ce crezi că la un apel video pe WhatsApp sau Zoom, dacă conexiunea ta la internet slăbește brusc, fața interlocutorului se transformă instantaneu în pătrățele mari (pixelare)? Ce sacrifică algoritmul pentru a menține apelul în viață?
+Imaginați-vă că sunteți echipa de dezvoltare pentru vechiul joc „Super Mario Bros” (lansat în anii '80 pe sistemul Nintendo NES, pe 8 biți).
+
+Consolele vechi nu aveau memorie RAM (aveau doar câțiva Kilobytes).
+
+- *Dacă știm că în RGB o singură culoare complexă ocupă aproape 3 Bytes, de ce credeți că fața lui Mario, cerul și norii din acel joc foloseau doar aproximativ 4 până la 16 culori foarte simple în total, refolosindu-le constant? (Ce limitare fizică dictează nivelul graficii?)*
 :::
 
 ---
 
-## Capitolul 4: Porțile Logice de Bază (AND, OR, NOT, NAND, NOR, XOR) 🧠⚡
+## Capitolul 4: Porțile Logice de Bază (AND, OR, NOT, NAND, NOR, XOR) ⚡
 
 ::: info 🧠 Perspectivă
-Până acum am văzut cum numerele, literele, pozele și sunetele sunt codificate în biți (0 și 1). Dar computerele nu sunt simple sertare pasive de stocare; ele procesează, calculează și iau decizii. Cum ia o mașină o decizie logică? Răspunsul este: prin circuite electronice numite Porți Logice.
+Până acum am transformat totul în numere (biți de 0 și 1). Dar ce face procesorul cu ele? Cunoaștem din Sesiunea 1 că tranzistorii sunt ca niște întrerupătoare. Dacă legăm aceste întrerupătoare între ele în moduri specifice, creăm „Porți Logice” (Logic Gates). Ele sunt elementele de bază ale „gândirii” mașinii. Orice program complex, de la Windows la cel mai avansat joc 3D, este în esență doar o cascadă masivă a acestor decizii simple.
 :::
 
-### 4.1 Tranzistorul ca întrerupător digital
+### 4.1 Ce este un Tabel de Adevăr (Truth Table)?
 
-Orice poartă logică este construită fizic din tranzistori conectați inteligent:
+Pentru a înțelege cum gândește o poartă logică, informaticienii folosesc un **Tabel de Adevăr**. Este pur și simplu un tabel care arată toate combinațiile posibile de semnale care pot intra în poartă (Input) și ce rezultat va ieși (Output).
 
-![Tranzistorul ca întrerupător digital](/images/sessions/it-made-easy/session-3/image8.png)
-<span class="image-caption">**Fig. 8** — Arhitectura fizică a tranzistorului ca întrerupător digital: tensiunea aplicată pe poartă (Gate) controlează fluxul de curent între sursă (Source) și drenă (Drain), definind stările logice 0 și 1.</span>
+- 0 = Fals, Oprit, Fără curent.
+- 1 = Adevărat, Pornit, Curent prezent.
 
-### 4.2 Ce este un Tabel de Adevăr (Truth Table)?
+### 4.2 Porțile Fundamentale (NOT, AND, OR)
 
-Un **Tabel de Adevăr** este o schemă matematică simplă care arată cum va reacționa o poartă logică la toate combinațiile posibile de semnale de intrare (Input) pentru a produce un semnal de ieșire (Output).
+Acestea sunt cele trei piese de bază ale universului digital.
 
-Dacă avem 2 intrări (**A** și **B**), există doar 4 combinații posibile: `(0,0)`, `(0,1)`, `(1,0)` și `(1,1)`.
+- **Poarta NOT (Inversorul):** Este cel mai simplu circuit. Are un singur Input. Orice intră în el, este răsturnat. Dacă intră 1, iese 0. Dacă intră 0, iese 1.
+- **Poarta AND (ȘI):** Are două (sau mai multe) Input-uri. Regula este strictă: Output-ul este 1 **DOAR DACĂ absolut toate** Input-urile sunt 1. Dacă măcar un Input este 0, rezultatul va fi 0.
+- **Poarta OR (SAU):** Are două (sau mai multe) Input-uri. Regula este relaxată: Output-ul este 1 dacă **CEL PUȚIN UN** Input este 1. Rezultatul este 0 doar dacă toate intrările sunt 0.
 
-### 4.3 Porțile Fundamentale (NOT, AND, OR)
+![Fig. 8 — Această diagramă compară comportamentul fundamental al celor două porți logice de bază utilizate în…](/images/sessions/it-made-easy/s3_orig/p20_Image187.png)
+<span class="image-caption">**Fig. 8** — Această diagramă compară comportamentul fundamental al celor două porți logice de bază utilizate în circuitele digitale și în programare (AND și OR), folosind aceleași valori de intrare (1 și 0):</span>
 
-1. **Poarta NOT (Invertorul — „Gică Contra”):**
-   * Are o singură intrare și o singură ieșire.
-   * Regula: Inversează semnalul. Dacă bagi 1, scoate 0. Dacă bagi 0, scoate 1.
-2. **Poarta AND (ȘI — „Pretențiosul”):**
-   * Are două sau mai multe intrări și o ieșire.
-   * Regula: Scoate **1** DOAR DACĂ toate intrările sunt **1**. Dacă măcar o intrare este 0, ieșirea devine 0.
-3. **Poarta OR (SAU — „Generosul”):**
-   * Are două sau mai multe intrări și o ieșire.
-   * Regula: Scoate **1** dacă măcar una dintre intrări este **1**. Scoate 0 doar când toate intrările sunt 0.
+- **Poarta AND (ȘI):** Este o poartă restrictivă. Funcționează după regula: *ieșirea este 1 doar dacă toate intrările sunt 1*. În exemplul nostru, deoarece Intrarea B este 0 (dezactivată), poarta blochează semnalul, iar Ieșirea finală devine **0**.
+- **Poarta OR (SAU):** Este o poartă permisivă. Funcționează după regula: *ieșirea este 1 dacă cel puțin o singură intrare este 1*. În acest caz, deoarece avem valoarea 1 pe Intrarea A, condiția este îndeplinită cu succes, iar Ieșirea devine **1** (activată, evidențiată cu verde).
 
-### 4.4 Porțile Derivate și „Universale” (NAND, NOR)
+### 4.3 Porțile Derivate și „Universale” (NAND, NOR)
 
-Dacă pui un invertor NOT la ieșirea unei porți AND sau OR, obții versiunile lor negate:
+Dacă adăugăm un inversor (NOT) la ieșirea porților de bază, obținem rezultatele opuse.
 
-1. **Poarta NAND (NOT-AND):** Funcționează exact invers față de AND. Scoate 0 DOAR când ambele intrări sunt 1. În rest, scoate mereu 1.
-2. **Poarta NOR (NOT-OR):** Funcționează exact invers față de OR. Scoate 1 DOAR când ambele intrări sunt 0.
+- **NAND (NOT-AND):** Este opusul lui AND. Iese 0 **doar dacă** ambele intrări sunt 1. În rest, iese mereu 1.
+  - *Secretul Industriei:* Poarta NAND este numită **poartă universală**. Din ea poți construi orice altă poartă (AND, OR, NOT). De aceea memoriile SSD se numesc „NAND Flash” – sunt construite fizic dintr-o mare imensă de astfel de porți!
+- **NOR (NOT-OR):** Este opusul lui OR. Iese 1 **doar dacă** ambele intrări sunt 0.
 
-> 💡 **Fapt uluitor din inginerie:** Poarta NAND este considerată o „poartă universală”. Folosind exclusiv porți NAND legate în diverse combinații, poți construi absolut orice altă poartă logică, orice sumator și, în final, un întreg procesor modern! Memoria flash din telefonul tău se numește **NAND Flash** exact din acest motiv!
+### 4.4 Poarta XOR (Exclusive OR) - Decizia Strictă
 
-### 4.5 Poarta XOR (Exclusive OR) — Decizia Strictă
+Aceasta este poate cea mai importantă poartă pentru a înțelege cum face un computer matematică (cum adună).
 
-Aceasta este una dintre cele mai importante porți din informatică:
+- **Regula XOR (SAU Exclusiv):** Output-ul este 1 **DACĂ ȘI NUMAI DACĂ** intrările sunt diferite (un 1 și un 0). Dacă intrările sunt la fel (ambele 1 sau ambele 0), Output-ul este 0. Este alegerea clasică „ori una, ori alta, dar nu ambele”.
 
-* **Regula:** Scoate **1** dacă intrările sunt **DIFERITE** între ele (adică una este 1 și cealaltă este 0). Dacă intrările sunt identice (`0,0` sau `1,1`), scoate **0**.
+![Fig. 9 — Această diagramă reprezintă comportamentul porții logice XOR (eXclusive OR / SAU Exclusiv), esențială în…](/images/sessions/it-made-easy/s3_orig/p22_Image190.png)
+<span class="image-caption">**Fig. 9** — Această diagramă reprezintă comportamentul porții logice XOR (eXclusive OR / SAU Exclusiv), esențială în circuitele de calcul (cum ar fi adunatoarele binare) și în criptografie:</span>
 
-![Porțile logice fundamentale și tabelele de adevăr](/images/sessions/it-made-easy/session-3/image9.png)
-<span class="image-caption">**Fig. 9** — Simbolurile standard IEEE și tabelele de adevăr complete pentru porțile logice: NOT (Invertor), AND (ȘI), OR (SAU), NAND, NOR, XOR (SAU Exclusiv) și XNOR.</span>
+- **Regula de Aur:** Poarta XOR verifică exclusivitatea. Ea dă la ieșire valoarea **1** (Adevărat) **doar dacă intrările sale sunt diferite între ele** (una este activată și cealaltă dezactivată). Dacă intrările sunt identice, ieșirea va fi întotdeauna **0**.
+- **Analiza Scenariilor:**
+  - **Cazurile 1 și 4 (Ieșire 0):** Intrările sunt identice (0 și 0 sau 1 și 1). Deoarece nu există o diferență între ele, poarta se dezactivează.
+  - **Cazurile 2 și 3 (Ieșire 1):** Intrările sunt opuse (1 și 0 sau 0 și 1). Condiția de exclusivitate este îndeplinită cu succes, iar rezultatul este activat (evidențiat cu verde).
 
 ::: tip 💡 Analogia QualiAdept: „Sistemul de Securitate al Băncii”
-Gândește-te la o cameră de tezaur a unei bănci:
-* **Poarta AND:** Ușa se deschide DOAR DACĂ Directorul introduce cheia A **ȘI** Gardianul introduce cheia B. Dacă doar unul are cheia, tezaurul rămâne blocat.
-* **Poarta OR:** Alarma sună DACĂ senzorul de mișcare detectează un intrus **SAU** dacă geamul a fost spart. E de ajuns ca o singură condiție să fie adevărată pentru ca alarma să sune.
-* **Poarta NOT:** Lumina de veghe: dacă este ziuă (1), stinge lumina (0). Dacă se face noapte (0), aprinde lumina (1).
-* **Poarta XOR:** Întrerupătoarele de scară: poți aprinde becul de jos sau de sus, dar dacă le schimbi pe ambele în aceeași poziție, becul se stinge.
+**Să transpunem logica în viața reală:**
+
+- **Poarta AND (Seiful):** Pentru a deschide ușa seifului (Output 1), managerul trebuie să întoarcă cheia lui (Input A = 1) **ȘI** gardianul trebuie să întoarcă cheia lui (Input B = 1). Dacă unul lipsește, seiful rămâne închis (0).
+- **Poarta OR (Alarma de incendiu):** Pentru ca alarma să sune (Output 1), este suficient ca senzorul din hol să detecteze fum (Input A = 1) **SAU** senzorul din birou să detecteze temperatură mare (Input B = 1). Nu trebuie să ia foc ambele camere simultan!
+- **Poarta XOR (Lumina de pe hol):** Ai un întrerupător la capătul holului și unul la celălalt capăt. Dacă apeși doar pe unul (sunt diferite), lumina se aprinde. Dacă ambele sunt în aceeași poziție (ambele sus sau ambele jos), lumina este stinsă.
 :::
 
 ::: warning 🕵️ Ochiul de Tester: Tehnica Decision Table Testing (Tabelul de Decizie)
-Fiecare poartă logică din hardware are un echivalent direct în logica software-ului (instrucțiunile `if`, `else`, `&&`, `||`, `!`).
+Pentru un inginer QA, acest capitol nu este doar teorie hardware, ci însăși baza testării software avansate!
 
-În metodologia internațională de testare **ISTQB**, una dintre cele mai puternice tehnici de test design este **Decision Table Testing**:
-* Când o funcționalitate depinde de mai multe condiții combinate (ex: un utilizator primește reducere DACĂ are peste 60 de ani ȘI este membru VIP SAU are un cod promoțional valid), testerul construiește un Tabel de Adevăr complet cu toate combinațiile posibile de True/False pentru intrări.
-* Această tehnică garantează o acoperire de testare de 100%, eliminând riscul de a omite scenarii ascunse sau neclare din specificații.
+- **De la Hardware la QA:** Când testezi o aplicație care are reguli de business complexe, cum te asiguri că nu ai ratat niciun scenariu? Folosești tehnica **Decision Table Testing**, care este o copie directă a Tabelelor de Adevăr din logica digitală!
+- **Exemplu:** Să presupunem că un site web are regula: *"Oferim transport gratuit (Output) doar clienților VIP (Input A) care comandă peste 500 RON (Input B)."*
+- Ochiul de Tester știe că aceasta este o **Poartă AND**. Prin urmare, el va crea în Jira un tabel cu fix 4 teste (combinațiile posibile):
+  - Nu e VIP (0) + Comandă < 500 (0) -> Fără transport gratuit (0)
+  - Este VIP (1) + Comandă < 500 (0) -> Fără transport gratuit (0)
+  - Nu e VIP (0) + Comandă > 500 (1) -> Fără transport gratuit (0)
+  - Este VIP (1) + Comandă > 500 (1) -> Transport Gratuit (1) *(Singurul test care declanșează regula!)*.
 :::
 
 ::: info 🧪 Exercițiu de reflexie
-Un magazin online permite plata cu cardul dacă: (1) Cumpărătorul are fonduri suficiente pe card ȘI (2) Cardul nu este expirat ȘI (3) Codul 3D Secure este introdus corect. Ce poartă logică combinată guvernează această decizie? Ce se întâmplă dacă o singură condiție din cele trei este Falsă (0)?
+Imaginează-ți sistemul de airbag al unei mașini.
+
+Ai doi senzori:
+
+- Senzorul de impact din bara față.
+- Senzorul de greutate din scaunul pasagerului (care îți spune dacă stă cineva acolo).
+
+*Dacă sistemul trebuie să decidă dacă să declanșeze (Output 1) sau nu airbag-ul pasagerului în caz de accident, ce fel de poartă logică ar trebui să folosească inginerii între cei doi senzori? AND, OR sau XOR? Argumentați alegerea.*
 :::
 
 ---
 
-## Capitolul 5: Sumatoare și Circuite Logice — Cum se adună fizic 1 + 1 🧮
+## Capitolul 5: Sumatoare și Circuite Logice - Cum se adună fizic 1 + 1 🧮
 
 ::: info 🧠 Perspectivă
-Porțile logice singure sunt doar comutatoare inteligente. Dar miracolul calculatoarelor apare când le conectăm împreună: ieșirea unei porți devine intrarea alteia. Prin această asamblare, circuitele pot executa adunări, scăderi și pot memora stări. Iată cum se naște matematica într-o mașină!
+Acum știm ce sunt porțile logice (AND, OR, XOR). Ele iau decizii simple pe baza curentului electric. Dar cum ajungem de la o simplă poartă la un calculator care poate rula simulări fizice complexe? Secretul stă în combinarea lor pentru a crea „Circuite Logice”. Cel mai important și faimos circuit este Sumatorul (Adder) – mașinăria fizică ce știe să adune două numere.
 :::
 
 ### 5.1 Cum adunăm în Binar? (Regulile de bază)
 
-Să ne amintim cum adunăm două cifre binare:
-* 0 + 0 = 0
-* 0 + 1 = 1
-* 1 + 0 = 1
-* 1 + 1 = 10<sub>2</sub> (adică Suma este **0**, și avem un **Carry / Depășire de 1** pentru coloana următoare!).
+Înainte să construim circuitul, trebuie să ne amintim cum adunăm numere pe hârtie, dar folosind doar 0 și 1:
 
-Dacă privești atent aceste reguli:
-* Rezultatul **Sumei** este exact comportamentul unei porți **XOR** (este 1 doar când cifrele sunt diferite)!
-* Rezultatul **Carry-ului** (depășirii) este exact comportamentul unei porți **AND** (este 1 doar când ambele cifre sunt 1)!
+- 0 + 0 = 0
+- 1 + 0 = 1
+- 0 + 1 = 1
+- 1 + 1 = 2? Nu! În binar nu există cifra 2. Rezultatul este **0**, și „ținem 1 în minte” (îl dăm mai departe pe coloana următoare). Acel 1 ținut în minte se numește **Carry** (Transport).
 
 ### 5.2 Semi-Sumatorul (The Half-Adder)
 
-Legând o poartă XOR și o poartă AND la aceleași două intrări (**A** și **B**), obținem cel mai simplu circuit capabil să facă matematică: **Half-Adder**.
+Vrem un circuit care să adune doi biți (Intrarea A și Intrarea B).
 
-* **Limitarea lui:** Poate aduna doar doi biți simpli. Nu are o intrare pentru a primi un „Carry” venit dintr-o adunare anterioară.
+Avem nevoie de două ieșiri: **Suma (S)** și ce ținem în minte, **Carry (C)**.
 
-![Circuitul sumator binar (Half Adder și Full Adder)](/images/sessions/it-made-easy/session-3/image10.png)
-<span class="image-caption">**Fig. 10** — Schema circuitului Half Adder (stânga: realizat cu o poartă XOR pentru calculul Sumei și o poartă AND pentru calculul Carry-ului de transfer) și a circuitului Full Adder (dreapta: capabil să adune doi biți de intrare A și B plus Carry-ul venit de la poziția anterioară).</span>
+Dacă ne uităm atent la regulile de mai sus cu ochi de informatician, descoperim ceva magic:
 
-### 5.3 Sumatorul Complet (The Full-Adder) și Unitatea Aritmetico-Logică (ALU)
+- **Suma** se comportă exact ca o **Poartă XOR** (iese 1 doar dacă intrările sunt diferite).
+- **Carry-ul** se comportă exact ca o **Poartă AND** (avem 1 în minte DOAR DACĂ adunăm 1 cu 1).
 
-Pentru a aduna numere mari (pe 8, 16, 32 sau 64 de biți), inginerii au creat **Full-Adder**:
+Așadar, dacă legăm firele intrărilor A și B simultan la o poartă XOR și la o poartă AND, am creat un circuit care știe matematică: **Semi-Sumatorul**.
 
-* Folosește două circuite Half-Adder și o poartă OR.
-* Are **3 intrări**: Bitul **A**, Bitul **B** și **Carry In** (C<sub>in</sub> — depășirea venită de la coloana din dreapta).
-* Legând 8 astfel de sumatoare cap la cap în lanț, obținem un **Sumator pe 8 biți**, inima unei Unități Aritmetico-Logice (**ALU**).
+![Fig. 10 — Această diagramă ilustrează arhitectura unui Circuit Semi-Sumator (Half-Adder), blocul logic elementar din…](/images/sessions/it-made-easy/s3_orig/p26_Image195.png)
+<span class="image-caption">**Fig. 10** — Această diagramă ilustrează arhitectura unui Circuit Semi-Sumator (Half-Adder), blocul logic elementar din interiorul procesorului (ALU) responsabil pentru adunarea a doi biți individuali (A și B):</span>
 
-![Schema bloc a Unității Aritmetico-Logice (ALU)](/images/sessions/it-made-easy/session-3/image11.png)
-<span class="image-caption">**Fig. 11** — Arhitectura unei Unități Aritmetico-Logice (ALU): primirea operanzilor (A, B), selectarea operației prin cod de control (Opcode) și generarea rezultatului cu flag-uri de stare (Zero, Carry, Overflow).</span>
+- **Intrările (Inputs):** Circuitul primește două valori binare (0 sau 1) pe care dorește să le adune electronic.
+- **Calculul Sumorării (Poarta XOR):** Poarta XOR se ocupă de generarea bitului de **Sumă (S)**. Urmând tabela sa de adevăr, dacă adunăm 1 + 1, rezultatul pe acest canal este 0 (deoarece în binar 1 + 1 = 10). Dacă adunăm 1 + 0, suma va fi 1.
+- **Calculul Transportului (Poarta AND):** Poarta AND se ocupă de generarea bitului de **Transport (C - Carry)**. Acesta reprezintă valoarea care „se tunde” către ordinul următor atunci când ambele intrări sunt 1 (1 + 1 generează un transport de 1).
+- **Limitare:** Se numește „semi-sumator” deoarece poate aduna doar două intrări și nu are capacitatea de a primi un bit de transport generat de un circuit anterior (spre deosebire de un *Full-Adder*).
+
+### 5.3 Sumatorul Complet (The Full-Adder) și Efectul de Domino
+
+Semi-Sumatorul este grozav, dar are o problemă: nu știe să primească un număr „din minte” de la o operație anterioară. Poate aduna doar prima coloană de numere.
+
+Pentru a aduna numere mari (ex: pe 8 biți), avem nevoie de un **Sumator Complet (Full-Adder)**. Acesta primește 3 intrări: Bitul A, Bitul B și Carry-ul de la coloana anterioară (Carry-In).
+
+Se construiește simplu: legând două Semi-Sumatoare împreună cu o poartă OR.
+
+- **Ripple Carry Adder (Sumator în cascadă):** Dacă vrem să adunăm două numere uriașe de 8 biți (1 Byte), punem 8 Sumatoare Complete în linie. Fiecare își face calculul și dă „Carry-ul” (ce ține în minte) mai departe vecinului său din stânga.
+
+![Fig. 11 — Această diagramă ilustrează funcționarea unui Sumator în cascadă pe 4 Biți (Ripple Carry Adder), un…](/images/sessions/it-made-easy/s3_orig/p28_Image198.png)
+<span class="image-caption">**Fig. 11** — Această diagramă ilustrează funcționarea unui Sumator în cascadă pe 4 Biți (Ripple Carry Adder), un circuit digital care permite adunarea a două numere binare de câte 4 biți fiecare:</span>
+
+- **Suma pe biți (Full Adders):** Circuitul este compus din 4 blocuri de tip *Full Adder* (Sumator Complet), numerotate de la FA 0 la FA 3. Fiecare bloc adună o singură coloană de biți (de exemplu, bitul 0 de la primul număr cu bitul 0 de la al doilea număr).
+- **Efectul de Cascadă (Ripple Carry):** Spre deosebire de un *Half-Adder*, fiecare *Full Adder* din schemă are o a treia intrare dedicată bitului de transport generat de coloana anterioară (C_in). Transportul „se propagă” ca un val sau o undă de la dreapta la stânga (de la cel mai puțin semnificativ bit LSB, până la cel mai semnificativ bit MSB).
+- **Depășirea (Overflow):** Dacă adunarea de pe ultima poziție (Bit 3) generează la rândul ei un bit de transport (C_out), acesta devine transportul final. În circuitele de calcul, acesta indică o **depășire de ecran (Overflow)**, semnalizând că rezultatul matematic este prea mare pentru a fi reprezentat pe doar 4 biți.
 
 ::: tip 💡 Analogia QualiAdept: „Linia de Asamblare a Găleților”
-Imaginează-ți o linie de pompieri care sting un incendiu transportând găleți cu apă:
-* Fiecare pompier (Full Adder) primește o găleată de la stânga (Carry In), adaugă apa lui (intrările A și B), toarnă rezultatul în foc (Sum), iar dacă apa dă pe dinafară, pasează surplusul mai departe la următorul pompier (Carry Out).
-* Fiecare sumator depinde de colegul dinaintea lui. Până când primul pompier nu a calculat carry-ul, următorul nu poate finaliza calculul!
+**Sumatorul în cascadă (Ripple Carry Adder):**
+
+Imaginează-ți o linie de 8 muncitori (Sumatoarele). Fiecare are sarcina să pună fix 1 litru de apă în sticla din fața lui.
+
+Dar, uneori, din calcule, îi rezultă 2 litri. Pentru că sticla lui are doar 1 litru (Suma 0), el toarnă litrul în plus într-o cană (Carry-ul) și i-o dă fizic muncitorului din stânga lui. Muncitorul din stânga trebuie să aștepte cana vecinului înainte să poată termina propriul său calcul și să dea o cană mai departe.
 :::
 
 ::: warning 🕵️ Ochiul de Tester: Întârzierea Propagării (Propagation Delay)
-În fizică și electronică, semnalul electric nu se deplasează instantaneu (viteza luminii în siliciu este finită, iar porțile au nevoie de fracțiuni de nanosecundă pentru a comuta starea).
+Ca tester de performanță hardware, știi că electricitatea este rapidă, dar nu instantanee. Trecerea curentului prin tranzistorii porților logice durează câteva nanosecunde.
 
-* **Efectul de Ripple:** Într-un sumator simplu pe 64 de biți (*Ripple-Carry Adder*), semnalul de depășire trebuie să parcurgă consecutiv toate cele 64 de etaje! Dacă ceasul procesorului (frecvența) ticăie mai repede decât timpul necesar semnalului să parcurgă lanțul, procesorul va citi o valoare incompletă, producând un calcul greșit.
-* **Testarea de Timing:** De aceea, inginerii de validare hardware (Silicon QA) testează intens circuitele la frecvențe limită și temperaturi extreme, pentru a garanta că semnalele s-au stabilizat înainte de citirea rezultatului.
+- **Bottleneck-ul Fizic:** Într-un Sumator în cascadă, ultimul bit (bitul 32, să spunem) nu își poate calcula rezultatul final până când „Carry-ul” nu a călătorit prin toate cele 31 de sumatoare anterioare. Aceasta se numește **Întârzierea Propagării (Propagation Delay)**.
+- **De ce e relevant?** Dacă forțezi procesorul (prin Overclocking) să ceară rezultatul înainte ca semnalul să aibă timp fizic să ajungă de la primul la ultimul bit, vei obține un calcul matematic complet greșit. Sistemul se va prăbuși. Acesta este motivul principal pentru care procesoarele au limite maxime de frecvență (GHz). Nu poți grăbi fizica!
 :::
 
 ::: info 🧪 Exercițiu de reflexie
-Dacă un procesor are o arhitectură pe 32 de biți, câte circuite Full Adder sunt legate în lanț pentru a aduna două numere întregi obișnuite? Ce se întâmplă dacă ultimul sumator (cel mai din stânga) generează un Carry Out = 1?
+Uită-te la a doua diagramă (Sumatorul în cascadă). Ce se întâmplă la ultimul sumator (Bitul 4)? Dacă și acesta generează un *Carry Out* (are 1 în minte), dar nu mai există niciun alt sumator în stânga lui care să îl preia, unde se duce acea informație?
+
+*Cum se numește această eroare în lumea IT, atunci când rezultatul unui calcul matematic depășește memoria fizică alocată și este „aruncat” peste margine? (Atenție, am discutat despre ea și în Sesiunea 1, la capitolul Registre!)*
 :::
 
 ---
 
-## Capitolul 6: Algebra Booleană — Matematica din spatele deciziilor digitale 🧮
+## Capitolul 6: Algebra Booleană - Matematica din spatele deciziilor digitale 🧮
 
 ::: info 🧠 Perspectivă
-Înainte ca primul computer să fie construit, un matematician englez pe nume George Boole a inventat în secolul al XIX-lea o algebră revoluționară în care variabilele nu reprezentau numere infinite, ci doar două valori: Adevărat (1) și Fals (0). Un secol mai târziu, această algebră a devenit fundamentul teoretic pentru proiectarea oricărui procesor din lume.
+Avem tranzistori, avem porți logice, știm să adunăm biți. Dar un procesor modern precum un Intel Core i9 are miliarde de porți logice interconectate. Cum reușesc inginerii să le proiecteze fără să se piardă în acest labirint? Răspunsul este o matematică specială, inventată în anii 1850 (mult înainte de apariția computerelor) de matematicianul englez George Boole: Algebra Booleană.
 :::
 
 ### 6.1 Ce este Algebra Booleană?
 
-Dacă în algebra normală (cea pe care o învățăm la școală) lucrăm cu numere de la **-∞** la **+∞** și cu operații precum adunarea și înmulțirea, în **Algebra Booleană** regulile sunt mult mai simple:
+Dacă în algebra normală (cea pe care o învățăm la școală) lucrăm cu numere de la *−∞* la *+∞* și cu operații precum adunarea (*+*) și înmulțirea (*×*), în algebra booleană lucrăm exclusiv cu două valori: **Adevărat (1)** și **Fals (0)**.
 
-* Variabilele pot avea doar două valori: **0 (Fals)** sau **1 (Adevărat)**.
-* **Operația AND (ȘI):** Este scrisă ca o înmulțire: `A · B` (sau pur și simplu `AB`).
-* **Operația OR (SAU):** Este scrisă ca o adunare: `A + B`.
-* **Operația NOT (NEGARE):** Este scrisă cu o bară deasupra: <span style="text-decoration: overline; font-weight: bold;">A</span> (sau cu un apostrof: `A'`).
+Această algebră folosește porțile logice pe care le cunoaștem, dar le transformă în ecuații matematice:
 
-Deci, dacă un inginer vrea să spună „Alarma sună (Y) DACĂ senzorul de fum (A) este activ SAU dacă termostatul (B) este activ ȘI butonul de panică nu este oprit (<span style="text-decoration: overline;">C</span>)”, el scrie pur și simplu:
+- **Operația AND (ȘI):** Este scrisă ca o înmulțire: *A · B* (sau pur și simplu *AB*).
+- **Operația OR (SAU):** Este scrisă ca o adunare: *A + B*.
+- **Operația NOT (NEGARE):** Este scrisă cu o bară deasupra: *A̅* (sau cu un apostrof: *A′*).
 
-<div style="background: var(--vp-c-bg-soft); border-left: 4px solid var(--vp-c-brand-1); padding: 12px 16px; margin: 12px 0; border-radius: 6px; font-family: var(--vp-font-family-mono); font-size: 1.1rem; font-weight: 600;">
-  Y = A + (B · <span style="text-decoration: overline;">C</span>) &nbsp;&nbsp;<span style="color: var(--vp-c-text-2); font-weight: 400; font-size: 0.95rem;">[sau: Y = A + (B · C')]</span>
-</div>
+Deci, dacă un inginer vrea să spună „Alarma sună (Ieșirea) DACĂ senzorul de fum (A) este activ SAU dacă termostatul (B) este activ ȘI butonul de panica (C) este apăsat”, el va scrie simplu ecuația: *Ieșire = A + (B · C)*.
 
-### 6.2 Optimizarea și Simplificarea — Cum facem procesoare mai ieftine
+### 6.2 Optimizarea și Simplificarea - Cum facem procesoare mai ieftine
 
-De ce trebuie ca un inginer sau programator să știe această matematică? Pentru că circuitele costă bani și consumă energie. Dacă poți obține același rezultat logic folosind 2 tranzistori în loc de 10, ai creat un procesor mai mic, mai rece și mai ieftin!
+Scopul principal al algebrei booleene nu este doar de a scrie codul pe hârtie, ci de a-l **simplifica**.
 
-Algebra booleană are o serie de reguli de aur care permit simplificarea:
+Fiecare poartă logică fizică costă bani, ocupă spațiu prețios pe pastila de siliciu și produce căldură. Dacă putem folosi o ecuație matematică pentru a reduce numărul de porți fără a schimba rezultatul logic, am creat un procesor mai mic, mai rece și mai rapid!
 
-* `A · 0 = 0` (Ceva AND Fals este mereu Fals — putem elimina poarta).
-* `A + 1 = 1` (Ceva OR Adevărat este mereu Adevărat).
-* `A + A = A` (Dacă avem două semnale identice pe un OR, putem păstra doar unul).
-* `A · 1 = A` (Element neutru la AND).
-* `A · A = A` (Idempotență).
+**Legi booleene simple de reducere:**
 
-![Circuit logic și simplificare booleană](/images/sessions/it-made-easy/session-3/image12.png)
-<span class="image-caption">**Fig. 12** — Exemplu de schemă logică combinatorie și aplicarea teoremelor algebrei booleene pentru a reduce numărul de porți de la un circuit complex și scump la o formă minimizată, identică ca funcționalitate.</span>
+- *A · 0 = 0* (Ceva AND Fals este mereu Fals - putem șterge poarta).
+- *A + 1 = 1* (Ceva OR Adevărat este mereu Adevărat).
+- *A + A = A* (Dacă avem două semnale identice pe un OR, putem păstra doar unul).
 
-### 6.3 Legile lui De Morgan — Magia Inversării
+![Fig. 12 — Această diagramă ilustrează puterea Algebrei Booleane în ingineria hardware, demonstrând cum o funcție…](/images/sessions/it-made-easy/s3_orig/p32_Image229.png)
+<span class="image-caption">**Fig. 12** — Această diagramă ilustrează puterea Algebrei Booleane în ingineria hardware, demonstrând cum o funcție logică poate fi simplificată matematic pentru a reduce costurile de producție și consumul de energie, fără a modifica rezultatul final:</span>
 
-Augustus De Morgan a descoperit două reguli fundamentale care permit transformarea porților AND în porți OR și invers:
+- **Circuitul Complex (Stânga):** Implementează direct funcția unificată: (𝐴⋅𝐵)+(𝐴⋅𝐶). Acest design necesită **două porți AND** pentru a calcula intersecțiile și **o poartă OR** pentru a le aduna, însumând un total de 3 porți fizice.
+- **Procesul de Simplificare:** Folosind legea distributivității (factorizarea matematică), putem extrage factorul comun 𝐴. Ecuația devine astfel: 𝐴⋅(𝐵+𝐶).
+- **Circuitul Simplificat (Dreapta):** Datorită noii formule, ordinea operațiilor se schimbă. Mai întâi adunăm 𝐵 și 𝐶 printr-**o singură poartă OR**, iar rezultatul este înmulțit cu 𝐴 printr-**o singură poartă AND**.
+- **Beneficiul:** Am eliminat complet o poartă AND din hardware. Ambele circuite sunt perfect echivalente din punct de vedere logic (produc exact aceeași tabelă de adevăr), însă cel din dreapta este mai rapid, mai ieftin și consumă mai puțin curent.
 
-* **Legea 1:** <span style="text-decoration: overline; font-weight: bold;">A · B</span> = <span style="text-decoration: overline; font-weight: bold;">A</span> + <span style="text-decoration: overline; font-weight: bold;">B</span> &nbsp;*(sau: `(A · B)' = A' + B'`)* — Negația lui A ȘI B este egală cu negația lui A SAU negația lui B.
-* **Legea 2:** <span style="text-decoration: overline; font-weight: bold;">A + B</span> = <span style="text-decoration: overline; font-weight: bold;">A</span> · <span style="text-decoration: overline; font-weight: bold;">B</span> &nbsp;*(sau: `(A + B)' = A' · B'`)* — Negația lui A SAU B este egală cu negația lui A ȘI negația lui B.
+### 6.3 Legile lui De Morgan - Magia Inversării
+
+Augustus De Morgan a extins munca lui Boole cu două reguli care par pură magie: ele demonstrează că o poartă AND se poate transforma într-o poartă OR (și viceversa) doar folosind porți NOT!
+
+- **Legea 1:** *(A · B)′ = A′ + B′* (Negația lui A ȘI B este egală cu negația lui A SAU negația lui B).
+- **Legea 2:** *(A + B)′ = A′ · B′* (Negația lui A SAU B este egală cu negația lui A ȘI negația lui B).
+
+Aceasta este baza logică pentru care am învățat în Capitolul 4 că o poartă **NAND** este o "poartă universală". Inginerii folosesc Legile lui De Morgan pentru a înlocui circuite scumpe și variate cu o simplă mare de porți NAND ieftine!
 
 ::: tip 💡 Analogia QualiAdept: „Regulamentul Clubului”
-La ușa unui club exclusivist, managerul îi dă paznicului următoarele instrucțiuni:
-*„Lași clientul să intre dacă (Are Invitație SAU Este pe Listă) ȘI NU Este În Stare de Ebrietate.”*
+**Circuitul Complex:** La ușa unui club exclusivist, managerul îi dă paznicului următoarele instrucțiuni:
 
-În notație booleană, formula de decizie este:
+*"Lași clientul să intre dacă (Are Cravată ȘI Are Sacou) SAU dacă (Are Cravată ȘI Are Pantofi* *de piele)."* ( *Ieșire = (Cravată · Sacou) + (Cravată · Pantofi)*).
 
-<div style="background: var(--vp-c-bg-soft); border-left: 4px solid var(--vp-c-brand-1); padding: 10px 14px; margin: 10px 0; border-radius: 6px; font-family: var(--vp-font-family-mono); font-weight: 600;">
-  Y = (Invitație + PeListă) · <span style="text-decoration: overline;">Băut</span> &nbsp;&nbsp;<span style="color: var(--vp-c-text-2); font-weight: 400; font-size: 0.9rem;">[sau: Y = (Invitație + PeListă) · Băut']</span>
-</div>
+Paznicul trebuie să verifice cravata de două ori pentru scenarii diferite. E obositor (sunt prea multe porți logice).
 
-Dacă aplici legile booleene, poți reconfigura logica paznicului fără să schimbi rezultatul deciziei, optimizând timpul de verificare la intrare.
+💡 **Circuitul Simplificat (Algebra Booleană):**
+
+Paznicul folosește factorizarea booleană și își dă seama că poate scurta regula fără să o încalce:
+
+*"Clientul trebuie neapărat să aibă Cravată ȘI pe lângă asta, (Are Sacou SAU Are Pantofi de* *piele)."* ( *Ieșire = Cravată · (Sacou + Pantofi)*).
+
+Acum regula este mult mai clară, se aplică mai rapid, iar rezultatul este absolut identic!
 :::
 
 ::: warning 🕵️ Ochiul de Tester: Optimizarea Condițiilor de Cod
-Un QA Engineer care stăpânește algebra booleană are o „superputere” atunci când face Code Review sau scrie teste White-Box:
-* **Refactorizarea condițiilor complexe:** Adesea, dezvoltatorii scriu blocuri `if` kilometrice:
-  ```js
-  if (!isLoggedIn || !hasPermission) { ... }
-  ```
-  Aplicând De Morgan, poți rescrie echivalent și mult mai lizibil:
-  ```js
-  if (!(isLoggedIn && hasPermission)) { ... }
-  ```
-* **Short-circuit Evaluation:** În majoritatea limbajelor moderne (JavaScript, Python, C#), dacă într-o expresie `A && B`, condiția `A` este Falsă, motorul nici măcar nu mai evaluează `B` (pentru că rezultatul final este garantat Fals). Un tester inteligent folosește acest comportament pentru a preveni bug-uri de tip `NullPointerException` (ex: verificând `if (user != null && user.isActive)`).
+Un QA Engineer care cunoaște algebră booleană are o „superputere” atunci când se uită pe codul sursă scris de programatori (White-box testing).
+
+- **Condiții Redundante (If Statements):** Programatorii scriu adesea instrucțiuni if complicate, de genul: if ((is_admin == true) OR (is_admin == true AND is_editor == true)) { acces_permis }
+- **Rolul Testerului:** Folosind legea de absorbție din algebra booleană (
+
+*A + (A · B) = A*), testerul va ști imediat că a doua parte a propoziției este inutilă.
+
+Dacă utilizatorul este deja admin, nu mai contează dacă este și editor. Oricum intră.
+
+- **Reducerea Testelor:** În loc să scrie în Jira 4 scenarii de testare pentru a acoperi toate combinațiile din acel if kilometric, testerul va sugera programatorului să curețe codul: if (is_admin == true). Dintr-o singură privire, am optimizat codul și am salvat ore întregi de testare automată (Condition Coverage)!
 :::
 
 ::: info 🧪 Exercițiu de reflexie
-Simplifică următoarea expresie logică folosind regulile învățate:
+Folosind logica umană, încearcă să simplifici următoarea regulă de business dintr-un magazin online:
 
-<div style="background: var(--vp-c-bg-soft); border-left: 4px solid var(--vp-c-brand-1); padding: 10px 14px; margin: 10px 0; border-radius: 6px; font-family: var(--vp-font-family-mono); font-weight: 600;">
-  Z = A · B + A · <span style="text-decoration: overline;">B</span> &nbsp;&nbsp;<span style="color: var(--vp-c-text-2); font-weight: 400; font-size: 0.9rem;">[sau: Z = A · B + A · B']</span>
-</div>
+*"Oferim un voucher de reducere DACĂ (Clientul este Nou ȘI Coșul > 100 RON) SAU DACĂ (Clientul este Nou ȘI Coșul <= 100 RON)."*
 
-Ce rezultat obții? De câte porți logice fizice ai nevoie pentru a implementa forma inițială față de forma finală simplificată?
+Dacă transformăm asta în Algebră Booleană, ce poartă logică este de fapt complet inutilă în această propoziție? Cu ce regulă foarte simplă ar trebui să o înlocuiască inginerul de software?
 :::
 
 ---
 
-## Capitolul Bonus: Când matematica binară distruge lumea — Cele mai faimoase bug-uri din istorie 🐛
+## Capitolul Bonus: Când matematica binară distruge lumea - Cele mai faimoase bug-uri din istorie 🐛
 
-### 1. Explozia de 500 de milioane de dolari (Racheta Ariane 5 — 1996)
+::: info 🧠 Perspectivă
+Până acum, am privit matematica binară și registrele procesorului ca pe niște concepte abstracte, sigure, închise în laborator.
 
-Pe 4 iunie 1996, racheta europeană Ariane 5 a fost lansată de la baza din Kourou. La doar 37 de secunde după decolare, racheta s-a dezintegrat într-o minge uriașă de foc, distrugând sateliți științifici de sute de milioane de dolari.
+Dar ce se întâmplă atunci când programatorii uită de limitele fizice ale acestor cutiuțe digitale? Răspunsul: dezastre financiare, rachete explodate și platforme globale blocate. Să folosim cunoștințele noastre proaspete despre biți, bytes și limite de memorie pentru a diseca 3 dintre cele mai faimoase bug-uri din istoria IT-ului.
+:::
 
-* **Cauza:** Un bug de tip **Integer Overflow** pe 16 biți! Sistemul de navigație încerca să convertească un număr cu virgulă mobilă pe 64 de biți (reprezentând viteza orizontală) într-un număr întreg cu semn pe 16 biți. Valoarea maximă a unui întreg pe 16 biți este **32.767**. Când viteza rachetei a depășit acest număr, procesorul a generat o excepție, computerul de bord s-a blocat, iar motoarele au fost ghidate eronat la un unghi extrem.
+### 1. Explozia de 500 de milioane de dolari (Racheta Ariane 5 - 1996)
 
-### 2. Sfârșitul universului Pac-Man (Nivelul 256 — 1980)
+La data de 4 iunie 1996, Agenția Spațială Europeană a lansat racheta Ariane 5, un proiect la care se lucrase 10 ani. La doar 37 de secunde de la decolare, racheta a deviat brusc de la traiectorie și s-a autodistrus în aer, vaporizând sateliți în valoare de 500 de milioane de dolari.
 
-În jocul clasic arcade Pac-Man, programatorii au folosit un singur octet (8 biți) pentru a contoriza nivelul curent.
+- **Care a fost cauza?** Un clasic *Integer Overflow* (Depășire de registru).
+- **Explicația tehnică:** Racheta măsura viteza orizontală folosind un număr foarte precis, cu zecimale, pe **64 de biți**. La un moment dat, software-ul a încercat să ia această valoare masivă și să o înghesuie într-un registru mult mai mic, de doar **16 biți** (care poate stoca maxim valoarea 32.767).
+- Când racheta a accelerat și viteza ei a depășit valoarea de 32.767, registrul de 16 biți s-a umplut, a dat pe dinafară și a resetat valoarea la un număr complet eronat (negativ). Computerul de bord a crezut că racheta merge cu spatele și a virat brusc motoarele la maximum pentru a „corecta” traiectoria, rupând racheta în bucăți.
 
-* **Cauza:** Un octet poate număra doar până la 2<sup>8</sup> - 1 = 255. Când un jucător de elită finaliza nivelul 255 și trecea la nivelul 256, contorul s-a dat peste cap (Overflow) și s-a resetat la 0!
-* **Efectul:** Rutina de desenare a încercat să deseneze fructele folosind valoarea 0, corupând memoria video. Jumătatea dreaptă a ecranului s-a transformat într-un haos de simboluri indescifrabile (*Kill Screen*), făcând jocul imposibil de terminat.
+### 2. Sfârșitul universului Pac-Man (Nivelul 256 - 1980)
+
+În jocul arcade original Pac-Man, scopul era să mănânci puncte și să avansezi din nivel în nivel la nesfârșit. Jucătorii profesioniști din anii '80 au descoperit însă ceva bizar: dacă reușeai performanța supraumană de a ajunge la nivelul 256, jumătate din ecran se umplea instantaneu cu caractere aleatorii și gunoaie grafice, făcând jocul imposibil de continuat (cunoscut ca "Kill Screen").
+
+- **Care a fost cauza?** Limita absolută a unui singur Byte (8 biți).
+- **Explicația tehnică:** Programatorii, pentru a economisi memoria extrem de scumpă din acea vreme, au stocat contorul nivelului curent într-un singur **Byte**. După cum am învățat în Capitolul 1, un Byte (8 beculețe) poate reține valori de la 0 la 255.
+- Când jucătorul termina nivelul 255 (în binar: 11111111) și aduna 1, se producea un overflow. Contorul devenea 00000000 (Nivelul 0). Problema era că algoritmul care desena fructele pe ecran încerca să deseneze „Nivelul 0 minus 1” fructe. A intrat într-o buclă infinită, aruncând în memoria video 256 de caractere aleatorii care au distrus complet ecranul.
 
 ### 3. Cum a stricat Gangnam Style YouTube-ul (2014)
 
-În decembrie 2014, videoclipul muzical „Gangnam Style” al lui Psy a atins un număr record de vizualizări. Dintr-o dată, contorul de pe YouTube a început să afișeze numere negative ciudate!
+În 2014, hit-ul muzical „Gangnam Style” al artistului sud-coreean PSY a devenit un fenomen global atât de masiv, încât a stricat efectiv contorul de vizualizări al platformei YouTube. Timp de câteva ore, vizualizările videoclipului afișau numere negative.
 
-* **Cauza:** Inginerii Google configuratoriseră contorul de vizualizări pe un număr întreg cu semn pe 32 de biți (*signed 32-bit integer*). Valoarea maximă posibilă era **2.147.483.647**. Niciun inginer nu și-a imaginat în 2005 că un clip va depăși vreodată 2 miliarde de vizualizări!
-* **Remedierea:** Când contorul a atins limita, Google a trebuit să rescrie în regim de urgență baza de date pentru a trece contorul pe un întreg de 64 de biți (9 × 10<sup>18</sup> vizualizări), o valoare suficientă pentru următoarele milenii.
+- **Care a fost cauza?** Limita unui număr întreg pe 32 de biți cu semn (*32-bit signed integer*).
+- **Explicația tehnică:** Google a programat contorul de vizualizări folosind un registru de memorie de 32 de biți. Deoarece acest registru folosea primul bit pentru a nota dacă numărul e pozitiv sau negativ (deci îi mai rămâneau 31 de biți pentru valoare), limita maximă absolută pe care o putea reține era **2.147.483.647**.
+- Nimeni de la Google nu și-a imaginat că un singur clip va depăși vreodată 2 miliarde de vizualizări. Când Gangnam Style a atins vizualizarea cu numărul 2.147.483.648, bitul de semn a fost „răsturnat” pe 1 (Negativ), iar contorul a căzut brusc la **-2.147.483.648**. Google a fost forțat să modifice arhitectura codului pe 64 de biți (care are o limită de 9 quintilioane de vizualizări).
 
 ::: tip 💡 Analogia QualiAdept: „Odometrul mașinii”
-Imaginează-ți odometrul mecanic al unei mașini vechi care are doar 5 cifre. După ce parcurgi 99.999 km, următoarea bornă kilometrică nu va arăta 100.000 (pentru că nu există spațiu fizic pentru a 6-a rotiță), ci se va da peste cap și va arăta `00.000` km! Mașina devine brusc nouă pe bord, deși e gata de casat. Acesta este principiul Integer Overflow în format mecanic.
+**Toate aceste bug-uri funcționează exact ca odometrul mecanic al unei mașini vechi.**
+
+Imaginează-ți că bordul mașinii tale are doar 6 rotițe (poate arăta maxim 999.999 km). Când mașina atinge 1 milion de kilometri, nu apare rotița cu numărul 7. În schimb, toate rotițele se dau peste cap și revin la 000.000.
+
+Dacă tu cumperi acea mașină a doua zi, crezi că este nou-nouță (0 km), când de fapt motorul este complet uzat (1.000.000 km). Calculatorul este la fel de „naiv” ca tine: dacă biții dau pe dinafară, el pur și simplu citește ce a mai rămas din ei.
 :::
 
 ::: warning 🕵️ Ochiul de Tester: BVA (Boundary Value Analysis)
-Toate aceste dezastre istorice puteau fi prevenite printr-un singur lucru: aplicarea riguroasă a tehnicii **Boundary Value Analysis (BVA)**.
+Ce au în comun aceste trei povești? Ele ne învață esența tehnicii de testare **Boundary Value Analysis (BVA - Analiza Valorilor de Frontieră)**.
 
-* Când testezi un câmp numeric, cele mai valoroase teste nu sunt la mijlocul intervalului (ex: 50, 100), ci la limitele extreme:
-  * 8 biți: `255`, `256`
-  * 16 biți: `32.767`, `32.768`, `65.535`, `65.536`
-  * 32 biți: `2.147.483.647`, `2.147.483.648`
-* Fii mereu cel care introduce aceste „numere magice” în formulare, API-uri și baze de date înainte ca un utilizator real sau un atacator să o facă!
+- **Mentalitatea de Dezvoltator vs. Tester:** Un programator va scrie codul și va testa o tranzacție cu 10 lei. Totul funcționează perfect. Un tester QA bun știe să privească *sub* cod, direct la memoria alocată.
+- **Misiunea QA:** Când un tester vede un câmp, el nu testează doar limita de business (ex: „Nu poți cumpăra mai mult de 10 produse”). El testează **limitele hardware/binare**. Un tester excelent la YouTube în 2010 ar fi creat un script pentru a crește artificial vizualizările unui clip de test la 2.147.483.647 și încă o vizualizare peste, anticipând prăbușirea sistemului înainte ca PSY să o provoace în lumea reală!
 :::
 
 ::: info 🧪 Exercițiu de reflexie: Următorul Sfârșit al Lumii Digitale
-Ai auzit de **Bug-ul Anului 2038** (Y2038)? Multe servere Linux măsoară timpul ca număr de secunde trecute de la 1 Ianuarie 1970 într-un întreg cu semn pe 32 de biți. Pe data de **19 Ianuarie 2038 la ora 03:14:07 UTC**, acest contor va atinge valoarea maximă `2.147.483.647`. Ce se va întâmpla în secunda următoare dacă sistemele nu sunt migrate la 64 de biți?
+Industria IT se pregătește chiar acum pentru un dezastru masiv care va avea loc pe data de **19 Ianuarie 2038, ora 03:14:07 UTC**.
+
+Acesta este cunoscut sub numele de **Y2K38 (Problema Anului 2038)**.
+
+- *Fă puțin research rapid: Ce contor intern, ascuns adânc în aproape toate sistemele de operare (Unix/Linux), măsoară timpul în secunde începând cu 1 ianuarie 1970? Ce fel de registru binar (câți biți) folosește acesta și de ce se vor bloca brusc milioane de servere în anul 2038 dacă nu sunt actualizate?*
 :::

@@ -1,378 +1,499 @@
-# **Session 1: The Processor (CPU) \- Architecture and Execution**
+# Session 1: The Processor (CPU) - Architecture and Execution
 
-<a href="/pdfs/sessions/it-made-easy/session-1-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View the PDF version of Session 1</a>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
+  <a href="/pdfs/sessions/it-made-easy/session-1-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View Course Material (PDF)</a>
+</div>
 
-## **Chapter 1: The Transistor \- The Switch That Changed the World ⚡**
+---
 
-| 🧠 If you want to understand how a computer works, you have to forget about screens, mice, and applications. You have to get down to the microscopic level, where it's all about electricity The "magic" of technology begins with a tiny piece called Transistor. |
-| :---- |
+## Chapter 1: The Transistor - The Switch That Changed the World ⚡
 
-### **1\. What is a Transistor?**
+::: info 🧠 Perspective
+If you want to understand how a computer works, you have to forget about screens, mice, and applications. You need to go down to the microscopic level, where everything is about electricity. The "magic" of technology begins with a tiny component called the Transistor.
+:::
+
+### 1.1 What Is a Transistor?
 
 Imagine a light switch on the wall. It has two states: **On (1)** or **Off (0)**.
 
-The transistor is exactly this, but with three major differences:
+A transistor is essentially the exact same thing, with three major differences:
 
-* **Size:** It is so small that billions of transistors fit on a surface the size of a fingernail.  
-* **Speed:** It can close and open billions of times in a single second.  
-* **Control:** It doesn't require a human finger to press it; it activates using an electrical impulse.
+- **Size:** It is so small that billions of transistors fit on an area the size of a fingernail.
+- **Speed:** It can switch on and off billions of times in a single second.
+- **Control:** It doesn't need a human finger to press it; it is activated using another electrical pulse.
 
-### **2\. How do we convert current into Logic?**
+![Fig. 1 — The transistor as an electrically controlled switch](/images/sessions/it-made-easy/s1/fig01_tranzistor.png)
+<span class="image-caption">**Fig. 1** — The transistor as an electrically controlled switch:</span>
 
-A single transistor can't do much. But if we connect two transistors together, we can create a logical rule.
+- **Source and Drain:** The two ends between which current can potentially flow.
+- **Gate:** The electrical "button": with no voltage applied to the gate, the channel is closed and no current flows (0).
+- **ON State:** A small voltage applied to the gate opens a conductive channel in the silicon, allowing current to flow (1).
+- **Key Idea:** One electrical signal controls another electrical signal, with no moving parts whatsoever.
 
-* *Example:*"If transistor A is on **AND** transistor B is on, then it lets the current pass through.”  
-  This is the zero moment of computer science. From the combination of billions of such "switches", we can represent anything: a letter, a color in a picture, or a sound.
+### 1.2 How Do We Turn Current into Logic?
 
-### **3\. Silicon \- The "Magic" Material**
+A single transistor can't do much on its own. But if we connect two transistors together, we can create a logical rule.
+
+- *Example:* "If transistor A is on **AND** transistor B is on, then let the current pass through." This is ground zero of computer science. By combining billions of such "switches," we can represent anything: a letter, a color in a photo, or a sound.
+
+### 1.3 Silicon - The "Magic" Material
 
 Transistors are made of **Silicon** (which is found in sand). Silicon is a *semiconductor*.
 
-* **Special property:** In its natural state it does not conduct current, but if we add certain chemical impurities to it, we can make it conduct current only when we want it to. This ability to control electricity is what allows the machine to "think".
+- **Special property:** In its natural state it does not conduct electricity, but if we add certain chemical impurities to it, we can make it conduct electricity only when we want it to. This ability to control electricity is what enables the machine to "think."
 
-### **💡 QualiAdept Analogy: “Water Dam”**
+![Photo 1 — A replica of the first working transistor in history](/images/sessions/it-made-easy/photos/s1_transistor_replica.jpg)
+<span class="image-caption">**Photo 1** — A replica of the first working transistor in history, built in December 1947 at Bell Labs by John Bardeen, Walter Brattain, and William Shockley (Nobel Prize in Physics, 1956). The original was palm-sized; today, a transistor measures just a few nanometers. Source: Mister rf, Wikimedia Commons, CC BY-SA 4.0 license.</span>
 
-|  💡 Imagine a canal with water flowing through it. The channel has a gate (the transistor). If the gate is raised, water passes (Signal 1). If the gate is lowered, the water stops (Signal 0). Now imagine a huge system with billions of these interconnected gates. Opening one gate determines whether water reaches the next gate. Through this game of "water passes/water does not pass," we can create complex code. The computer is nothing more than an incredibly complex hydraulic system, but instead of water, we use ELECTRON. |
-| :---- |
+::: tip 💡 QualiAdept Analogy: "The Water Dam"
+Imagine a canal with water flowing through it.
 
-### **🕵️ The Tester Eye: Why does it break?**
+- The canal has a gate (the Transistor).
+- If the gate is raised, the water flows through (Signal 1).
+- If the gate is lowered, the water stops (Signal 0).
 
-Transistors are so small that they can be affected by temperature or cosmic radiation.
+Now imagine a massive system with billions of these interconnected gates. Opening one gate determines whether water reaches the next gate. Through this game of "water flows / water stops," we can create complex code. A computer is nothing more than an incredibly complex hydraulic system—except instead of water, we use **electrons**.
+:::
 
-* If a transistor "stucks" in the Off (0) state, the final calculation will be wrong.  
-* In modern processors, if a transistor a few nanometers thick burns out due to excessive heat, the entire circuit can become unusable. That's why cooling the processor is not just an option, but a vital necessity to maintain correct logic.
+::: warning 🕵️ The Tester's Eye: Why Do They Fail?
+Transistors are so tiny that they can be affected by temperature or even cosmic radiation.
 
-### **🧪 Reflection exercise** {#reflection-exercise-1}
+- If a transistor gets "stuck" in the Off (0) state, the final calculation will be wrong.
+- In modern processors, if a transistor measuring just a few nanometers burns out due to excessive heat, the entire circuit can become unusable. That is why CPU cooling is not merely an option, but a vital necessity for maintaining accurate logic.
+:::
 
-Think about a light bulb in your house. If you had 8 bulbs and could turn them on and off in various combinations, how many different "messages" could you send to a neighbor across the street?
+::: info 🧪 Reflection Exercise
+Think about a lightbulb in your house. If you had 8 lightbulbs and could turn them on and off in different combinations, how many distinct "messages" could you send to a neighbor across the street?
 
-*(The answer is 256 different combinations – this is the basis of a Byte, which we will study later).*
+*(The answer is 256 different combinations—this is the foundation of a Byte, which we will study later).*
+:::
 
-## **Chapter 2: Von Neumann Architecture \- The Foundation of Every Modern Computer 🏗️**
+---
 
-|  📈 Until the mid-1940s, computers were physically "programmed." If you wanted the machine to do a different calculation, you had to move wires, change switches, and rebuild the circuits. Everything changed thanks to the mathematician John von Neumann, who proposed a model so efficient that it is still used today in your smartphone, your laptop, and NASA supercomputers. |
-| :---- |
+## Chapter 2: Von Neumann Architecture - The Foundation of Every Modern Computer 🏗️
 
-### **1\. The Revolution: The “Stored-Program Concept”**
+::: info 🧠 Perspective
+Until the mid-1940s, computers were physically "programmed." If you wanted the machine to perform a different calculation, you had to move cables, flip switches, and rebuild circuits. Everything changed thanks to mathematician John von Neumann, who proposed a model so efficient that it is still used today in your smartphone, your laptop, and NASA's supercomputers.
+:::
 
-Von Neumann's greatest innovation was the idea that **instructions** (what the computer needs to do) and **DATES** (the numbers they work with) can be stored in the same place: **Memory**.
+### 2.1 The Revolution: The "Stored-Program Concept"
 
-Before him, the program was "hardwired." After him, the computer became a universal machine: you give it a set of instructions for math, it becomes a calculator; you give it instructions for text, it becomes a word processor.
+Von Neumann's greatest innovation was the idea that **instructions** (what the computer needs to do) and **data** (the numbers it works with) can be stored in the exact same place: **Memory**.
 
-### **2\. The 5 Fundamental Components**
+Before him, the program was "hardwired" (fixed in wires). After him, the computer became a universal machine: give it a set of math instructions, and it becomes a calculator; give it text instructions, and it becomes a word processor.
 
-The Von Neumann architecture defines a system consisting of 5 parts that communicate with each other:
+![Photo 2 — Two of the ENIAC computer's programmers preparing it for the February 1946 public demonstration](/images/sessions/it-made-easy/photos/s1_eniac.jpg)
+<span class="image-caption">**Photo 2** — Two of the ENIAC computer's programmers preparing it for the February 1946 public demonstration. To change the program, ENIAC had to be manually "rewired"—the exact problem that the Von Neumann architecture solved. Source: U.S. Army, Wikimedia Commons, public domain.</span>
 
-* **Central Processing Unit (CPU):** The heart of the system (detailed in the following chapters).  
-* **Memory Unit:** Where instructions and data are stored (RAM).  
-* **Input Unit:** How we "talk" to the machine (Keyboard, Mouse, Sensors).  
-* **Output Unit:** How the machine responds to us (Monitor, Printer, Speakers).  
-* **Magistralele (Buses):** The "cables" or data highways that connect all these pieces.
+![Photo 3 — John von Neumann](/images/sessions/it-made-easy/photos/s1_von_neumann.jpg)
+<span class="image-caption">**Photo 3** — John von Neumann (1903–1957), the mathematician who described the stored-program computer architecture in 1945, pictured on his Los Alamos ID badge (circa 1944). Source: Los Alamos National Laboratory, Wikimedia Commons, free to use with attribution.</span>
 
-### **3\. „Gâtuirea” Von Neumann (The Bottleneck)**
+### 2.2 The 5 Fundamental Components
 
-Although brilliant, this architecture has a famous weakness. Because instructions and data travel on the same "highway" (highway) between memory and the processor, they cannot pass simultaneously.
+The Von Neumann architecture defines a system made up of 5 parts that communicate with one another:
 
-* **Problem:** The processor is much faster than memory. Often, the "brain" sits idle and waits for data to come from memory.  
-* **The modern solution:** This is where the memories came from **Cache**, which we will talk about in Session 2, to shorten this waiting time.
+- **Central Processing Unit (CPU):** The heart of the system (detailed in the following chapters).
+- **Memory Unit:** Where instructions and data are kept (RAM).
+- **Input Unit:** How we "talk" to the machine (Keyboard, Mouse, Sensors).
+- **Output Unit:** How the machine answers us (Monitor, Printer, Speakers).
+- **Buses:** The data "cables" or highways that connect all these parts together.
 
-### **💡 QualiAdept Analogy: “The Carpentry Workshop”**
+![Fig. 2 — The 5 components of the Von Neumann architecture](/images/sessions/it-made-easy/s1/fig02_von_neumann.png)
+<span class="image-caption">**Fig. 2** — The 5 components of the Von Neumann architecture:</span>
 
-|  💡 Imagine a very well-organized carpentry workshop: The carpenter (CPU): He is the one who executes the work. Workbench (Registers): Where does he keep the piece he's polishing right now? Material shelf (RAM memory): Here you will also find boards (Data), but also instruction manual (The program). Service door (Input/Output): This is where the raw wood comes in and this is where the finished furniture comes out. Von Neumann's magic: Previously, if the carpenter wanted to make a chair instead of a table, he had to tear down the workshop and rebuild it. In the Von Neumann model, he simply closes the "How to Make a Table" manual and opens the "How to Make a Chair" manual. The workshop remains the same; only the instructions in memory change. |
-| :---- |
+- **CPU:** The Control Unit, ALU, and registers, which execute instructions.
+- **Memory:** Stores both program instructions and data in the same place.
+- **Input and Output:** The channels through which humans communicate with the machine and vice versa.
+- **Bus:** The shared "highway" along which all information travels; because there is only one, it becomes the system's bottleneck.
 
-### 
+### 2.3 The Von Neumann Bottleneck
 
-### **🕵️ Tester's Eye: Where do system errors occur?**
+Brilliant as it is, this architecture has a famous weakness. Because instructions and data travel along the same "highway" (bus) between memory and the processor, they cannot pass through at the same time.
 
-Because data and instructions reside in the same memory, a serious programming error can cause the processor to "confuse" data with instructions.
+- **The Problem:** The processor is much faster than memory. Often, the "brain" sits idle, waiting for data to arrive from memory.
+- **The Modern Solution:** This led to the invention of **Cache** memory—which we will discuss in Session 2—to shorten this waiting time.
 
-* **Example:** If a program accidentally writes data over the area where the instructions are, the processor will try to "execute" a phone number or an image as if it were an order. This is when the application suddenly closes (Crash) or the famous "Blue Screen of Death" appears. A good tester checks if the program respects the memory boundaries\!
+::: tip 💡 QualiAdept Analogy: "The Carpentry Workshop"
+Imagine a very well-organized carpentry workshop:
 
-### **🧪 Reflection exercise** {#reflection-exercise-2}
+- **The Carpenter (CPU):** The one who actually performs the work.
+- **The Workbench (Registers):** Where they hold the piece currently being sanded right now.
+- **The Materials Shelf (RAM Memory):** Here they find both the **wooden planks** (Data) and the **instruction manual** (Program).
+- **The Service Door (Input/Output):** Raw lumber comes in through here, and finished furniture goes out through here.
 
-Think of an automated teller machine (ATM).
+**Von Neumann's Magic:** Previously, if the carpenter wanted to build a chair instead of a table, they had to tear down the workshop and rebuild it. In the Von Neumann model, they simply close the manual "How to Build a Table" and open the manual "How to Build a Chair." The workshop stays the same; only the instructions in memory change.
+:::
 
-* What does it represent? **Input-ul**?  
-* What does it represent? **Data** from memory?  
-* What does it represent? **Instructions** (The program)?  
-* What does it look like? **Output-ul**?
+::: warning 🕵️ The Tester's Eye: Where Do System Errors Occur?
+Because data and instructions live in the same memory, a severe programming error can cause the processor to "confuse" data with instructions.
 
-*Notice how the same "box" can make a cash withdrawal, a PIN change, or a balance inquiry, just by changing the instruction manual in its memory.*
+- **Example:** If a program accidentally writes data over the area where instructions are stored, the processor will try to "execute" a phone number or an image as if it were a command. That is the moment an application suddenly closes (Crashes) or the infamous "Blue Screen of Death" appears. A good tester verifies that the program respects memory boundaries!
+:::
 
-## **Chapter 3: Internal Units \- ALU and CU (The Calculator and the Manager) ⚙️**
+::: info 🧪 Reflection Exercise
+Think about an ATM (cash machine).
 
-|  🧠 If we open a modern processor, we will find an extremely dense structure, but it all comes down to two large departments that work in perfect symbiosis: GO (the one who performs the hard work) and WITH (the one who knows what work needs to be done). Without this division, the processor would be either a genius without direction or a manager without subordinates. |
-| :---- |
+- What represents the **Input**?
+- What represents the **Data** in memory?
+- What represents the **Instructions** (the Program)?
+- What does the **Output** look like?
 
-### **1\. ALU (Arithmetic Logic Unit) \- "The Working Mathematician"**
+*Notice how the exact same "box" can perform a cash withdrawal, a PIN change, or a balance inquiry simply by switching the instruction manual in its memory.*
+:::
 
-The ALU is the heart of execution. Everything that means calculation in the digital universe happens here. It knows how to do two types of operations:
+---
 
-* **Arithmetic Operations:** Addition, subtraction, multiplication and division.  
-  * *The QualiAdept secret:* In reality, ALU only knows how to do **ASSEMBLY** at the bit level. Subtraction is an addition with negative numbers, and multiplication is an addition repeated. Everything is reduced to its simplest form for maximum speed.  
-* **Logical Operations:** Comparisons like "Is A greater than B?", "Are the two values ​​equal?", or operations like **AND, OR, NOT**.  
-  * These are the "decisions" that the computer makes. For example: "IF the entered password IS EQUAL TO the saved password, THEN allow access."
+## Chapter 3: Internal Units - ALU and CU (The Calculator and the Manager) ⚙️
 
-### **2\. CU (Control Unit) \- "Orchestra Conductor"**
+::: info 🧠 Perspective
+If we open up a modern processor, we find an extremely dense structure, yet everything boils down to two major departments working in perfect symbiosis: the ALU (which does the heavy lifting) and the CU (which knows what work needs to be done). Without this division of labor, the processor would be either a genius without direction or a manager without a crew.
+:::
 
-The Control Unit does not do calculations. Its role is to manage data traffic and give orders. It is the "brain of the brain".
+### 3.1 ALU (Arithmetic Logic Unit) - "The Mathematician Worker"
 
-* **Interpretation:** The CU receives the instruction from memory (Fetch) and "translates" it (Decode). It understands whether bit 0110 means "add" or "erase".  
-* **Synchronization:** It sends electrical signals to the ALU, Memory, or Input/Output devices to tell them when to act.  
-* **Flow management:** Decides what the next instruction to be executed is.
+The ALU is the heart of execution. Everything that counts as computation in the digital universe happens here. It knows how to perform two types of operations:
 
-### **3\. Internal Clock (The System Clock)**
+- **Arithmetic Operations:** Additions, subtractions, multiplications, and divisions.
+  - *The QualiAdept Secret:* In reality, at the bit level, the ALU only knows how to perform **addition**. Subtraction is addition with negative numbers, and multiplication is repeated addition. Everything is reduced to its simplest form for maximum speed.
+- **Logical Operations:** Comparisons such as "Is A greater than B?", "Are the two values equal?", or **AND, OR, NOT** operations.
+  - These are the "decisions" the computer makes. For example: "IF the entered password IS EQUAL TO the saved password, THEN grant access."
 
-ALU and CU do not work chaotically. They are synchronized by a **Quartz Oscillator** (system clock).
+### 3.2 CU (Control Unit) - "The Orchestra Conductor"
 
-* Each "tick" of the clock is an opportunity for the CU to send an order and for the ALU to make a calculation.  
-* When we talk about a 3.6 GHz processor, we are talking about a "conductor" that issues 3.6 billion commands per second.
+The Control Unit does not perform calculations. Its role is to manage data traffic and issue orders. It is "the brain of the brain."
 
-### **💡 QualiAdept Analogy: “Construction Site”**
+- **Interpretation:** The CU receives the instruction from memory (Fetch) and "translates" it (Decode). It understands whether the bit pattern 0110 means "add" or "delete."
+- **Synchronization:** It sends electrical signals to the ALU, Memory, or Input/Output devices to tell them when to act.
+- **Flow Management:** It decides which instruction needs to be executed next.
 
-| 💡 Imagine a construction site where a complex house is being built: ALU is the Worker. He has the tools, he drives the nails, he carries the bricks. He is the only one who produces physical results. If you give him two planks and say, "Join them," he does it. CU is the Chief Engineer. He stands with the house plan (the Program) in his hand. He does not pick up the trowel, but he tells the Worker: “Now take brick A and put it on top of B.” He also tells the crane (Input/Output) when to bring in new materials. Magic: If the Engineer (CU) misreads the plan, the Worker (ALU) will build a crooked wall without asking questions. The Worker is perfect, but he blindly "listens" to the signals he receives. |
-| :---- |
+![Fig. 3 — Collaboration between the Control Unit and the ALU](/images/sessions/it-made-easy/s1/fig03_alu_cu.png)
+<span class="image-caption">**Fig. 3** — Collaboration between the Control Unit and the ALU:</span>
 
-### **🕵️ The Tester's Eye: Where do calculation errors occur?**
+- **CU:** Reads and decodes the instruction, then tells the ALU which operation to perform.
+- **ALU:** Receives the operands (A = 25, B = 17), executes the operation, and produces the result (42).
+- **Flags:** Special bits that describe the result: zero, carry, overflow, negative.
+- **Clock:** Each pulse of the clock synchronizes one step of this collaboration.
 
-In testing, ALU-related errors are rare (the processor rarely gets the math wrong), but ALU-related errors are **WITH** (logic) are common.
+### 3.3 The Internal Clock (The System Clock)
 
-* **Race Conditions:** When the CU tries to issue commands faster than the ALU can execute or when two processes fight over the same resource.  
-* **Overclocking:** If you force the Clock to tick too fast, the Engineer issues orders so quickly that the Worker (ALU) starts dropping tools or misplacing bricks due to the speed. The result? An unstable system or corrupted data.
+The ALU and CU do not work chaotically. They are synchronized by a **Quartz Oscillator** (the system clock).
 
-### **🧪 Reflection exercise** {#reflection-exercise-3}
+- Every "tick" of the clock is an opportunity for the CU to issue an order and for the ALU to perform a calculation.
+- When we talk about a 3.6 GHz processor, we are talking about a "conductor" issuing 3.6 billion orders per second.
 
+![Photo 4 — Microscope photograph of the silicon chip](/images/sessions/it-made-easy/photos/s1_die_shot.jpg)
+<span class="image-caption">**Photo 4** — Microscope photograph of the silicon chip (die) of the Hitachi HD61700 microprocessor, used in the Casio PB-1000 pocket computer. The regular grid areas are memory arrays and registers; the "irregular" areas are control logic and execution units. Source: Piotr433, Wikimedia Commons, public domain (CC0).</span>
+
+::: tip 💡 QualiAdept Analogy: "The Construction Site"
+Imagine a construction site where a complex house is being built:
+
+- **The ALU is the Worker.** They hold the tools, hammer the nails, and carry the bricks. They are the only one producing physical results. If you hand them two planks and say "join them," they get it done.
+- **The CU is the Chief Engineer.** They stand holding the house blueprint (the Program). They never touch a trowel, yet they tell the Worker: "Now take brick A and place it on top of B." They also tell the crane operator (Input/Output) when to bring in new materials.
+
+**The Magic:** If the Engineer (CU) misreads the blueprint, the Worker (ALU) will build a crooked wall without asking questions. The Worker is flawless, but blindly "obeys" the signals received.
+:::
+
+::: warning 🕵️ The Tester's Eye: Where Do Calculation Errors Occur?
+In testing, ALU-related errors are rare (processors seldom get math wrong), whereas **CU** (logic) errors are common.
+
+- **Race Conditions:** When the CU tries to issue orders faster than the ALU can execute them, or when two processes fight over the same resource.
+- **Overclocking:** If you force the Clock to beat too fast, the Engineer shouts orders so rapidly that the Worker (ALU) starts dropping tools or laying bricks crookedly due to the speed. The result? An unstable system or corrupted data.
+:::
+
+::: info 🧪 Reflection Exercise
 Imagine you want to calculate the average of two grades (10 and 8).
 
-* What instructions should he give? **WITH**? (Ex: Bring note 1, Bring note 2, Tell ALU to add them, Divide by 2).  
-* What calculation does it actually do?**GO**?
+- What instructions must the **CU** give? (e.g., Fetch grade 1, Fetch grade 2, Tell the ALU to add them, Divide by 2).
+- What actual calculation does the **ALU** perform?
 
-*Do you now understand why, even for a simple average, the "worker" and the "engineer" must collaborate closely?*
+*Do you see now why, even for a simple average, the "worker" and the "engineer" have to collaborate closely?*
+:::
 
-## **Chapter 4: Registers \- Ultra-fast memory next to the "heart" ⚡**
+---
 
-|  📝 In previous chapters we saw that data resides in Memory (RAM) and is processed in the ALU. But there is a speed problem: RAM is "far" from the processor. To make an instant calculation, the processor needs a tiny but incredibly fast internal memory. These are records. |
-| :---- |
+## Chapter 4: Registers - Ultra-Fast Memory Right Next to the "Heart" ⚡
 
-### **1\. What is a Registry?**
+::: info 🧠 Perspective
+In the previous chapters, we saw that data sits in Memory (RAM) and gets processed in the ALU. However, there is a speed problem: RAM is "far away" from the processor. To perform instantaneous calculations, the processor needs tiny yet unbelievably fast internal memory. These are the Registers.
+:::
 
-A registry is a temporary storage location located **directly inside the processor**.
+### 4.1 What Is a Register?
 
-* **Speed:** It is the fastest form of memory in the entire digital universe. Access to a register occurs in fractions of a nanosecond.  
-* **Capacity:** It is extremely small. A register usually stores only a single number or instruction (32 or 64 bits).  
-* **Role:** Remember the data that the ALU processes **in this very microsecond**.
+A register is a temporary storage location built **directly inside the processor**.
 
-### **2\. The 5 “Star” Registers (The Processor’s Bodyguard)**
+- **Speed:** It is the fastest form of memory in the entire digital universe. Accessing a register takes fractions of a nanosecond.
+- **Capacity:** It is extremely small. A register typically stores only a single number or a single instruction (32 or 64 bits).
+- **Role:** It holds the exact data that the ALU is processing **in this very microsecond**.
+
+### 4.2 The 5 "Star" Registers (The Processor's Bodyguards)
 
 Although there are many registers, a few are essential to understanding how the "magic" works:
 
-* **PC (Program Counter):** Remember the memory address of **next** instructions. It's like a finger that always points to where I left off in the book.  
-* **IR (Instruction Register):** Remember the instruction being executed**now**(after being brought from RAM).  
-* **ACC (Accumulator):** It is the “scoreboard.” This is where the ALU stores the result of each intermediate calculation.  
-* **MAR (Memory Address Register):** It contains the address in RAM from where we want to read or write data.  
-* **MDR (Memory Data Register):** It is the "container" that contains the actual data that has just arrived from RAM or that is about to be sent to RAM.
+- **PC (Program Counter):** Holds the memory address of the **next** instruction. It acts like a finger always pointing to where you left off in a book.
+- **IR (Instruction Register):** Holds the instruction being executed **right now** (after it has been fetched from RAM).
+- **ACC (Accumulator):** The "scoreboard." This is where the ALU deposits the result of each intermediate calculation.
+- **MAR (Memory Address Register):** Holds the RAM address from which we want to read or to which we want to write data.
+- **MDR (Memory Data Register):** The "container" holding the actual data that has just arrived from RAM or is about to be sent to RAM.
 
-### **3\. Speed ​​Hierarchy: Why don't we do everything from Registers?**
+![Fig. 4 — The 5 "star" registers during a memory read](/images/sessions/it-made-easy/s1/fig04_registre.png)
+<span class="image-caption">**Fig. 4** — The 5 "star" registers during a memory read:</span>
 
-If registers are so fast, why do we still need RAM or SSD?
+- **PC:** Points to the address of the next instruction (here 0x0104).
+- **MAR and MDR:** MAR sends the address to RAM, and MDR receives the contents stored at that address.
+- **IR:** Holds the fetched instruction ("ADD R1, 5") while it is being decoded and executed.
+- **ACC:** Holds the intermediate result calculated by the ALU.
 
-* **Cost:**A single register bit is extremely expensive to manufacture (it takes up a lot of space on the silicon crystal).  
-* **Space:**If we made a computer out of registers only to have 8GB of storage, the processor would be the size of a building and would consume as much electricity as a city.
+### 4.3 The Speed Hierarchy: Why Not Build Everything Out of Registers?
 
-### **💡 QualiAdept Analogy: “The Chef and the Pockets”**
+If registers are so fast, why do we still need RAM or SSDs?
 
-Let's go back to our kitchen analogy:
+- **Cost:** A single register bit is extremely expensive to manufacture (it takes up substantial space on the silicon crystal).
+- **Space:** If we built a computer purely out of registers to get 8 GB of storage, the processor would be the size of a building and consume as much electricity as an entire city.
 
-* **Storage (SSD) is Pantry:** Far, far, but you have to walk there (Slowly).  
-* **RAM is the Workbench:** Closer, I can fit many ingredients on it (Medium speed).  
-* **The registers are the chef's Hands and Pockets:**  
-  * If the chef cuts an onion, the onion is in **hands** (Data register).  
-  * If he needs salt immediately, he takes it out of the **pocket** (Other register).  
-  * He can't hold 10 kg of potatoes in his pockets, but he can hold exactly the salt he needs for the spoon he's mixing **now**.
+::: tip 💡 QualiAdept Analogy: "The Chef and Their Pockets"
+Let's return to our kitchen analogy:
 
-**Magic:** The processor only "thinks" with what it has in its hands (Registers). If it needs something from the counter (RAM), it has to leave what it has in its hands and make a swap.
+- **Storage (SSD) is the Pantry:** Far away and spacious, but you have to walk all the way there (Slow).
+- **RAM is the Countertop:** Closer at hand, fitting plenty of ingredients on it (Medium speed).
+- **Registers are the Chef's Hands and Pockets:**
+  - If the chef is chopping an onion, the onion is in their **hands** (Data register).
+  - If they need salt right away, they pull it from their **pocket** (Another register).
+  - They can't fit 10 kg of potatoes in their pockets, but they can hold the exact pinch of salt needed for the spoonful they are stirring **right now**.
 
-### **🕵️ The Tester's Eye: "Overflow" and Data Corruption**
+**The Magic:** The processor only "thinks" with what it holds in its hands (Registers). If it needs something from the countertop (RAM), it must put down what is in its hands and make a swap.
+:::
 
-|  🧠 In testing, one of the most famous errors is Integer Overflow. How it appears: Each register has a fixed size (e.g. 8 bits can hold a maximum of 255). Error: If you tell the processor to add 1 to the number 255 in an 8-bit register, it will not become 256 (because there is no room), but will "jump" back to 0. Impact: Imagine a video game where your score is at its maximum and suddenly becomes 0, or a banking system where a huge amount becomes negative due to the limitation of the registers. A good tester always checks what happens at the boundary values\! |
-| :---- |
+::: warning 🕵️ The Tester's Eye: "Overflow" and Data Corruption
+In testing, one of the most notorious errors is **Integer Overflow**.
 
-### **🧪 Reflection exercise** {#reflection-exercise-4}
+- **How it happens:** Every register has a fixed size (e.g., 8 bits can hold a maximum value of 255).
+- **The error:** If you tell the processor to add 1 to the number 255 inside an 8-bit register, it won't become 256 (because there is no room); instead, it will "wrap around" back to **0**.
+- **The impact:** Imagine a video game where your score hits the maximum and suddenly resets to 0, or a banking system where a huge sum turns negative due to register limits. A good tester always checks what happens at boundary values!
+:::
 
-If your processor is 64-bit, that means its "hands" (registers) can grab a piece of information 64 binary digits long in one go.
+::: info 🧪 Reflection Exercise
+If your processor is 64-bit, that means its "hands" (registers) can grab a chunk of information 64 binary digits long in a single move.
 
-* *Why do you think a 64-bit system is faster than a 32-bit one for complex calculations?*
+- *Why do you think a 64-bit system is faster than a 32-bit one for complex calculations?*
+:::
 
-## **Chapter 5: The Instruction Cycle (Fetch-Decode-Execute) 🔄**
+---
 
-| 🧠 So far we have seen the "parts" (ALU, CU, Registers) and the "construction plan" (Von Neumann). Now it's time to see how it all works in motion. The Instruction Cycle It's the heartbeat of any computer. Whether you're writing an email, watching a movie, or sending a rocket to the moon, the processor performs the same set of steps over and over again. |
-| :---- |
+## Chapter 5: The Instruction Cycle (Fetch-Decode-Execute) 🔄
 
-### **1\. The three fundamental stages (Plus one)**
+::: info 🧠 Perspective
+So far, we have seen the "parts" (ALU, CU, Registers) and the "blueprint" (Von Neumann). Now it is time to see how everything works in motion. The Instruction Cycle is the heartbeat of every computer. Whether you are writing an email, watching a movie, or sending a rocket to the Moon, the processor repeats the exact same set of steps endlessly.
+:::
 
-Every software instruction goes through a mandatory circuit before producing an effect. Although it happens in nanoseconds, the process is extremely rigorous:
+### 5.1 The Three Fundamental Stages (Plus One)
 
-#### **A. Fetch**
+Every software instruction goes through a mandatory circuit before producing an effect. Even though it happens in nanoseconds, the process is strictly structured:
 
-The processor needs to know what to do.
+**A. Fetch (Retrieving)**
 
-* Control Unit (**WITH**) check **Program Counter (PC)** to find out the memory address of the next instruction.  
-* The address is sent via the bus to the RAM.  
-* The RAM sends back the contents of that address, which is stored in **Instruction Register (IR)**.  
-* The PC increments (increases by 1\) to be ready for the next instruction.
+The processor needs to find out what it has to do.
 
-#### **B. Decode**
+- The Control Unit (**CU**) checks the **Program Counter (PC)** to find the memory address of the next instruction.
+- The address is sent across the bus to RAM.
+- RAM sends back the contents of that address, which are stored in the **Instruction Register (IR)**.
+- The PC increments (increases by 1) so it is ready for the next instruction.
 
-The instruction arriving from memory is just a string of bits (ex: 01101010).
+**B. Decode (Interpreting)**
 
-* **Control Unit** analyze this code.  
-* It translates bits into specific electrical signals.  
-* *Example:*"Code 0110 means: Take the number from Register A and add it to the number from Register B."
+The instruction arriving from memory is just a string of bits (e.g., 01101010).
 
-#### **C. Execute**
+- The **Control Unit** analyzes this code.
+- It translates the bits into specific electrical signals.
+- *Example:* "Code 0110 means: Take the number in Register A and add it to the one in Register B."
 
-This is when the mathematical or logical "magic" occurs.
+**C. Execute (Running)**
 
-* The Control Unit sends signals to **GO**.  
-* The ALU performs the operation (addition, comparison, etc.).  
-* If additional data is needed from RAM, it is fetched now.
+This is the moment when the mathematical or logical "magic" happens.
 
-#### **D. Store (Storage / Writing \- Optional)**
+- The Control Unit sends the signals to the **ALU**.
+- The ALU performs the operation (addition, comparison, etc.).
+- If additional data from RAM is needed, it is fetched now.
 
-The calculation result is stored for later use.
+**D. Store (Writing Back - Optional)**
 
-* The result of **Battery (ACC)** it is sent back to RAM or remains in a register for the next step.
+The result of the calculation is saved so it can be used later.
 
-### **💡 QualiAdept Analogy: “The Sushi Master and the Recipe”**
+- The result in the **Accumulator (ACC)** is sent back to RAM or stays in a register for the next step.
 
-|  💡 Imagine an ultra-fast sushi master working in a restaurant: Fetch: The master looks at the command list (RAM) and reads the first command: "Command \#45". Decode: He looks in his recipe book (CU) and realizes that \#45 stands for “Salmon Nigiri.” He realizes he needs a knife, rice, and fish. Execute: Cut the fish, form the rice and join them (ALU). This is the actual work. Store: Place the piece of sushi on the plate, ready to be delivered to the waiter (Output/Memory). The secret: The master does this so quickly that, to an outside observer, the plates appear on the tape instantly. But he never skips the step of reading the recipe\! |
-| :---- |
+![Fig. 5 — The Fetch–Decode–Execute–Store instruction cycle](/images/sessions/it-made-easy/s1/fig05_fetch_decode_execute.png)
+<span class="image-caption">**Fig. 5** — The Fetch–Decode–Execute–Store instruction cycle:</span>
 
-### **🕵️ The Tester's Eye: Infinite Loop and "Lag"**
+- **Fetch:** The instruction at the address in the PC is brought from RAM into the IR.
+- **Decode:** The Control Unit interprets the instruction's bits.
+- **Execute:** The ALU performs the calculation or the processor executes a jump.
+- **Store:** The result is saved; the PC advances to the next instruction and the cycle repeats.
 
-In testing and debugging, understanding this cycle helps us identify serious problems:
+::: tip 💡 QualiAdept Analogy: "The Sushi Master and the Recipe"
+Imagine an ultra-fast sushi master working in a restaurant:
 
-* **Infinite Loop:** It occurs when the instruction at step 100 tells the PC to jump back to step 50, and there is no stopping condition at step 50\. The processor will execute the same steps infinitely, "freezing" the application.  
-* **CPU Bottleneck:** If the instructions are very complex (Execute takes a long time) or if fetching them from RAM (Fetch) is slow, the processor is “idling.” As a tester, you notice this when the processor is at 100% load, but the application interface does not move.
+- **Fetch:** The master looks at the order ticket list (RAM) and reads the first ticket: "Order #45."
+- **Decode:** They check their recipe manual (CU) and understand that #45 means "Salmon Nigiri." They realize they need a knife, rice, and fish.
+- **Execute:** They slice the fish, shape the rice, and combine them (ALU). This is the actual hands-on work.
+- **Store:** They place the piece of sushi on the plate, ready to be picked up by the waiter (Output/Memory).
 
-### **🧪 Reflection exercise** {#reflection-exercise-5}
+**The Secret:** The master does this so fast that, to an outside observer, plates seem to appear on the counter instantaneously. Yet they never skip the step of reading the recipe!
+:::
 
-Think of a video game. When you press the "Jump" key, the processor has to go through this cycle:
+::: warning 🕵️ The Tester's Eye: Infinite Loops and "Lag"
+In testing and debugging, understanding this cycle helps us identify serious issues:
 
-* **Fetch:** Read the code for "Check key".  
-* **Decode:** Understands that the X key is pressed.  
-* **Execute:** Calculates the character's new position on the screen.  
-* **Store:** Save the new position in memory so the graphics card can draw it.
+- **Infinite Loop:** Occurs when the instruction at step 100 tells the PC to jump back to step 50, and at step 50 there is no exit condition. The processor will execute the exact same steps forever, "freezing" the application.
+- **CPU Bottleneck:** If instructions are overly complex (Execute takes a long time) or fetching them from RAM (Fetch) is slow, the processor stalls. As a tester, you notice this when CPU load sits at 100%, yet the application's interface is unresponsive.
+:::
 
-*If your processor is 3.0 GHz, how many times can it complete this cycle in one second for your character?*
+::: info 🧪 Reflection Exercise
+Think about a video game. When you press the "Jump" key, the processor must run through this cycle:
 
-## **Chapter 6: Frequency, Cores and Threads 🚀**
+- **Fetch:** Reads the code for "Check key."
+- **Decode:** Understands that key X is pressed.
+- **Execute:** Calculates the character's new position on the screen.
+- **Store:** Saves the new position in memory so the graphics card can draw it.
 
-|  🎯So far we have studied a processor as if it were a single entity doing a single thing. But the modern world demands that the computer listen to music, download a file, run an antivirus and display a game, all at the same time. To do this, engineers have resorted to two strategies: increasing raw speed (Frequency) and multiplying the work arms (Core and Threads). |
-| :---- |
+*If your processor runs at 3.0 GHz, how many times can it complete this entire cycle in a single second for your character?*
+:::
 
-### **1\. Frequency (Clock Speed) \- Step speed**
+---
 
-Frequency, measured in **Hertz (Hz)**, represents the number of Fetch-Decode-Execute cycles that a processor can complete in one second.
+## Chapter 6: Clock Speed, Cores, and Threads 🚀
 
-* **1 Hz** \= 1 cycle per second.  
-* **3.5 GHz** \= 3,500,000,000 (3.5 billion) cycles per second.
+::: info 🧠 Perspective
+So far, we have studied a processor as if it were a single entity doing one thing at a time. Yet the modern world demands that a computer play music, download a file, run an antivirus scan, and render a game—all simultaneously. To achieve this, engineers turned to two strategies: increasing raw speed (Clock Speed / Frequency) and multiplying the working hands (Cores and Threads).
+:::
 
-**Physical Limit:** Why don't we have 100 GHz processors? Because of heat. The faster the transistors turn on/off, the more heat they produce. If we exceed a certain threshold (about 5 GHz for standard silicon), the processor would melt instantly. That's why the industry has gone from "faster" to "more".
+### 6.1 Frequency (Clock Speed) - The Pace of the Steps
 
-### **2\. Cores \- More Physical Workers**
+Frequency, measured in **Hertz (Hz)**, represents the number of Fetch-Decode-Execute cycles a processor can complete in one second.
 
-And **Core** it is essentially a complete processor (with its own ALU, CU, and registers) integrated on the same silicon chip.
+- **1 Hz** = 1 cycle per second.
+- **3.5 GHz** = 3,500,000,000 (3.5 billion) cycles per second.
 
-* **Single-core:** A single worker. If he wants to do two tasks, he has to jump from one to the other very quickly (multitasking by switching).  
-* **Multi-core (Dual, Quad, Octa-core):** Multiple physical workers that can process completely different tasks at the exact same time (True Parallelism).
+**The Physical Limit:** Why don't we have 100 GHz processors? Because of heat. The faster transistors switch on and off, the more heat they generate. Beyond a certain barrier (around 5 GHz for standard silicon), the processor would melt almost instantly. That is why the industry shifted from "faster" to "more."
 
-### **3\. Threads \- Efficiency at the Detail Level**
+### 6.2 Cores - More Physical Workers
 
-And **Thread** (thread) is a virtual unit. Technologies such as *Hyper-Threading* (Intel) or *SMT* (AMD) allow a single physical core to behave as if it were two logical cores.
+A **Core** is essentially a complete processor (with its own ALU, CU, and registers) integrated onto the same silicon die.
 
-* **How does it work?** While one thread is waiting for data to come from RAM (the Fetch step), the kernel is not sitting idle; it uses those free nanoseconds to process instructions from the second thread.  
-* *The result:* A processor with 8 cores and 16 threads can manage the data flow more efficiently, avoiding dead times.
+- **Single-core:** A single worker. To handle two tasks, it has to jump rapidly back and forth between them (Multitasking via context switching).
+- **Multi-core (Dual, Quad, Octa-core):** Multiple physical workers capable of processing completely different tasks at the exact same moment (True parallelism).
 
-### **💡 QualiAdept Analogy: “The Kitchen with Many Chefs”**
+### 6.3 Threads - Fine-Grained Efficiency
 
-|  💡 Let's go back to our sushi restaurant to clarify the differences: Frequency: It's the speed at which a single chef moves their hands. If they move faster, they finish the order faster. Nuclei (Cores): It represents the number of chefs in the kitchen. If you have 4 chefs (Quad-core), you can prepare 4 plates of sushi simultaneously. Threads (Hyper-threading): Imagine a chef has two orders in front of him. While the rice for the first order is cooking (waiting for data from RAM), the chef is cutting the fish for the second order. He still has two hands (only one physical core), but he organizes his work so well that it seems like he is working on two plates at once. Careful\! If a recipe can't be shared (for example, you can't have two cooks peel the same carrot at the same time), there's no point in having 100 cooks. Some programs are "Single-threaded" and will run just as slowly on a 64-core processor. |
-| :---- |
+A **Thread** (thread of execution) is a virtual unit. Technologies like *Hyper-Threading* (Intel) or *SMT* (AMD) allow a single physical core to behave as if it were two logical cores.
 
-### **🕵️ Tester's Eye: Race Conditions and Blockages**
+- **How does it work?** While one thread waits for data to arrive from RAM (the Fetch step), the core doesn't sit idle; it uses those free nanoseconds to process instructions from a second thread.
+- *The Result:* A processor with 8 cores and 16 threads can manage data flow more efficiently by eliminating idle time.
 
-In testing, the switch to multi-core brought a new category of bugs:**Concurrency Issues**.
+![Fig. 6 — Single-core, multi-core, and Hyper-Threading](/images/sessions/it-made-easy/s1/fig06_nuclee_threads.png)
+<span class="image-caption">**Fig. 6** — Single-core, multi-core, and Hyper-Threading:</span>
 
-* **Race Condition (Competition):** It occurs when two cores try to modify the same piece of data at the same time.  
-  * *Example:* Core 1 reads the balance of 100 lei and wants to subtract 10\. In the exact same millisecond, Core 2 also reads 100 lei and wants to add 50\. If they are not synchronized, the final result could be 90 or 150, instead of the correct 140\.  
-* **Deadlock:** Thread A waits for Thread B, and Thread B waits for Thread A. The system "freezes" completely, even though the processor is not at 100% load.
+- **Single-core:** Tasks alternate rapidly, but never truly run simultaneously.
+- **Multi-core:** Each task gets its own "worker": true parallelism.
+- **Hyper-Threading / SMT:** A physical core fills one thread's idle time (waiting on RAM, shown as hatched areas) with work from another thread.
 
-### **🧪 Reflection exercise** {#reflection-exercise-6}
+::: tip 💡 QualiAdept Analogy: "The Multi-Chef Kitchen"
+Let's return to our sushi restaurant to clarify the differences:
 
-Open "Task Manager" (Windows \- Ctrl+Shift+Esc) or "Activity Monitor" (Mac). Go to the Performance/CPU tab.
+- **Frequency (Clock Speed):** How fast a single chef moves their hands. Move faster, finish the order faster.
+- **Cores:** The number of chefs in the kitchen. If you have 4 chefs (Quad-core), you can prepare 4 sushi platters simultaneously.
+- **Threads (Hyper-Threading):** Imagine one chef with two orders in front of them. While the rice for the first order is cooking (waiting for data from RAM), the chef slices fish for the second order. They still only have two hands (one physical core), but they organize the work so well that it looks like they are preparing two platters at once.
 
-* How many physical cores do you see?  
-* How many Logical Processors/Threads do you see?  
-* Notice the graph: are all cores used equally while just browsing the internet?
+**Watch out!** If a recipe cannot be split up (for instance, two chefs cannot peel the exact same carrot at the same time), having 100 chefs won't help. Some programs are "Single-threaded" and will run just as slowly on a 64-core processor.
+:::
 
-*You will notice that, most of the time, some cores "sleep" while only one does the heavy lifting for the operating system.*
+::: warning 🕵️ The Tester's Eye: "Race Conditions" and Deadlocks
+In testing, the shift to multi-core brought a whole new category of bugs: **Concurrency Issues**.
 
-## **Chapter 7: Manufacturing Process (Nanometers) and Moore's Law 🔬**
+- **Race Condition:** Happens when two cores try to modify the exact same piece of data at the same time.
+  - *Example:* Core 1 reads a balance of $100 and wants to subtract 10. In that exact same millisecond, Core 2 also reads $100 and wants to add 50. If they are not synchronized, the final balance could end up being $90 or $150 instead of the correct $140.
+- **Deadlock:** Thread A is waiting on Thread B, while Thread B is waiting on Thread A. The system "freezes" completely, even though CPU load isn't at 100%.
+:::
 
-| 🧠 If we scaled up a modern processor to the size of a city, we would see streets and structures more complex than anything humans have ever built. But this “city” is created on a piece of silicon the size of a fingernail. How do we manage to “draw” billions of transistors in such a small space? And how much smaller can we get before the laws of physics stop us? |
-| :---- |
+::: info 🧪 Reflection Exercise
+Open "Task Manager" (Windows - Ctrl+Shift+Esc) or "Activity Monitor" (Mac). Go to the Performance/CPU tab.
 
-### **1\. Photolithography: How to "print" a Processor**
+- How many physical **Cores** do you see?
+- How many **Logical Processors / Threads** do you see?
+- Observe the chart: are all cores used equally while you are simply browsing the web?
 
-Processors are not assembled by robots that put small parts together; they are "printed" using light.
+*You will notice that most of the time, several cores "sleep" while a single one handles the heavy lifting for the operating system.*
+:::
 
-* **The process:** A pure silicon disk (called*wafer*). This is coated with a photosensitive substance.  
-* **Lumina UV:** A highly precise ultraviolet light is projected through a mask (a kind of photographic negative) onto the disk. The light "burns" the circuit pattern onto the silicon.  
-* **Engraving:** The exposed areas are then chemically treated to create the channels through which the electrons will flow.
+---
 
-### **2\. What does Nanometers (nm) mean?**
+## Chapter 7: Manufacturing Process (Nanometers) and Moore's Law 🔬
 
-When you hear about "7nm process" or "5nm," the number refers to the approximate size of the transistor components (specifically the gate through which current flows).
+::: info 🧠 Perspective
+If we scaled up a modern processor to the size of a city, we would see streets and structures more intricate than anything humanity has ever built. Yet this "city" is crafted onto a sliver of silicon the size of a fingernail. How do we manage to "draw" billions of transistors in such a tiny space? And how much further can we shrink them before the laws of physics stop us?
+:::
 
-* **Comparative size:** A nanometer is a billionth of a meter.  
-  * A human hair is \~80,000 nm wide.  
-  * Un virus are \~100 nm.  
-  * A modern transistor is \~5 nm (i.e. it is the size of a few dozen silicon atoms placed side by side).
+### 7.1 Photolithography: How a Processor Is "Printed"
 
-**Why is smaller better?** 
+Processors are not assembled by robots piecing tiny parts together; they are "printed" using light.
 
-1\. **Density:**More transistors in the same space \= more computing power.
+- **The Process:** It starts with a disc of pure silicon (called a *wafer*), coated with a light-sensitive chemical substance.
+- **UV Light:** Extremely precise ultraviolet light is projected through a mask (similar to a photographic stencil) onto the disc. The light "etches" the circuit pattern onto the silicon.
+- **Etching:** The exposed areas are then chemically treated to carve out the channels through which electrons will flow.
 
-2\. **Efficiency:**Electrons have a shorter distance to travel \= higher speed and lower energy consumption.
+### 7.2 What Do Nanometers (nm) Mean?
 
-### **3\. Moore's Law**
+When you hear about a "7nm" or "5nm" process, the number refers to the approximate size of the transistor's components (specifically the gate through which current flows).
 
-In 1965, Gordon Moore (co-founder of Intel) noticed that the number of transistors on a chip was doubling approximately every two years, while the cost was decreasing.
+- **Comparative Scale:** One nanometer is one-billionth of a meter.
+  - A strand of human hair is ~80,000 nm wide.
+  - A virus is ~100 nm.
+  - A modern transistor is ~5 nm (roughly the width of a few dozen silicon atoms lined up end to end).
 
-* This is not a law of physics, but an observation that has guided the industry for decades.  
-* **Current problem:** We are approaching the "Atomic Wall". If we make transistors smaller than 1-2 nm, electrons start to "jump" through the walls of the circuits due to quantum physics (a phenomenon called*Quantum Tunneling*), making the processor unpredictable.
+**Why is smaller better?**
 
-### **💡 QualiAdept Analogy: “Drawing on the Grain of Rice”**
+1. **Density:** More transistors in the same space = greater computing power.
+2. **Efficiency:** Electrons travel a shorter distance = higher speed and lower power consumption.
 
-|  💡 Imagine you want to write the entire history of the world on a single grain of rice. At first, you use a normal pen (70s technology). You can only write a few words. Then, you use a sewing needle (90s). You're already writing a few pages. Today, you use a microscopic laser who writes letters the size of molecules. If you try to write even smaller, you'll reach the point where your letter is made up of a single atom. If you try to write smaller than that, the atom breaks or becomes unreadable. That's the limit humanity has reached with silicon. |
-| :---- |
+### 7.3 Moore's Law
 
-### **🕵️ The Tester's Eye: "Binning" – Not all chips are created equal**
+In 1965, Gordon Moore (co-founder of Intel) observed that the number of transistors on a chip roughly doubles every two years while costs drop.
 
-In the factory, the process is so sensitive that a single grain of dust can destroy a processor. For this reason, on the same silicon disk (wafer), some chips come out perfect, others with small defects.
+- This is not a law of physics, but an observation that guided the industry for decades.
+- **Today's Challenge:** We are approaching the "Atomic Wall." If we shrink transistors below 1–2 nm, electrons start "jumping" right through circuit walls due to quantum physics (a phenomenon called *Quantum Tunneling*), making the processor unpredictable.
 
-* **The Binning Process:**Manufacturers test each chip after manufacturing.  
-  * Those that reach high frequencies without heating up become **Core i9** or **Ryzen 9**.  
-  * Those that have a defective core or are not stable at high speeds are "limited" from the factory and sold as **Core i5** or **i3**.  
-* **Moral for Testers:** Sometimes a performance "bug" is not from the software, but from the physical quality of the silicon (the so-called "Silicon Lottery").
+![Fig. 7 — Transistor count in processors, 1971–2023](/images/sessions/it-made-easy/s1/fig07_legea_lui_moore.png)
+<span class="image-caption">**Fig. 7** — Transistor count in processors, 1971–2023:</span>
 
-### **🧪 Reflection exercise** {#reflection-exercise-7}
+- **Vertical axis:** Logarithmic scale—each step represents 10 times more transistors.
+- **Dotted line:** The doubling every two years predicted by Gordon Moore.
+- **Data points:** Real-world processors, from the Intel 4004 (2,300 transistors) to the Apple M3 Max (around 92 billion).
 
-Think about a laptop from 10 years ago. It was thick, heavy, and had a 2-hour battery life. Today's laptop is thin, powerful, and has a 15-hour battery life.
+![Photo 5 — Intel 4004](/images/sessions/it-made-easy/photos/s1_intel4004.jpg)
+<span class="image-caption">**Photo 5** — Intel 4004 (1971), the first commercial microprocessor: 2,300 transistors, a clock speed of 740 kHz, and a 10-micrometer (10,000 nm) manufacturing process. Source: Thomas Nguyen, Wikimedia Commons, CC BY-SA 4.0 license.</span>
 
-* *What is the role of "nanometers" in this transformation? What would have happened if we had stayed with the manufacturing process of 2010?*
+![Photo 6 — Gordon Moore](/images/sessions/it-made-easy/photos/s1_gordon_moore.jpg)
+<span class="image-caption">**Photo 6** — Gordon Moore, co-founder of Intel, in his office at the company's Santa Clara headquarters (2003). Source: Intel Free Press, Wikimedia Commons, CC BY-SA 2.0 license.</span>
 
-## Resources
-[Download the PDF version of Session 1](/pdfs/sessions/it-made-easy/session-1-en.pdf)
+::: tip 💡 QualiAdept Analogy: "Drawing on a Grain of Rice"
+Imagine trying to write the entire history of the world onto a single grain of rice.
 
+- At first, you use a **regular pen** (1970s technology). You can only fit a few words.
+- Next, you use a **sewing needle** (the 1990s). Now you can fit several pages.
+- Today, you use a **microscopic laser** that carves letters the size of molecules.
+
+If you try to write even smaller, you reach the point where each letter is made of a single atom. Try to go smaller than that, and the atom splits or becomes unreadable. That is the physical limit humanity has reached with silicon.
+:::
+
+::: warning 🕵️ The Tester's Eye: "Binning" – Not All Chips Are Created Equal
+Inside the fabrication plant, the process is so delicate that a single speck of dust can ruin a processor. Because of this, on the very same silicon disc (wafer), some chips come out flawless while others have minor defects.
+
+- **The Binning Process:** Manufacturers test every single chip after production.
+  - Those that hit high clock speeds without overheating become **Core i9** or **Ryzen 9**.
+  - Those with a defective core or instability at high speeds are factory-limited and sold as **Core i5** or **i3**.
+- **Takeaway for Testers:** Sometimes a performance "bug" isn't caused by software at all, but by the physical quality of the silicon (the so-called "Silicon Lottery").
+:::
+
+::: info 🧪 Reflection Exercise
+Think back to a laptop from 10 years ago. It was thick, heavy, and the battery lasted 2 hours. Today's laptop is thin, powerful, and its battery lasts 15 hours.
+
+- *What role did "nanometers" play in this transformation? What would have happened if we had stayed on the 2010 manufacturing process?*
+:::

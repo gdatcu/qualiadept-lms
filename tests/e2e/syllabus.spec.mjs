@@ -196,27 +196,54 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
         await expect(downloadBtn).toHaveAttribute('href', '/pdfs/sessions/premium/typescript-playwright/session-6-en.pdf')
     })
 
-    test('verifies session 3 rendering and PDF link for IT Made Easy', async ({ page }) => {
-        await page.goto('/ro/sessions/it-made-easy/session-3')
-        
-        const h1 = page.locator('h1')
-        await expect(h1).toContainText('Sesiunea 3: Universul Binar și Porțile Logice')
+    const itMadeEasySessions = [
+        { n: 1, ro: 'Sesiunea 1: Procesorul (CPU)', en: 'Session 1: The Processor (CPU)' },
+        { n: 2, ro: 'Sesiunea 2: Ierarhia Memoriei și Magistralele', en: 'Session 2: Memory Hierarchy and Buses' },
+        { n: 3, ro: 'Sesiunea 3: Universul Binar și Porțile Logice', en: 'Session 3: The Binary Universe and Logic Gates' },
+        { n: 4, ro: 'Sesiunea 4: Sistemul de Operare', en: 'Session 4: The Operating System' },
+        { n: 5, ro: 'Sesiunea 5: Limbaje de Programare, Compilare și Execuție', en: 'Session 5: Programming Languages, Compilation and Execution' },
+        { n: 6, ro: 'Sesiunea 6: Grafică, Periferice și Interfață', en: 'Session 6: Graphics, Peripherals and Interface' },
+        { n: 7, ro: 'Sesiunea 7: Rețele, Internet și Protocoale', en: 'Session 7: Networks, Internet and Protocols' },
+        { n: 8, ro: 'Sesiunea 8: Cloud, Criptografie și Inteligență Artificială', en: 'Session 8: Cloud, Cryptography and Artificial Intelligence' }
+    ]
 
-        const downloadBtn = page.locator('a.download-btn[href*=".pdf"]')
+    test('verifies English syllabus page and PDF link for IT Made Easy', async ({ page }) => {
+        await page.goto('/en/sessions/it-made-easy/syllabus')
+
+        const downloadBtn = page.locator('a.download-btn')
         await expect(downloadBtn).toBeVisible()
-        await expect(downloadBtn).toHaveAttribute('href', '/pdfs/sessions/it-made-easy/session-3.pdf')
+        await expect(downloadBtn).toHaveAttribute('href', '/pdfs/sessions/it-made-easy/syllabus-en.pdf')
     })
 
-    test('verifies English session 3 rendering and PDF link for IT Made Easy', async ({ page }) => {
-        await page.goto('/en/sessions/it-made-easy/session-3')
-        
-        const h1 = page.locator('h1')
-        await expect(h1).toContainText('Session 3: The Binary Universe and Logic Gates')
+    for (const s of itMadeEasySessions) {
+        test(`verifies session ${s.n} rendering, images, and PDF link for IT Made Easy (RO)`, async ({ page }) => {
+            await page.goto(`/ro/sessions/it-made-easy/session-${s.n}`)
 
-        const downloadBtn = page.locator('a.download-btn[href*=".pdf"]')
-        await expect(downloadBtn).toBeVisible()
-        await expect(downloadBtn).toHaveAttribute('href', '/pdfs/sessions/it-made-easy/session-3-en.pdf')
-    })
+            const h1 = page.locator('h1')
+            await expect(h1).toContainText(s.ro)
+
+            const downloadBtn = page.locator('a.download-btn[href*=".pdf"]')
+            await expect(downloadBtn).toBeVisible()
+            await expect(downloadBtn).toHaveAttribute('href', `/pdfs/sessions/it-made-easy/session-${s.n}.pdf`)
+
+            await expect(page.locator('.vp-doc img').first()).toBeVisible()
+            await expect(page.locator('.vp-doc .custom-block').first()).toBeVisible()
+        })
+
+        test(`verifies session ${s.n} rendering, images, and PDF link for IT Made Easy (EN)`, async ({ page }) => {
+            await page.goto(`/en/sessions/it-made-easy/session-${s.n}`)
+
+            const h1 = page.locator('h1')
+            await expect(h1).toContainText(s.en)
+
+            const downloadBtn = page.locator('a.download-btn[href*=".pdf"]')
+            await expect(downloadBtn).toBeVisible()
+            await expect(downloadBtn).toHaveAttribute('href', `/pdfs/sessions/it-made-easy/session-${s.n}-en.pdf`)
+
+            await expect(page.locator('.vp-doc img').first()).toBeVisible()
+            await expect(page.locator('.vp-doc .custom-block').first()).toBeVisible()
+        })
+    }
 })
 
 
