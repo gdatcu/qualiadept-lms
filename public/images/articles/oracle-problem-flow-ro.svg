@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgOracleRo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d1b"/>
+      <stop offset="50%" stop-color="#111633"/>
+      <stop offset="100%" stop-color="#070812"/>
+    </linearGradient>
+    <marker id="arrowRoseRo" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#fb7185"/>
+    </marker>
+    <marker id="arrowGreenRo" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="20" fill="url(#bgOracleRo)" stroke="#2e3668" stroke-width="1.5"/>
+
+  <text x="480" y="36" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">
+    Oracle Problem: De ce un test verde poate fixa un bug în cod
+  </text>
+  <text x="480" y="58" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    Specificație: „Comenzile de minimum 100 lei primesc 10% reducere” (&gt;= 100)  •  Bug în cod: subtotal &gt; 100
+  </text>
+
+  <!-- TOP FLOW: Code-Derived AI Test (The Trap) -->
+  <rect x="30" y="80" width="900" height="160" rx="14" fill="#231223" fill-opacity="0.7" stroke="#fb7185" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <rect x="48" y="69" width="370" height="22" rx="6" fill="#e11d48"/>
+  <text x="233" y="84" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">
+    ❌ CAPCANĂ: TEST AI DERIVAT DIN IMPLEMENTARE
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="108" width="185" height="114" rx="10" fill="#2a1628" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="140" y="132" text-anchor="middle" fill="#fda4af" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">1. Cod cu bug</text>
+  <text x="140" y="154" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11.5">if (subtotal &gt; 100)</text>
+  <text x="140" y="176" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="11">AI-ul vede DOAR codul,</text>
+  <text x="140" y="192" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="11">nu și specificația</text>
+  <text x="140" y="211" text-anchor="middle" fill="#fb7185" font-family="monospace" font-size="10.5">lipsește „=”</text>
+
+  <line x1="233" y1="165" x2="262" y2="165" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRoseRo)"/>
+
+  <!-- Step 2 -->
+  <rect x="270" y="108" width="205" height="114" rx="10" fill="#2a1628" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="372" y="132" text-anchor="middle" fill="#fda4af" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">2. AI generează testul</text>
+  <text x="372" y="154" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10.5">noDiscountAtExactly100()</text>
+  <text x="372" y="176" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">expects("100.00")</text>
+  <text x="372" y="196" text-anchor="middle" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">✓ Testul TRECE</text>
+  <text x="372" y="212" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Arată curat și precis</text>
+
+  <line x1="475" y1="165" x2="504" y2="165" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRoseRo)"/>
+
+  <!-- Step 3 -->
+  <rect x="512" y="108" width="195" height="114" rx="10" fill="#2a1628" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="609" y="132" text-anchor="middle" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">3. PIT Mutation Test</text>
+  <text x="609" y="154" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11">schimbă &gt; în &gt;=</text>
+  <text x="609" y="175" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="11">Testul pică pe mutant</text>
+  <text x="609" y="194" text-anchor="middle" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">✓ Mutant „OMORÂT”</text>
+  <text x="609" y="211" text-anchor="middle" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Încredere falsă!</text>
+
+  <line x1="707" y1="165" x2="736" y2="165" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRoseRo)"/>
+
+  <!-- Step 4 -->
+  <rect x="744" y="108" width="168" height="114" rx="10" fill="#3b1220" stroke="#f43f5e" stroke-width="2"/>
+  <text x="828" y="138" text-anchor="middle" fill="#fb7185" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">🚨 Rezultat</text>
+  <text x="828" y="162" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Bug-ul e FIXAT</text>
+  <text x="828" y="182" text-anchor="middle" fill="#fda4af" font-family="system-ui, -apple-system, sans-serif" font-size="11">și etichetat drept</text>
+  <text x="828" y="198" text-anchor="middle" fill="#fda4af" font-family="system-ui, -apple-system, sans-serif" font-size="11">„comportament dorit”</text>
+
+  <!-- BOTTOM FLOW: Spec-Derived Test (The Fix) -->
+  <rect x="30" y="266" width="900" height="150" rx="14" fill="#0d2229" fill-opacity="0.75" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="48" y="255" width="370" height="22" rx="6" fill="#059669"/>
+  <text x="233" y="270" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">
+    ✅ SOLUȚIE: TEST DERIVAT DIN SPECIFICAȚIE (ORACOL)
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="292" width="230" height="106" rx="10" fill="#102c34" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="163" y="317" text-anchor="middle" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">1. Specificație de Business</text>
+  <text x="163" y="340" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">„Comenzile de minimum 100</text>
+  <text x="163" y="357" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">primesc 10% reducere”</text>
+  <text x="163" y="381" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="11">Oracol: 100.00 =&gt; 90.00</text>
+
+  <line x1="278" y1="345" x2="316" y2="345" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreenRo)"/>
+
+  <!-- Step 2 -->
+  <rect x="324" y="292" width="265" height="106" rx="10" fill="#102c34" stroke="#34d399" stroke-width="1.2"/>
+  <text x="456" y="317" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">2. Test de Limită din Spec</text>
+  <text x="456" y="340" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10.8">appliesDiscountAtExactly100()</text>
+  <text x="456" y="362" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">expects("90.00")</text>
+  <text x="456" y="383" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10.8">Rulează pe codul cu bug (&gt; 100)</text>
+
+  <line x1="589" y1="345" x2="627" y2="345" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreenRo)"/>
+
+  <!-- Step 3 -->
+  <rect x="635" y="292" width="277" height="106" rx="10" fill="#0d352a" stroke="#34d399" stroke-width="2"/>
+  <text x="773" y="320" text-anchor="middle" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">🎯 Rezultat: Bug Prins!</text>
+  <text x="773" y="344" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11">Expected 90.00, got 100.00</text>
+  <text x="773" y="366" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Testul pică imediat pe bug-ul &gt;</text>
+  <text x="773" y="384" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="11">Verifică intenția, nu implementarea</text>
+</svg>

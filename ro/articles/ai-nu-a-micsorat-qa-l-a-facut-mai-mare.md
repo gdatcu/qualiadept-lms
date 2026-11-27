@@ -63,6 +63,9 @@ Un bug care face aplicația să crape e ieftin: îl vezi imediat și îl repari.
 
 Și securitatea are nevoie de verificare. În [raportul Veracode 2026](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/), aproximativ **44%** dintre task-urile de generare de cod cu AI au introdus o vulnerabilitate cu risc. În [actualizarea din toamnă](https://www.veracode.com/blog/fall-2026-genai-code-security/), procentul a scăzut la circa **38%**. E un progres real, dar peste o treime din cazuri încă au nevoie de cineva care să prindă problema.
 
+![Decalajul de Verificare AI: Volumul Crește, Încrederea și Livrarea Nu](/images/articles/verification-gap-chart-ro.svg)
+<span class="image-caption">Fig. 2 — Volumul de cod și PR-uri crește masiv cu AI, în timp ce livrarea rămâne plată, iar bug-urile „aproape corecte” și vulnerabilitățile mențin presiunea pe verificare</span>
+
 ---
 
 ## 🧠 3. Problema nu e că AI-ul e prost. Ci că nu știe ce ar trebui să facă sistemul.
@@ -118,6 +121,9 @@ void appliesDiscountAtExactly100() {   // "minimum 100" => 100 primește reducer
 > [!IMPORTANT]
 > **Oracle Problem:** De unde știi care este rezultatul corect? Un model care vede doar codul nu are de unde să știe. Problema nu dispare pe măsură ce modelele devin mai bune, atâta timp cât intenția nu e scrisă nicăieri.
 
+![Oracle Problem: De ce un test verde poate fixa un bug în cod](/images/articles/oracle-problem-flow-ro.svg)
+<span class="image-caption">Fig. 3 — Testele AI derivate din cod trec de mutation testing (PIT) în timp ce fixează bug-ul, pe când testele derivate din specificație îl prind imediat</span>
+
 PIT rămâne foarte util pentru o altă problemă: să găsești teste care nu verifică nimic. Adaugă-l ca quality gate pe modulele critice:
 
 ```xml
@@ -150,6 +156,9 @@ Ce rămâne după toate astea? Volumul de lucruri de verificat continuă să cre
 ---
 
 ## 🧭 5. Încotro se mută munca de verificare
+
+![Încotro Se Mută Munca de Verificare în Era AI](/images/articles/verification-shift-map-ro.svg)
+<span class="image-caption">Fig. 4 — Cinci direcții cu impact ridicat unde munca umană de verificare aduce cea mai mare valoare</span>
 
 - **Specificarea intenției.** Criterii de acceptare clare, exemple concrete, specificații executabile. AI-ul poate scrie testele, dar are nevoie de cineva care să-i spună ce înseamnă „corect”.
 - **Risc înainte de coverage.** Prima întrebare devine: *ce se întâmplă dacă asta e greșit?* Codul care taxează clienții primește teste serioase. Un ecran intern de setări primește foarte puține.

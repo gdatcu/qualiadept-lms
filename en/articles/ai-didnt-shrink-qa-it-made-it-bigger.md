@@ -63,6 +63,9 @@ In the [2025 Stack Overflow Developer Survey](https://www.infoworld.com/article/
 
 Security needs verification too. In [Veracode's 2026 report](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/), roughly **44%** of AI code-generation tasks introduced a risky vulnerability. In the [fall update](https://www.veracode.com/blog/fall-2026-genai-code-security/), that dropped to about **38%**. That's real progress, but more than a third of cases still need someone to catch the problem.
 
+![The AI Verification Gap: Output Surges, Trust and Delivery Don't](/images/articles/verification-gap-chart-en.svg)
+<span class="image-caption">Fig. 2 — Code output and PR volume surge with AI, while delivery speed stays flat and "almost right" bugs + security flaws keep verification demand high</span>
+
 ---
 
 ## 🧠 3. The Problem Isn't That AI Is Dumb. It's That AI Doesn't Know What the System Is Supposed to Do.
@@ -118,6 +121,9 @@ void appliesDiscountAtExactly100() {   // "at least 100" => 100 gets the discoun
 > [!IMPORTANT]
 > **The Oracle Problem:** How do you know what the correct result is? A model that only sees the code has no way to know. The problem doesn't go away as models get better, as long as the intent isn't written down anywhere.
 
+![The Oracle Problem: Why a Passing Test Can Lock In a Bug](/images/articles/oracle-problem-flow-en.svg)
+<span class="image-caption">Fig. 3 — Code-derived AI tests pass PIT mutation testing while locking in the bug, whereas spec-derived tests catch the bug immediately</span>
+
 PIT is still very useful for a different problem: finding tests that check nothing. Add it as a quality gate on your critical modules:
 
 ```xml
@@ -150,6 +156,9 @@ What's left after all that? The volume of things to verify keeps growing, and th
 ---
 
 ## 🧭 5. Where Verification Work Is Moving
+
+![Where Verification Work Is Moving in the AI Era](/images/articles/verification-shift-map-en.svg)
+<span class="image-caption">Fig. 4 — Five high-leverage areas where human verification work creates the most value</span>
 
 - **Specifying intent.** Clear acceptance criteria, concrete examples, executable specifications. AI can write the tests, but it needs someone to tell it what "correct" means.
 - **Risk over coverage.** The first question becomes: *what happens if this is wrong?* Code that charges customers gets serious tests. An internal settings screen gets very few.

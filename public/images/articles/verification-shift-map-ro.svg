@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgShiftRo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070812"/>
+      <stop offset="50%" stop-color="#111633"/>
+      <stop offset="100%" stop-color="#0b0d1b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="320" rx="20" fill="url(#bgShiftRo)" stroke="#2e3668" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">
+    Încotro Se Mută Munca de Verificare în Era AI
+  </text>
+  <text x="480" y="60" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+    Cinci piloni cu impact mare care definesc ce înseamnă „corect” atunci când AI-ul scrie codul
+  </text>
+
+  <!-- Row 1: 3 Cards -->
+  <rect x="34" y="84" width="282" height="100" rx="12" fill="#161f42" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="52" y="112" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. 🎯 Specificarea Intenției</text>
+  <text x="52" y="135" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Criterii de acceptare clare, exemple</text>
+  <text x="52" y="153" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">concrete și specificații executabile</text>
+  <text x="52" y="171" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">care îi spun AI-ului ce e „corect”.</text>
+
+  <rect x="339" y="84" width="282" height="100" rx="12" fill="#1d1842" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="357" y="112" fill="#818cf8" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. ⚖️ Risc Înainte de Coverage</text>
+  <text x="357" y="135" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Începi cu: „Ce se întâmplă dacă e</text>
+  <text x="357" y="153" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">greșit?” Teste serioase pe plăți;</text>
+  <text x="357" y="171" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">puține pe ecrane interne de setări.</text>
+
+  <rect x="644" y="84" width="282" height="100" rx="12" fill="#21163d" stroke="#c084fc" stroke-width="1.4"/>
+  <text x="662" y="112" fill="#c084fc" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. 🔍 Review pe Teste ca pe Cod</text>
+  <text x="662" y="135" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Pentru fiecare test generat, întrebi:</text>
+  <text x="662" y="153" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">valoarea așteptată vine din spec</text>
+  <text x="662" y="171" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">sau din implementarea cu bug?</text>
+
+  <!-- Row 2: 2 Wider Centered Cards -->
+  <rect x="130" y="200" width="335" height="96" rx="12" fill="#13263a" stroke="#22d3ee" stroke-width="1.4"/>
+  <text x="148" y="228" fill="#22d3ee" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">4. 🛡️ Quality Gates Automate în CI</text>
+  <text x="148" y="251" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Mutation testing (PIT) pe module critice,</text>
+  <text x="148" y="269" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">verificări SAST și contract tests care</text>
+  <text x="148" y="287" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">prind devreme teste slabe și vulnerabilități.</text>
+
+  <rect x="495" y="200" width="335" height="96" rx="12" fill="#261436" stroke="#f472b6" stroke-width="1.4"/>
+  <text x="513" y="228" fill="#f472b6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">5. 🤖 Testarea Funcționalităților AI</text>
+  <text x="513" y="251" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Evals structurate, seturi de date adversariale</text>
+  <text x="513" y="269" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">și verificarea întregii traiectorii a unui</text>
+  <text x="513" y="287" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">agent — nu doar a răspunsului său final.</text>
+</svg>
