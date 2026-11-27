@@ -244,6 +244,109 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
             await expect(page.locator('.vp-doc .custom-block').first()).toBeVisible()
         })
     }
+
+    const qaManualSessions = [
+        { slug: 'session-1', ro: 'Sesiunea 1: Concepte de Bază și Psihologia Testării', en: 'Session 1: Core Concepts and the Psychology of Testing', sql: false },
+        { slug: 'session-1-2', ro: 'Sesiunea 1.2: Cele 7 Principii ale Testării', en: 'Session 1.2: The 7 Principles of Testing', sql: false },
+        { slug: 'session-2', ro: 'Sesiunea 2: Planificarea Testării (Test Plan)', en: 'Session 2: Test Planning (Test Plan)', sql: false },
+        { slug: 'session-3', ro: 'Sesiunea 3: Testarea Statică', en: 'Session 3: Static Testing', sql: false },
+        { slug: 'session-4', ro: 'Sesiunea 4: Introducere în Jira & Test Management', en: 'Session 4: Introduction to Jira & Test Management', sql: false },
+        { slug: 'session-5', ro: 'Sesiunea 5: Tehnici Blackbox (Design-ul Testelor)', en: 'Session 5: Black-box Techniques (Test Design)', sql: false },
+        { slug: 'session-6', ro: 'Sesiunea 6: Introducere în Whitebox Testing', en: 'Session 6: Introduction to White-box Testing', sql: false },
+        { slug: 'session-7', ro: 'Sesiunea 7: GUI Testing', en: 'Session 7: GUI Testing', sql: false },
+        { slug: 'session-8', ro: 'Sesiunea 8: Bazele API Testing și Postman', en: 'Session 8: API Testing Fundamentals and Postman', sql: false },
+        { slug: 'session-9', ro: 'Sesiunea 9: Testare Avansată în Postman', en: 'Session 9: Advanced Testing in Postman', sql: false },
+        { slug: 'session-10', ro: 'Sesiunea 10: Rulare Colecții cu Newman', en: 'Session 10: Running Collections with Newman', sql: false },
+        { slug: 'session-11', ro: 'Sesiunea 11: Teoria Bazelor de Date Relaționale', en: 'Session 11: Relational Database Theory', sql: true },
+        { slug: 'session-12', ro: 'Sesiunea 12: Practică DDL', en: 'Session 12: DDL Practice', sql: true },
+        { slug: 'session-13', ro: 'Sesiunea 13: Practică DML', en: 'Session 13: DML Practice', sql: true },
+        { slug: 'session-14', ro: 'Sesiunea 14: Practică DQL', en: 'Session 14: DQL in Practice', sql: true },
+        { slug: 'session-15', ro: 'Sesiunea 15: Pregătire ISTQB Foundation Level', en: 'Session 15: ISTQB Foundation Level Preparation', sql: false },
+        { slug: 'final-project', ro: 'Proiectul Final: Testarea cap-la-cap a unei aplicații reale', en: 'Final Project: End-to-End Testing of a Real Application', sql: true }
+    ]
+
+    test('verifies Romanian syllabus page, sidebar modules, PDF and SQL links for QA Manual Masterclass', async ({ page }) => {
+        await page.goto('/ro/sessions/masterclass-qa-manual/syllabus')
+
+        await expect(page.locator('h1')).toContainText('Masterclass QA Manual')
+
+        const pdfBtn = page.locator('a.download-btn[href*=".pdf"]')
+        await expect(pdfBtn).toBeVisible()
+        await expect(pdfBtn).toHaveAttribute('href', '/pdfs/sessions/masterclass-qa-manual/syllabus.pdf')
+
+        const sqlBtn = page.locator('a.download-btn[href*="SAMPLE_DB.sql"]')
+        await expect(sqlBtn).toBeVisible()
+        await expect(sqlBtn).toHaveAttribute('href', '/sql/masterclass-qa-manual/SAMPLE_DB.sql')
+
+        const sidebar = page.locator('.VPSidebar')
+        await expect(sidebar).toBeVisible()
+        await expect(sidebar).toContainText('Modulul 1: Fundamentele')
+        await expect(sidebar).toContainText('Modulul 2: Tehnici de Design')
+        await expect(sidebar).toContainText('Modulul 3: Testare Web și API')
+        await expect(sidebar).toContainText('Modulul 4: Testarea Bazelor de Date')
+        await expect(sidebar).toContainText('Modulul 5: Pregătire Carieră')
+    })
+
+    test('verifies English syllabus page, sidebar modules, PDF and SQL links for QA Manual Masterclass', async ({ page }) => {
+        await page.goto('/en/sessions/masterclass-qa-manual/syllabus')
+
+        await expect(page.locator('h1')).toContainText('Masterclass QA Manual')
+
+        const pdfBtn = page.locator('a.download-btn[href*=".pdf"]')
+        await expect(pdfBtn).toBeVisible()
+        await expect(pdfBtn).toHaveAttribute('href', '/pdfs/sessions/masterclass-qa-manual/syllabus-en.pdf')
+
+        const sqlBtn = page.locator('a.download-btn[href*="SAMPLE_DB.sql"]')
+        await expect(sqlBtn).toBeVisible()
+        await expect(sqlBtn).toHaveAttribute('href', '/sql/masterclass-qa-manual/SAMPLE_DB.sql')
+
+        const sidebar = page.locator('.VPSidebar')
+        await expect(sidebar).toBeVisible()
+        await expect(sidebar).toContainText('Module 1: Fundamentals')
+        await expect(sidebar).toContainText('Module 2: Test Design')
+        await expect(sidebar).toContainText('Module 3: Web and API Testing')
+        await expect(sidebar).toContainText('Module 4: Database Testing')
+        await expect(sidebar).toContainText('Module 5: Career Preparation')
+    })
+
+    for (const s of qaManualSessions) {
+        test(`verifies ${s.slug} rendering, images, and PDF link for QA Manual Masterclass (RO)`, async ({ page }) => {
+            await page.goto(`/ro/sessions/masterclass-qa-manual/${s.slug}`)
+
+            await expect(page.locator('h1')).toContainText(s.ro)
+
+            const downloadBtn = page.locator('a.download-btn[href*=".pdf"]')
+            await expect(downloadBtn).toBeVisible()
+            await expect(downloadBtn).toHaveAttribute('href', `/pdfs/sessions/masterclass-qa-manual/${s.slug}.pdf`)
+
+            if (s.sql) {
+                const sqlBtn = page.locator('a.download-btn[href*="SAMPLE_DB.sql"]')
+                await expect(sqlBtn).toBeVisible()
+            }
+
+            await expect(page.locator('.vp-doc img').first()).toBeVisible()
+            await expect(page.locator('.vp-doc .custom-block').first()).toBeVisible()
+        })
+
+        test(`verifies ${s.slug} rendering, images, and PDF link for QA Manual Masterclass (EN)`, async ({ page }) => {
+            await page.goto(`/en/sessions/masterclass-qa-manual/${s.slug}`)
+
+            await expect(page.locator('h1')).toContainText(s.en)
+
+            const downloadBtn = page.locator('a.download-btn[href*=".pdf"]')
+            await expect(downloadBtn).toBeVisible()
+            await expect(downloadBtn).toHaveAttribute('href', `/pdfs/sessions/masterclass-qa-manual/${s.slug}-en.pdf`)
+
+            if (s.sql) {
+                const sqlBtn = page.locator('a.download-btn[href*="SAMPLE_DB.sql"]')
+                await expect(sqlBtn).toBeVisible()
+            }
+
+            await expect(page.locator('.vp-doc img').first()).toBeVisible()
+            await expect(page.locator('.vp-doc .custom-block').first()).toBeVisible()
+        })
+    }
 })
+
 
 

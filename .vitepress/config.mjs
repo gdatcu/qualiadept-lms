@@ -170,6 +170,15 @@ export default defineConfig({
   appearance: 'dark',
   ignoreDeadLinks: true,
   srcExclude: ['**/playwright-report/**', '**/test-results/**', '**/coverage/**', '**/backups/**'],
+  markdown: {
+    config(md) {
+      const defaultCodeInline = md.renderer.rules.code_inline
+      md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {
+        tokens[idx].attrSet('v-pre', '')
+        return defaultCodeInline(tokens, idx, options, env, self)
+      }
+    }
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['meta', { name: 'theme-color', content: '#4f46e5' }],
@@ -281,24 +290,45 @@ export default defineConfig({
               items: [{ text: 'Syllabus Curs', link: '/ro/sessions/masterclass-qa-manual/syllabus' }]
             },
             {
-              text: 'Module de Studiu',
+              text: 'Modulul 1: Fundamentele și Mindset-ul de Tester',
               items: [
-                { text: 'Sesiunea 1: Fundamentele Calității', link: '/ro/sessions/masterclass-qa-manual/session-1' },
-                { text: 'Sesiunea 1.2: Cele 7 Principii (Studiu Individual)', link: '/ro/sessions/masterclass-qa-manual/session-1-2' },
-                { text: 'Sesiunea 2: Planificarea Testării', link: '/ro/sessions/masterclass-qa-manual/session-2' },
-                { text: 'Sesiunea 3: Testarea Statică', link: '/ro/sessions/masterclass-qa-manual/session-3' },
+                { text: 'Sesiunea 1: Concepte de Bază și Psihologia Testării', link: '/ro/sessions/masterclass-qa-manual/session-1' },
+                { text: 'Sesiunea 1.2: Cele 7 Principii ale Testării (Studiu Individual)', link: '/ro/sessions/masterclass-qa-manual/session-1-2' },
+                { text: 'Sesiunea 2: Planificarea Testării (Test Plan)', link: '/ro/sessions/masterclass-qa-manual/session-2' },
+                { text: 'Sesiunea 3: Testarea Statică (Static Testing)', link: '/ro/sessions/masterclass-qa-manual/session-3' }
+              ]
+            },
+            {
+              text: 'Modulul 2: Tehnici de Design și Management',
+              items: [
                 { text: 'Sesiunea 4: Introducere în Jira & Test Management', link: '/ro/sessions/masterclass-qa-manual/session-4' },
                 { text: 'Sesiunea 5: Tehnici Blackbox (Design-ul Testelor)', link: '/ro/sessions/masterclass-qa-manual/session-5' },
-                { text: 'Sesiunea 6: Introducere în Whitebox Testing', link: '/ro/sessions/masterclass-qa-manual/session-6' },
-                { text: 'Sesiunea 7: GUI Testing (Interfața Grafică)', link: '/ro/sessions/masterclass-qa-manual/session-7' },
-                { text: 'Sesiunea 8: Bazele API Testing & Postman', link: '/ro/sessions/masterclass-qa-manual/session-8' },
+                { text: 'Sesiunea 6: Introducere în Whitebox Testing', link: '/ro/sessions/masterclass-qa-manual/session-6' }
+              ]
+            },
+            {
+              text: 'Modulul 3: Testare Web și API',
+              items: [
+                { text: 'Sesiunea 7: GUI Testing – Testarea Interfeței Grafice', link: '/ro/sessions/masterclass-qa-manual/session-7' },
+                { text: 'Sesiunea 8: Bazele API Testing și Postman', link: '/ro/sessions/masterclass-qa-manual/session-8' },
                 { text: 'Sesiunea 9: Testare Avansată în Postman', link: '/ro/sessions/masterclass-qa-manual/session-9' },
-                { text: 'Sesiunea 10: Rulare Colecții cu Newman', link: '/ro/sessions/masterclass-qa-manual/session-10' },
+                { text: 'Sesiunea 10: Rulare Colecții cu Newman', link: '/ro/sessions/masterclass-qa-manual/session-10' }
+              ]
+            },
+            {
+              text: 'Modulul 4: Testarea Bazelor de Date (SQL)',
+              items: [
                 { text: 'Sesiunea 11: Teoria Bazelor de Date Relaționale', link: '/ro/sessions/masterclass-qa-manual/session-11' },
-                { text: 'Sesiunea 12: Practică DDL (Data Definition Language)', link: '/ro/sessions/masterclass-qa-manual/session-12' },
-                { text: 'Sesiunea 13: Practică DML (Data Manipulation Language)', link: '/ro/sessions/masterclass-qa-manual/session-13' },
-                { text: 'Sesiunea 14: Practică DQL (Data Query Language)', link: '/ro/sessions/masterclass-qa-manual/session-14' },
-                { text: 'Sesiunea 15: Pregătire ISTQB Foundation Level', link: '/ro/sessions/masterclass-qa-manual/session-15' }
+                { text: 'Sesiunea 12: Practică DDL – Structura Bazei de Date', link: '/ro/sessions/masterclass-qa-manual/session-12' },
+                { text: 'Sesiunea 13: Practică DML – Popularea și Modificarea Datelor', link: '/ro/sessions/masterclass-qa-manual/session-13' },
+                { text: 'Sesiunea 14: Practică DQL – Interogarea Datelor cu SELECT', link: '/ro/sessions/masterclass-qa-manual/session-14' }
+              ]
+            },
+            {
+              text: 'Modulul 5: Pregătire Carieră și Certificare',
+              items: [
+                { text: 'Sesiunea 15: Pregătire ISTQB Foundation Level (CTFL v4.0)', link: '/ro/sessions/masterclass-qa-manual/session-15' },
+                { text: 'Proiectul Final: Testarea cap-la-cap a unei aplicații reale', link: '/ro/sessions/masterclass-qa-manual/final-project' }
               ]
             }
           ],
@@ -479,24 +509,45 @@ export default defineConfig({
               items: [{ text: 'Syllabus', link: '/en/sessions/masterclass-qa-manual/syllabus' }]
             },
             {
-              text: 'Study Modules',
+              text: 'Module 1: Fundamentals and Tester Mindset',
               items: [
-                { text: 'Session 1: QA Fundamentals', link: '/en/sessions/masterclass-qa-manual/session-1' },
-                { text: 'Session 1.2: The 7 Principles (Individual Study)', link: '/en/sessions/masterclass-qa-manual/session-1-2' },
-                { text: 'Session 2: Test Planning', link: '/en/sessions/masterclass-qa-manual/session-2' },
-                { text: 'Session 3: Static Testing', link: '/en/sessions/masterclass-qa-manual/session-3' },
+                { text: 'Session 1: Core Concepts and the Psychology of Testing', link: '/en/sessions/masterclass-qa-manual/session-1' },
+                { text: 'Session 1.2: The 7 Principles of Testing (Self-Study)', link: '/en/sessions/masterclass-qa-manual/session-1-2' },
+                { text: 'Session 2: Test Planning (Test Plan)', link: '/en/sessions/masterclass-qa-manual/session-2' },
+                { text: 'Session 3: Static Testing', link: '/en/sessions/masterclass-qa-manual/session-3' }
+              ]
+            },
+            {
+              text: 'Module 2: Test Design and Management',
+              items: [
                 { text: 'Session 4: Introduction to Jira & Test Management', link: '/en/sessions/masterclass-qa-manual/session-4' },
-                { text: 'Session 5: Blackbox Techniques (Test Design)', link: '/en/sessions/masterclass-qa-manual/session-5' },
-                { text: 'Session 6: Introduction to Whitebox Testing', link: '/en/sessions/masterclass-qa-manual/session-6' },
-                { text: 'Session 7: GUI Testing (Graphical Interface)', link: '/en/sessions/masterclass-qa-manual/session-7' },
-                { text: 'Session 8: API Testing & Postman Basics', link: '/en/sessions/masterclass-qa-manual/session-8' },
+                { text: 'Session 5: Black-box Techniques (Test Design)', link: '/en/sessions/masterclass-qa-manual/session-5' },
+                { text: 'Session 6: Introduction to White-box Testing', link: '/en/sessions/masterclass-qa-manual/session-6' }
+              ]
+            },
+            {
+              text: 'Module 3: Web and API Testing',
+              items: [
+                { text: 'Session 7: GUI Testing – Testing the Graphical User Interface', link: '/en/sessions/masterclass-qa-manual/session-7' },
+                { text: 'Session 8: API Testing Fundamentals and Postman', link: '/en/sessions/masterclass-qa-manual/session-8' },
                 { text: 'Session 9: Advanced Testing in Postman', link: '/en/sessions/masterclass-qa-manual/session-9' },
-                { text: 'Session 10: Running Collections with Newman', link: '/en/sessions/masterclass-qa-manual/session-10' },
+                { text: 'Session 10: Running Collections with Newman', link: '/en/sessions/masterclass-qa-manual/session-10' }
+              ]
+            },
+            {
+              text: 'Module 4: Database Testing (SQL)',
+              items: [
                 { text: 'Session 11: Relational Database Theory', link: '/en/sessions/masterclass-qa-manual/session-11' },
-                { text: 'Session 12: DDL (Data Definition Language) Practice', link: '/en/sessions/masterclass-qa-manual/session-12' },
-                { text: 'Session 13: DML (Data Manipulation Language) Practice', link: '/en/sessions/masterclass-qa-manual/session-13' },
-                { text: 'Session 14: DQL (Data Query Language) Practice', link: '/en/sessions/masterclass-qa-manual/session-14' },
-                { text: 'Session 15: ISTQB Foundation Level Prep', link: '/en/sessions/masterclass-qa-manual/session-15' }
+                { text: 'Session 12: DDL Practice – Building the Database Structure', link: '/en/sessions/masterclass-qa-manual/session-12' },
+                { text: 'Session 13: DML Practice – Populating and Modifying Data', link: '/en/sessions/masterclass-qa-manual/session-13' },
+                { text: 'Session 14: DQL in Practice – Querying Data with SELECT', link: '/en/sessions/masterclass-qa-manual/session-14' }
+              ]
+            },
+            {
+              text: 'Module 5: Career Preparation and Certification',
+              items: [
+                { text: 'Session 15: ISTQB Foundation Level Preparation (CTFL v4.0)', link: '/en/sessions/masterclass-qa-manual/session-15' },
+                { text: 'Final Project: End-to-End Testing of a Real Application', link: '/en/sessions/masterclass-qa-manual/final-project' }
               ]
             }
           ],

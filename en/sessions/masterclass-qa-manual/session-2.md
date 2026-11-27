@@ -1,591 +1,666 @@
-# **Session 2: Testing Planning (Test Plan)**
+# Session 2: Test Planning (Test Plan)
 
-<a href="/pdfs/sessions/masterclass-qa-manual/session-2-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View the PDF version of Session 2</a>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
+  <a href="/pdfs/sessions/masterclass-qa-manual/session-2-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View Course Material (PDF)</a>
+</div>
 
-## **Chapter 1: What is a Test Plan and why is it vital?**
+---
 
-|  🧠 In this chapter, we explore the central document that governs all QA activity in a project. If in Session 1 we learned that we are detectives, in Session 2 we learn to be “chiefs of operations.” A Test Plan is not just a bureaucratic formality, it is the map that prevents us from getting lost in the complexity of the software and exceeding budgets or deadlines. |
-| :---- |
+## Chapter 1: What is a Test Plan and why is it vital? 🗺️
 
-### **1\. Definition of Test Plan (Test Plan)**
+::: info 🧠 Perspective
+In Session 1 we learned to think like detectives: curious, sceptical, attentive to detail. In Session 1.2 we found out that we can't test everything and that risk must guide our choices. Now we take the natural next step: we learn to be "heads of operations". A good detective without an investigation plan chases every rumour; a test team without a plan tests the login page three times and completely forgets about payments. The Test Plan is not a bureaucratic formality but the map that stops us getting lost in the complexity of software and overrunning budgets or deadlines.
+:::
 
-**Definition:**The Test Plan is a detailed document that describes the strategy, objectives, schedule, resources (human and technical) and scope of testing activities.
+### 1.1 Definition of the Test Plan
 
-* **Role of the document:** It serves as a "contract" between the testing team and the rest of the organization (Developers, Managers, Customers).  
-* **Who creates it?** Usually the Test Lead or a Senior QA, but the entire team contributes to the technical details.  
-* **When is it created?** In the project planning phase, immediately after the business requirements have been clarified.
+**Definition (ISTQB):** A Test Plan is documentation describing the test objectives to be achieved and the means and the schedule for achieving them, organised to coordinate testing activities.
 
-### **2\. Why do we need a Test Plan? (Justification of the investment)**
+Put simply, the plan answers the questions **what** we test, **why**, **how**, **who**, **with what**, **when** and **when we stop**.
 
-Without a plan, testing becomes a subjective and inefficient process. Here are the exhaustive reasons why no serious company starts testing without a Plan:
+- **The document's role:** It works as a "contract" between the test team and the rest of the project: developers, managers, the Product Owner, the customer.
+- **Who writes it:** Usually the Test Manager, the Test Lead or a senior QA, but the whole team contributes technical details, estimates and risks.
+- **When it is written:** In the planning phase, as soon as the business requirements are clear enough. In Agile teams, the plan is updated for every release or sprint.
+- **Who approves it:** The key stakeholders, for example the project manager and the Product Owner, and in projects with an external customer, the customer themselves.
 
-* **Clarification of Scope:** Define exactly **what are we testing** and, equally important, **what we do NOT test** (Ex: We are testing the web version, but not the mobile version).  
-* **Resource Identification:** We know how many people we need, what phones/laptops we need to buy, and what database access we need.  
-* **Risk assessment:** We anticipate problems (e.g., “If the test environment goes down, how do we recover lost time?”).  
-* **Time Control:** Set clear milestones. We know exactly what day we start and what day we have to give the final verdict.  
-* **Traceability and Transparency:** Anyone on the project can open the Plan and see exactly the quality status.
+### 1.2 Why do we need a plan?
 
-### **3\. The difference between Testing Strategy and Testing Plan**
+Without a plan, testing becomes subjective and inefficient. Here is what we gain with a good plan:
 
-This is a classic interview trap question.
+- **A clear scope:** We know exactly what we test and, just as importantly, what we **don't** test. For example, we test the web version but not the mobile app.
+- **Resources:** We know how many people we need, which devices and licences must be obtained, which database access and which test accounts we need.
+- **Risks:** We anticipate problems ("If the test environment goes down, how do we recover the time?") and decide where to focus effort.
+- **Time control:** We set clear milestones: when we start, when we finish test design, when we deliver the final verdict.
+- **Communication and transparency:** Anyone on the project can open the plan and understand the approach, the status and the success criteria.
+- **Protection for the team:** An approved plan shows that the limitations were discussed and accepted in advance.
 
-* **Test Strategy:** It's a high-level document, usually company-wide, that says "how we test in general" (e.g. "all our projects use Jira and require 80% coverage"). It's static.  
-* **Test Plan:** It is specific to a project. It says “how we are testing the OrangeHRM application in this month’s sprint.” It is dynamic and updates as the project evolves.
+### 1.3 The plan in the ISTQB test process
 
-### **💡 Practical Examples for Discussion**
+The plan doesn't stand alone. The CTFL v4.0 syllabus describes the test process as a set of activity groups which, in practice, overlap and repeat:
 
-**Scenario A: The Project without the "Map" (No Plan)**
+- **Test planning:** defining the objectives and the approach.
+- **Test monitoring and control:** comparing progress with the plan and taking corrective action.
+- **Test analysis:** "what to test?": we analyse the test basis and identify test conditions.
+- **Test design:** "how to test?": we turn conditions into test cases and identify the data needed.
+- **Test implementation:** we prepare the environment, data, scripts and execution suites.
+- **Test execution:** we run the tests, compare results and report defects.
+- **Test completion:** we archive, draw conclusions and hold a lessons-learned session.
 
-* **Context:** A team of 5 QA's get a new app. The manager says, "Just find bugs, don't waste time on documentation."  
-* **Consequence:** After 2 weeks, 3 testers checked the same Login page, no one checked payment processing, and the test environment was deleted by a programmer because he didn't know QA needed it.  
-* **QA Analysis:** The test plan would have assigned different tasks to each tester and “reserved” the test environment, avoiding wasting time.
+![Fig. 1 — The ISTQB test process: planning as the starting point](/images/sessions/masterclass-qa-manual/qa_s2_en/fig01_test_process.png)
+<span class="image-caption">**Fig. 1** — The ISTQB test process: planning as the starting point:</span>
 
-**Scenario B: “What we DON’T test” is a lifesaver**
+- **The first box (dark blue):** Planning sets the rules of the game.
+- **The band above:** Monitoring and control run throughout the process.
+- **The central flow:** Analysis → design → implementation → execution → completion.
+- **The return arrow:** What we learn during execution can change the plan; the plan is a living document.
 
-* **Context:** The Test Plan clearly states: "Security testing (Penetration Testing) is not part of the scope of this project."  
-* **Consequence:** At the end of the project, a client asks why no hacking tests were done.  
-* **QA Analysis:** The Test Plan protects the QA team. If signed by the customer, they confirm that they have agreed to the limitations of the process.
+### 1.4 Test Strategy vs. Test Plan
 
-### **Did you know that...?**
+This is a classic trick question in interviews:
 
-| 💡 A Test Plan is considered a Living Document ? If during the project a new functionality is added that was not in the original plan, the document must be updated. If we ignore updating the plan, it becomes a "useless piece of paper" that no longer reflects the reality on the ground. |
-| :---- |
+| Criterion | Test strategy / policy | Test plan |
+|---|---|---|
+| Level | Organisation or programme | Project, release, test level or sprint |
+| The question | "How do we test, in general, in our company?" | "How do we test OrangeHRM in this release?" |
+| Example | "All projects use Jira, and new code has at least 80% unit test coverage." | "We test the PIM and Leave modules on Chrome and Firefox, from 3 to 14 March." |
+| Lifetime | Stable, rarely revised | Dynamic, updated along the way |
 
-### **Applied Story: "Planning an Everest Expedition"**
+> 💡 **Did you know?** The test plan is a "living document". If a new feature that wasn't in the original plan appears during the project, the document must be updated. A plan that isn't kept up to date becomes a useless piece of paper describing a project that no longer exists.
 
-Imagine you want to climb Everest.
+::: tip 💡 QualiAdept Analogy: "The Everest expedition"
+You want to climb Everest. The chaotic approach: you grab your backpack and go. Maybe you forget the oxygen, maybe you don't have enough people for the tents, maybe the storm catches you without shelter. The approach with a plan: the scope is to reach the summit and come back safely; the resources are five Sherpas, twenty oxygen cylinders and food for thirty days; the risks are avalanches and frostbite, with the fallback plan "if the weather turns, we wait at Camp 2"; the entry criterion says we don't start the climb until we have a favourable forecast, and the exit criterion says that at 2 p.m. we turn back, however close we are to the summit. The plan doesn't climb the mountain for you, but it makes sure that, once you're up there, you have everything you need not to fail.
+:::
 
-* **Chaotic approach:**You grab your backpack and head out. You might forget your oxygen, you might not have enough people to carry the tents, or you might get caught in a storm without a planned shelter. The chances of failure are 99%.  
-* **Test Plan Approach (Planned Expedition):**  
-  * **Scope:**We reach the top and return alive.  
-  * **Resources:**5 Sherpas, 20 oxygen tanks, food for 30 days.  
-  * **Risks:**Avalanches, frostbite. Back-up plan: If the weather is bad, we wait in Camp 2\.  
-  * **Entry criteria:**We don't start the climb until we receive a favorable weather forecast.
+![Photo 1 — Mount Everest seen from Kala Patthar](/images/sessions/masterclass-qa-manual/photos/qa_s2_everest.jpg)
+<span class="image-caption">**Photo 1** — Mount Everest: no serious expedition sets off without a detailed plan of resources, risks and turnaround criteria. Source: Pavel Novak, Wikimedia Commons, license CC BY-SA 2.5</span>
 
-**QualiAdept's conclusion:** The Test Plan is that expedition planning. It doesn't climb the mountain for you (it doesn't run the tests), but it makes sure that when you're on the mountain, you have everything you need so you don't fail.
+::: warning 🕵️ The Tester's Eye: the project without a map and "what we DON'T test"
+- **Scenario A – No plan:** A team of five testers receives a new application. The manager says: "Find bugs, don't waste time on documents." After two weeks, three testers have checked the same login page, nobody has tested payments, and the test environment has been wiped by a developer who didn't know QA was using it. A plan would have divided the areas between testers and "reserved" the test environment.
+- **Scenario B – Life-saving out-of-scope:** The plan clearly states: "Security testing (penetration testing) is not within the scope of this project; it will be contracted separately." At the end, the customer asks why no hacking tests were done. The signed plan shows that the limitation was discussed and accepted, and the team isn't put in the position of being blamed for something it wasn't asked to do.
+:::
 
-### **🕵️ Reflection activity: "What do we put in our backpack?"**
+::: info 🧪 Reflection Exercise
+Think about OrangeHRM's "Leave" module:
 
-Think about the app **OrangeHRM.** If you should plan to test the Leave Management module:
+1. What is the biggest product risk you can see?
+2. Which technical resources do you need? (Hint: accounts with different roles, database access, test data for balances.)
+3. What would you explicitly put out of scope to protect the team?
+:::
 
-* Which would be the biggest **Risk?** What can you think of?  
-* This **Resources** technical requirements do you think you would need? (Ex: Database access, Manager account access and Employee account access).
+---
 
-## **Chapter 2: Standard Structure of a Test Plan (Sectional Analysis)**
+## Chapter 2: Anatomy of a Test Plan – section by section 🧬
 
-|  📝 A professional Test Plan follows a logical structure, often based on the international standard IEEE 829 (or modern adaptations of it). Each section plays a critical role in eliminating ambiguity. We will break this document down into its most important “bodies”, explaining in detail what each should contain. |
-| :---- |
+::: info 🧠 Perspective
+We've established why we need a plan. Now we take it apart into its "organs". A professional plan follows a logical structure, historically inspired by the IEEE 829 standard and, today, by ISO/IEC/IEEE 29119-3, which describes test documentation. You don't have to copy a standard line by line; you have to understand what problem each section solves, so you can write the right plan for your project.
+:::
 
-### **1\. Objective and Scope**
+![Fig. 2 — Anatomy of a Test Plan](/images/sessions/masterclass-qa-manual/qa_s2_en/fig02_test_plan_anatomy.png)
+<span class="image-caption">**Fig. 2** — Anatomy of a Test Plan:</span>
 
-This is the “boundary” of your project. Without a well-defined Scope, the QA team risks testing too much or too little.
+- **The "Context" block (blue):** Introduction, scope and what we don't test.
+- **The "Approach" block (green):** Strategy, test levels and types, techniques.
+- **The "Organisation" block (orange):** Roles, schedule, environment, tools.
+- **The "Control" block (red):** Entry, exit, suspension and resumption criteria, risks.
+- **The "Outputs" block (purple):** Deliverables and approvals.
 
-* **In-Scope:**List of functionalities that **will be** head tests.  
-  * *OrangeHRM example:*"User Management Module, Leave Management Module, Login and Password Reset."  
-* **Out-of-Scope:** List of functionalities that **they will not be** tested. It is vital to write this to manage customer expectations.  
-  * *OrangeHRM example:* "Performance testing on over 10,000 simultaneous users, Testing on Internet Explorer browsers (outdated), Recruitment Module (which has not yet been delivered)."
+### 2.1 Identification and context
 
-### **2\. Roles & Responsibilities**
+- **ID and version:** for example "TP-OHRM-2.0, version 1.3, 12 March". The plan has a version history, like any living document.
+- **Introduction and objectives:** which application, which release, which quality objectives. For example: "Functional verification of the PIM and Leave modules in OrangeHRM 5.x before go-live at customer ACME."
+- **References and the test basis:** the documents from which we derive tests: user stories, specifications, mock-ups, standards.
 
-Who does what? In a QualiAdept team, clarity of roles prevents "I thought my colleague was doing it" situations.
+### 2.2 Scope
 
-* **Test Manager/Lead:** Plan, monitor risks, sign the final document.  
-* **QA Engineer (Tester):** Write test cases, run tests, report bugs.  
-* **Developer:** Fixes reported bugs and delivers new versions (builds).  
-* **Product Owner (PO):** Clarify business requirements and decide priorities.
+This is the boundary of your project. Without a well-defined scope, the team risks testing too much or too little.
 
-### **3\. Schedule & Milestones**
+- **In scope:** the features, platforms and test types included.
+  - OrangeHRM example: "Admin module – user management; PIM module – adding and editing employees; Leave module – requesting, approving and balances; login and password reset."
+- **Out of scope:** what we don't test, with the reason.
+  - OrangeHRM example: "Performance testing above 1,000 concurrent users (planned for the next release); browsers no longer supported by their vendor; the Recruitment module (not yet delivered)."
 
-Testing cannot go on forever. We need to have clear timelines.
+### 2.3 Test approach
 
-* **Milestone 1:** Test Plan Completion (Date: X).  
-* **Milestone 2:** Completion of writing Test Cases (Date: Y).  
-* **Milestone 3:** Execution completion (Date: Z).  
-* **Milestone 4:** Final test report (Date: W).
+Here you describe **how** you test: the test levels (system, system integration, acceptance), the test types (functional, regression, usability), the techniques (equivalence partitioning, boundary values, decision tables, exploratory testing), the split between manual and automated testing and how test data will be managed.
 
-### **4\. Entry & Exit Criteria**
+### 2.4 Roles and responsibilities
 
-These are the “toll gates” of the testing process. They tell us when we are allowed to start and when we are allowed to stop.
+Clear roles prevent "I thought my colleague was doing it" situations.
 
-* **Entry Criteria:** What needs to be ready to start testing?  
-  * *Example:*Approved test plan, Functional test environment, Code delivered by developers (without compilation errors).  
-* **Exit Criteria:** When do we consider we are done?  
-  * *Example:* All planned tests have been executed, 100% of Critical and Major bugs are fixed and closed, Requirements Coverage is 100%.
+| Role | Responsibilities in the OrangeHRM project |
+|---|---|
+| Test Manager / Test Lead | Writes and updates the plan, monitors progress and risks, reports to stakeholders, signs off the final report |
+| QA Engineer (Tester) | Analyses requirements, writes and executes test cases, reports and re-tests defects |
+| Developer | Fixes defects, writes unit tests, delivers builds with release notes |
+| Product Owner | Clarifies requirements, prioritises defects, takes part in acceptance testing |
+| DevOps / Administrator | Prepares and maintains test environments, performs deployments |
 
-### **5\. Suspension and Resumption Criteria**
+### 2.5 Schedule and milestones
 
-What do we do if the "film breaks"?
+Testing can't go on forever. The plan contains clear dates and dependencies.
 
-* **Suspension:** We stop testing if a major bottleneck occurs.  
-  * *Example:* The OrangeHRM application crashes immediately after logging in. We cannot test the remaining modules.  
-* **Resume:** When do we start again?  
-  * *Example:* After the developers deliver a documented fix for the issue that caused the suspension.
+![Fig. 3 — Example test schedule for an OrangeHRM release (Gantt chart)](/images/sessions/masterclass-qa-manual/qa_s2_en/fig03_gantt.png)
+<span class="image-caption">**Fig. 3** — Example test schedule for an OrangeHRM release (Gantt chart):</span>
 
-### **💡 Practical Examples for Discussion**
+- **The blue bars:** Preparation activities: the plan, analysis, test design.
+- **The orange bars:** Execution in two cycles, plus regression.
+- **The green diamonds:** The milestones (M1–M4): plan approved, tests ready, execution complete, final report.
+- **The dotted line:** The dependency between the developers delivering the build and the start of execution.
 
-**Scenario A: "The Mystery of the Unreported Bug"**
+The Gantt chart is named after the American engineer Henry Gantt, who popularised it in the early 20th century for production planning. More than a hundred years later, you'll see it in almost every project management tool.
 
-* **Context:** A tester finds a performance bug (the application is running slowly). The manager scolds him for wasting 4 hours investigating it.  
-* **QA Analysis:** The tester checks the Test Plan at the section **Scope**. It says there: "Performance Testing is Out-of-Scope."  
-* **Conclusion:** The tester made a mistake by wasting resources on something that wasn't planned. The plan helps us stay focused on priorities.
+![Photo 2 — Henry Laurence Gantt, engineer and management consultant](/images/sessions/masterclass-qa-manual/photos/qa_s2_gantt.jpg)
+<span class="image-caption">**Photo 2** — Henry L. Gantt, whose name is carried by the planning charts still used in software projects today. Source: John R. Dunlap (ed.), Wikimedia Commons, license Public domain</span>
 
-**Scenario B: “Launch Pressure”**
+### 2.6 Test environment and tools
 
-* **Context:** The client wants to launch the app on Friday. We have 10 open bugs, 2 of which are Critical.  
-* **QA Analysis:** We check **Exit Criteria** It clearly says there: "Cannot launch with open Critical bugs."  
-* **Conclusion:** The Test Plan is your legal argument to the client. You don't say "I don't want to launch", you say "I didn't meet the agreed-upon exit criteria".
+- **The environment:** servers, URLs, databases, browser and operating system versions, mobile devices.
+- **Test data:** accounts for each role (Admin, ESS – employee, Supervisor), fictitious employees with known balances, anonymised data. Never real customers' personal data.
+- **Tools:** Jira for defects, TestRail or Zephyr Scale for test cases (Session 4), Postman for APIs (Module 3), an SQL client for database checks (Module 4).
 
-### **Did you know that...?**
+### 2.7 Entry and exit criteria
 
-|  💡 In Agile projects, the Test Plan is much shorter and often focused on a single Sprint (a 2-week period)? We no longer write 50-page novels, but synthetic documents called Test Summary or "Lean" level plans, to keep up with the speed of development.  |
-| :---- |
+These are the "customs checkpoints" of the test process. In Agile terminology, entry criteria are close to the **Definition of Ready**, and exit criteria to the **Definition of Done**.
 
-### **Applied Story: "Organizing a Wedding Event"**
+- **Entry criteria:** what must be ready before we start.
+  - The test plan approved.
+  - The test environment available and checked with a smoke test.
+  - The build delivered, installed and accompanied by release notes.
+  - Test data and accounts prepared.
+- **Exit criteria:** when we consider ourselves done.
+  - 100% of planned tests executed.
+  - At least 95% of tests passed; the rest analysed, with a documented decision.
+  - Zero open critical or major defects.
+  - Open minor defects explicitly accepted by the Product Owner.
+  - All in-scope requirements covered by at least one test (100% traceability).
 
-Imagine you are the wedding planner (QA Lead). Your test plan is the "Event Manager".
+![Fig. 4 — Entry and exit criteria: the checkpoints of the test process](/images/sessions/masterclass-qa-manual/qa_s2_en/fig04_entry_exit.png)
+<span class="image-caption">**Fig. 4** — Entry and exit criteria: the checkpoints of the test process:</span>
 
-* **Scope:** Religious ceremony, Meal, Music. (Out-of-Scope: Transportation of guests from the airport \- someone else takes care of that).  
-* **Roles:** The Chefs (Devs) cook, the Waiters (Testers) taste and check if the food is hot, the Groom (Product Owner) decides the order of the songs.  
-* **Entry Criteria:** We don't start the meal until all the guests have arrived and the food has been delivered by the supplier.  
-* **Suspension Criteria:** If the power goes out (Blockage), the party is suspended until the maintenance team arrives.  
-* **Exit Criteria:** The wedding is considered over when the cake has been cut and the guests have received their leaving gifts.
+- **The left gate:** We don't enter execution until the entry conditions are ticked off.
+- **The central area:** Execution, with the possibility of suspension and resumption.
+- **The right gate:** We don't declare testing complete until the exit conditions are met.
+- **The exit at the bottom:** If an exit criterion isn't met, the release decision becomes a documented management decision, with the risks explicitly accepted.
 
-Without this scheduler, the chefs could be cooking the second course before the appetizer, or the music could start while the groom is still at the church. In QA, the Test Plan ensures that the “party” (software release) is a success, not a mess.
+### 2.8 Suspension and resumption criteria
 
-### **🕵️ Thought Exercise: "OrangeHRM in Action"** {#🕵️-thought-exercise:-"orangehrm-in-action"}
+What do we do if "the film snaps"?
 
-Imagine you need to define the Exit Criteria for testing the module **Recruitment** from OrangeHRM:
+- **Suspension criteria:** we stop testing when a major blocker makes continuing pointless. For example: the application crashes right after login; more than 30% of smoke tests fail; the test environment is unavailable for more than 4 hours.
+- **Resumption criteria:** we restart when the developers deliver a documented fix for the problem that caused the suspension and the smoke test passes again.
 
-* What percentage of tests must be "Passed"?  
-* What do we do with typos? Do we let them pass or block the release?  
-* What is the minimum technical condition for a candidate to be able to say that the testing process is complete?
+### 2.9 Risks, deliverables and approvals
 
-## **Chapter 3: Business Requirements Analysis and Derivation of Test Conditions**
+- **Risks:** the list of product and project risks from Session 1, with the estimated level and mitigation measures.
+- **Test deliverables:** the plan, test cases, progress reports, defect reports, the final test completion report.
+- **Approvals (sign-off):** who approves the plan and who signs off the final report.
 
-| 💰An elite tester doesn't wait to receive the application to start working. He starts testing as soon as he receives the documentation. Requirements analysis is a form of Static Testing where we "hunt" for logic bugs before they are programmed. If the requirement is ambiguous, the code will be wrong, and your test will be confusing. In this chapter, we learn how to "dissect" a requirement to extract Testing Conditions. |
-| :---- |
+> 💡 **Did you know?** In Agile projects the plan is usually much shorter and may focus on a single release or sprint. We no longer write 50-page documents but "lean" plans of 2–5 pages, often directly in Confluence or in the description of a Jira Epic. The logical structure stays the same, though.
 
-### **1\. What are Business Requirements?**
+::: tip 💡 QualiAdept Analogy: "Organising a wedding"
+You're organising a wedding (QA Lead), and your test plan is the running order of the event. In scope are the ceremony, the meal and the music; transporting guests from the airport is out of scope, because someone else handles it. The cooks (developers) cook, the waiters (testers) taste and check that the food is hot, and the groom (Product Owner) decides the order of the songs. Entry criterion: we don't start the meal until the guests have arrived and the caterer's food is here. Suspension criterion: if the power goes out, the party stops until the electrician arrives. Exit criterion: the wedding ends when the cake has been cut and the guests have received their favours. Without a running order, the main course might arrive before the starter.
+:::
 
-Requirements are descriptions of what the system must do to satisfy a user need. They can come in various forms:
+::: warning 🕵️ The Tester's Eye: the "unplanned" bug and the pressure of launch
+- **Scenario A:** A tester spends four hours investigating a slow page. The manager asks why. In the plan, performance testing is out of scope. The right move would have been: a short note in Jira with the observation, flagging the risk to the Test Lead and returning to the planned priorities. The plan doesn't forbid you from noticing things; it helps you stay focused.
+- **Scenario B:** The customer wants to go live on Friday. There are 10 open defects, 2 of them critical. The exit criteria say clearly: zero open critical defects. The tester doesn't say "I don't want us to launch", but "the agreed exit criteria haven't been met; here are the concrete risks". The decision belongs to management, but now it is an informed one.
+:::
 
-* **User Stories (in Agile):** "As a user, I want to be able to reset my password to regain access to my account."  
-* **SRS (Software Requirement Specification):** Detailed technical documents with diagrams and strict rules.  
-* **Mockups/Wireframes:** The visual design of the pages.
+::: info 🧪 Reflection Exercise
+Define the exit criteria for testing OrangeHRM's Recruitment module:
 
-### **2\. Why do we analyze the requirements exhaustively?**
+1. What minimum percentage of passed tests do you accept? Why not 100%?
+2. What do you do with cosmetic defects (for example typos)? Do they block the release or not?
+3. What traceability condition do you set?
+4. Write a realistic suspension criterion for this module.
+:::
 
-Our objective is to find **documentation defects** A bad requirement is the "root" of 50% of production bugs. We look for:
+---
 
-* **Ambiguity:** Words like “fast”, “easy”, “sometimes”, “approximately”. (Ex: “The system should load quickly” – What does fast mean? 1 second or 10?).  
-* **Incompleteness:** What happens in case of error? (Ex: The requirement says how to log in, but doesn't say what happens if you enter the wrong password 5 times).  
-* **Inconsistency:** When two requirements clash. (Ex: Page A says the font is red, Page B says the font is blue).
+## Chapter 3: Requirements analysis, test conditions and traceability 🔎
 
-### **3\. Derivation of Test Conditions**
+::: info 🧠 Perspective
+An elite tester doesn't wait for the application to start working. They start the moment they receive the documentation. We saw in Session 1.2 that early testing saves money; now we learn the concrete technique. Requirements analysis is a form of static testing (which we explore in Session 3), in which we "hunt" logical defects before they are programmed. If the requirement is ambiguous, the code will be wrong and your test will be confused.
+:::
 
-**Testing Condition** is an element or event that can be verified. It is the answer to the question: **"WHAT are we testing?"**.
+### 3.1 The test basis: where requirements come from
 
-* **Requirement:** "The user must be able to log in to OrangeHRM with a valid username and password."  
-* **Derived Test Conditions:**  
-  * Verifying login with valid data.  
-  * Checking behavior when entering an incorrect username.  
-  * Checking behavior when entering a wrong password.  
-  * Checking case sensitivity.  
-  * Access verification with empty fields.
+The test basis is everything we use as a source for test analysis and design:
 
-### **💡 Practical Examples for Discussion (OrangeHRM)**
+- **User stories (in Agile):** "As an employee, I want to request leave from the application, so that I no longer fill in paper forms." Together with their **acceptance criteria**.
+- **Software requirements specifications (SRS):** detailed documents with rules, diagrams and use cases.
+- **Mock-ups and wireframes:** the visual design of the screens.
+- **Regulations and standards:** for example GDPR for employees' personal data.
+- **The existing system:** when we replace an old application, its behaviour is also a source of requirements.
 
-**Scenario A: The "Lazy" Requirement**
+### 3.2 What we look for in a requirement
 
-* **Requirement:** "The Leave module should allow employees to request days off."  
-* **QA Analysis:** This requirement is a disaster for a tester.  
-* **Questions to ask during the course:**  
-  * What types of leave are there? (Medical, Rest, Unpaid?)  
-  * Who approves the request?  
-  * Can fractions of a day (hours) or only whole days be requested?  
-  * What happens if the employee has no more days available?
+A bad requirement is the root of many production defects. We look for:
 
-**Scenario B: Traceability**
+- **Ambiguity:** words such as "fast", "easy", "sometimes", "approximately", "etc.". "The page must load quickly" – does quickly mean 1 second or 10?
+- **Incompleteness:** the error behaviour is missing. The requirement says how you log in, but not what happens after five wrong passwords.
+- **Inconsistency:** two requirements that contradict each other. Screen A says inactive employees appear in the list, screen B says they don't.
+- **Untestability:** requirements that can't be verified objectively. "Users must be satisfied" isn't testable; "90% of test users complete a leave request in under 2 minutes" is.
+- **Missing business rules:** who approves, what limits exist, what happens at boundary values.
 
-* **Concept:** Each Test Condition must be linked to a Requirement.  
-* **Discussion:** If you have a test that doesn't check any requirements, it means you're testing something useless. If you have a requirement that has no associated test, it means that functionality is a major risk (untested).
+### 3.3 Test conditions: the answer to "WHAT do we test?"
 
-### **Did you know that...?**
+A **test condition** is a testable aspect of a component or system identified as a basis for testing.
 
-|  💡 There is a technique called "Intentional Ambiguity"? Sometimes clients leave requirements vague because they themselves don't know exactly what they want the final product to look like. Your role as a QA is to "force" clarity. A timely question asked by a tester can save thousands of euros in programming hours wasted on a bad idea. |
-| :---- |
+- **The requirement:** "The user must be able to log in to OrangeHRM with a valid username and password."
+- **The derived test conditions:**
+  - Login with valid credentials.
+  - Behaviour with a non-existent username.
+  - Behaviour with a wrong password.
+  - Case sensitivity for username and password.
+  - Behaviour with empty fields.
+  - Account lockout after a number of failed attempts (if the requirement exists; if not, it becomes a question for the Product Owner).
+  - Error messages don't reveal whether the username exists (a security aspect).
 
-### 
+![Fig. 5 — From the test basis to test cases](/images/sessions/masterclass-qa-manual/qa_s2_en/fig05_basis_to_cases.png)
+<span class="image-caption">**Fig. 5** — From the test basis to test cases:</span>
 
-### **Applied Story: "The Chef's Recipe and the Pretentious Customer"**
+- **Level 1 (Test basis):** user stories, specifications, mock-ups.
+- **Level 2 (Test conditions):** "what we test", the result of analysis.
+- **Level 3 (Test cases):** "how we test", the result of design.
+- **Level 4 (Procedures and suites):** the order of execution, the result of implementation.
+- **The double arrows:** traceability works in both directions.
 
-Imagine you are a food critic (QA) and you receive an order from a client for a chef (Developer).
+### 3.4 Traceability
 
-* **Customer Requirement:** "I want some nice, warm soup."  
-* **Analiza ta (QA):** If you give this "requirement" to the chef, he might make a fish soup at 40 degrees. But what if the customer hates fish and wanted the soup at 80 degrees?  
-* **Your action:** You go to the client and analyze:  
-  * What does "good" mean? (Salty, spicy, chicken?)  
-  * What does "hot" mean? (Exact temperature).  
-  * Are there any allergies? (Negative conditions).
+Every test condition and every test case must be linked to a requirement, and every requirement must be covered by at least one test.
 
-Only after you have "dissected" the requirement and written: "Chicken soup, with noodles, served at 75 degrees, without parsley", can the chef cook (Code), and you can check (Test) whether the result is as expected. Without this analysis, the chef works in vain, and the customer remains dissatisfied.
+- **A test without a requirement:** may be useless, or may signal an undocumented requirement.
+- **A requirement without a test:** is untested functionality, and therefore a risk.
+- **The practical value:** when a requirement changes, you immediately know which tests must be updated; when a test fails, you know which requirement is affected.
 
-### **🕵️ Thinking Exercise: "The Requirements Detective"** {#🕵️-thinking-exercise:-"the-requirements-detective"}
+| Requirement | Description | Test cases | Status |
+|---|---|---|---|
+| REQ-AUTH-01 | Login with valid credentials | OHRM_LOGIN_001 | Passed |
+| REQ-AUTH-02 | Message for invalid credentials | OHRM_LOGIN_002, 003, 004 | 1 failed |
+| REQ-AUTH-03 | Password reset by e-mail | OHRM_AUTH_005, 006 | Not run |
+| REQ-LEAVE-01 | Leave request by the employee | OHRM_LEAVE_001–008 | In progress |
+| REQ-LEAVE-02 | Approval by the supervisor | – | **Not covered: risk!** |
 
-Analyze the following User Story for **OrangeHRM** and identifies 3 ambiguities or missing information:
+::: tip 💡 QualiAdept Analogy: "A good, hot soup"
+A customer tells the cook: "I want a good, hot soup." If the cook takes the requirement as it is, they might make a fish soup at 40 degrees, even though the customer hates fish and wanted it piping hot. The tester, like a food critic who reaches the customer first, asks: what does "good" mean, chicken or vegetable, spicy or not? What does "hot" mean, what exact temperature? Are there allergies? Only once the requirement becomes "chicken noodle soup, served at 75 degrees, without parsley" can the cook cook and the tester check the result objectively.
+:::
 
-*"As an administrator, I want to be able to delete users from the system with a simple click, to clean up the database."*
+::: warning 🕵️ The Tester's Eye: the "lazy" requirement in the Leave module
+The requirement: "The Leave module must allow employees to request days off." For a tester, it's an almost untestable requirement. The questions you take to the refinement meeting:
 
-1. **Ambiguity 1:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-2. **Ambiguity 2:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-3. **Ambiguity 3:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+- What leave types exist: annual, sick, unpaid, study?
+- Who approves the request: the direct supervisor, HR or both?
+- Can fractions of a day (hours, half days) be requested?
+- What happens if the employee has no days left?
+- Can two requests overlap in the same period?
+- How are weekends and public holidays handled?
+- Can an employee cancel a request that has already been approved?
 
-*(Trainer Tips: What happens to the deleted user's historical data? Is there a confirmation message "Are you sure you want to delete?" or is it deleted instantly? Can an admin delete themselves?)*
+Each answer becomes a business rule, and each rule becomes one or more test conditions.
+:::
 
-## **Chapter 4: Test Case Design (Anatomy and Writing of Test Cases)**
+::: info 🧪 Reflection Exercise
+Analyse the user story: "As an administrator, I want to be able to delete users from the system with a single click, to clean up the database."
 
-|  🧠 If the Test Plan is the "War Strategy",Test Case is the specific “Order of Battle”. A test case is a set of conditions or variables under which a tester will determine whether a software system meets the requirements or functions correctly. In the QualiAdept model, a well-written Test Case must be atomic, independent and clear. |
-| :---- |
+1. Identify at least three ambiguities or missing pieces of information.
+2. Write three questions for the Product Owner.
+3. Write five test conditions that follow once you get reasonable answers.
+:::
 
-### **1\. What is a Test Case?**
+---
 
-A Test Case is a document that describes a specific application usage scenario. It transforms a "Test Condition" (e.g., Login Verification) into a sequence of reproducible steps.
+## Chapter 4: Designing test cases – the anatomy of a good test ✍️
 
-**Golden rule:** A test case must be able to be executed by anyone on the team, without requiring additional explanations from the author.
+::: info 🧠 Perspective
+If the test plan is the campaign strategy, the test case is the concrete mission order. In Chapter 3 we answered "what do we test?" through test conditions. Now we answer "how do we test?": we turn each condition into a sequence of reproducible steps, with precise data and a clear expected result. In the QualiAdept model, a good test case is atomic, independent, reproducible and traceable.
+:::
 
-### **2\. The Comprehensive Structure of a Test Case (Anatomy)**
+### 4.1 What is a test case?
 
-Each field in a Test Management tool (like Zephyr in Jira) has a specific purpose. Let's take a closer look at them:
+**Definition (ISTQB):** A test case is a set of preconditions, inputs, actions (where applicable), expected results and postconditions, developed based on test conditions.
 
-#### **A. Test Case ID (Unique Identifier)**
+**The QualiAdept golden rule:** A test case must be executable by anyone on the team, without having to ask the author anything.
 
-It is an alphanumeric code that helps with traceability.
+### 4.2 Anatomy of a test case
 
-* *Recommended format :*\[Project\]\_\[Module\]\_\[Number\]  
-* *Example:* OHRM\_LOGIN\_001 (OrangeHRM, Login module, test 1).
+![Fig. 6 — Anatomy of a test case](/images/sessions/masterclass-qa-manual/qa_s2_en/fig06_test_case_anatomy.png)
+<span class="image-caption">**Fig. 6** — Anatomy of a test case:</span>
 
-#### **B. Title / Summary**
+- **The header:** ID, title, priority, link to the requirement.
+- **The setup:** preconditions and test data.
+- **The body:** numbered steps, each with its own expected result.
+- **The wrap-up:** postconditions, actual result and status (Passed / Failed / Blocked).
 
-A short and clear description of what we are checking. It should contain "What", "Where", and sometimes "When".
+**A. The ID (Test case ID).** A unique code for traceability. Recommended format: `[Project]_[Module]_[Number]`, for example `OHRM_LOGIN_001`.
 
-* *Wrong:* "Login test".  
-* *Correct (QualiAdept style):* "Verifying successful login using valid Administrator credentials."
+**B. The title (Summary).** Short and clear, with "what" and "under which conditions".
 
-#### **C. Precondiții (Preconditions)**
+- Wrong: "Login test".
+- Right: "Successful login with valid Administrator credentials".
 
-The state in which the system should be **before** to start the testing steps.
+**C. Preconditions.** The state of the system before the first step: "The application is open on the login page", "The user 'Admin' exists and is active".
 
-* *Example:*"The OrangeHRM application is open on the Login page", "The user 'Admin' is already registered in the database".
+**D. Test data.** The exact values: Username `Admin`, Password `admin123` (the public credentials of the OrangeHRM demo; in real projects, sensitive data is not written in clear text in test cases).
 
-#### **D. Test Steps**
+**E. Test steps.** Short instructions in the imperative: Enter, Click, Select, Navigate.
 
-Clear, actionable instructions. Use imperative verbs (Press, Enter, Navigate).
+**F. Expected result.** The most important field: the correct behaviour according to the requirement, described in an observable, verifiable way.
 
-* Enter the text 'Admin' in the 'Username' field.  
-* Enter the text 'admin123' in the 'Password' field.  
-* Click the 'Login' button.
+**G. Actual result.** Filled in during execution. If it differs from the expected result, we have a failure to investigate and, probably, a defect to report.
 
-#### **E. Test Data**
+**H. Postconditions.** The state after the test or the clean-up actions: "The user logs out", "The test employee created is deleted".
 
-The exact values ​​used during the test.
+**Useful extra fields:** priority, test type (positive / negative), requirement covered, author, date of last update.
 
-* *Example:* Username: Admin, Password: admin123.
+### 4.3 A complete test case, QualiAdept style
 
-#### **F. Expected Result \- The most important field\!**
+| Field | Value |
+|---|---|
+| ID | OHRM_LOGIN_001 |
+| Title | Successful login with valid Administrator credentials |
+| Requirement | REQ-AUTH-01 |
+| Priority | High |
+| Preconditions | The OrangeHRM login page is open; the Admin user exists and is active |
+| Test data | Username: Admin; Password: admin123 |
+| Step 1 | Enter "Admin" in the Username field → the text appears in the field |
+| Step 2 | Enter "admin123" in the Password field → the characters are masked |
+| Step 3 | Click the "Login" button → the Dashboard page opens; the account name appears in the user menu |
+| Postconditions | Log out from the user menu |
+| Actual result / Status | Filled in during execution |
 
-The behavior that the system **should** to have it according to business requirements.
+### 4.4 Properties of a quality test case
 
-* *Example:*"The user is redirected to the Dashboard page. The 'Welcome Admin' welcome message appears."
+- **Atomic:** it checks one thing. Don't combine login with changing the password: if the test fails, you won't know which part is to blame.
+- **Independent:** it doesn't depend on another test's result. If it needs an existing employee, it creates one in the preconditions or uses prepared data.
+- **Reproducible:** anyone who runs it, on any valid environment, gets the same result.
+- **Traceable:** it is linked to a requirement or a user story.
+- **Easy to maintain:** concise steps, without details that change often (for example "the big orange button").
+- **With an observable expected result:** "The system works correctly" isn't an expected result; "The message 'Invalid credentials' appears below the form" is.
 
-#### **G. Real Result (Actual Result)**
+::: tip 💡 QualiAdept Analogy: "The furniture assembly manual"
+A test case is like a page from a furniture assembly manual. The preconditions say you've taken all the pieces out of the box and have a screwdriver. The steps are clear drawings showing exactly which screw goes into which hole. The test data is the 5 mm screw, not the 10 mm one. The expected result is: the two panels are joined at a 90-degree angle. If the manual just said "put the boards together", the wardrobe would come out crooked. A professional tester writes perfect assembly manuals, so the software doesn't collapse the first time it's used.
+:::
 
-Field to be completed only at the moment **EXECUTION**. If Actual Result != Expected Result, we have a Bug!
+::: warning 🕵️ The Tester's Eye: the "lazy" test and the "prose" test
+- **The lazy test:** "1. Log in. 2. Check the Dashboard." Which username? What does "check" mean? What should you see? Three testers will interpret it three ways.
+- **The prose test:** "You go to the site, look for where it says username and type admin there, then put in the password you were given and press the big orange button." Too much text, fragile details, no clear check.
+- **Step overkill:** "1. Open the browser. 2. Type the address. 3. Press Enter. 4. Wait for it to load." These steps belong in the preconditions; the test should start where the functionality being tested starts.
+:::
 
-#### **H. Post-conditions**
+::: info 🧪 Reflection Exercise
+The requirement: "The system must allow the password to be reset by sending a link by e-mail." Complete the test case:
 
-System status after test completion (after cleanup).
+- **ID:** OHRM_AUTH_005
+- **Title:** Receiving the password reset e-mail for an existing user
+- **Preconditions:** ____________________
+- **Test data:** ____________________
+- **Steps and expected results:** ____________________
+- **Bonus:** Also write the negative case OHRM_AUTH_006, for an e-mail address that doesn't exist in the system. What message should the user see, for security reasons?
+:::
 
-* *Example:* "The user logs out to leave a clean environment for the next test."
+---
 
-### **3\. Properties of a Quality Test Case (QualiAdept Standards)**
+## Chapter 5: Test levels, test types and the Testing Pyramid 🔺
 
-To write professional tests, we must follow these principles:
+::: info 🧠 Perspective
+Testing isn't a uniform activity. To be efficient, we check the application at several "altitudes": from the smallest piece of code to the complete system used by the real customer. In this chapter we look at test levels, the main test types, the strategic concept of the Testing Pyramid and the distinction that comes up in almost every interview: confirmation testing versus regression testing.
+:::
 
-* **Atomicity:** A test should only check one thing. Don't combine "Login" and "Change Password" in the same Test Case. If it fails, you won't know which part is at fault.  
-* **Independence:** The test should not depend on the result of the previous test.  
-* **Reproducibility:** Anyone running it, on any valid medium, should get the same result.  
-* **Traceability:** Each Test Case must be linked to a requirement (User Story) in Jira.
+### 5.1 Test levels
 
-### **💡 Practical Examples for Discussion (OrangeHRM)**
+The CTFL v4.0 syllabus describes five test levels:
 
-**Scenario A: The "Lazy" Test**
+- **Component (unit) testing:** the smallest testable parts (functions, classes), in isolation. Usually done by developers, often automated.
+- **Component integration testing:** the interfaces and interactions between components.
+- **System testing:** the behaviour of the complete system, including non-functional requirements. This is where QA testers work most often, including with end-to-end scenarios.
+- **System integration testing:** the interfaces with other systems and external services (for example a payroll or e-mail service).
+- **Acceptance testing:** validation and readiness for release, for example user acceptance testing (UAT), operational, contractual or alpha/beta testing.
 
-* **Steps:** 1\. Log in. 2\. Check the Dashboard.  
-* **QA Analysis:** This test is too vague. What username do we use? What does "verify" mean? What should we see on the Dashboard? Such a test will be interpreted differently by 3 different testers.
+![Fig. 7 — Test levels in the V-model](/images/sessions/masterclass-qa-manual/qa_s2_en/fig07_v_model.png)
+<span class="image-caption">**Fig. 7** — Test levels in the V-model:</span>
 
-**Scenario B: "Prose" Test**
+- **The left arm:** The specification activities, from business requirements to design and code.
+- **The right arm:** The corresponding test levels, from component to acceptance.
+- **The horizontal lines:** Each document on the left is the test basis for the level to its right.
+- **The message:** Tests for each level can be designed as soon as the corresponding document exists, not only at the end.
 
-* **Steps:** "You go to the site, then you look where it says username and you write admin there, then you put in the password that was given to you and press the big orange login button."  
-* **QA Analysis:** Too much unnecessary text. Instructions should be telegraphic and technical: “1. Enter Username. 2\. Enter Password. 3\. Click Login.”
+### 5.2 Test types
 
-### **Did you know that...?**
+Levels tell us **where** we test; types tell us **which characteristic** we check:
 
-| 💡In the industry there is the concept of „Step Overkill”? Some testers write steps like “1. Open browser. 2\. Type address. 3\. Press Enter. 4\. Wait for page to load.” In reality, these steps can be included in PREREQUISITES. The actual test should start where the targeted functionality begins. Saving reading time increases team productivity by up to 20%. |
-| :---- |
+- **Functional testing:** what the system does (calculations, flows, business rules).
+- **Non-functional testing:** how well it does it (performance, usability, security, compatibility, reliability), following the ISO/IEC 25010 quality model.
+- **Black-box testing:** based on specifications, without looking at the code (Session 5).
+- **White-box testing:** based on internal structure, for example statement and decision coverage (Session 6).
 
-### 
+### 5.3 The Testing Pyramid
 
-### **Applied Story: "The IKEA Assembly Manual"**
+The Testing Pyramid, popularised by Mike Cohn in his book "Succeeding with Agile" (2009), shows us how to distribute testing effort for the best cost–benefit ratio:
 
-Imagine a Test Case is a page from an IKEA assembly manual.
+- **The base – unit tests:** very many, fast, cheap, automated. They give feedback in seconds.
+- **The middle – service, API and integration tests:** they check business logic without the graphical interface. Slower than unit tests, much faster than UI tests (Module 3, Postman).
+- **The top – UI and end-to-end tests:** few, slow, expensive to maintain, but essential for the user experience. Much manual testing also sits here.
 
-* **Preconditions:** You need to have all the parts out of the box and a screwdriver (Resources/Tools).  
-* **Steps:** There are clear drawings (Instructions) that tell you exactly which screw to put in which hole.  
-* **Test Data:** The 5mm screw (not the 10mm one).  
-* **Expected Result:** Two wooden boards are now joined at a 90 degree angle.
+![Fig. 8 — The Testing Pyramid and the "ice-cream cone" anti-pattern](/images/sessions/masterclass-qa-manual/qa_s2_en/fig08_pyramid.png)
+<span class="image-caption">**Fig. 8** — The Testing Pyramid and the "ice-cream cone" anti-pattern:</span>
 
-If the IKEA manual was poorly written (e.g. "Put the planks together"), your cabinet (the software) would come out crooked or fall apart. A professional tester writes perfect assembly manuals so that the software doesn't fall apart on first use.
+- **Left (the healthy pyramid):** Many unit tests, fewer API tests, few UI tests.
+- **Right (the ice-cream cone):** Lots of manual and UI tests at the end, very few unit tests.
+- **The side arrows:** Towards the top, the cost, duration and fragility of tests increase.
+- **The lesson:** Inverting the pyramid leads to slow feedback, high costs and delayed releases.
 
-### **🕵️ Thinking Exercise: "Let's write correctly\!"** {#🕵️-thinking-exercise:-"let's-write-correctly!"}
+### 5.4 Confirmation testing vs. regression testing
 
-We have the following requirement: "The system must allow password reset by sending a code to email."
+| Characteristic | Confirmation testing (re-testing) | Regression testing |
+|---|---|---|
+| Definition | Checks whether a reported defect has been fixed | Checks that a change hasn't introduced new defects in areas that used to work |
+| Goal | Confirming the fix | Protecting the integrity of the system |
+| What we run | The exact steps that triggered the failure (and possibly variations) | A selected suite of tests from the affected areas or the whole system |
+| When | Right after the defect is marked "Fixed" | After any change: fixes, new features, environment updates |
+| Automation | Rarely automated (it's one-off) | An ideal candidate for automation (repetitive) |
 
-**Task:** Define **Preconditions** and **Expected Result** for this test case:
+![Fig. 9 — Confirmation vs. regression: where we look after a fix](/images/sessions/masterclass-qa-manual/qa_s2_en/fig09_retest_regression.png)
+<span class="image-caption">**Fig. 9** — Confirmation vs. regression: where we look after a fix:</span>
 
-* **ID:** OHRM\_AUTH\_005  
-* **Title:**Verify receipt of password reset email.  
-* **Preconditions:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-* **Expected Result:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+- **The orange target:** Confirmation testing looks exactly at the fixed defect.
+- **The blue circle:** Regression testing looks at neighbouring modules and at the flows that pass through the changed area.
+- **The example:** Fixing the "Save" button in PIM may affect the user session, so we also check login and logout.
 
-## **Chapter 5: Types of Tests and the Testing Pyramid**
+**Smoke and sanity, briefly.** In practice you'll also hear two related terms. **Smoke testing** is a short set of checks of vital functions, run on every new build to decide whether it's worth testing further ("does the app start, does login work, do the main modules open?"). **Sanity testing** is a quick, targeted check, after a specific change, that the affected area behaves reasonably. Definitions vary from company to company; what matters is to define them in the test plan.
 
-| 🧠 Software testing is not a one-size-fits-all activity. To be effective, we need to test the application at different “altitudes.” In this chapter, we explore the four main levels of testing, the strategic concept of the Testing Pyramid, and solve one of the biggest dilemmas for beginners: the difference between Retesting and Regression. |
-| :---- |
+::: tip 💡 QualiAdept Analogy: "The phone factory"
+You're head of quality at a phone factory. At component testing, engineers check every part: does the screen light up, does the speaker make sound, does the battery charge on the bench? At integration, you connect the screen to the motherboard: do they work together or does the board "fry" the screen? At system testing, the phone is fully assembled: can you make a call, does Wi-Fi work, does the camera take sharp photos? At acceptance, a group of ordinary users says "it's pretty, but it's too heavy". If you skipped the battery test and only find out at system level that it overheats, you've lost cases and screens. Testing in levels means savings and safety.
+:::
 
-### **1\. Testing Levels**
+::: warning 🕵️ The Tester's Eye: test levels in OrangeHRM
+- **Component:** A developer checks the function that calculates the leave balance: 21 allocated days minus 5 used gives 16.
+- **Component integration:** Approving a request in the Leave module updates the Dashboard widget.
+- **System:** The tester runs a complete flow: add an employee in PIM → allocate leave days → the employee requests leave → the supervisor approves → the balance updates.
+- **System integration:** On approval, the e-mail service sends the notification to the employee.
+- **Acceptance:** The customer's HR managers use the application for a week, with scenarios from their real work.
+:::
 
-According to ISTQB standards, testing is carried out in four logical stages as the software is built:
+::: info 🧪 Reflection Exercise
+Only the company logo in the header of the OrangeHRM pages has changed.
 
-#### **A. Unit Testing**
+1. What do you do as confirmation testing?
+2. What do you check in regression? (Hint: does the header appear on every page? Does it cover the menu on small screens? Does the login page load just as fast?)
+3. Would a full smoke test be appropriate here? Why?
+:::
 
-* **What we test:** The smallest isolated components (functions, methods, code classes).  
-* **Who does it:** Developers.  
-* **Objective:** Checking the internal logic of the code. This is the cheapest stage of fixing bugs.
+---
 
-#### **B. Integration Testing**
+## Chapter 6: Scripted testing and exploratory testing 🧭
 
-* **What we test:** The interaction between two or more modules that work well individually, but may have problems when they "talk" to each other.  
-* **Who does it:** Developers or Technical Testers.  
-* **Objective:** Identifying defects in interfaces and data flows between components.
+::: info 🧠 Perspective
+So far we've learned to plan everything and write detailed test cases. Still, many of the most spectacular defects are found outside the documents. In this chapter we explore the two faces of testing: scripted testing, the formal process, and exploratory testing, the art of discovery. A mature QA uses both, in the proportion that suits the context (principle 6 from Session 1.2).
+:::
 
-#### **C. System Testing**
+### 6.1 Scripted testing
 
-* **What we test:** The entire system as a unitary whole, based on business requirements (SRS).  
-* **Who does it:** QA Testers (Manual or Automated).  
-* **Objective:** Verifying the application's compliance with the end user's needs. This is where End-to-End (E2E) testing comes in.
+This is what we've practised so far: test cases written in advance, based on requirements, with steps and expected results.
 
-#### **D. Acceptance Testing (UAT)**
+- **Advantages:** clearly demonstrates coverage of requirements (traceability), is easy to delegate and report, is the basis for automation and regression.
+- **Disadvantages:** the "tunnel" effect: the tester follows the steps and may miss an obvious defect a centimetre from their click; it takes time to document and maintain.
 
-* **What we test:** Final validation of the system.  
-* **Who does it:** Customers, End Users or Product Owner.  
-* **Objective:** The decision to "accept" the product for production release. (The question is answered: "Is this product useful for my business?").
+### 6.2 Exploratory testing
 
-### **2\. The Testing Pyramid**
+**Definition:** A style of testing in which learning, test design and execution happen at the same time. The tester has no written steps but a **charter**: a clear objective, limited in time.
 
-The Testing Pyramid concept (introduced by Mike Cohn) teaches us how to distribute testing effort to achieve the best Return on Investment (ROI).
+- **Advantages:** finds defects that no requirement anticipated; needs no prior documentation; makes the most of the tester's experience and intuition; is very useful when requirements are incomplete or time is short.
+- **Disadvantages:** depends heavily on the tester's experience; coverage is harder to demonstrate unless it is documented with discipline.
 
-* **Base (Unit Tests):** We need to have thousands of these tests. They're fast, automated, and give us instant feedback.  
-* **Middle (API/Integration Tests):** They check business logic without going through the graphical interface. They are slower than unitary ones, but faster than manual ones.  
-* **Top (UI/Manual Testing):** They are the most expensive and slowest tests. This is where QualiAdept manual testing comes in. Although they are few in number, they are vital to verifying the user experience (UX).
+**Session-Based Test Management (SBTM).** The professional variant: you choose a charter, set a time box (for example 60–90 minutes), explore, write down everything you do and observe, and at the end hold a short debrief with the Test Lead.
 
-**The strategic error:**Many teams reverse the pyramid (relying only on manual testing at the end), which leads to huge costs and delayed releases.
+| Charter element | OrangeHRM example |
+|---|---|
+| Mission | Explore profile photo upload in PIM to discover file validation problems |
+| Resources | The test ESS account, files from 1 KB to 20 MB, JPG, PNG, GIF, PDF formats, a renamed EXE |
+| Duration | 60 minutes |
+| Notes | The steps taken, observations, open questions |
+| Results | 2 defects reported in Jira, 1 question for the Product Owner, 3 ideas for new tests |
 
-### **3\. Retesting vs. Regression Testing (The Big Distinction)**
+![Fig. 10 — The spectrum between scripted and exploratory testing](/images/sessions/masterclass-qa-manual/qa_s2_en/fig10_scripted_exploratory.png)
+<span class="image-caption">**Fig. 10** — The spectrum between scripted and exploratory testing:</span>
 
-This is the "touchstone" of any QA interview.
+- **The left end:** Fully scripted testing: exact steps, predefined results.
+- **The right end:** Free exploratory testing: only the tester's intuition.
+- **The middle zone:** Session-based exploratory testing, with charters and reporting, the most used in practice.
+- **The recommendation:** Combine scripted suites for regression with exploratory sessions for new features and high-risk areas.
 
-| Characteristic | Retesting (Confirmation Testing) | Regression Testing |
-| :---- | :---- | :---- |
-| **Definition** | We are checking whether a previously reported bug has actually been fixed. | We check if fixing a bug didn't break other areas that were working. |
-| **Scope** | Confirmation of repair. | Protecting system integrity. |
-| **When is it done?** | Right after the Developer says "Fixed". | After a successful Retest or at the end of the cycle. |
-| **Automation** | Hard to automate (occasional bugs). | Ideal for automation (repetitive). |
+| Situation | Scripted testing | Exploratory testing |
+|---|---|---|
+| Objective | Checking conformance ("does it work as required?") | Discovering the unknown ("where can it break?") |
+| Documentation | Detailed test cases | Charters, notes, screenshots, recordings |
+| Best moment | Regression, formal system testing, audit | New features, incomplete requirements, after scripted tests have passed |
+| Skills | Rigour, attention to detail | Intuition, experience, lateral thinking |
 
-### **💡 Practical Examples for Discussion (OrangeHRM)**
+::: tip 💡 QualiAdept Analogy: "The tourist and the explorer"
+You're visiting a new city. The tourist has a guidebook and a list: the tower, the museum, the cathedral. They see exactly what's in the book and, at the end, can say: "I visited the city according to plan." The explorer sees the main sights too, but then takes a side street because something caught their eye and discovers a hidden bakery that no guidebook mentions. As a QA, you need to be both: the tourist makes sure we've seen the application's "headline attractions" (the requirements), and the explorer finds the hidden problems where nobody thought to look.
+:::
 
-**Scenario A: “Save Button”**
+![Photo 3 — Rue de l'Abreuvoir, a side street in Montmartre, Paris, photographed in 1932](/images/sessions/masterclass-qa-manual/photos/qa_s2_paris_street.jpg)
+<span class="image-caption">**Photo 3** — The side streets that guidebooks don't mention: the explorer's favourite place. Source: R. Auvillain (Paris Musées), Wikimedia Commons, license CC0</span>
 
-* **Context:** You reported that the "Save" button in the Personal Details module is not working. The developer is fixing it.  
-* **Action 1 (Retest):** Click on "Save" to see if it saves now. (It did\!).  
-* **Action 2 (Regression):** Check if you can still edit your data or if you can still log out.  
-* **Discussion question:** Why might "Save" break "Logout"? (Answer: Script conflicts or corrupted sessions).
+::: warning 🕵️ The Tester's Eye: scripted vs. exploratory in the PIM module
+- **Scripted:** "Enter the name 'Smith', click Save, check it was saved." The test passes.
+- **Exploratory:** The tester wonders: what happens if I put an emoji in the name, a 255-character name, an apostrophe ("O'Brien") or click Save five times quickly? They discover that the apostrophe produces an Internal Server Error, and the double click creates two identical employees.
+- **The QualiAdept conclusion:** The scripted test confirmed the feature works. The exploratory test showed how it breaks.
+:::
 
-**Scenario B: Testing levels in OrangeHRM**
+::: info 🧪 Reflection Exercise
+You have a scripted test case: "Profile photo upload: 1. Click Browse. 2. Select photo.jpg. 3. Click Upload." Write a 30-minute exploratory testing charter for this feature and list at least eight "side streets" you would explore (for example a very large file, an EXE file renamed to JPG, ten consecutive clicks on Upload).
+:::
 
-* **Unit:** A dev checks if the function that calculates the remaining vacation days returns 21 \- 5 \= 16\.  
-* **Integration:** We check if the "Leave" module correctly sends the notification to the "Dashboard" module.  
-* **System:** The QA tester does a complete flow: Hiring \-\> Leave Request \-\> Approval \-\> Payroll Check.
+---
 
-### **Did you know that...?**
+## Chapter 7: Recap, conclusions and the OrangeHRM project 🚀
 
-|  💡 There is a type of test called „Sanity Testing” ? It is a short form of regression that is done when we don't have time to test everything. If a full regression takes 2 days, a "Sanity" takes 2 hours and only checks the vital flows (e.g. "If we can't log in, we don't test the rest"). |
-| :---- |
+::: info 🧠 Perspective
+If Session 1 showed you why we test, Session 2 showed you how we organise ourselves to be efficient. A tester without a plan is like a traveller without a compass: they might reach their destination, but they waste a lot of time and energy on the way. This chapter ties everything together and launches the first deliverable of your portfolio project.
+:::
 
-### **Applied Story: "Building a Smartphone"**
+### 7.1 Recap
 
-Imagine you are the head of quality at a mobile phone factory.
+- **The test plan:** the project's strategic map: scope, approach, roles, schedule, environment, entry/exit criteria, suspension/resumption, risks, deliverables.
+- **Requirements analysis:** we hunt ambiguities, incompleteness and inconsistencies and turn vague requirements into clear test conditions.
+- **Traceability:** every requirement has tests, every test has a requirement.
+- **Test case design:** ID, title, preconditions, data, steps, expected result, postconditions; atomic, independent, reproducible tests.
+- **Levels and the Testing Pyramid:** from component to acceptance; many fast tests at the base, few UI tests at the top.
+- **Confirmation vs. regression:** confirmation checks the fix, regression checks nothing else broke.
+- **Scripted vs. exploratory:** the rigour of written steps plus the intuition of disciplined discovery.
 
-* **Unit Testing:** Engineers check each part individually: Does the screen light up? Does the speaker make sound? Does the battery charge on the test bench?  
-* **Integration Testing:** We connect the screen to the motherboard. Do they both still work together? Or is the motherboard "burning" the screen?  
-* **System Testing:** We assemble the whole phone. We put the case on, turn on the Android and check: Can I make a call? Does the Wi-Fi work? Does the camera take clear pictures?  
-* **Acceptance Testing (UAT):** We send the phone to a group of regular users. They say, "It's nice, but it's too heavy," or "The volume button is too high." Based on their feedback, we decide whether to go into mass production.
+### 7.2 The QA strategist's laws
 
-**Morals of the QualiAdept:** If you skipped Unit Testing (didn't check the battery) and discovered that the battery exploded only during System Testing (when the phone is ready), you lost thousands of euros on cases and screens destroyed by a defective part.**Level testing means economy and safety\!**
+1. **The scope is your protection.** What isn't written in the plan can't be assumed.
+2. **Ambiguous requirements breed certain defects.** Clarify before the first line of code is written.
+3. **A test case without an expected result is just a suggestion.**
+4. **Regression isn't optional.** Software is an interconnected organism.
+5. **The best plan isn't the longest, but the most useful.**
 
-### **🕵️ Thinking Exercise: "The Regression Detective"** {#🕵️-thinking-exercise:-"the-regression-detective"}
+### 7.3 A "lean" test plan template (for your project)
 
-An update has been made to the company logo in the header of the OrangeHRM page (a purely aesthetic change).
+| Section | What you fill in |
+|---|---|
+| 1. Identification | Plan ID, version, author, date |
+| 2. Objectives | Which application, which release, what we want to demonstrate |
+| 3. Scope | In scope / out of scope, with reasons |
+| 4. Approach | Levels, types, techniques, manual vs. automated, test data |
+| 5. Roles | Who does what |
+| 6. Schedule | Activities, milestones, dependencies |
+| 7. Environment and tools | URL, browsers, accounts, Jira, TestRail/Zephyr |
+| 8. Criteria | Entry, exit, suspension, resumption |
+| 9. Risks | Product and project, level, mitigation |
+| 10. Deliverables and approval | Which documents result and who signs off |
 
-* What would you do? **Retesting**?  
-* What would you check at **Regression**? (Think: does the header appear on all pages? Could it cover the menu buttons on low resolutions?)
+### 7.4 Homework: "The OrangeHRM project – planning and design phase"
 
-## **Bonus Chapter: Exploratory Testing vs. Scripted Testing (Intuition vs. Structure)**
+Use the public OrangeHRM demo or a local installation.
 
-|  🧠 In previous chapters, we learned how to write detailed test cases and how to plan everything “down to the last detail.” However, in reality, the most spectacular bugs are often found outside of these documents. In this bonus chapter, we explore the duality between Scripted Testing (formal process) and Exploratory Testing (the art of discovery). |
-| :---- |
+**Task 1 – A plan fragment for the PIM module.**
 
-### **1\. Scripted Testing**
+- In scope: at least three features.
+- Out of scope: at least two items, with the reason for each.
+- Exit criteria: at least three measurable conditions.
+- One suspension criterion and one resumption criterion.
 
-This is what I've been practicing so far: writing Test Cases based on requirements, with precise steps and predefined expected results.
+**Task 2 – Analysing the "Add employee" requirement.** The customer's requirement: "The system must allow a new employee to be added by entering the name and a unique ID."
 
-* **Advantages:**  
-  * Provides clear evidence of requirements coverage (Traceability).  
-  * It is easy to delegate and report (we know exactly how many tests passed/failed).  
-  * It is the basis for future automation.  
-* **Disadvantages:**  
-  * **The "tunnel" effect:** The tester only follows the written steps and may ignore an obvious bug that is an inch away from his click.  
-  * It takes a lot of time for documentation.
+- Identify at least two ambiguities.
+- Write at least two questions for the Product Owner.
+- Write at least five test conditions.
 
-### **2\. Exploratory Testing**
+**Task 3 – Test cases for login.** Write three complete test cases (ID, title, preconditions, data, steps, expected result, postconditions):
 
-**Definition:**A testing style where learning, test design, and execution occur simultaneously. The tester does not have a set of written steps, but a **Charter** – an overall objective.
+1. Happy path: successful login.
+2. Negative: wrong password.
+3. Validation: empty fields.
 
-* **Mechanism:** The tester explores the application based on experience, intuition, and what they discover "along the way."  
-* **Advantages:**  
-  * Find complex "edge case" bugs that no requirement anticipated.  
-  * It is extremely fast (no prior documentation required).  
-  * Stimulates creativity and a "detective" mindset.
+**Task 4 – Regression strategy.** Only the colour of the "Login" button has changed. What do you do for confirmation? Choose one other module you would include in regression and justify your choice.
 
-### **🧪 Comparison: When do we use what?**
+**Task 5 – Exploratory session.** Write a 30-minute charter for the "Directory" module and execute it. Note your observations and at least one idea for a new test.
 
-| Situation | Scripted Testing | Exploratory Testing |
-| :---- | :---- | :---- |
-| **Objective** | Compliance check (Does it meet the requirement?) | Discovering the Unknown (Where Can It Break?) |
-| **Documentation** | Detailed Test Cases | Short notes, screenshots, logs |
-| **Moment** | Regression, formal phases of System Testing | After scripted tests have passed, or in critical phases |
-| **Required skill** | Attention to detail, rigor | Intuition, rich experience, lateral thinking |
+> 💡 **Did you know?** Don't try to write the longest test plan. Write the most useful one. See you in Session 3, where we learn to find defects without running the application: static testing, reviews and inspections.
 
-### **💡 Practical Examples for Discussion (OrangeHRM)**
+---
 
-**Scenario A: Scripted (Personal Details Module)**
+## Bonus Chapter: Three projects that paid dearly for the lack of a realistic plan 🧯
 
-* **Test Case:** "Enter the name 'Popescu', press Save, check if it was saved."  
-* **Result:** The test passes. Everything seems OK.
+::: info 🧠 Perspective
+The three stories below have something in common: they didn't lack technology but realistic test planning: enough time, exit criteria that were respected and the courage to postpone a launch. For each, think about which section of the test plan would have changed the outcome.
+:::
 
-**Scenario B: Exploratory (Personal Details Module)**
+### B.1 HealthCare.gov (2013): the launch that didn't survive its first day
 
-* **Approach:** The tester thinks: "What happens if I try to save the name while quickly clicking the Edit button of another field? Or if I put an emoji in the name?".  
-* **Result:** It discovers that the database does not support special characters and the application displays an ugly error code (Internal Server Error).  
-* **QualiAdept Conclusion:** The scripted test confirmed that it works. The exploratory test showed how it breaks.
+On 1 October 2013, the US government launched HealthCare.gov, the portal through which millions of people were to buy health insurance. The site failed almost immediately: frozen pages, accounts that couldn't be created, errors in the data sent to insurers. Documents published later showed that on the first day only a handful of people managed to enrol completely. Investigations revealed that end-to-end testing of the integrated system was done only shortly before launch, that requirements changed until the final weeks, and that warnings about risks didn't lead to the launch being postponed. The repair mobilised an emergency team for months, and the total cost of the project exceeded, according to later official reports, a billion dollars.
 
-### 
+![Photo 4 — President Barack Obama speaking about the HealthCare.gov problems, 21 October 2013](/images/sessions/masterclass-qa-manual/photos/qa_s2_hcgov.jpg)
+<span class="image-caption">**Photo 4** — The Rose Garden speech, three weeks after launch, in which the president publicly acknowledged the site's problems. Source: The White House (Pete Souza), Wikimedia Commons, license Public domain</span>
 
-### 
+- **The missing plan section:** a realistic schedule and exit criteria. Integration and performance testing didn't have time, and the exit criteria weren't respected.
+- **The lesson:** The launch date is not an exit criterion.
 
-### **Did you know that...?**
+### B.2 TSB bank's IT migration (2018): a weekend that lasted months
 
-|  💡 There is a method called Session-Based Test Management (SBTM)? This is the professional way to do exploratory testing: you set a timer (e.g. 90 minutes), choose a goal (e.g. “I will only explore the password reset flow”), and at the end you report what you learned and what bugs you found. It’s not “play,” it’s disciplined exploration. |
-| :---- |
+In April 2018, the British bank TSB moved the data of about five million customers from its former parent bank's platform to a new one. After the migration weekend, almost two million customers had serious problems: they couldn't access their accounts, saw other customers' balances or couldn't make payments. The problems continued for weeks. The independent report of 2019 concluded that the platform wasn't ready for launch and that testing, including performance testing on the real production environment, had been insufficient. Total costs were estimated at hundreds of millions of pounds, the chief executive resigned, and regulators later fined the bank.
 
-### **Applied Story: "The Tourist vs. the Explorer"**
+![Photo 5 — A TSB branch in the United Kingdom](/images/sessions/masterclass-qa-manual/photos/qa_s2_tsb.jpg)
+<span class="image-caption">**Photo 5** — A TSB bank branch. Source: Gnesener1900, Wikimedia Commons, license CC BY-SA 3.0</span>
 
-Imagine you are visiting a new city (Software Application).
+- **The missing plan section:** product risks (real volume, real data) and exit criteria for performance and resilience tests.
+- **The lesson:** In a migration, the test environment must resemble production as closely as possible, and a tested rollback plan is mandatory.
 
-* **The Tourist (Scripted Testing):** You have a tourist guide (Test Plan) and a list of objectives (Test Cases). You go to the Eiffel Tower, then to the Louvre, then to the Arc de Triomphe. See exactly what the book says. At the end, you can say: "I visited Paris according to plan."  
-* **The Explorer (Exploratory Testing):** You've seen the main sights, but then you decide to take a side street because you saw an interesting cat. You find a hidden bakery that makes the best baguette in the world, which no guidebook mentions.
+### B.3 Denver airport's baggage system (1995): automation that was too ambitious
 
-**Moral:** As a QA, you have to be both. The Tourist makes sure we see the "stars" of the application (the requirements), and the Explorer finds the small (or big) problems hidden in places no one thought to look.
+Denver's new international airport (USA) was to have the most advanced automated baggage system in the world: thousands of remote-controlled carts on dozens of kilometres of track. At the public tests in 1994, the system crushed suitcases, scattered clothes and sent bags to the wrong gates. The airport's opening was postponed by about 16 months, and the extra costs were estimated at hundreds of millions of dollars. The system later worked only partially and was finally abandoned in 2005 in favour of conventional conveyor belts.
 
-### **🕵️ Thinking Exercise: "Beyond the Steps"** {#🕵️-thinking-exercise:-"beyond-the-steps"}
+![Photo 6 — The terminal of Denver International Airport](/images/sessions/masterclass-qa-manual/photos/qa_s2_denver.jpg)
+<span class="image-caption">**Photo 6** — The terminal of Denver International Airport, with its roof inspired by the Rocky Mountains. Source: imtn, Wikimedia Commons, license CC BY-SA 2.5</span>
 
-We have a scripted test case for **OrangeHRM**: "Inserting a profile picture."
+- **The missing plan section:** a realistic schedule and an incremental approach. Complexity was underestimated, and the time for integration and testing was squeezed by a fixed opening date.
+- **The lesson:** The more complex the system, the more time the plan must allow for integration, testing and defect fixing.
 
-The steps say: 1\. Click 'Browse', 2\. Select 'photo.jpg', 3\. Click 'Upload'.
-
-If you had 10 minutes **Exploratory Testing** on this functionality, what "side streets" would you explore?
-
-* *Examples of thinking:* "What if I upload a 50GB file?", "What if I upload an .exe file renamed to .jpg?", "What if I press Upload 10 times in a row?".
-
-## **Chapter 6: Recap, Conclusions and the OrangeHRM Project**
-
-|  🧠 Congratulations\! You've covered the fundamentals of planning and design in testing. If Session 1 taught you "why" we test, Session 2 gave you the answer to the question "how" we organize ourselves to be effective. A tester without a plan is like a traveler without a compass; they may reach their destination, but they will certainly waste a lot of time and energy along the way. |
-| :---- |
-
-### **1\. Comprehensive Review: What did we learn in Session 2?**
-
-* **Testing Plan:** Strategic project map. We learned to define **Scope** (what we test and what we don't), to establish **Entry/Exit Criteria** and assume clear roles in the team.  
-* **Requirements Analysis:** We have become documentation detectives. We know how to "hunt" for ambiguities and turn a vague requirement into a **Testing Condition** clear.  
-* **Test Case Design:** We learned the anatomy of a test case (ID, Preconditions, Steps, Expected Result). We know that a good test should be **atomic** and **reproducible**.  
-* **Levels and the Testing Pyramid:** I understood that the basis of quality lies in unit tests (done by developers), and we, the QA, check the system as a whole.  
-* **Retesting vs. Regression:** We've clarified the big dilemma. Retesting confirms the repair, Regression confirms that "nothing else broke."  
-* **Scripted vs. Exploratory Testing:** We learned to combine the rigor of written steps with the intuition of free discovery.
-
-### **2\. QualiAdept Conclusions: “The Laws of the QA Strategist”**
-
-* **The scope is your protection.** If it's not written in the Plan that you're testing on the iPhone 8, no one can blame you for not finding a bug there.  
-* **Ambiguous requirements give rise to definite bugs.** Clarify everything before the programmer writes the first line of code.  
-* **A Test Case without an Expected Result is just a suggestion.** The Expected Result is the only one that defines success or failure.  
-* **Regression is not optional.** The software is an interconnected organism; a change to "Login" can bring down "Payments" without any warning.
-
-### **3\. Homework: "OrangeHRM Project \- Design Phase" 🚀**
-
-This theme is the beginning of your portfolio project. We will use the app **OrangeHRM** (Demo or locally installed version).
-
-#### **Task 1: Test Plan Fragment (PIM Module \- Personal Information Management)**
-
-Define the following elements for testing the PIM module:
-
-* **In-Scope:** Mention 3 functionalities that need to be tested.  
-* **Out-of-Scope:** Mention 2 elements that you decide NOT to test (e.g. a specific resolution, an unfinished sub-module).  
-* **Exit Criteria:** Write 2 conditions that must be met to be able to say: "We have finished testing the PIM module."
-
-#### **Task 2: Requirements Analysis (Case "Add Employee")**
-
-Request received from the client:*"The system must allow a new employee to be added by filling in their name and a unique ID."*
-
-* Identify **2 ambiguities** in this requirement.  
-* Formulate **2 clarifying** **questions** that you would address to the Product Owner.
-
-#### **Task 3: Test Case Design (Execution)**
-
-Write **3 Test Cases** complete for functionality **Login** in OrangeHRM, using the structure: ID, Title, Preconditions, Steps, Test Data, Expected Result.
-
-* **Test 1:** Happy Path (Successful Login).  
-* **Test 2:** Negative Path (Wrong password).  
-* **Test 3:** Edge Case/Validation (Empty Fields).
-
-#### **Task 4: Regression Strategy**
-
-Imagine that only the color of the "Login" button has changed.
-
-* What do you do for **Retesting**?  
-* Choose **just one other way** from the application you would check at **Regression** and justify why you think it might be affected.
-
-### **💡 Final tip from the QualiAdept team** {#💡-final-tip-from-the-qualiadept-team}
-
-Don't try to write the "longest" Test Plan. Write the most useful one. In modern automation and testing, simplicity and clarity always beat quantity.
-
-See you at **Session 3**, where we will learn how to report bugs we find using these plans\!
-
-## Resources
-[Download the PDF version of Session 2](/pdfs/sessions/masterclass-qa-manual/session-2-en.pdf)
+::: info 🧪 Reflection Exercise
+Pick one of the three projects. Write three exit criteria and two risks (one product, one project) which, had they been included in the test plan and respected, could have prevented or reduced the disaster.
+:::

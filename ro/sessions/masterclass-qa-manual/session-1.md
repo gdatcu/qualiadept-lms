@@ -1,443 +1,587 @@
-# **Sesiunea 1: Fundamentele Calității și Mindset-ul de Tester**
+# Sesiunea 1: Concepte de Bază și Psihologia Testării
 
-<a href="/pdfs/sessions/masterclass-qa-manual/session-1.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Vizualizează versiunea PDF a Sesiunii 1</a>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
+  <a href="/pdfs/sessions/masterclass-qa-manual/session-1.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Vizualizează suportul de curs (PDF)</a>
+</div>
 
-## **Capitolul 1: De ce este necesară testarea? (Misiunea și Obiectivele QA)**
+---
 
-|  📝 În acest capitol, nu ne limităm la definiții seci. Explorăm rațiunea de a exista a unui departament de QA și impactul pe care un tester îl are asupra succesului (sau eșecului) unei companii. Testarea nu este o activitate opțională la finalul proiectului; este „centura de siguranță” a întregului proces de dezvoltare. |
-| :---- |
+## Capitolul 1: De ce este necesară testarea? Misiunea și obiectivele QA 🎯
 
-### **1\. Nevoia de Testare: Complexitatea Umană și Software**
+::: info 🧠 Perspectivă
+Bine ai venit în prima sesiune a Masterclass-ului QA Manual! Înainte să învățăm tehnici, unelte sau standarde, trebuie să răspundem la o întrebare aparent banală: de ce există, de fapt, meseria de tester? În acest capitol nu ne oprim la definiții seci. Explorăm motivul pentru care companiile plătesc echipe întregi ca să „caute probleme”, ce obiective urmărește testarea conform standardului ISTQB și de ce un defect găsit la timp poate valora cât un salariu pe un an întreg. Testarea nu este o activitate opțională lipită la finalul proiectului, ci centura de siguranță a întregului proces de dezvoltare.
+:::
 
-Software-ul este creat de oameni, pentru oameni. Din acest motiv, este inerent predispus la imperfecțiune.
+### 1.1 Nevoia de testare: oameni, complexitate și un mediu care nu stă pe loc
 
-* **Limitele Umane:** Oricât de bun ar fi un programator, oboseala, presiunea timpului sau simpla neînțelegere a unei cerințe de business pot duce la greșeli.  
-* **Complexitatea Sistemelor:** Aplicațiile moderne sunt rețele interconectate. O modificare minoră într-un modul poate cauza un „efect de domino” și poate dărâma o funcționalitate complet diferită.  
-* **Mediul Variabil:** Software-ul rulează pe mii de tipuri de dispozitive, browsere și rețele. Ceea ce funcționează pe laptopul developerului poate eșua lamentabil pe telefonul unui client din altă parte a lumii.
+Software-ul este construit de oameni, pentru oameni. Tocmai de aceea este, prin natura lui, imperfect. Trei forțe lucrează constant împotriva calității și este bine să le recunoști încă din prima zi:
 
-### **2\. Obiectivele Fundamentale ale Testării**
+- **Limitele umane:** Oricât de talentat ar fi un programator, oboseala, presiunea unui termen limită sau o cerință de business înțeleasă pe jumătate duc inevitabil la greșeli. Nimeni nu scrie 10.000 de linii de cod fără să se înșele măcar o dată.
+- **Complexitatea sistemelor:** O aplicație modernă nu mai este un program izolat, ci o rețea de module, servicii, baze de date și API-uri externe. O modificare minoră într-un colț al sistemului poate declanșa un „efect de domino” și poate dărâma o funcționalitate aparent fără legătură.
+- **Mediul variabil:** Același cod rulează pe mii de combinații de dispozitive, sisteme de operare, browsere, rezoluții și rețele. Ce funcționează impecabil pe laptopul programatorului poate eșua lamentabil pe telefonul vechi al unui client aflat într-o zonă cu semnal slab.
 
-Contrar mitului că testarea înseamnă „doar să găsești bug-uri”, obiectivele noastre sunt mult mai strategice:
+> 💡 **Știai că?** Un smartphone obișnuit rulează astăzi zeci de milioane de linii de cod (sistemul de operare, driverele, aplicațiile), iar un automobil modern poate depăși 100 de milioane. La asemenea dimensiuni, întrebarea nu mai este „dacă există defecte”, ci „unde sunt și cât de grave sunt”.
 
-* **Evaluarea produsului:** Verificăm dacă ceea ce s-a construit corespunde cu ceea ce s-a cerut (Cerințele de Business).  
-* **Prevenirea defectelor:** Prin implicarea QA-ului încă din faza de design, putem identifica ambiguități în cerințe înainte ca prima linie de cod să fie scrisă. (Testarea timpurie).  
-* **Reducerea riscului:** Nu putem garanta că software-ul are 0 bug-uri, dar putem reduce riscul ca un defect critic să ajungă la client.  
-* **Câștigarea încrederii:** Oferim stakeholderilor (manageri, clienți) o imagine clară și onestă asupra nivelului de calitate. Dacă testerul spune „e gata”, clientul poate dormi liniștit.  
-* **Respectarea conformității:** În domenii precum cel medical, bancar sau auto, testarea este obligatorie prin lege pentru a asigura siguranța utilizatorilor.
+### 1.2 Obiectivele testării: mult mai mult decât „găsirea de bug-uri”
 
-### **3\. Impactul Economic al Testării (Costul Eșecului)**
+Mitul cel mai răspândit despre meseria noastră este că testerul „doar caută bug-uri”. În realitate, standardul ISTQB Foundation Level (CTFL v4.0) descrie un set mult mai larg de obiective. Le grupăm în cinci familii pe care le vei întâlni în fiecare proiect:
 
-Există o corelație directă între momentul găsirii unui bug și costul reparării acestuia:
+- **Evaluarea produsului (Evaluating work products):** Verificăm cerințele, user story-urile, designul și codul, nu doar aplicația finală. Ne întrebăm dacă ceea ce s-a construit corespunde cu ceea ce s-a cerut.
+- **Declanșarea eșecurilor și găsirea defectelor (Triggering failures and finding defects):** Da, căutăm activ situațiile în care sistemul nu se comportă corect, dar o facem sistematic, nu la întâmplare.
+- **Prevenirea defectelor (Defect prevention):** Implicându-ne încă din faza de analiză, putem descoperi ambiguități în cerințe înainte ca prima linie de cod să fie scrisă. Acesta este principiul testării timpurii, pe care îl vom aprofunda în Sesiunea 3.
+- **Reducerea riscului (Reducing risk):** Nu putem garanta un software cu zero defecte, dar putem reduce semnificativ riscul ca un defect critic să ajungă la client.
+- **Informarea și câștigarea încrederii (Providing information to stakeholders):** Oferim managerilor, clienților și echipei o imagine clară, onestă și bazată pe date asupra nivelului de calitate. Când testerul spune „este gata”, clientul trebuie să poată dormi liniștit.
 
-* **Găsit în faza de Analiză:** Costă 1€ (doar modificăm un text într-un document).  
-* **Găsit în faza de Programare:** Costă 10€ (programatorul își corectează codul pe loc).  
-* **Găsit în faza de QA:** Costă 100€ (necesită raportare, re-testare, timp de management).  
-* **Găsit de Client (Producție):** Poate costa milioane de euro (daune de imagine, procese legale, pierderea clienților).
+La acestea se adaugă **conformitatea (Compliance)**: în domenii precum cel medical, bancar, auto sau aeronautic, testarea este impusă prin lege și prin standarde (de exemplu ISO 26262 pentru automobile sau DO-178C pentru aviație), pentru a proteja viața și banii utilizatorilor.
 
-### **💡 Exemple Practice pentru Discuție**
+![Fig. 1 — Obiectivele testării conform ISTQB CTFL v4.0](/images/sessions/masterclass-qa-manual/qa_s1/fig01_test_objectives.png)
+<span class="image-caption">**Fig. 1** — Obiectivele testării conform ISTQB CTFL v4.0:</span>
 
-**Scenariul A: Eroarea de 10 Centi**
+- **Centrul:** Testarea servește un singur scop final: calitatea produsului livrat clientului.
+- **Cele șase direcții:** Evaluare, găsirea defectelor, prevenire, reducerea riscului, informare și conformitate.
+- **Regula:** Un tester matur urmărește simultan toate aceste obiective, nu doar numărul de bug-uri raportate.
 
-* **Context:** Un sistem de facturare rotunjește greșit cu 10 bani fiecare tranzacție.  
-* **Întrebare:** Pare o problemă minoră?  
-* **Analiză QA:** Dacă banca procesează 10 milioane de tranzacții pe zi, eroarea de „doar 10 bani” devine o pierdere de 1 milion de euro zilnic. Testarea nu verifică doar dacă butonul e albastru, ci și logica matematică din spate.
+### 1.3 Verificare și validare: am construit produsul corect?
 
-**Scenariul B: Aplicația de Glovo/Uber la ore de vârf**
+Două cuvinte care sună asemănător, dar descriu întrebări complet diferite, apar constant în interviuri și la examenul ISTQB:
 
-* **Context:** Aplicația funcționează perfect la ora 10 dimineața. La ora 19:00, când mii de oameni comandă simultan, sistemul se blochează.  
-* **Analiză QA:** Aceasta este o problemă de **Performanță**. Testarea trebuie să prevadă „stresul” la care va fi supus produsul în viața reală.
+| Concept | Întrebarea-cheie | Raportat la | Exemplu în OrangeHRM |
+|---|---|---|---|
+| **Verificare (Verification)** | Am construit produsul corect? | Specificații, cerințe | Câmpul „Data angajării” acceptă doar formatul cerut în specificație |
+| **Validare (Validation)** | Am construit produsul potrivit? | Nevoia reală a utilizatorului | Managerul HR chiar reușește să adauge un angajat nou în sub 2 minute |
 
-### **Știați că...?**
+Un produs poate trece cu brio de verificare (respectă fiecare rând din specificație) și totuși să eșueze la validare, pentru că specificația însăși a ignorat nevoia reală a utilizatorului. Vom reveni la această capcană în Sesiunea 1.2, când discutăm despre „iluzia absenței erorilor”.
 
-|  💡În 1996, racheta Ariane 5 a explodat la 37 de secunde după lansare din cauza unei erori software de conversie a datelor (un număr pe 64 de biți a fost forțat într-un spațiu de 16 biți)? Pierderea a fost de 370 milioane de dolari. Un simplu test de unitate ar fi putut preveni această catastrofă. |
-| :---- |
+### 1.4 Impactul economic: costul unui defect crește odată cu timpul
 
-### **Poveste Aplicată: „Centura de Siguranță”**
+Există o corelație directă între momentul în care găsim un defect și costul reparării lui. Cifrele exacte variază de la proiect la proiect, iar studiile din industrie nu sunt unanime, dar tendința este aceeași peste tot: cu cât defectul „călătorește” mai mult prin ciclul de dezvoltare, cu atât devine mai scump. Modelul didactic pe care îl folosim la QualiAdept este regula „1 – 10 – 100 – 1.000+”:
 
-| 📈 Imaginează-ți că ești inginerul de siguranță al unei fabrici de mașini. Programatorii sunt mecanicii care asamblează motorul și caroseria. Ei vor ca mașina să fie rapidă și frumoasă. Testerul este cel care pune mașina în „Crash Test”. Tu nu vrei să distrugi mașina pentru că ești rău, ci pentru că vrei să știi dacă airbag-ul se deschide atunci când contează. Fără tine, mașina ar putea arăta impecabil în showroom, dar ar fi o capcană mortală pe autostradă. Misiunea ta nu este să „strici” mașina, ci să te asiguri că ea protejează viața utilizatorului în cele mai grele condiții. |
-| :---- |
+- **Găsit în faza de analiză:** costă aproximativ 1 €. Modificăm o propoziție într-un document.
+- **Găsit în timpul programării:** costă aproximativ 10 €. Programatorul își corectează codul pe loc.
+- **Găsit în faza de testare (QA):** costă aproximativ 100 €. Implică un raport de bug, o analiză, o corecție, un nou build, retestare și timp de management.
+- **Găsit de client, în producție:** poate costa mii sau milioane de euro. Se adaugă suport tehnic, patch-uri de urgență, daune de imagine, procese și clienți pierduți.
 
-### **🕵️ Activitate de grup: „Ochiul de Tester”**
+![Fig. 2 — Curba costului unui defect în funcție de faza în care este descoperit](/images/sessions/masterclass-qa-manual/qa_s1/fig02_cost_curve.png)
+<span class="image-caption">**Fig. 2** — Curba costului unui defect în funcție de faza în care este descoperit:</span>
 
-Priviți obiectul de lângă voi (o cană, un pix, telefonul).
+- **Axa orizontală:** Fazele ciclului de dezvoltare, de la cerințe până la producție.
+- **Axa verticală:** Costul relativ al reparării, pe scară logaritmică (fiecare treaptă înseamnă de zece ori mai mult).
+- **Zona verde:** Testarea timpurie (Shift Left), unde prevenția este aproape gratuită.
+- **Zona roșie:** Defectele scăpate în producție, unde costurile includ și pierderi de reputație.
 
-* Care este **funcția** lui principală? (**Happy** Path)  
-* Cum s-ar putea strica dacă este folosit greșit? (**Negative** Testing)  
-* Ce s-ar întâmpla dacă 100 de oameni ar încerca să îl folosească simultan? (**Load** Testing)
+::: tip 💡 Analogia QualiAdept: „Centura de siguranță și crash test-ul”
+Imaginează-ți că ești inginerul de siguranță al unei fabrici de automobile. Programatorii sunt mecanicii care asamblează motorul și caroseria; ei vor ca mașina să fie rapidă, elegantă și gata la timp. Tu ești cel care o trimite la crash test. Nu o lovești de zid pentru că îți place să distrugi lucruri, ci pentru că vrei să știi dacă airbag-ul se deschide exact atunci când contează. Fără tine, mașina ar arăta impecabil în showroom, dar ar putea deveni o capcană pe autostradă. Misiunea ta nu este să „strici” produsul, ci să te asiguri că el își protejează utilizatorul în cele mai grele condiții.
+:::
 
-## **Capitolul 2: Lanțul Calității (Eroare vs. Defect vs. Eșec)**
+![Foto 1 — Manechin de testare folosit în crash test-urile auto](/images/sessions/masterclass-qa-manual/photos/qa_s1_crash_dummy.jpg)
+<span class="image-caption">**Foto 1** — Un manechin de testare („crash test dummy”): echipamentul tipic al unui inginer care caută intenționat punctele slabe ale unui produs înainte ca acestea să rănească un om real. Sursa: Brady Holt, Wikimedia Commons, licență CC BY 3.0</span>
 
-|  📝  În acest capitol, demontăm confuzia comună dintre termenii „bug”, „eroare” și „problemă”. Pentru un utilizator obișnuit, aplicația „nu merge”. Pentru un tester QualiAdept, există o cauză, o manifestare și un rezultat. Înțelegerea acestui lanț este esențială pentru a scrie rapoarte de bug profesionale și pentru a ajuta programatorii să găsească sursa problemei. |
-| :---- |
+::: warning 🕵️ Ochiul de Tester: „Eroarea de 10 bani” și „ora de vârf”
+Două scenarii de discutat la curs:
 
-### **1\. Eroarea (Error / Mistake)**
+- **Eroarea de 10 bani:** Un sistem de facturare rotunjește greșit cu 10 bani fiecare tranzacție. Pare un detaliu? Dacă banca procesează 10 milioane de tranzacții pe zi, „doar 10 bani” înseamnă 1 milion de lei pierduți zilnic. Testerul nu verifică doar dacă butonul este albastru, ci și logica matematică din spatele lui: rotunjiri, zecimale, valute, sume foarte mari și foarte mici.
+- **Aplicația de livrări la ora 19:00:** Aplicația funcționează perfect la 10 dimineața, cu câțiva utilizatori. La ora cinei, când zeci de mii de oameni comandă simultan, totul se blochează. Este o problemă de performanță, iar testarea trebuie să anticipeze „stresul” la care va fi supus produsul în viața reală (load testing, stress testing).
+:::
 
-🔬**Definiție:** O acțiune umană care produce un rezultat incorect.
+::: info 🧪 Exercițiu de reflexie
+Privește obiectul cel mai apropiat de tine: o cană, un pix sau telefonul.
 
-* **Sursa:** Creierul uman. Este o greșeală de judecată, de tastare sau de interpretare.  
-* **Cauze frecvente:**  
-  * **Presiunea timpului:** „Trebuie să terminăm până vineri\!” (duce la neatenție).  
-  * **Cod complex:** Tehnologii noi sau logici matematice greu de urmărit.  
-  * **Comunicare deficitară:** Programatorul a înțeles că butonul trebuie să fie „Verde”, dar clientul voia „Albastru”.  
-  * **Lipsa de experiență:** Necunoașterea limbajului de programare sau a domeniului (ex: un programator care scrie software medical fără să înțeleagă termenii clinici).
+1. Care este funcția lui principală? Descrie utilizarea „normală” (Happy Path).
+2. Cum s-ar putea strica dacă este folosit greșit? (Negative Testing)
+3. Ce s-ar întâmpla dacă 100 de oameni ar încerca să-l folosească în același timp? (Load Testing)
+4. Ce condiții de mediu l-ar putea afecta: frig, căldură, umezeală, o cădere de la un metru? (Testare de mediu)
+:::
 
-### **2\. Defectul (Defect / Bug / Fault)**
+---
 
-🔬**Definiție:** Manifestarea statică a unei erori în software sau în documentație.
+## Capitolul 2: Lanțul calității – Eroare, Defect, Eșec 🔗
 
-* **Sursa:** Codul sursă, specificațiile sau designul. Este „greșeala” care stă scrisă acolo, așteptând să fie executată.  
-* **Unde se găsește:**  
-  * În liniile de cod (ex: o formulă de calcul greșită).  
-  * În cerințele de business (ex: un document care spune că utilizatorul poate avea vârsta de \-5 ani).  
-  * În baza de date (ex: o coloană care lipsește).  
-* **Notă importantă:** Un defect poate exista în sistem zeci de ani fără să fie descoperit niciodată, dacă acea porțiune de cod nu este niciodată rulată de un utilizator.
+::: info 🧠 Perspectivă
+În Capitolul 1 am văzut de ce este nevoie de testare. Acum ne construim vocabularul profesional. Pentru un utilizator obișnuit, aplicația pur și simplu „nu merge”. Pentru un tester QualiAdept, în spatele fiecărei probleme există o cauză, o manifestare și un efect vizibil. Această distincție nu este pedanterie academică: ea face diferența dintre un raport de bug pe care programatorul îl rezolvă în zece minute și unul care îl trimite într-o vânătoare de o zi întreagă. În plus, este una dintre cele mai frecvente teme de la examenul ISTQB.
+:::
 
-### **3\. Eșecul (Failure)**
+### 2.1 Eroarea (Error / Mistake): greșeala din mintea omului
 
-🧱 **Definiție:** Deviația componentului sau a sistemului de la livrarea serviciului așteptat.
+**Definiție:** O acțiune umană care produce un rezultat incorect.
 
-* **Sursa:** Interacțiunea utilizatorului cu sistemul în timpul rulării.  
-* **Manifestare:** Ceea ce vedem noi pe ecran: un mesaj de eroare, un ecran albastru, o sumă calculată greșit sau aplicația care se închide brusc.  
-* **Relația cu Defectul:** Un eșec este cauzat întotdeauna de un defect. Totuși, un eșec poate fi cauzat și de factori externi (ex: cade curentul, se întrerupe internetul, radiații electromagnetice care corup datele), fără să existe neapărat un bug în cod.
+Sursa erorii este întotdeauna creierul uman: o greșeală de judecată, de interpretare, de calcul sau pur și simplu de tastare. Cauzele cele mai frecvente sunt:
 
-### **🧪 Lanțul de Cauzalitate: Cum se propagă greșeala?**
+- **Presiunea timpului:** „Trebuie să terminăm până vineri!” duce aproape garantat la neatenție.
+- **Complexitatea:** Tehnologii noi, logici matematice greu de urmărit, sisteme moștenite (legacy) pe care nimeni nu le mai înțelege complet.
+- **Comunicarea deficitară:** Programatorul a înțeles că butonul trebuie să fie verde, dar clientul se referea la culoarea brandului, care e albastră.
+- **Lipsa de experiență în domeniu:** Un programator excelent care scrie software medical fără să înțeleagă termenii clinici poate face greșeli pe care un medic le-ar observa într-o secundă.
+- **Factori umani obișnuiți:** Oboseală, întreruperi frecvente, multitasking, schimbări dese de context.
 
-Procesul urmează o linie logică strictă:
+### 2.2 Defectul (Defect / Bug / Fault): greșeala „înghețată” în produs
 
-**Omul (face o Eroare)** ➡️ **Introduce un Defect (în cod)** ➡️ **Utilizatorul rulează codul și vede un Eșec**.
+**Definiție:** O imperfecțiune într-un produs de lucru (work product) – cod, cerință, design – care poate face ca acesta să nu îndeplinească ce trebuie.
 
-**Exemplu complet:**
+Defectul este manifestarea statică a unei erori. El stă scris undeva și așteaptă, liniștit, să fie executat. Îl putem găsi:
 
-* **Eroare:** Un programator obosit confundă operatorul \> (mai mare) cu \>= (mai mare sau egal) când scrie codul pentru verificarea vârstei legale de vot.  
-* **Defect:** În codul sursă rămâne scris: if (age \> 18\) { canVote \= true; }.  
-* **Eșec:** Un tânăr de fix 18 ani intră pe site, își introduce vârsta, dar sistemul îi spune că nu are drept de vot (deși legal ar fi trebuit să aibă).
+- **În cod:** o formulă de calcul greșită, o condiție inversată, o variabilă neinițializată.
+- **În cerințe:** un document care permite unui utilizator să aibă vârsta de -5 ani.
+- **În design sau în baza de date:** o coloană care lipsește, o relație greșită între tabele.
+- **În documentația de test:** un caz de test cu rezultatul așteptat greșit (da, și testerii introduc defecte!).
 
-### **💡 Analiza de profunzime: De ce contează distincția?**
+> 💡 **Știai că?** Un defect poate trăi ani de zile într-un sistem fără să fie descoperit, dacă acea porțiune de cod nu este executată niciodată. Gândește-te la roata de rezervă care are o gaură: atâta timp cât nu faci pană, mașina merge perfect. În software, astfel de defecte stau în ramuri de cod care se activează doar în condiții rare, de exemplu doar pe 29 februarie sau doar când un client are peste 99 de produse în coș.
 
-Ca tester, nu te oprești la „nu merge”. Tu faci **RCA (Root Cause Analysis \- Analiza Cauzei Rădăcină)**.
+### 2.3 Eșecul (Failure): ce vede utilizatorul
 
-* Dacă raportezi doar **Eșecul** („Nu pot vota la 18 ani”), programatorul trebuie să caute singur acul în carul cu fân.  
-* Dacă raportezi **Defectul** („Condiția de vârstă nu include valoarea 18”), programatorul repară bug-ul în 10 secunde.
+**Definiție:** Un eveniment în care o componentă sau un sistem nu își îndeplinește funcția cerută în limitele specificate.
 
-### 
+Eșecul este ceea ce observăm la rulare: un mesaj de eroare, un ecran alb, o sumă calculată greșit, o aplicație care se închide brusc sau un e-mail care nu mai ajunge. Două precizări importante, preluate direct din programa ISTQB:
 
-### 
+- **Nu orice defect produce un eșec.** Unele defecte nu sunt executate niciodată sau sunt „mascate” de alte comportamente.
+- **Nu orice eșec este cauzat de un defect.** Eșecurile pot apărea și din condiții de mediu: o pană de curent, o rețea întreruptă, radiații sau câmpuri electromagnetice care corup datele, un disc plin.
 
-### **Știați că...?**
+ISTQB mai introduce două noțiuni pe care le vei folosi zilnic: **fals pozitiv (false positive)**, când un test raportează o problemă care de fapt nu există (de exemplu, testul pică din cauza unui mediu instabil), și **fals negativ (false negative)**, când un test trece deși defectul există. Falsurile negative sunt cele mai periculoase, pentru că ne dau o încredere nemeritată.
 
-|  💡Nu toate defectele produc eșecuri? Gândește-te la o roată de rezervă a unei mașini care are o gaură (Defect). Atâta timp cât nu faci pană și nu folosești roata, mașina merge perfect (nu ai un Eșec). Dar în secunda în care încerci să o folosești, sistemul tău „eșuează”. În software, acesta se numește Dead Code sau porțiuni de cod care se activează doar în condiții rare (ex: doar în ziua de 29 februarie). |
-| :---- |
+### 2.4 Lanțul cauzal: cum se propagă greșeala
 
-### **Poveste Aplicată: „Rețeta de Prăjitură”**
+Cele trei concepte formează un lanț logic strict:
 
-|  🧠 Imaginează-ți că vrei să faci o prăjitură după o rețetă dintr-o carte. Eroarea: Autorul cărții a fost distras când a scris rețeta și a scris „1 kg de sare” în loc de „1 linguriță de sare”. Defectul: În cartea ta de bucate (care este „Codul”), stă scris acum un ingredient greșit. Cartea stă în bibliotecă, nu deranjează pe nimeni. Eșecul: Tu începi să gătești. Pui kilogramul de sare, bagi la cuptor și la final obții o prăjitură necomestibilă. Întrebare pentru cursant: Unde ar fi trebuit să intervină testerul pentru a economisi banii pe ingrediente? *Răspuns:* La faza de Testare Statică, citind rețeta înainte de a începe să gătească și observând că 1kg de sare este un Defect logic. |
-| :---- |
+**Omul face o Eroare ➡️ Eroarea introduce un Defect în produs ➡️ La execuție, defectul produce un Eșec.**
 
-### 
+![Fig. 3 — Lanțul calității: de la eroarea umană la eșecul observat de utilizator](/images/sessions/masterclass-qa-manual/qa_s1/fig03_error_defect_failure.png)
+<span class="image-caption">**Fig. 3** — Lanțul calității: de la eroarea umană la eșecul observat de utilizator:</span>
 
-### **🕵️ Exercițiu de Gândire: „Identifică Lanțul”** {#🕵️-exercițiu-de-gândire:-„identifică-lanțul”}
+- **Eroarea:** Apare în mintea omului (analist, programator, tester).
+- **Defectul:** Rămâne „înghețat” în cod, cerințe sau design.
+- **Eșecul:** Se manifestă la rulare, în fața utilizatorului.
+- **Ramura laterală:** Condițiile de mediu pot produce eșecuri chiar și fără un defect în cod.
 
-Analizează următoarea situație și identifică Eroarea, Defectul și Eșecul:
+Un exemplu complet, pe care îl vom folosi pe tot parcursul cursului:
 
-*„Un inginer a configurat greșit serverul de mail, punând o adresă de destinatar greșită în fișierul de setări. În fiecare lună, facturile clienților ajung la o persoană necunoscută, iar compania nu își primește banii.”*
+- **Eroarea:** Un programator obosit confundă operatorul `>` (mai mare) cu `>=` (mai mare sau egal) când scrie verificarea vârstei minime de vot.
+- **Defectul:** În codul sursă rămâne scris:
 
-1. **Eroarea este:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-2. **Defectul este:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-3. **Eșecul este:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+```
+if (age > 18) {
+    canVote = true;
+}
+```
 
-## **Capitolul 3: Psihologia Testării și Nivelurile de Independență**
+- **Eșecul:** Un tânăr de exact 18 ani își introduce vârsta, iar sistemul îi spune că nu are drept de vot, deși legal îl are.
 
-|  📈 Succesul unui proces de testare depinde în mare măsură de factorul uman. Testarea poate fi percepută ca o activitate „negativă” (căutăm defecte, criticăm munca altora), dar în realitate este o activitate constructivă, de protejare a produsului. În acest capitol, explorăm cum trebuie să gândească un QA, cum trebuie să comunice și de ce este vital ca persoana care testează să fie diferită de cea care a scris codul. |
-| :---- |
+### 2.5 De ce contează distincția: analiza cauzei rădăcină
 
-### **1\. Mindset-ul de Tester vs. Mindset-ul de Dezvoltator**
+Ca tester, nu te oprești la „nu merge”. Contribui la **RCA (Root Cause Analysis – analiza cauzei rădăcină)**, care încearcă să răspundă la întrebarea „de ce s-a întâmplat, de fapt?”.
 
-Deși ambele roluri colaborează pentru același obiectiv (livrarea unui produs bun), ele necesită mentalități distincte și, uneori, opuse.
+- Dacă raportezi doar eșecul („Nu pot vota la 18 ani”), programatorul trebuie să caute singur acul în carul cu fân.
+- Dacă descrii precis condiția („Validarea respinge valoarea-limită 18; 17 este respins corect, 19 este acceptat corect”), programatorul găsește defectul în câteva minute.
+- Dacă echipa merge până la cauza rădăcină („Cerința nu specifica clar dacă limita este inclusă, iar codul nu avea teste pentru valorile-limită”), se pot preveni zeci de defecte asemănătoare în viitor.
 
-* **Mindset-ul de Dezvoltator (Creatorul):**  
-  * **Scop:** Să construiască funcționalitatea.  
-  * **Viziune:** „Cum pot face acest buton să salveze datele în baza de date?”  
-  * **Bariera Psihologică:** Este dificil să îți găsești propriile greșeli. Creierul nostru are tendința de a vedea ceea ce „crede” că a scris, nu ceea ce a scris în realitate (**Confirmation Bias**).  
-* **Mindset-ul de Tester (Detectivul):**  
-  * **Scop:** Să verifice reziliența și conformitatea.  
-  * **Viziune:** „Ce se întâmplă dacă apăs butonul de 100 de ori?”, „Ce se întâmplă dacă deconectez internetul în timp ce se salvează datele?”.  
-  * **Trăsături Cheie:**  
-    * **Curiozitate:** Dorința de a explora colțurile ascunse ale aplicației.  
-    * **Pesimism Profesional:** Presupunerea că „există un bug undeva, trebuie doar să-l găsesc”.  
-    * **Ochi Critic:** Atenția la detalii care par nesemnificative (un pixel deplasat, o secundă de întârziere).  
-    * **Atenție la detalii:** Abilitatea de a observa discrepanțe între cerințe și realitate.
+![Fig. 4 — Aisbergul cauzei rădăcină: simptomul vizibil și cauzele ascunse](/images/sessions/masterclass-qa-manual/qa_s1/fig04_root_cause.png)
+<span class="image-caption">**Fig. 4** — Aisbergul cauzei rădăcină: simptomul vizibil și cauzele ascunse:</span>
 
-### **2\. Comunicarea și Diplomația în QA**
+- **Vârful (deasupra apei):** Eșecul, adică ce raportează utilizatorul.
+- **Primul strat:** Defectul din cod (condiția `> 18`).
+- **Al doilea strat:** Eroarea umană (confuzia dintre operatori).
+- **Baza aisbergului:** Cauza rădăcină din proces: cerința ambiguă și lipsa testelor pentru valorile-limită.
 
-Un tester care găsește 100 de bug-uri, dar nu știe să le comunice, va crea tensiuni în echipă. Raportarea unui defect este, în esență, transmiterea unei vești proaste. De aceea, comunicarea trebuie să fie:
+::: tip 💡 Analogia QualiAdept: „Rețeta de prăjitură”
+Vrei să faci o prăjitură după o carte de bucate. Autorul cărții a fost distras și a scris „1 kg de sare” în loc de „1 linguriță de sare”: aceasta este eroarea. Cartea, cu ingredientul greșit tipărit în ea, stă cuminte în bibliotecă și nu deranjează pe nimeni: acesta este defectul. Într-o zi începi să gătești, pui kilogramul de sare, bagi tava la cuptor și scoți o prăjitură necomestibilă: acesta este eșecul. Unde ar fi trebuit să intervină testerul ca să salveze ingredientele? Înainte de gătit, citind rețeta și observând că „1 kg de sare” este un defect logic. Aceasta este testarea statică, tema Sesiunii 3.
+:::
 
-* **Obiectivă, nu personală:** Nu spunem „Ai greșit aici”, ci „Sistemul se comportă diferit față de specificații în acest scenariu”.  
-* **Bazată pe fapte:** Raportul de bug trebuie să conțină pași clari, dovezi (screenshot-uri/log-uri) și rezultatul așteptat.  
-* **Diplomată:** Testerul și Dezvoltatorul nu sunt inamici. Ei sunt ca un pilot și un copilot. Dacă unul greșește, amândoi se prăbușesc.  
-* **Orientată pe soluție, nu pe vină:** Scopul este repararea defectului, nu găsirea vinovatului.
+::: warning 🕵️ Ochiul de Tester: lanțul calității în OrangeHRM
+În modulul „Leave” al aplicației OrangeHRM, un angajat cere concediu de luni până vineri, iar sistemul îi scade din sold 7 zile în loc de 5.
 
-### **3\. Nivelurile de Independență ale Testării (ISTQB Standard)**
+- **Eșecul observat:** Soldul de concediu scade cu 7 zile.
+- **Ipoteza testerului:** Sistemul numără zilele calendaristice, nu zilele lucrătoare; weekend-ul de la final este inclus greșit.
+- **Pașii de confirmare:** Repetă cererea pentru marți–joi (3 zile, fără weekend) și pentru vineri–luni (2 zile lucrătoare, cu weekend la mijloc). Dacă primul caz e corect, iar al doilea scade 4 zile, ipoteza se confirmă.
+- **Raportul:** Descrie condiția precisă („intervalele care includ sâmbăta și duminica scad și zilele de weekend din sold”), nu doar simptomul. Programatorul îți va mulțumi.
+:::
 
-Independența crește eficacitatea testării. Cu cât persoana care testează este mai „departe” de cel care a creat codul, cu atât va găsi mai multe defecte.
+::: info 🧪 Exercițiu de reflexie
+Analizează situația și identifică eroarea, defectul și eșecul:
 
-* **Nivelul 0 (Fără independență):** Autorul își testează singur codul. (Cel mai rapid, dar cel mai puțin eficient – Confirmarea erorilor este aproape imposibilă).  
-* **Nivelul 1:** Testarea este făcută de o altă persoană din aceeași echipă (ex: un alt dezvoltator – **Peer Review**).  
-* **Nivelul 2:** O echipă de testare independentă în cadrul aceleiași organizații (QA specializați care cunosc produsul, dar nu au scris codul).  
-* **Nivelul 3 (Maximă independență):** Testeri externi (companii de consultanță sau audit). Aceștia vin cu o perspectivă complet nouă, fără prejudecăți despre „cum ar trebui să meargă”.
+„Un inginer a configurat greșit serverul de e-mail, trecând o adresă de destinatar greșită în fișierul de setări. În fiecare lună, facturile clienților ajung la o persoană necunoscută, iar compania nu își mai primește banii la timp.”
 
-**Avantajele independenței:** Testerii independenți văd defectele pe care creatorii le ignoră din obișnuință.
+1. Eroarea este: _____________________
+2. Defectul este: _____________________
+3. Eșecul este: _____________________
+4. Bonus: Ce activitate de testare ar fi putut prinde problema înainte de prima lună de facturare?
+:::
 
-**Dezavantajele independenței:** Poate apărea o barieră de comunicare sau o întârziere în fluxul de lucru (QA-ul nu știe contextul tehnic la fel de bine ca dev-ul).
+---
 
-### **4\. Cele 7 Principii ale Testării (Sinteză din Studiu Individual)**
+## Capitolul 3: Psihologia testării și nivelurile de independență 🧩
 
-Psihologia testării este ghidată de aceste reguli de aur care ne temperează așteptările:
+::: info 🧠 Perspectivă
+În primele două capitole am vorbit despre produs: de ce se strică și cum descriem precis ce s-a stricat. Acum ne întoarcem privirea spre oameni. Succesul testării depinde enorm de factorul uman. Din afară, testarea poate părea o activitate „negativă”: căutăm greșeli, criticăm munca altora, aducem vești proaste. În realitate, este o activitate profund constructivă, de protejare a produsului și a utilizatorilor lui. În acest capitol vedem cum gândește un QA, cum comunică fără să rănească și de ce este vital ca persoana care testează să fie alta decât cea care a scris codul.
+:::
 
-* **Testarea arată prezența defectelor, nu absența lor:** Poți dovedi că există bug-uri, dar nu poți dovedi niciodată că „nu mai există niciunul”.  
-* **Testarea exhaustivă este imposibilă:** Nu poți testa toate combinațiile de date. Trebuie să fii strategic.  
-* **Testarea timpurie economisește timp și bani:** QA-ul trebuie să înceapă odată cu cerințele.  
-* **Gruparea defectelor:** De obicei, 80% din probleme se află în 20% din module (**Principiul lui Pareto**).  
-* **Paradoxul Pesticidelor:** Dacă rulezi aceleași teste mereu, ele nu vor mai găsi bug-uri noi. Testele trebuie actualizate.  
-* **Testarea depinde de context:** O aplicație bancară se testează diferit de un joc pe telefon.  
-* **Eroarea „Absenței erorilor”:** Degeaba ai un soft fără bug-uri dacă nu este util utilizatorului sau nu respectă cerințele.
+### 3.1 Două mentalități: arhitectul și detectivul
 
-### **💡 Exemple Practice pentru Discuție**
+Programatorul și testerul lucrează pentru același obiectiv, un produs bun livrat la timp, dar privesc aplicația din unghiuri aproape opuse. La QualiAdept folosim o imagine simplă: **dezvoltatorul este arhitectul, testerul este detectivul**.
 
-**Scenariul A: „Ochiul Format”**
+- **Mindset-ul de dezvoltator (Arhitectul, creatorul):**
+  - **Scop:** Să construiască funcționalitatea și să o facă să meargă.
+  - **Întrebarea tipică:** „Cum fac ca acest buton să salveze datele în baza de date?”
+  - **Bariera psihologică:** Este foarte greu să îți găsești propriile greșeli. Creierul tinde să vadă ce *crede* că a scris, nu ce a scris de fapt. Fenomenul are un nume: **confirmation bias** (tendința de confirmare).
+- **Mindset-ul de tester (Detectivul):**
+  - **Scop:** Să verifice conformitatea, reziliența și experiența reală a utilizatorului.
+  - **Întrebările tipice:** „Ce se întâmplă dacă apăs butonul de 100 de ori?”, „Ce se întâmplă dacă pierd conexiunea exact în timp ce se salvează?”, „Ce se întâmplă dacă introduc un nume de 300 de caractere cu emoji?”
+  - **Trăsăturile-cheie:**
+    - **Curiozitatea:** dorința de a explora colțurile ascunse ale aplicației.
+    - **Pesimismul profesional:** presupunerea sănătoasă că „există un bug undeva, trebuie doar să-l găsesc”.
+    - **Ochiul critic:** atenția la detalii care par nesemnificative: un pixel deplasat, o secundă în plus de așteptare, o virgulă lipsă dintr-un mesaj.
+    - **Gândirea sistemică:** capacitatea de a vedea cum o modificare dintr-un loc poate afecta un modul aparent fără legătură.
+    - **Răbdarea și metoda:** un detectiv bun nu acuză pe nimeni fără dovezi; un tester bun nu raportează nimic fără pași de reproducere.
 
-* **Context:** Un programator lucrează 14 ore la un modul de plată. Este mândru că totul compilează.  
-* **Intervenția QA:** Testerul intră și, în loc să introducă suma „100”, introduce „ABC” sau „-50”. Sistemul crapă.  
-* **Analiză:** Programatorul s-a concentrat pe **cum ar trebui** să meargă. Testerul s-a concentrat pe **cum poate fi păcălit** sistemul.
+![Fig. 5 — Două mentalități complementare: arhitectul (dezvoltatorul) și detectivul (testerul)](/images/sessions/masterclass-qa-manual/qa_s1/fig05_mindsets.png)
+<span class="image-caption">**Fig. 5** — Două mentalități complementare: arhitectul (dezvoltatorul) și detectivul (testerul):</span>
 
-**Scenariul B: Tensiunea în echipă**
+- **Stânga:** Dezvoltatorul gândește constructiv: „Cum fac să meargă?”.
+- **Dreapta:** Testerul gândește investigativ: „Cum poate fi păcălit sistemul?”.
+- **Zona comună:** Ambii urmăresc același rezultat: un produs de calitate pentru client.
+- **Mesajul:** Nu este o competiție, ci două jumătăți ale aceluiași proces.
 
-* **Context:** Un tester trimite un mail tuturor (inclusiv managerilor): „Codul lui Ion este plin de erori groaznice, aplicația e un dezastru”.  
-* **Întrebare:** Ce principiu de comunicare a fost încălcat?  
-* **Analiză:** A personalizat eroarea și a creat un mediu ostil. Un tester QualiAdept ar fi raportat bug-urile individual în Jira, descriind impactul tehnic, nu calitatea colegului.
+> 💡 **Știai că?** Programa ISTQB CTFL v4.0 subliniază că mentalitatea de tester și cea de dezvoltator pot fi combinate în aceeași persoană, iar în echipele Agile acest lucru se întâmplă des. Totuși, o persoană care trece de la „construiesc” la „încerc să stric ce am construit” are nevoie de disciplină și, ideal, de o a doua pereche de ochi.
 
-### 
+### 3.2 Capcanele minții: biasurile cognitive ale testerului
 
-### **Știați că...?**
+Și testerii sunt oameni, deci au propriile „puncte oarbe”. Să le cunoaștem ca să le putem combate:
 
-| 💡 Există un concept numit „Blindness to Change” (Orbirea la schimbare)? Dacă te uiți la un ecran mult timp, creierul tău începe să ignore micile diferențe. De aceea, testerii fac pauze regulate sau schimbă modulele între ei. O pereche nouă de ochi va vedea mereu bug-ul pe care tu l-ai „ignorat” în ultimele 2 ore. |
-| :---- |
+- **Confirmation bias:** Testăm doar scenariile care confirmă că „merge”, pentru că așa ne-am obișnuit sau pentru că ne grăbim.
+- **Orbirea la schimbare (Change blindness):** După ce te uiți două ore la același ecran, creierul începe să ignore micile diferențe. De aceea testerii fac pauze și își schimbă din când în când modulele între ei.
+- **Ancorarea (Anchoring):** Primul număr sau prima estimare auzită ne influențează disproporționat. Dacă managerul spune „sunt doar câteva bug-uri minore”, riscăm să subestimăm problema.
+- **Efectul de familiaritate:** Cu cât cunoști mai bine o aplicație, cu atât e mai greu să o vezi cu ochii unui utilizator nou. De aceea testele de uzabilitate cu oameni din afara echipei sunt atât de valoroase.
 
-### **Poveste Aplicată: „Scriitorul și Corectorul”**
+### 3.3 Comunicarea și diplomația în QA
 
-| 💰 Imaginează-ți un scriitor care tocmai a terminat un roman de 500 de pagini. Scriitorul a citit textul de 10 ori. El „știe” ce scrie în fiecare frază. Când ajunge la o pagină unde a scris din greșeală „mere” în loc de „mure”, creierul lui va citi automat „mure”, pentru că asta a vrut să scrie. Corectorul (Testerul) primește cartea pentru prima dată. El nu are nicio conexiune emoțională cu textul. El citește literă cu literă. El va vedea imediat că „mere” nu are sens în contextul unei păduri de munte. Morala: Indiferent cât de inteligent este scriitorul (Dezvoltatorul), el are nevoie de cineva cu un mindset diferit (Testerul) pentru a se asigura că mesajul (Aplicația) ajunge la cititor (Client) fără greșeli care să-i strice experiența. |
-| :---- |
+Un tester care găsește 100 de bug-uri, dar nu știe să le comunice, va crea tensiuni în echipă și, paradoxal, va obține mai puține reparații. Raportarea unui defect înseamnă, în esență, transmiterea unei vești proaste despre munca altcuiva. De aceea comunicarea trebuie să fie:
 
-### **🕵️ Exercițiu de Gândire: „Provocarea Curiozității”** {#🕵️-exercițiu-de-gândire:-„provocarea-curiozității”}
+- **Obiectivă, nu personală:** Nu spunem „Ai greșit aici”, ci „În acest scenariu, sistemul se comportă diferit față de cerința X”.
+- **Bazată pe fapte:** Un raport de bug conține pași clari, date de test, dovezi (capturi de ecran, înregistrări video, log-uri), rezultatul obținut și rezultatul așteptat.
+- **Diplomată și colaborativă:** Testerul și dezvoltatorul nu sunt inamici, ci pilot și copilot. Dacă unul greșește, cad amândoi.
+- **Orientată spre soluție, nu spre vinovat:** Scopul este repararea defectului și îmbunătățirea procesului, nu găsirea unui țap ispășitor.
+- **Adaptată publicului:** Programatorului îi dai detalii tehnice; managerului îi traduci impactul în bani, timp și clienți afectați.
 
-Avem un câmp de introducere a vârstei pe un site. Majoritatea oamenilor scriu „25”, „30”, „45”.
+| Formulare care rănește | Formulare profesionistă QualiAdept |
+|---|---|
+| „Codul lui Ion e plin de erori.” | „Am găsit 4 defecte în modulul de plăți; două blochează finalizarea comenzii.” |
+| „Iar nu merge nimic!” | „Build-ul 2.3.1 eșuează la autentificare pentru utilizatorii cu parolă care conține „&”.” |
+| „Cine a scris porcăria asta?” | „Cerința REQ-17 poate fi interpretată în două moduri; propun să clarificăm cu Product Owner-ul.” |
+| „Nu e treaba mea, eu doar testez.” | „Pot ajuta cu date de test suplimentare ca să reproducem mai repede problema.” |
 
-Scrie o listă de 5 „valori ciudate” pe care un tester curios le-ar introduce pentru a vedea dacă sistemul rezistă. (Ex: 0, 150, „douăzeci”, spațiu gol, \-1).
+::: tip 💡 Analogia QualiAdept: „Scriitorul și corectorul”
+Un scriitor tocmai a terminat un roman de 500 de pagini și l-a citit de zece ori. El „știe” ce scrie în fiecare frază. Când ajunge la pagina unde a tastat din greșeală „mere” în loc de „mure”, creierul lui citește automat „mure”, pentru că asta a vrut să scrie. Corectorul primește cartea pentru prima dată. Nu are nicio legătură emoțională cu textul și citește literă cu literă, așa că observă imediat că „mere” nu are ce căuta într-o pădure de munte. Morala: oricât de talentat ar fi scriitorul (dezvoltatorul), are nevoie de cineva cu o mentalitate diferită (testerul) ca mesajul (aplicația) să ajungă la cititor (client) fără greșeli care să-i strice experiența.
+:::
 
-**Explicați la curs**: De ce am ales aceste valori? (**Răspuns**: Testarea limitelor și a tipurilor de date).
+### 3.4 Nivelurile de independență ale testării
 
-## **Capitolul 4: Managementul Riscurilor în Testare (Produs vs. Proiect)**
+Independența crește eficacitatea testării: cu cât persoana care testează este mai „departe” de cea care a creat produsul, cu atât are mai puține prejudecăți despre „cum ar trebui să meargă”. Pornind de la programa ISTQB, folosim la curs o scară cu patru trepte:
 
-|  🎯În lumea ideală, am avea timp infinit să testăm totul. În lumea reală, avem termene limită (deadlines), bugete fixe și resurse limitate. De aceea, testarea se bazează pe Risc. Un tester QualiAdept nu testează la întâmplare; el testează zonele unde probabilitatea unui eșec este cea mai mare și unde impactul acelui eșec ar fi cel mai dureros pentru business. |
-| :---- |
+- **Nivelul 0 – Fără independență:** Autorul își testează singur codul. Este cel mai rapid, dar autorul este cel mai expus la confirmation bias.
+- **Nivelul 1 – Independență scăzută:** Testează un coleg din aceeași echipă, de exemplu un alt dezvoltator (peer review, pair testing).
+- **Nivelul 2 – Independență ridicată:** O echipă de testare dedicată din aceeași organizație, care raportează unui manager diferit. Testerii cunosc produsul, dar nu au scris codul.
+- **Nivelul 3 – Independență foarte ridicată:** Testeri din afara organizației: firme de consultanță, auditori, laboratoare de certificare. Vin cu o perspectivă complet nouă.
 
-### **1\. Ce este Riscul?**
+![Fig. 6 — Scara independenței în testare: de la autor la evaluatorul extern](/images/sessions/masterclass-qa-manual/qa_s1/fig06_independence.png)
+<span class="image-caption">**Fig. 6** — Scara independenței în testare: de la autor la evaluatorul extern:</span>
 
-**Definiție:** Un eveniment viitor, incert, care are un impact negativ asupra obiectivelor.
+- **Treptele:** Fiecare treaptă mută testarea mai departe de autorul produsului.
+- **Săgeata verde:** Crește obiectivitatea și diversitatea perspectivelor.
+- **Săgeata portocalie:** Cresc și costurile de comunicare și riscul de izolare de echipa de dezvoltare.
+- **Practica:** Proiectele mature combină mai multe niveluri: dezvoltatorii scriu teste unitare (nivel 0), colegii fac review (nivel 1), echipa QA face testare de sistem (nivel 2), iar un auditor extern validează securitatea (nivel 3).
 
-Riscul este definit de doi parametri esențiali:
+**Avantajele independenței:**
 
-* **Probabilitatea (Likelihood):** Cât de șanse sunt ca problema să apară?  
-* **Impactul (Impact):** Cât de tare ne va durea dacă problema apare?
+- Testerii independenți văd defecte pe care autorii le ignoră din obișnuință.
+- Pot contesta ipotezele făcute de dezvoltatori în timpul implementării.
+- Aduc experiențe și perspective tehnice diferite.
 
-**Formula Riscului:** Risc = Probabilitate * Impact
+**Dezavantajele independenței:**
 
-Ca QA, misiunea noastră este să identificăm aceste riscuri din timp și să folosim testarea ca pe o metodă de **mitigare** (reducere) a lor.
+- Pot apărea bariere de comunicare și întârzieri în fluxul de feedback.
+- Dezvoltatorii pot începe să creadă că „de calitate se ocupă QA-ul”, pierzând simțul responsabilității.
+- Testerii complet externi pot fi priviți ca un „blocaj” și pot avea mai puțin context tehnic și de business.
 
-### **2\. Riscul de Produs (Product Risk)**
+> 💡 **Știai că?** Detaliem principiile testării și nivelurile de independență în Sesiunea 1.2 (studiu individual), una dintre cele mai importante surse de întrebări la examenul ISTQB.
 
-Acesta se referă la posibilitatea ca software-ul să nu îndeplinească așteptările utilizatorului sau cerințele de business. Este riscul legat de „ceea ce livrăm”.
+::: warning 🕵️ Ochiul de Tester: „Ochiul format” și e-mailul nefericit
+- **Scenariul A – Ochiul format:** Un programator lucrează 14 ore la modulul de plată și este mândru că totul compilează. Testerul intră și, în loc de suma „100”, introduce „ABC”, „-50”, „0,001” și „99999999999”. Sistemul cedează la a doua valoare. Programatorul s-a gândit la cum *trebuie* să meargă; testerul s-a gândit la cum *poate fi păcălit* sistemul.
+- **Scenariul B – Tensiunea în echipă:** Un tester trimite un e-mail tuturor, inclusiv managerilor: „Codul lui Ion este plin de erori groaznice, aplicația e un dezastru.” A personalizat problema și a creat un mediu ostil. Un tester QualiAdept ar fi raportat fiecare bug separat în Jira, cu pași, dovezi și impact tehnic, fără să judece colegul.
+:::
 
-**Exemple de Riscuri de Produs:**
+::: info 🧪 Exercițiu de reflexie
+Avem un câmp „Vârsta” pe un formular de înscriere. Majoritatea oamenilor scriu „25”, „30” sau „45”.
 
-* **Defecțiuni funcționale:** Software-ul nu face ce ar trebui (ex: butonul de „Finalizează Comanda” nu reacționează).  
-* **Calitate non-funcțională scăzută:** Aplicația este prea lentă (Performanță), este greu de înțeles (Uzabilitate) sau este vulnerabilă la hackeri (Securitate).  
-* **Incapacitatea de a îndeplini cerințele:** Produsul funcționează tehnic, dar nu rezolvă nevoia clientului.  
-* **Defecte care duc la failure:** Prezența unor bug-uri critice care blochează utilizarea sistemului.
+1. Scrie cel puțin 8 „valori ciudate” pe care le-ar introduce un tester curios (exemple de pornire: 0, -1, 150, „douăzeci”, spațiu gol).
+2. Grupează-le în trei categorii: valori la limită, tipuri de date greșite și valori lipsă.
+3. Pentru fiecare categorie, explică ce defect încerci să provoci.
+4. Bonus: Ce s-ar întâmpla dacă ai lipi în câmp un text de 10.000 de caractere?
+:::
 
-**Rolul QA:** Identificăm riscurile de produs prin analize de cerințe și testare intensivă pe zonele critice (ex: procesarea plăților într-un magazin online).
+---
 
-### **3\. Riscul de Proiect (Project Risk)**
+## Capitolul 4: Managementul riscurilor în testare – produs vs. proiect ⚖️
 
-Acesta se referă la factorii externi sau procesele interne care pot împiedica echipa să livreze produsul la timp sau în buget. Este riscul legat de „cum lucrăm”.
+::: info 🧠 Perspectivă
+În lumea ideală am avea timp infinit să testăm tot. În lumea reală avem termene limită, bugete fixe și echipe mici. Am văzut în Capitolul 1 că testarea exhaustivă nu este posibilă, iar în Capitolul 3 că oamenii au limite. Concluzia logică: trebuie să alegem *ce* testăm mai întâi și *cât de mult*. Un tester QualiAdept nu testează la întâmplare. El se concentrează acolo unde probabilitatea unui eșec este mare și unde impactul lui ar fi cel mai dureros pentru business. Aceasta este esența testării bazate pe risc (Risk-Based Testing).
+:::
 
-**Exemple de Riscuri de Proiect:**
+### 4.1 Ce este riscul?
 
-* **Factori organizaționali:** Lipsa de personal (QA-ul pleacă în concediu sau demisionează), lipsa de training (echipa nu știe să folosească Jira).  
-* **Probleme tehnice de infrastructură:** Mediul de testare nu este gata, serverele cad mereu, nu avem acces la baza de date.  
-* **Probleme de management/furnizori:** Un partener extern nu livrează API-ul la timp, cerințele se schimbă în fiecare zi (Scope Creep).
+**Definiție:** Un factor care ar putea duce, în viitor, la consecințe negative. Riscul este un eveniment *incert*: poate să apară sau nu.
 
-**Rolul QA:** Deși nu controlăm direct riscurile de proiect, trebuie să le raportăm. Dacă mediul de testare cade zilnic, acesta este un risc de proiect care va întârzia testarea produsului.
+Riscul se descrie prin doi parametri:
 
-### **🧪 Matricea de Prioritizare a Testării**
+- **Probabilitatea (Likelihood):** Cât de probabil este ca problema să apară?
+- **Impactul (Impact):** Cât de tare ne va afecta dacă apare?
 
-Un tester inteligent folosește o matrice pentru a decide ce testează prima dată:
+Combinația lor ne dă **nivelul riscului (risk level)**. În practică îl estimăm adesea ca produs între două scoruri, de exemplu de la 1 la 5:
 
-| Probabilitate / Impact | Impact Scăzut | Impact Ridicat |
-| :---- | :---- | :---- |
-| **Probabilitate Ridicată** | Testăm dacă avem timp | **PRIORITATE MAXIMĂ** (Testăm imediat) |
-| **Probabilitate Scăzută** | Ignorăm / Testăm la final | Testăm cu atenție |
+**Nivelul riscului = Probabilitate × Impact**
 
-### **💡 Exemple Practice pentru Discuție**
+Un risc cu probabilitatea 4 și impactul 5 are scorul 20 și merge în vârful listei. Unul cu probabilitatea 2 și impactul 1 are scorul 2 și poate aștepta. Misiunea noastră este să identificăm riscurile din timp și să folosim testarea ca metodă de **atenuare (risk mitigation)**.
 
-**Scenariul A: Aplicația Bancară (Risc de Produs)**
+![Fig. 7 — Matricea riscului: probabilitate × impact](/images/sessions/masterclass-qa-manual/qa_s1/fig07_risk_matrix.png)
+<span class="image-caption">**Fig. 7** — Matricea riscului: probabilitate × impact:</span>
 
-* **Risc:** Există o șansă ca transferul de bani să fie procesat de două ori.  
-* **Analiză:** Probabilitatea este medie (ține de cod), dar **Impactul** este uriaș (pierderi financiare, procese).  
-* **Decizie QA:** Acest scenariu este prioritatea 1\. Nu lansăm aplicația până nu suntem 200% siguri că tranzacția este unică.
+- **Axa orizontală:** Impactul, de la neglijabil (1) la catastrofal (5).
+- **Axa verticală:** Probabilitatea, de la rar (1) la aproape sigur (5).
+- **Culorile:** Verde înseamnă risc scăzut, galben mediu, portocaliu ridicat, roșu critic.
+- **Exemplele plasate pe matrice:** plata dublă (roșu), culoarea fundalului de profil (verde), lentoarea la ora de vârf (portocaliu).
 
-**Scenariul B: Lansarea de Crăciun (Risc de Proiect)**
+### 4.2 Riscul de produs (Product risk)
 
-* **Risc:** Magazinul online trebuie lansat pe 1 Decembrie, dar echipa de design întârzie cu 2 săptămâni.  
-* **Analiză:** Acesta este un risc de proiect. Timpul de testare se comprimă.  
-* **Decizie QA:** QA-ul trebuie să avertizeze managementul că reducerea timpului de testare crește riscul ca bug-uri critice să ajungă la client.
+Riscul de produs se referă la posibilitatea ca software-ul să nu îndeplinească nevoile utilizatorilor sau ale business-ului. Este riscul legat de **„ce livrăm”**. Exemple:
 
-### **Știați că...?**
+- **Defecte funcționale:** Butonul „Finalizează comanda” nu reacționează; o dobândă este calculată greșit.
+- **Calitate non-funcțională slabă:** Aplicația este prea lentă (performanță), greu de folosit (uzabilitate), vulnerabilă la atacuri (securitate) sau incompatibilă cu anumite browsere.
+- **Arhitectură sau date inadecvate:** O bază de date care nu face față creșterii numărului de clienți, date corupte după o migrare.
+- **Nepotrivirea cu nevoia reală:** Produsul funcționează tehnic, dar nu rezolvă problema clientului.
 
-|  💡 În faza de planificare, testerii participă la sesiuni de Risk-Based Testing (RBT)? În aceste ședințe, toată echipa pune pe masă „ce ne sperie cel mai tare”. Zonele care îi sperie cel mai tare pe stakeholderi sunt cele care vor primi cele mai multe scenarii de testare. |
-| :---- |
+**Rolul QA:** Identifică riscurile de produs analizând cerințele și discutând cu stakeholderii, apoi alocă mai multe teste, mai devreme și cu tehnici mai riguroase zonelor critice, de exemplu procesarea plăților într-un magazin online.
 
-### **Poveste Aplicată: „Podul peste Râu”**
+### 4.3 Riscul de proiect (Project risk)
 
-| 🧠 Imaginează-ți că ești inspectorul de siguranță al unui pod nou construit. Riscul de Produs: Te întrebi: „Sunt cablurile destul de groase?”, „Rezistă pilonii la cutremur?”, „Asfaltul se crapă la îngheț?”. Acestea sunt legate de construcția în sine. Dacă pilonul cedează, podul cade (Eșec critic). Riscul de Proiect: Te întrebi: „Avem destui muncitori să terminăm înainte de inundațiile de toamnă?”, „Ne livrează fabrica de oțel materialul la timp?”, „Avem buget să plătim macaraua?”. Dacă bugetul se termină, podul nu va fi gata niciodată. Concluzia QA: Pentru utilizatorul care vrea să traverseze (Clientul), nu contează de ce podul nu este sigur sau gata. El vrea un pod funcțional. Misiunea ta este să monitorizezi ambele tipuri de riscuri pentru a te asigura că, la final, trecerea peste râu se face în siguranță.  |
-| :---- |
+Riscul de proiect se referă la factorii care pot împiedica echipa să livreze la timp, în buget și la calitatea dorită. Este riscul legat de **„cum lucrăm”**. Exemple:
 
-### 
+- **Probleme organizaționale:** Lipsă de personal, singurul tester pleacă în concediu, echipa nu a fost instruită să folosească instrumentele.
+- **Probleme tehnice și de infrastructură:** Mediul de testare nu este gata, serverele cad, nu avem acces la baza de date sau la datele de test.
+- **Probleme cu furnizorii și cu managementul:** Un partener nu livrează API-ul la timp, cerințele se schimbă în fiecare zi (scope creep), bugetul este tăiat.
+- **Probleme de comunicare:** Echipe în fusuri orare diferite, decizii luate fără să fie documentate.
 
-### **🕵️ Exercițiu de Gândire: „Sesiunea de Identificare”** {#🕵️-exercițiu-de-gândire:-„sesiunea-de-identificare”}
+**Rolul QA:** Nu controlăm direct riscurile de proiect, dar avem obligația să le semnalăm. Dacă mediul de testare cade zilnic, acesta este un risc de proiect care va întârzia testarea produsului, iar managerul trebuie să afle din timp, cu date concrete.
 
-Avem un proiect de lansare a unei aplicații de livrare de mâncare (similar Glovo). Identifică și clasifică următoarele situații:
+![Fig. 8 — Risc de produs vs. risc de proiect](/images/sessions/masterclass-qa-manual/qa_s1/fig08_product_vs_project_risk.png)
+<span class="image-caption">**Fig. 8** — Risc de produs vs. risc de proiect:</span>
 
-* Serverul pe care testăm este foarte vechi și se restartează singur. (**Risc de: \_\_\_\_\_\_**)  
-* Dacă un client comandă mâncare de 500 RON, aplicația aplică greșit reducerea de 10%. (**Risc de: \_\_\_\_\_\_**)  
-* Singurul tester din echipă nu știe cum să folosească aplicația de mobil, doar cea de web. (**Risc de: \_\_\_\_\_\_**)  
-* Când telefonul trece din 4G în Wi-Fi, comanda se pierde. (**Risc de: \_\_\_\_\_\_**)
+- **Coloana albastră (Produs):** Calitatea a ceea ce livrăm: funcționalitate, performanță, securitate, uzabilitate.
+- **Coloana portocalie (Proiect):** Condițiile în care lucrăm: oameni, termene, infrastructură, furnizori.
+- **Săgeata de jos:** Ambele tipuri de risc alimentează Planul de Testare (Sesiunea 2).
 
-## **Capitol Bonus: Testarea vs. Debugging și Rolul de Quality Advocate**
+### 4.4 Cum folosim riscul în practică: matricea de prioritizare
 
-|  🧠 De multe ori, persoanele din afara industriei (și chiar unii începători) confundă testarea cu repararea codului. „Dacă ești tester, înseamnă că repari bug-urile, nu?” – este întrebarea clasică. În acest capitol bonus, vom delimita clar responsabilitățile și vom explora dimensiunea etică a profesiei de QA. |
-| :---- |
+Un tester inteligent folosește riscul ca să decidă ordinea testelor:
 
-### **1\. Testarea vs. Debugging: Cine, Ce și Când?**
+| Probabilitate / Impact | Impact scăzut | Impact ridicat |
+|---|---|---|
+| **Probabilitate ridicată** | Testăm dacă avem timp | **PRIORITATE MAXIMĂ – testăm imediat și în profunzime** |
+| **Probabilitate scăzută** | Testăm la final sau acceptăm riscul | Testăm cu atenție, cu scenarii țintite |
 
-Deși sunt activități strâns legate, ele au scopuri și executanți diferiți. Este crucial să înțelegem unde se termină munca testerului și unde începe cea a dezvoltatorului.
+Pe lângă ordinea testelor, nivelul riscului influențează și **adâncimea** testării (câte teste scriem), **tehnicile** alese (de exemplu tabele de decizie pentru zonele critice, Sesiunea 5), **nivelul de independență** (un auditor extern pentru securitate) și **criteriile de ieșire** (Sesiunea 2).
 
-#### **A. Testarea (Activitatea QA-ului)**
+::: tip 💡 Analogia QualiAdept: „Podul peste râu”
+Ești inspectorul de siguranță al unui pod nou. Riscurile de produs sunt legate de construcția însăși: sunt cablurile destul de groase, rezistă pilonii la cutremur, se crapă asfaltul la îngheț? Dacă un pilon cedează, podul cade. Riscurile de proiect sunt legate de felul în care se lucrează: avem destui muncitori ca să terminăm înainte de inundațiile de toamnă, ne livrează fabrica oțelul la timp, avem buget pentru macara? Dacă se termină banii, podul nu va fi gata niciodată. Pentru omul care vrea să traverseze râul, nu contează din ce motiv podul nu e sigur sau nu e gata: el vrea doar să ajungă pe malul celălalt. Misiunea ta este să urmărești ambele tipuri de risc.
+:::
 
-* **Scop:** Identificarea eșecurilor (failures) și verificarea conformității cu cerințele.  
-* **Proces:** Testerul rulează software-ul, observă comportamentul acestuia și raportează discrepanțele.  
-* **Rezultat:** Un raport de bug care descrie **ce** nu funcționează și în ce condiții.  
-* **Mindset:** „Demonstrez că sistemul nu se comportă cum ar trebui.”
+![Foto 2 — Podul Tacoma Narrows (SUA) în momentul prăbușirii, 7 noiembrie 1940](/images/sessions/masterclass-qa-manual/photos/qa_s1_tacoma.jpg)
+<span class="image-caption">**Foto 2** — Podul Tacoma Narrows în momentul prăbușirii, la doar patru luni după inaugurare: un exemplu celebru de risc de produs (comportament aerodinamic) subestimat în faza de proiectare. Sursa: UW Digital Collections, Wikimedia Commons, licență fără restricții (domeniu public)</span>
 
-#### **B. Debugging / Depanarea (Activitatea Dezvoltatorului)**
+::: warning 🕵️ Ochiul de Tester: banca și lansarea de Crăciun
+- **Scenariul A – Aplicația bancară (risc de produs):** Există o șansă ca un transfer să fie procesat de două ori când utilizatorul apasă rapid de două ori pe „Trimite”. Probabilitatea este medie, dar impactul este uriaș: pierderi financiare, reclamații, amenzi. Decizia QA: prioritate 1. Testăm dublu-click, reîncărcarea paginii, pierderea conexiunii și reluarea, apoi verificăm în baza de date că există o singură tranzacție (vom învăța cum în Modulul 4, SQL).
+- **Scenariul B – Lansarea de Crăciun (risc de proiect):** Magazinul online trebuie lansat pe 1 decembrie, dar echipa de design întârzie cu două săptămâni. Timpul de testare se comprimă. Decizia QA: avertizăm managementul, în scris și cu cifre, că reducerea timpului de testare crește riscul ca defecte critice să ajungă la clienți. Propunem soluții: testarea prioritizată pe risc, o echipă suplimentară temporară sau lansarea fără funcțiile cu risc mare.
+:::
 
-* **Scop:** Identificarea cauzei rădăcină (root cause) a unui defect, izolarea acestuia și eliminarea lui (repararea).  
-* **Proces:** Programatorul analizează codul, folosește unelte speciale (debuggers), urmărește log-urile de sistem și face modificări în fișierele sursă pentru a corecta eroarea.  
-* **Rezultat:** Cod corectat și o nouă versiune a aplicației gata pentru re-testare.  
-* **Mindset:** „Găsesc motivul tehnic pentru care a apărut eroarea și îl repar.”
+> 💡 **Știai că?** În sesiunile de Risk-Based Testing (RBT), toată echipa pune pe masă „ce ne sperie cel mai tare”. Zonele care îi sperie cel mai mult pe stakeholderi primesc cele mai multe scenarii de testare. Este una dintre puținele ședințe în care pesimismul este o calitate.
 
-### **🧪 Fluxul de Colaborare: Cercul Calității**
+::: info 🧪 Exercițiu de reflexie
+Lucrezi la lansarea unei aplicații de livrare de mâncare. Clasifică fiecare situație ca risc de produs sau risc de proiect și estimează nivelul riscului (probabilitate × impact, scoruri 1–5):
 
-* **Testerul** găsește un eșec (Failure).  
-* **Testerul** scrie un Bug Report (identifică Defectul).  
-* **Dezvoltatorul** preia raportul și începe procesul de **Debugging** pentru a găsi sursa tehnică.  
-* **Dezvoltatorul** repară codul.  
-* **Testerul** re-testează (Confirmation Testing) pentru a se asigura că defectul a dispărut și nu au apărut altele noi.
+1. Serverul de test este foarte vechi și se restartează singur de câteva ori pe zi.
+2. La comenzile de peste 500 de lei, reducerea de 10% se aplică greșit.
+3. Singurul tester din echipă știe să testeze doar aplicația web, nu și pe cea de mobil.
+4. Când telefonul trece de pe 4G pe Wi-Fi, comanda în curs se pierde.
+5. Furnizorul serviciului de plăți întârzie cu o săptămână documentația API-ului.
+:::
 
-### **2\. Testerul ca „Quality Advocate” (Avocatul Calității)**
+---
 
-Un concept avansat în modelul QualiAdept este acela că testerul nu este doar un „găsitor de bug-uri”, ci vocea clientului în interiorul echipei.
+## Capitolul 5: Testare vs. depanare și rolul de Quality Advocate 🩺
 
-* **Etica Profesională:** Testerul are responsabilitatea morală de a raporta orice risc, chiar și atunci când există presiune din partea managementului pentru a lansa produsul mai repede.  
-* **Curajul de a spune „Nu”:** Uneori, QA-ul este cel care trebuie să spună: „Acest produs nu este sigur pentru utilizatori”, protejând astfel reputația companiei și siguranța clienților.  
-* **Empatia față de utilizator:** Testerul trebuie să se întrebe mereu: „Dacă mama mea sau copilul meu ar folosi această aplicație, ar fi frustrați? Ar fi în pericol?”.
+::: info 🧠 Perspectivă
+Persoanele din afara industriei, și chiar mulți începători, confundă testarea cu repararea codului. „Dacă ești tester, tu repari bug-urile, nu?” este întrebarea clasică de la petrecerile de familie. În acest capitol delimităm clar responsabilitățile: unde se termină munca testerului și unde începe cea a dezvoltatorului. Apoi urcăm un nivel și discutăm dimensiunea etică a profesiei: testerul ca avocat al calității și vocea clientului în interiorul echipei.
+:::
 
-### **💡 Exemple Practice pentru Discuție**
+### 5.1 Testarea și depanarea (debugging): cine, ce și când?
 
-**Scenariul A: „Pasează responsabilitatea”**
+| Aspect | Testarea (QA) | Depanarea – Debugging (Dezvoltator) |
+|---|---|---|
+| **Scop** | Declanșează eșecuri și arată că există defecte | Găsește cauza defectului, o analizează și o elimină |
+| **Proces** | Rulează aplicația, compară comportamentul cu cerințele, raportează | Analizează codul, folosește debuggere și log-uri, modifică fișierele sursă |
+| **Rezultat** | Raport de bug: ce nu merge și în ce condiții | Cod corectat și un build nou, gata de retestare |
+| **Mentalitate** | „Demonstrez că sistemul nu se comportă cum ar trebui.” | „Găsesc motivul tehnic și îl repar.” |
 
-* **Context:** Un dezvoltator îi spune testerului: „Am reparat bug-ul, poți să intri tu în cod să verifici dacă e bine scris?”.  
-* **Analiză QA:** Acesta este un moment critic. Testerul trebuie să refuze politicos verificarea codului sursă (dacă facem Blackbox testing) și să insiste pe verificarea comportamentului funcțional. Debugging-ul și verificarea calității codului la nivel de sintaxă este treaba programatorului.
+**Testarea de confirmare și testarea de regresie.** După reparație, ciclul nu s-a încheiat. Testerul face două verificări distincte, ambele definite în ISTQB:
 
-**Scenariul B: Bug-ul „Minor” cu impact Major**
+- **Testarea de confirmare (Confirmation testing / re-testing):** Verifică dacă defectul raportat a fost într-adevăr eliminat, repetând pașii care îl declanșau.
+- **Testarea de regresie (Regression testing):** Verifică dacă reparația nu a stricat altceva, în alte părți ale aplicației.
 
-* **Context:** Există un bug care face ca textul unei pagini să se suprapună pe ecranele mici. Managerul spune: „E doar vizual, lasă-l așa, avem nevoie de lansare\!”.  
-* **Perspectiva Avocatului Calității:** Testerul trebuie să explice impactul: „Dacă textul se suprapune, butonul de 'Confirmare Plată' devine inaccesibil pe 40% din telefoanele utilizatorilor noștri. Nu este doar un bug vizual, este un blocaj de business”.
+![Fig. 9 — Cercul calității: colaborarea dintre tester și dezvoltator](/images/sessions/masterclass-qa-manual/qa_s1/fig09_quality_cycle.png)
+<span class="image-caption">**Fig. 9** — Cercul calității: colaborarea dintre tester și dezvoltator:</span>
 
-### **Știați că...?**
+- **Pasul 1:** Testerul observă un eșec.
+- **Pasul 2:** Testerul scrie raportul de bug, cu pași, dovezi și rezultatul așteptat.
+- **Pasul 3:** Dezvoltatorul depanează și găsește cauza.
+- **Pasul 4:** Dezvoltatorul repară codul și livrează un build nou.
+- **Pasul 5:** Testerul face testarea de confirmare și de regresie, apoi închide bug-ul sau îl redeschide.
 
-| 💡 Există o etapă numită Unit Testing unde dezvoltatorii fac „testare” pe bucăți mici de cod înainte să ajungă la QA? Deși se numește testare, ea este mai aproape de debugging, deoarece este făcută de autorul codului pentru a-și valida propria logică. Totuși, testarea de sistem (făcută de voi, QA-ul) rămâne singura care garantează că toate piesele puzzle-ului se potrivesc în lumea reală. |
-| :---- |
+> 💡 **Știai că?** Testele unitare (Unit Testing) sunt scrise de obicei chiar de dezvoltatori, pe bucăți mici de cod, înainte ca acesta să ajungă la QA. Sunt o formă de testare cu independență de nivel 0. Sunt extrem de valoroase, dar nu înlocuiesc testarea de sistem, singura care verifică dacă toate piesele puzzle-ului se potrivesc în lumea reală.
 
-### **Poveste Aplicată: „Medicul vs. Chirurgul”**
+### 5.2 Testerul ca „Quality Advocate” (avocatul calității)
 
-| 🛑Imaginează-ți un spital modern. Testerul este Medicul Diagnostician. Tu ești cel care îl consultă pe pacient (Software-ul). Faci analize, observi simptomele (Eșecurile) și pui un diagnostic: „Pacientul are o problemă la inimă” (Bug Report). Tu nu intri în operație, dar ești cel care a salvat viața pacientului pentru că ai observat problema la timp. Dezvoltatorul este Chirurgul. El preia diagnosticul tău, deschide pacientul (Codul), caută exact unde este problema (Debugging) și face intervenția necesară pentru a repara organul bolnav. Morala: Chirurgul (Dev) nu poate opera fără un diagnostic corect (QA), iar diagnosticul Medicului (QA) nu are valoare dacă pacientul nu este operat (Dev). Ambele roluri sunt vitale, dar sunt profesii diferite. Medicul (Testerul) veghează asupra sănătății generale a pacientului pe termen lung, fiind „Avocatul Sănătății” acestuia. |
-| :---- |
+În modelul QualiAdept, testerul nu este un simplu „găsitor de bug-uri”, ci vocea clientului în interiorul echipei:
 
-### **🕵️ Provocarea „Interviului”: Testare vs Debugging** {#🕵️-provocarea-„interviului”:-testare-vs-debugging}
+- **Etica profesională:** Testerul are responsabilitatea să raporteze orice risc semnificativ, chiar și atunci când managementul presează pentru o lansare rapidă. ISTQB are și un cod etic propriu, care cere testerilor să acționeze în interesul public, al clientului și al angajatorului.
+- **Curajul de a spune „Nu încă”:** Uneori QA-ul este cel care trebuie să spună: „Produsul nu este sigur pentru utilizatori în forma actuală”, protejând reputația companiei și siguranța clienților. Decizia finală de lansare aparține managementului, dar informația corectă vine de la noi.
+- **Empatia față de utilizator:** Testerul se întreabă mereu: „Dacă mama mea sau un vârstnic cu vederea slabă ar folosi aplicația, s-ar descurca? Ar fi frustrat? Ar fi în pericol?”
+- **Calitatea ca responsabilitate comună:** Un bun Quality Advocate nu „păzește poarta” singur, ci îi ajută pe toți colegii să gândească în termeni de calitate.
 
-Dacă la un interviu ești întrebat: *„De ce nu repară testerii bug-urile, dacă tot le găsesc?”*, care ar fi răspunsul tău acum?
+::: tip 💡 Analogia QualiAdept: „Medicul diagnostician și chirurgul”
+Într-un spital modern, testerul este medicul diagnostician. El consultă pacientul (software-ul), face analize, observă simptomele (eșecurile) și pune un diagnostic: „Pacientul are o problemă la inimă” (raportul de bug). Nu intră în sala de operație, dar a salvat viața pacientului observând problema la timp. Dezvoltatorul este chirurgul: preia diagnosticul, deschide pacientul (codul), găsește locul exact al problemei (depanarea) și face intervenția. Chirurgul nu poate opera fără un diagnostic corect, iar diagnosticul nu folosește la nimic dacă pacientul nu este operat. Sunt două profesii diferite, la fel de vitale.
+:::
 
-* **Răspuns ideal:** „Din motive de independență și eficiență. Un tester are un mindset critic, orientat pe ansamblu și pe experiența utilizatorului, în timp ce repararea necesită un mindset constructiv și o cunoaștere intimă a arhitecturii codului. În plus, dacă aș repara eu bug-ul, aș cădea în capcana 'Confirmation Bias', pierzându-mi obiectivitatea necesară pentru a valida soluția ulterior.”
+::: warning 🕵️ Ochiul de Tester: „Pasează responsabilitatea” și bug-ul „doar vizual”
+- **Scenariul A:** Un dezvoltator îi spune testerului: „Am reparat bug-ul, intră tu în cod și vezi dacă e bine scris.” Testerul refuză politicos analiza codului sursă (în testarea black-box nu este rolul lui) și propune ce poate face: retestarea comportamentului funcțional, testarea de regresie pe modulele vecine și, eventual, un code review făcut de un alt dezvoltator.
+- **Scenariul B:** Pe ecranele mici, textul unei pagini se suprapune. Managerul spune: „E doar vizual, avem nevoie de lansare!” Testerul explică impactul pe limbajul business-ului: „Din cauza suprapunerii, butonul «Confirmă plata» devine inaccesibil pe telefoanele cu ecran sub 6 inci, adică pe circa 40% dintre clienții noștri, conform statisticilor de trafic. Nu este un defect cosmetic, ci un blocaj al vânzărilor.”
+:::
 
-## **Capitolul 5: Recapitulare, Concluzii și Misiunea Practică**
+::: info 🧪 Exercițiu de reflexie
+La un interviu ești întrebat: „De ce nu repară testerii bug-urile, dacă tot le găsesc?” Formulează un răspuns de 4–5 propoziții care să folosească cel puțin trei concepte din această sesiune (de exemplu independența, confirmation bias, depanarea, testarea de confirmare). Apoi compară-l cu răspunsul model de la finalul sesiunii.
+:::
 
-| 💰O sesiune QualiAdept nu este completă până când nu ne asigurăm că informația a trecut de la „am auzit” la „am înțeles cum să aplic”. Acest capitol final servește drept busolă pentru tot ce am construit astăzi: de la necesitatea economică a testării până la psihologia subtilă din spatele fiecărui defect raportat. |
-| :---- |
+---
 
-### **1\. Recapitulare Exhaustivă: Ce am pus în „trusa de scule”?**
+## Capitolul 6: Recapitulare, concluzii și misiunea practică 🎯
 
-Astăzi am explorat cinci piloni fundamentali care definesc profesia de QA Manual:
+::: info 🧠 Perspectivă
+O sesiune QualiAdept nu este completă până când informația nu trece de la „am auzit” la „știu să aplic”. Acest capitol este busola pentru tot ce am construit astăzi, de la necesitatea economică a testării până la psihologia subtilă din spatele fiecărui raport de bug. Îl poți folosi și ca fișă de recapitulare înainte de examenul ISTQB.
+:::
 
-* **Pilonul 1: Necesitatea Testării.** Am înțeles că software-ul este imperfect deoarece este o creație umană. Testarea nu este un lux, ci o metodă de supraviețuire a business-ului, reducând costurile enorme ale defectelor găsite prea târziu.  
-* **Pilonul 2: Lanțul Calității (Terminologie).** Am definit clar triada:  
-  * **Eroarea:** Greșeala din mintea sau mâna omului.  
-  * **Defectul (Bug-ul):** Greșeala „înghețată” în cod sau documentație.  
-  * **Eșecul (Failure):** Momentul în care utilizatorul observă că sistemul nu funcționează.  
-* **Pilonul 3: Psihologia și Independența.** Am învățat că un tester trebuie să fie un „pesimist profesionist” și un „detectiv curios”. Am văzut de ce independența (persoana care testează să fie diferită de cea care scrie) crește exponențial șansele de a găsi erori critice.  
-* **Pilonul 4: Managementul Riscurilor.** Am învățat să prioritizăm. Nu avem timp să testăm tot, așa că testăm unde probabilitatea este mare și impactul este devastator (Risc de Produs) și monitorizăm factorii care pot întârzia livrarea (Risc de Proiect).  
-* **Pilonul Bonus: Testare vs. Debugging.** Am delimitat responsabilitățile. QA-ul diagnostichează (identifică failure-ul), iar Dezvoltatorul operează (repară defectul în cod).
+### 6.1 Recapitulare: ce am pus în trusa de scule
 
-### **2\. Concluziile Sesiunii: „Legile de Aur” QualiAdept**
+- **Pilonul 1 – Necesitatea testării:** Software-ul este imperfect pentru că este o creație umană. Testarea este o metodă de supraviețuire a business-ului, care reduce costurile uriașe ale defectelor găsite prea târziu.
+- **Pilonul 2 – Lanțul calității:** Eroarea este greșeala omului, defectul este greșeala „înghețată” în produs, eșecul este momentul în care sistemul nu face ce trebuie, la rulare.
+- **Pilonul 3 – Psihologia și independența:** Testerul este un detectiv curios și un pesimist profesionist, care comunică obiectiv și diplomat. Independența crește obiectivitatea, dar trebuie dozată.
+- **Pilonul 4 – Managementul riscurilor:** Prioritizăm după probabilitate și impact, separăm riscurile de produs de cele de proiect și le semnalăm din timp.
+- **Pilonul 5 – Testare vs. depanare:** QA-ul diagnostichează, dezvoltatorul operează, apoi QA-ul confirmă reparația și verifică regresia.
 
-Dacă ar fi să pleci cu doar câteva idei după această sesiune, acestea ar trebui să fie:
+![Fig. 10 — Cei cinci piloni ai Sesiunii 1](/images/sessions/masterclass-qa-manual/qa_s1/fig10_pillars.png)
+<span class="image-caption">**Fig. 10** — Cei cinci piloni ai Sesiunii 1:</span>
 
-* **Testarea nu garantează absența bug-urilor.** Ea demonstrează doar prezența celor pe care am reușit să le găsim. Un soft „fără bug-uri” este un soft care nu a fost testat destul.  
-* **Testarea timpurie este cea mai ieftină.** Cu cât găsim problema mai aproape de faza de idee (cerințe), cu atât salvăm mai mulți bani și timp.  
-* **Comunicarea este la fel de importantă ca tehnica.** Un bug raportat agresiv va fi respins; un bug raportat diplomatic și argumentat va fi reparat cu prioritate.  
-* **Ești avocatul utilizatorului.** Misiunea ta este să te asiguri că experiența clientului final este fluidă și sigură.
+- **Fundația:** Mentalitatea de Quality Advocate.
+- **Coloanele:** Necesitatea testării, lanțul calității, psihologia, riscul, testarea vs. depanarea.
+- **Acoperișul:** Un produs în care clientul are încredere.
 
-### **3\. Tema de Casă: „Misiunea de Detectiv QA” 🚀**
+### 6.2 Glosar rapid (RO – EN)
 
-Această temă este concepută pentru a-ți antrena „ochiul de tester” pe scenarii reale. Te rugăm să redactezi răspunsurile într-un document (Word/PDF) și să le încarci în folderul tău personal până la sesiunea următoare.
+| Termen în română | Termen ISTQB în engleză | Pe scurt |
+|---|---|---|
+| Eroare | Error / Mistake | Acțiune umană care produce un rezultat incorect |
+| Defect | Defect / Bug / Fault | Imperfecțiune într-un produs de lucru |
+| Eșec | Failure | Sistemul nu își îndeplinește funcția la rulare |
+| Cauză rădăcină | Root cause | Motivul fundamental pentru care a apărut defectul |
+| Verificare | Verification | Am construit produsul corect (conform specificației)? |
+| Validare | Validation | Am construit produsul potrivit (pentru nevoia reală)? |
+| Risc de produs | Product risk | Riscul legat de calitatea a ceea ce livrăm |
+| Risc de proiect | Project risk | Riscul legat de cum lucrăm (oameni, timp, infrastructură) |
+| Depanare | Debugging | Găsirea, analiza și eliminarea cauzei unui eșec |
+| Testare de confirmare | Confirmation testing | Verificarea că un defect a fost reparat |
+| Testare de regresie | Regression testing | Verificarea că modificările nu au stricat altceva |
 
-#### **Partea A: Analiza Lanțului de Eșec (Mapping)**
+### 6.3 Legile de aur QualiAdept
 
-|  📈 Analizează următorul scenariu: *„O companie aeriană lansează o actualizare pentru sistemul de check-in. Din cauza unei neînțelegeri între analist și programator, sistemul permite pasagerilor să rezerve locuri cu numărul 0, deși avionul începe de la rândul 1\. La poarta de îmbarcare, 20 de pasageri nu pot urca în avion deoarece locurile lor nu există fizic.”* Identifică Eroarea umană. Identifică Defectul (Bug-ul) din sistem. Identifică Eșecul (Failure-ul) observat de pasageri. Explică: Cum ar fi putut un tester să prevină acest lucru în faza de Testare Statică (analiza cerințelor)? |
-| :---- |
+1. **Testarea arată prezența defectelor, nu absența lor.** Un software „fără bug-uri” este, de cele mai multe ori, un software insuficient testat.
+2. **Testarea timpurie este cea mai ieftină.** Cu cât găsim problema mai aproape de faza de idee, cu atât economisim mai mult.
+3. **Comunicarea contează cât tehnica.** Un bug raportat agresiv este respins; unul raportat diplomat și argumentat este reparat cu prioritate.
+4. **Riscul decide ordinea.** Nu testăm tot la fel de mult; testăm mai mult acolo unde ne-ar durea mai tare.
+5. **Ești avocatul utilizatorului.** Misiunea ta este ca experiența clientului final să fie sigură, corectă și plăcută.
 
-🧠**Partea B: Evaluarea Riscurilor (Prioritizare)**
+### 6.4 Tema de casă: „Misiunea de detectiv QA” 🚀
 
-| Imaginează-ți că ești QA pentru o aplicație de tip Mobile Banking (ex: Revolut/BT Pay). Trebuie să testezi două funcționalități noi, dar ai timp doar pentru una singură înainte de lansare: Funcționalitatea 1: Schimbarea culorii de fundal a profilului utilizatorului (Personalizare). Funcționalitatea 2: Transferul de bani prin număr de telefon (Plăți). Clasifică cele două funcționalități în funcție de Impact (Scăzut/Ridicat). Care dintre ele reprezintă un Risc de Produs mai mare dacă eșuează? De ce? Dacă serverul de testare nu funcționează timp de 3 zile, acesta este un Risc de Produs sau de Proiect? Justifică.  |
-| :---- |
+Redactează răspunsurile într-un document Word sau PDF și încarcă-l în folderul tău personal până la sesiunea următoare.
 
- 🎯 **Partea C: Mindset-ul Critic (Creativitate)**
+**Partea A – Analiza lanțului de eșec.** O companie aeriană lansează o actualizare a sistemului de check-in. Din cauza unei neînțelegeri între analist și programator, sistemul permite rezervarea locurilor de pe rândul 0, deși avionul începe de la rândul 1. La poarta de îmbarcare, 20 de pasageri nu pot urca pentru că locurile lor nu există fizic.
 
-| Alege un obiect banal (ex: o telecomandă de televizor). Scrie 3 teste de tip Happy Path (utilizare normală). Scrie 3 teste de tip Negative/Stress (cum ai încerca să o „strici” sau să o păcălești?). |
-| :---- |
+1. Identifică eroarea umană.
+2. Identifică defectul din sistem.
+3. Identifică eșecul observat de pasageri.
+4. Explică cum ar fi putut un tester să prevină problema prin testarea statică (analiza cerințelor).
 
-### **💡 Sfat de final de la echipa QualiAdept** {#💡-sfat-de-final-de-la-echipa-qualiadept}
+**Partea B – Evaluarea riscurilor.** Ești QA pentru o aplicație de mobile banking. Ai timp să testezi o singură funcționalitate nouă înainte de lansare: (1) schimbarea culorii de fundal a profilului sau (2) transferul de bani prin numărul de telefon.
 
-Nu te teme să pui întrebări „prostești”. În testare, întrebarea „Dar dacă facem așa...?” este cea care descoperă cele mai periculoase bug-uri. Ne vedem la Sesiunea 2, unde vom învăța cum să punem toate aceste idei într-un **Plan de Testare** profesionist\!
+1. Estimează probabilitatea și impactul pentru fiecare.
+2. Care reprezintă un risc de produs mai mare? De ce?
+3. Dacă serverul de test este indisponibil trei zile, este risc de produs sau de proiect? Justifică.
 
-## Resurse
-[Descarcă varianta PDF a sesiunii 1](/pdfs/sessions/masterclass-qa-manual/session-1.pdf)
+**Partea C – Mindset critic.** Alege un obiect banal, de exemplu o telecomandă.
+
+1. Scrie 3 teste „Happy Path” (utilizare normală).
+2. Scrie 3 teste negative sau de stres (cum ai încerca să o păcălești sau să o strici?).
+3. Scrie un test de uzabilitate pentru un utilizator vârstnic.
+
+**Răspuns model pentru exercițiul de interviu din Capitolul 5:** „Din motive de independență și eficiență. Testerul are o mentalitate critică, orientată spre ansamblu și spre experiența utilizatorului, iar depanarea cere o mentalitate constructivă și o cunoaștere detaliată a codului. Dacă aș repara eu bug-ul, aș cădea în capcana confirmation bias și mi-aș pierde obiectivitatea când trebuie să validez reparația. În plus, separarea rolurilor permite testarea de confirmare și de regresie făcută cu ochi proaspeți.”
+
+> 💡 **Știai că?** Nu te teme de întrebările „prostești”. În testare, întrebarea „Dar dacă facem așa…?” descoperă cele mai periculoase bug-uri. Ne vedem în Sesiunea 1.2, cu cele 7 principii ale testării, și apoi în Sesiunea 2, unde transformăm toate aceste idei într-un Plan de Testare profesionist.
+
+---
+
+## Capitolul Bonus: Trei incidente care au schimbat felul în care privim testarea 🚀
+
+::: info 🧠 Perspectivă
+Am vorbit toată sesiunea despre erori, defecte, eșecuri și riscuri. Iată trei povești reale care le pun pe toate în scenă: un insect real care a dat numele meseriei noastre, o rachetă care s-a autodistrus din cauza unui număr prea mare și o sondă spațială pierdută din cauza unităților de măsură. Pentru fiecare incident, identifică singur lanțul eroare → defect → eșec.
+:::
+
+### B.1 Molia din Harvard Mark II (1947): „primul bug adevărat”
+
+Pe 9 septembrie 1947, operatorii calculatorului electromecanic Harvard Mark II au descoperit cauza unei defecțiuni: o molie prinsă între contactele unui releu. Au scos-o, au lipit-o cu bandă adezivă în jurnalul de lucru și au notat, cu umor: „First actual case of bug being found” („primul caz real în care s-a găsit un bug”). Cuvântul „bug” era deja folosit de ingineri pentru defecțiuni tehnice încă de pe vremea lui Thomas Edison, dar povestea, popularizată ani la rând de Grace Hopper, a devenit legenda fondatoare a meseriei noastre. Pagina de jurnal cu molia se păstrează astăzi la Smithsonian National Museum of American History.
+
+![Foto 3 — Pagina din jurnalul Harvard Mark II cu molia lipită, 9 septembrie 1947](/images/sessions/masterclass-qa-manual/photos/qa_s1_first_bug.jpg)
+<span class="image-caption">**Foto 3** — Pagina din jurnalul calculatorului Harvard Mark II cu molia lipită și nota „First actual case of bug being found”. Sursa: Naval Surface Warfare Center, Dahlgren, VA, Wikimedia Commons, licență domeniu public</span>
+
+![Foto 4 — Grace Hopper, pionieră a programării, în 1984](/images/sessions/masterclass-qa-manual/photos/qa_s1_hopper.jpg)
+<span class="image-caption">**Foto 4** — Contraamiralul Grace Hopper, care a lucrat în echipa Harvard Mark II și a popularizat povestea „primului bug”. Sursa: James S. Davis, U.S. Navy, Wikimedia Commons, licență domeniu public</span>
+
+- **Lecția pentru tester:** Molia a fost o cauză de mediu, nu un defect de cod, deci un bun exemplu că un eșec poate avea și cauze externe (Capitolul 2.3). Iar jurnalul de lucru este strămoșul raportului de bug: dată, oră, simptom, cauză, dovadă atașată.
+
+### B.2 Ariane 5, zborul 501 (1996): 37 de secunde și o conversie de numere
+
+Pe 4 iunie 1996, prima rachetă Ariane 5 a Agenției Spațiale Europene s-a abătut de la traiectorie și s-a autodistrus la circa 37 de secunde după decolare. Ancheta a arătat că software-ul sistemului de referință inerțială, reutilizat de la Ariane 4, a încercat să convertească o valoare în virgulă mobilă pe 64 de biți (legată de viteza orizontală) într-un întreg cu semn pe 16 biți. Valoarea era mult mai mare decât la Ariane 4, conversia a depășit limita, iar excepția netratată a oprit atât sistemul principal, cât și pe cel de rezervă, care rula același cod. Pierderile sunt estimate de obicei la sute de milioane de dolari.
+
+![Foto 5 — Racheta Ariane 5 pe rampa de lansare de la Kourou](/images/sessions/masterclass-qa-manual/photos/qa_s1_ariane5.jpg)
+<span class="image-caption">**Foto 5** — O rachetă Ariane 5 la Centrul Spațial Guyanez din Kourou. Sursa: ESA_events, Wikimedia Commons, licență CC BY-SA 2.0</span>
+
+- **Eroarea:** Ipoteza că valorile de zbor vor rămâne în limitele de la Ariane 4, fără ca aceasta să fie reverificată pentru noua rachetă.
+- **Defectul:** Conversia neprotejată de la 64 de biți la 16 biți în codul reutilizat.
+- **Eșecul:** Pierderea controlului și autodistrugerea rachetei.
+- **Lecția pentru tester:** Testarea depinde de context. Codul care a funcționat perfect ani de zile într-un context poate eșua în altul, iar redundanța nu ajută dacă ambele sisteme au același defect. Este și un exemplu de manual pentru analiza valorilor-limită (Sesiunea 5).
+
+### B.3 Mars Climate Orbiter (1999): livre-forță contra newtoni
+
+În septembrie 1999, sonda Mars Climate Orbiter a NASA s-a apropiat de Marte mult prea jos și a fost pierdută, cel mai probabil distrusă în atmosferă. Comisia de anchetă a stabilit că un software de la sol, livrat de un contractor, producea date despre impulsul motoarelor în unități imperiale (livre-forță × secundă), în timp ce software-ul de navigație al NASA le aștepta în unități metrice (newtoni × secundă), conform specificației de interfață. Eroarea s-a acumulat luni de zile pe traiectorie. Costul misiunii a fost de aproximativ 125 de milioane de dolari doar pentru sondă, iar al programului complet, mult mai mare.
+
+![Foto 6 — Ilustrație a sondei Mars Climate Orbiter (NASA)](/images/sessions/masterclass-qa-manual/photos/qa_s1_mco.jpg)
+<span class="image-caption">**Foto 6** — Reprezentare artistică a sondei Mars Climate Orbiter. Sursa: NASA/JPL/Corby Waste, Wikimedia Commons, licență domeniu public</span>
+
+- **Eroarea:** Echipele nu au respectat aceeași convenție de unități din specificația de interfață.
+- **Defectul:** Fișierul de date conținea valori în unitatea greșită.
+- **Eșecul:** Traiectoria greșită și pierderea sondei.
+- **Lecția pentru tester:** Multe defecte grave stau la interfața dintre sisteme sau dintre echipe. Un review al specificației de interfață (testare statică, Sesiunea 3) și un test de integrare cu date reale ar fi putut prinde problema. Anomaliile observate în timpul zborului au fost semnalate, dar nu tratate formal: comunicarea și escaladarea riscurilor sunt la fel de importante ca testele.
+
+::: info 🧪 Exercițiu de reflexie
+Alege unul dintre cele trei incidente și scrie un raport de bug fictiv, ca și cum ai fi fost testerul care l-a descoperit înainte de lansare. Include: titlul, pașii de reproducere, rezultatul obținut, rezultatul așteptat, severitatea, prioritatea și nivelul riscului (probabilitate × impact).
+:::

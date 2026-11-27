@@ -1,443 +1,587 @@
-# **Session 1: Quality Fundamentals and the Tester Mindset**
+# Session 1: Core Concepts and the Psychology of Testing
 
-<a href="/pdfs/sessions/masterclass-qa-manual/session-1-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View the PDF version of Session 1</a>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
+  <a href="/pdfs/sessions/masterclass-qa-manual/session-1-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View Course Material (PDF)</a>
+</div>
 
-## **Chapter 1: Why is testing necessary? (QA Mission and Objectives)**
+---
 
-|  📝 In this chapter, we don't limit ourselves to dry definitions. We explore the reason for the existence of a QA department and the impact that a tester has on the success (or failure) of a company. Testing is not an optional activity at the end of the project; it is "the belt" of safety" of the entire development process. |
-| :---- |
+## Chapter 1: Why is testing necessary? The mission and objectives of QA 🎯
 
-### **1\. The Need for Testing: Human and Software Complexity**
+::: info 🧠 Perspective
+Welcome to the first session of the QA Manual Masterclass! Before we learn techniques, tools or standards, we have to answer a question that seems almost too simple: why does the tester's profession exist at all? In this chapter we go beyond dry definitions. We explore why companies pay whole teams to "look for problems", what objectives testing pursues according to the ISTQB standard, and why a defect found in time can be worth as much as a full year's salary. Testing is not an optional activity bolted on at the end of a project; it is the seat belt of the entire development process.
+:::
 
-Software is created by humans, for humans. For this reason, it is inherently prone to imperfection.
+### 1.1 The need for testing: people, complexity and an environment that never stands still
 
-* **Human Limits:** No matter how good a programmer is, fatigue, time pressure, or simple misunderstanding of a business requirement can lead to mistakes.  
-* **Systems Complexity:** Modern applications are interconnected networks. A minor change in one module can cause a "domino effect" and break completely different functionality.  
-* **Variable Environment:** Software runs on thousands of different types of devices, browsers, and networks. What works on a developer's laptop may fail miserably on a customer's phone on another part of the world.
+Software is built by people, for people. That is exactly why it is, by nature, imperfect. Three forces constantly work against quality, and it pays to recognise them from day one:
 
-### **2\. Fundamental Objectives of Testing**
+- **Human limits:** However talented a developer is, fatigue, deadline pressure or a half-understood business requirement inevitably lead to mistakes. Nobody writes 10,000 lines of code without getting something wrong at least once.
+- **System complexity:** A modern application is no longer an isolated program but a network of modules, services, databases and external APIs. A minor change in one corner of the system can trigger a "domino effect" and bring down a seemingly unrelated feature.
+- **A variable environment:** The same code runs on thousands of combinations of devices, operating systems, browsers, resolutions and networks. What works flawlessly on the developer's laptop can fail miserably on an old phone belonging to a customer in an area with poor signal.
 
-Contrary to the myth that testing means "just finding bugs", our goals are much more strategic:
+> 💡 **Did you know?** A typical smartphone today runs tens of millions of lines of code (operating system, drivers, apps), and a modern car can exceed 100 million. At that scale the question is no longer "are there defects?" but "where are they, and how serious are they?".
 
-* **Product rating:** We verify whether what was built corresponds to what was requested (Business Requirements).  
-* **Defect prevention:** By involving QA early in the design phase, we can identify ambiguities in requirements before the first line of code is written (Early Testing).  
-* **Risk reduction:** We cannot guarantee that the software has 0 bugs, but we can reduce the risk of a critical defect reaching the customer.  
-* **Gaining trust:** We provide stakeholders (managers, customers) with a clear and honest picture of the quality level. If the tester says "it's done", the customer can sleep peacefully.  
-* **Compliance:** In fields such as medical, banking, or automotive, testing is mandatory by law to ensure user safety.
+### 1.2 Test objectives: much more than "finding bugs"
 
-### **3\. The Economic Impact of Testing (Cost of Failure)**
+The most widespread myth about our profession is that the tester "just looks for bugs". In reality, the ISTQB Foundation Level syllabus (CTFL v4.0) describes a much broader set of objectives. We group them into five families that you will meet in every project:
 
-There is a direct correlation between when a bug is found and the cost of fixing it:
+- **Evaluating work products:** We check requirements, user stories, designs and code, not just the finished application. We ask whether what was built matches what was requested.
+- **Triggering failures and finding defects:** Yes, we actively look for situations in which the system does not behave correctly, but we do it systematically, not at random.
+- **Defect prevention:** By getting involved from the analysis phase, we can uncover ambiguities in requirements before the first line of code is written. This is the principle of early testing, which we explore in depth in Session 3.
+- **Reducing risk:** We cannot guarantee zero-defect software, but we can significantly reduce the risk of a critical defect reaching the customer.
+- **Informing stakeholders and building confidence:** We give managers, customers and the team a clear, honest, data-based picture of the level of quality. When the tester says "it's ready", the customer should be able to sleep soundly.
 
-* **Found in the Analysis phase:** It costs €1 (we just modify a text in a document).  
-* **Found in the Programming phase:** It costs €10 (the programmer corrects his code on the spot).  
-* **Found in QA phase:** Costs €100 (requires reporting, re-testing, management time).  
-* **Found by Customer (Production):** It can cost millions of euros (image damage, legal proceedings, loss of customers).
+To these we add **compliance**: in fields such as healthcare, banking, automotive or aviation, testing is required by law and by standards (for example ISO 26262 for cars or DO-178C for aviation) to protect users' lives and money.
 
-### **💡 Practical Examples for Discussion**
+![Fig. 1 — Test objectives according to ISTQB CTFL v4.0](/images/sessions/masterclass-qa-manual/qa_s1_en/fig01_test_objectives.png)
+<span class="image-caption">**Fig. 1** — Test objectives according to ISTQB CTFL v4.0:</span>
 
-**Scenario A: The 10 Cent Error**
+- **The centre:** Testing serves one final purpose: the quality of the product delivered to the customer.
+- **The six directions:** Evaluation, finding defects, prevention, risk reduction, information and compliance.
+- **The rule:** A mature tester pursues all of these objectives at the same time, not just the number of bugs reported.
 
-* **Context:** A billing system incorrectly rounds each transaction by 10 cents.  
-* **Question:** Does this seem like a minor problem?  
-* **QA Analysis:** If the bank processes 10 million transactions per day, the "only 10 bani" error becomes a loss of 1 million euros daily. Testing not only checks whether the button is blue, but also the mathematical logic behind it.
+### 1.3 Verification and validation: did we build the product right?
 
-**Scenario B: Glovo/Uber app at peak hours**
+Two words that sound alike but describe completely different questions come up constantly in interviews and in the ISTQB exam:
 
-* **Context:** The app works perfectly at 10 a.m. At 7 p.m., when thousands of people are ordering simultaneously, the system crashes.  
-* **QA Analysis:** This is a problem of **Performance** Testing must predict the "stress" the product will be subjected to in real life.
+| Concept | Key question | Measured against | OrangeHRM example |
+|---|---|---|---|
+| **Verification** | Did we build the product right? | Specifications, requirements | The "Joined Date" field accepts only the format required by the specification |
+| **Validation** | Did we build the right product? | The user's real need | The HR manager can actually add a new employee in under 2 minutes |
 
-### **Did you know that...?**
+A product can pass verification with flying colours (it respects every line of the specification) and still fail validation, because the specification itself ignored the user's real need. We will return to this trap in Session 1.2, when we discuss the "absence-of-defects fallacy".
 
-|  💡In 1996, the Ariane 5 rocket exploded 37 seconds after launch due to a data conversion software error (a 64-bit number was forced into a 16-bit space)? The loss was 370 million dollars. A simple unit test could have prevented this catastrophe. |
-| :---- |
+### 1.4 The economic impact: the cost of a defect grows over time
 
-### **Applied Story: "Seat Belt"**
+There is a direct correlation between the moment we find a defect and the cost of fixing it. Exact figures vary from project to project, and industry studies do not all agree, but the trend is the same everywhere: the further a defect "travels" through the development cycle, the more expensive it becomes. The teaching model we use at QualiAdept is the "1 – 10 – 100 – 1,000+" rule:
 
-| 📈 Imagine you are the safety engineer of a car factory. Programmers \- They are the mechanics who assemble the engine and the body. They want the car to be fast and beautiful. Tester \- is the one who puts the car in the "Crash Test". You don't want to destroy the car because you are bad, but because you want to know if the airbag deploys when it matters. Without you, the car might look perfect in the showroom, but it would be a death trap on the highway. Your mission is not to "break" the car, but to make sure it protects the user's life in the harshest conditions. |
-| :---- |
+- **Found during analysis:** costs about €1. We change a sentence in a document.
+- **Found during coding:** costs about €10. The developer fixes the code on the spot.
+- **Found during testing (QA):** costs about €100. It involves a bug report, analysis, a fix, a new build, re-testing and management time.
+- **Found by the customer, in production:** can cost thousands or millions of euros. Add technical support, emergency patches, reputational damage, lawsuits and lost customers.
 
-### **🕵️ Group activity: "The Tester's Eye"**
+![Fig. 2 — The cost curve of a defect depending on the phase in which it is found](/images/sessions/masterclass-qa-manual/qa_s1_en/fig02_cost_curve.png)
+<span class="image-caption">**Fig. 2** — The cost curve of a defect depending on the phase in which it is found:</span>
 
-Look at the object next to you (a mug, a pen, your phone).
+- **Horizontal axis:** The phases of the development cycle, from requirements to production.
+- **Vertical axis:** The relative cost of the fix, on a logarithmic scale (each step means ten times more).
+- **Green zone:** Early testing (Shift Left), where prevention is almost free.
+- **Red zone:** Defects that escaped into production, where costs include loss of reputation.
 
-* What is it? **Function** his main? (**Happy** Path)  
-* How could it go wrong if used incorrectly? (**Negative** Testing)  
-* What would happen if 100 people tried to use it simultaneously? (**Load** Testing)
+::: tip 💡 QualiAdept Analogy: "The seat belt and the crash test"
+Imagine you are the safety engineer at a car factory. The developers are the mechanics who assemble the engine and the body; they want the car to be fast, elegant and ready on time. You are the one who sends it to the crash test. You don't drive it into a wall because you enjoy breaking things, but because you want to know whether the airbag opens exactly when it matters. Without you, the car would look flawless in the showroom but could become a trap on the motorway. Your mission is not to "break" the product, but to make sure it protects its user in the toughest conditions.
+:::
 
-## **Chapter 2: The Quality Chain (Error vs. Defect vs. Failure)**
+![Photo 1 — A test dummy used in car crash tests](/images/sessions/masterclass-qa-manual/photos/qa_s1_crash_dummy.jpg)
+<span class="image-caption">**Photo 1** — A crash test dummy: the typical tool of an engineer who deliberately looks for a product's weak points before they hurt a real person. Source: Brady Holt, Wikimedia Commons, license CC BY 3.0</span>
 
-|  📝  In this chapter, we debunk the common confusion between the terms “bug,” “error,” and “problem.” To a typical user, the application “doesn’t work.” To a QualiAdept tester, there is a cause, a manifestation, and a result. Understanding this chain is essential for writing professional bug reports and helping programmers find the source of the problem. |
-| :---- |
+::: warning 🕵️ The Tester's Eye: "The 10-cent error" and "rush hour"
+Two scenarios to discuss in class:
 
-### **1\. Error (Error / Mistake)**
+- **The 10-cent error:** A billing system rounds every transaction incorrectly by 10 cents. A detail? If the bank processes 10 million transactions a day, "just 10 cents" means 1 million lost every single day. The tester doesn't only check whether the button is blue, but also the mathematical logic behind it: rounding, decimals, currencies, very large and very small amounts.
+- **The delivery app at 7 p.m.:** The app works perfectly at 10 a.m. with a handful of users. At dinner time, when tens of thousands of people order at once, everything freezes. This is a performance problem, and testing must anticipate the "stress" the product will face in real life (load testing, stress testing).
+:::
 
-🔬**Definition:** A human action that produces an incorrect result.
+::: info 🧪 Reflection Exercise
+Look at the object closest to you: a mug, a pen or your phone.
 
-* **Source:** The human brain. It's a mistake in judgment, typing, or interpretation.  
-* **Common causes:**  
-  * **Time pressure:** "We have to finish by Friday\!" (leads to inattention).  
-  * **Cod complex:** New technologies or mathematical logics that are hard to follow.  
-  * **Poor communication:** The programmer understood that the button should be "Green", but the client wanted "Blue".  
-  * **Lack of experience:** Ignorance of the programming language or domain (e.g. a programmer writing medical software without understanding clinical terms).
+1. What is its main function? Describe its "normal" use (Happy Path).
+2. How could it break if used incorrectly? (Negative testing)
+3. What would happen if 100 people tried to use it at the same time? (Load testing)
+4. Which environmental conditions could affect it: cold, heat, humidity, a fall from one metre? (Environmental testing)
+:::
 
-### **2\. The Defect (Defect / Bug / Fault)**
+---
 
-🔬**Definition:** Static manifestation of an error in software or documentation.
+## Chapter 2: The quality chain – Error, Defect, Failure 🔗
 
-* **Source:** The source code, the specifications, or the design. It's the "mistake" sitting there, waiting to be executed.  
-* **Where is it found:**  
-  * In lines of code (e.g. a wrong calculation formula).  
-  * In business requirements (e.g. a document that says the user can be \-5 years old).  
-  * In the database (e.g. a missing column).  
-* **Important note:** A defect can exist in the system for decades without ever being discovered, if that portion of code is never run by a user.
+::: info 🧠 Perspective
+In Chapter 1 we saw why testing is needed. Now we build our professional vocabulary. For an ordinary user, the app simply "doesn't work". For a QualiAdept tester, behind every problem there is a cause, a manifestation and a visible effect. This distinction is not academic pedantry: it is the difference between a bug report the developer resolves in ten minutes and one that sends them on a day-long hunt. It is also one of the most frequent topics in the ISTQB exam.
+:::
 
-### **3\. Failure**
+### 2.1 The error (Error / Mistake): the mistake in a person's mind
 
-🧱 **Definition:**Deviation of the component or system from delivering the expected service.
+**Definition:** A human action that produces an incorrect result.
 
-* **Source:** User interaction with the system during runtime.  
-* **Manifestation:** What we see on the screen: an error message, a blue screen, a miscalculated amount, or the application that suddenly closes.  
-* **Relationship with the Defect:** A failure is always caused by a defect. However, a failure can also be caused by external factors (e.g. power outages, internet outages, electromagnetic radiation that corrupts data), without necessarily being a bug in the code.
+The source of an error is always the human brain: a mistake of judgement, interpretation, calculation or simply typing. The most frequent causes are:
 
-### **🧪 Chain of Causation: How does the error propagate?**
+- **Time pressure:** "We must finish by Friday!" almost guarantees carelessness.
+- **Complexity:** New technologies, mathematical logic that is hard to follow, legacy systems nobody fully understands any more.
+- **Poor communication:** The developer understood that the button had to be green, but the customer meant the brand colour, which is blue.
+- **Lack of domain experience:** An excellent developer writing medical software without understanding clinical terms can make mistakes a doctor would spot in a second.
+- **Everyday human factors:** Fatigue, frequent interruptions, multitasking, constant context switching.
 
-The process follows a strict logical line:
+### 2.2 The defect (Defect / Bug / Fault): the mistake "frozen" into the product
 
-**The Man (makes a Mistake)** ➡️ **Insert a Defect (in code)** ➡️ **User runs the code and sees a Failure**.
+**Definition:** An imperfection or deficiency in a work product (code, requirement, design) that can cause it to fail to meet its requirements.
 
-**Complete example:**
+The defect is the static manifestation of an error. It sits written somewhere and waits quietly to be executed. We can find it:
 
-* **Error:** A tired programmer confuses the \> (greater than) operator with \>= (greater than or equal to) when writing code to check the legal voting age.  
-* **Defect:** In the source code it remains written: if (age \> 18\) { canVote \= true; }.  
-* **Failure:** A young man of exactly 18 years old enters the site, enters his age, but the system tells him that he does not have the right to vote (although legally he should have).
+- **In code:** a wrong calculation formula, an inverted condition, an uninitialised variable.
+- **In requirements:** a document that allows a user to be -5 years old.
+- **In the design or the database:** a missing column, a wrong relationship between tables.
+- **In test documentation:** a test case with the wrong expected result (yes, testers introduce defects too!).
 
-### **💡 In-depth analysis: Why does the distinction matter?**
+> 💡 **Did you know?** A defect can live for years in a system without being discovered if that piece of code is never executed. Think of a spare tyre with a hole in it: as long as you don't get a flat, the car runs perfectly. In software, such defects sit in code branches that only activate in rare conditions, for example only on 29 February or only when a customer has more than 99 items in the basket.
 
-As a tester, you don't stop at "it doesn't work." You do **RCA (Root Cause Analysis)**.
+### 2.3 The failure: what the user sees
 
-* If you only report **Failure** ("I can't vote at 18"), the programmer has to look for the needle in the haystack himself.  
-* If you report **defect** ("The age condition does not include the value 18"), the programmer fixes the bug in 10 seconds.
+**Definition:** An event in which a component or system does not perform a required function within specified limits.
 
-### 
+The failure is what we observe at run time: an error message, a blank screen, a wrongly calculated amount, an app that suddenly closes or an e-mail that never arrives. Two important clarifications, taken straight from the ISTQB syllabus:
 
-### 
+- **Not every defect produces a failure.** Some defects are never executed or are "masked" by other behaviour.
+- **Not every failure is caused by a defect.** Failures can also arise from environmental conditions: a power cut, a broken network, radiation or electromagnetic fields corrupting data, a full disk.
 
-### **Did you know that...?**
+ISTQB introduces two more notions you will use daily: a **false positive**, when a test reports a problem that does not actually exist (for example, the test fails because of an unstable environment), and a **false negative**, when a test passes even though the defect exists. False negatives are the most dangerous, because they give us undeserved confidence.
 
-|  💡Don't all defects lead to failures? Think of a spare tire on a car that has a hole (Defect). As long as you don't get a flat tire and use the tire, the car runs perfectly (you don't have a Failure). But the second you try to use it, your system "fails." In software, this is called Dead Code or portions of code that are activated only under rare conditions (e.g. only on February 29th). |
-| :---- |
+### 2.4 The causal chain: how a mistake propagates
 
-### **Applied Story: "The Cake Recipe"**
+The three concepts form a strict logical chain:
 
-|  🧠 Imagine you want to make a cake from a recipe in a book. Error: The author of the book was distracted when writing the recipe and wrote "1 kg of salt" instead of "1 teaspoon of salt." The defect: In your cookbook (which is "The Code"), there is now a wrong ingredient written. The book is sitting on the shelf, not bothering anyone. Failure: You start cooking. You add a kilo of salt, put it in the oven, and in the end you get an inedible cake. Question for the student: Where should the tester have intervened to save money on ingredients? *Response:*At the stage of Static Testing, reading the recipe before starting to cook and noting that 1kg of salt is a Defect logic. |
-| :---- |
+**A person makes an Error ➡️ The error introduces a Defect into the product ➡️ When executed, the defect produces a Failure.**
 
-### 
+![Fig. 3 — The quality chain: from human error to the failure observed by the user](/images/sessions/masterclass-qa-manual/qa_s1_en/fig03_error_defect_failure.png)
+<span class="image-caption">**Fig. 3** — The quality chain: from human error to the failure observed by the user:</span>
 
-### **🕵️ Thinking Exercise: "Identify the Chain"** {#🕵️-thinking-exercise:-"identify-the-chain"}
+- **The error:** Happens in a person's mind (analyst, developer, tester).
+- **The defect:** Stays "frozen" in code, requirements or design.
+- **The failure:** Shows up at run time, in front of the user.
+- **The side branch:** Environmental conditions can produce failures even without a defect in the code.
 
-Analyze the following situation and identify the Error, Defect, and Failure:
+A complete example we will use throughout the course:
 
-*"An engineer misconfigured the mail server, putting the wrong recipient address in the settings file. Every month, customer invoices go to an unknown person, and the company doesn't get its money."*
+- **The error:** A tired developer confuses the operator `>` (greater than) with `>=` (greater than or equal) when writing the minimum voting-age check.
+- **The defect:** The source code now contains:
 
-1. **The error is:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-2. **The defect is:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-3. **The failure is:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+```
+if (age > 18) {
+    canVote = true;
+}
+```
 
-## **Chapter 3: The Psychology of Testing and Levels of Independence**
+- **The failure:** A young person who is exactly 18 enters their age, and the system tells them they cannot vote, even though legally they can.
 
-|  📈 The success of a testing process depends largely on the human factor. Testing can be perceived as a “negative” activity (looking for defects, criticizing the work of others), but in reality it is a constructive activity, protecting the product. In this chapter, we explore how a QA should think, how they should communicate, and why it is vital that the person testing is different from the person who wrote the code. |
-| :---- |
+### 2.5 Why the distinction matters: root cause analysis
 
-### **1\. Tester Mindset vs. Developer Mindset**
+As a tester, you don't stop at "it doesn't work". You contribute to **RCA (Root Cause Analysis)**, which tries to answer the question "why did this really happen?".
 
-Although both roles collaborate towards the same goal (delivering a good product), they require distinct and sometimes opposing mindsets.
+- If you only report the failure ("I can't vote at 18"), the developer has to look for a needle in a haystack.
+- If you describe the condition precisely ("Validation rejects the boundary value 18; 17 is correctly rejected, 19 is correctly accepted"), the developer finds the defect in minutes.
+- If the team goes all the way to the root cause ("The requirement didn't state clearly whether the limit is inclusive, and the code had no boundary-value tests"), dozens of similar defects can be prevented in the future.
 
-* **The Developer (Creator) Mindset:**  
-  * **Scope:** To build functionality.  
-  * **Vision:** "How can I make this button save data to the database?"  
-  * **Psychological Barrier:** It's difficult to find your own mistakes. Our brains tend to see what they "think" they wrote, not what they actually wrote (**Confirmation Bias**).  
-* **The Tester Mindset (Detective):**  
-  * **Scope:** To verify resilience and compliance.  
-  * **Vision:** "What happens if I press the button 100 times?", "What happens if I disconnect the internet while the data is being saved?".  
-  * **Key Features:**  
-    * **Curiosity:** The desire to explore the hidden corners of the application.  
-    * **Professional Pessimism:** The assumption that "there's a bug somewhere, I just need to find it."  
-    * **Critical Eye:** Attention to details that seem insignificant (a shifted pixel, a second of delay).  
-    * **Attention to details:** Ability to notice discrepancies between requirements and reality.
+![Fig. 4 — The root-cause iceberg: the visible symptom and the hidden causes](/images/sessions/masterclass-qa-manual/qa_s1_en/fig04_root_cause.png)
+<span class="image-caption">**Fig. 4** — The root-cause iceberg: the visible symptom and the hidden causes:</span>
 
-### **2\. Communication and Diplomacy in QA**
+- **The tip (above water):** The failure, i.e. what the user reports.
+- **The first layer:** The defect in the code (the `> 18` condition).
+- **The second layer:** The human error (confusing the operators).
+- **The base of the iceberg:** The root cause in the process: the ambiguous requirement and the lack of boundary-value tests.
 
-A tester who finds 100 bugs but doesn't know how to communicate them will create tension in the team. Reporting a bug is essentially delivering bad news. Therefore, communication must be:
+::: tip 💡 QualiAdept Analogy: "The cake recipe"
+You want to bake a cake from a cookbook. The author was distracted and wrote "1 kg of salt" instead of "1 teaspoon of salt": that is the error. The book, with the wrong ingredient printed in it, sits quietly on the shelf and bothers nobody: that is the defect. One day you start cooking, add the kilogram of salt, put the tray in the oven and take out an inedible cake: that is the failure. Where should the tester have stepped in to save the ingredients? Before cooking, by reading the recipe and noticing that "1 kg of salt" is a logical defect. That is static testing, the topic of Session 3.
+:::
 
-* **Objective, not personal:** We don't say "You're wrong here," but "The system is behaving differently from specifications in this scenario."  
-* **Based on facts:** The bug report must contain clear steps, evidence (screenshots/logs) and the expected result.  
-* **Diplomat:** The Tester and the Developer are not enemies. They are like a pilot and a co-pilot. If one makes a mistake, both crash.  
-* **Solution-oriented, not blame-oriented:** The goal is to repair the defect, not find the culprit.
+::: warning 🕵️ The Tester's Eye: the quality chain in OrangeHRM
+In OrangeHRM's "Leave" module, an employee requests leave from Monday to Friday, and the system deducts 7 days from their balance instead of 5.
 
-### **3\. Testing Independence Levels (ISTQB Standard)**
+- **Observed failure:** The leave balance drops by 7 days.
+- **The tester's hypothesis:** The system counts calendar days, not working days; the weekend at the end is wrongly included.
+- **Confirmation steps:** Repeat the request for Tuesday–Thursday (3 days, no weekend) and for Friday–Monday (2 working days, with a weekend in the middle). If the first case is correct and the second deducts 4 days, the hypothesis is confirmed.
+- **The report:** Describe the precise condition ("date ranges that include Saturday and Sunday also deduct the weekend days from the balance"), not just the symptom. The developer will thank you.
+:::
 
-Independence increases the effectiveness of testing. The further away the tester is from the person who created the code, the more defects they will find.
+::: info 🧪 Reflection Exercise
+Analyse the situation and identify the error, the defect and the failure:
 
-* **Level 0 (No independence):** The author tests his code himself. (Fastest, but least efficient – ​​Confirming errors is almost impossible).  
-* **Level 1:** Testing is done by another person from the same team (e.g. another developer –**Peer Review**).  
-* **Level 2:** An independent testing team within the same organization (specialized QAs who know the product but did not write the code).  
-* **Level 3 (Maximum independence):** External testers (consulting or auditing companies). They come with a completely fresh perspective, without preconceptions about “how it should work.”
+"An engineer misconfigured the e-mail server, entering a wrong recipient address in the settings file. Every month, customers' invoices go to an unknown person, and the company stops getting paid on time."
 
-**Advantages of independence:** Independent testers see flaws that creators habitually ignore.
+1. The error is: _____________________
+2. The defect is: _____________________
+3. The failure is: _____________________
+4. Bonus: Which testing activity could have caught the problem before the first billing month?
+:::
 
-**Disadvantages of independence:** There may be a communication barrier or a delay in the workflow (QA does not know the technical context as well as dev).
+---
 
-### **4\. The 7 Principles of Testing (Synthesis from Individual Study)**
+## Chapter 3: The psychology of testing and levels of independence 🧩
 
-The psychology of testing is guided by these golden rules that temper our expectations:
+::: info 🧠 Perspective
+In the first two chapters we talked about the product: why it breaks and how we describe precisely what broke. Now we turn our attention to people. The success of testing depends enormously on the human factor. From the outside, testing can look like a "negative" activity: we look for mistakes, criticise other people's work and bring bad news. In reality it is a deeply constructive activity that protects the product and its users. In this chapter we look at how a QA thinks, how to communicate without hurting anyone, and why it is vital that the person who tests is not the person who wrote the code.
+:::
 
-* **Testing shows the presence of defects, not their absence:** You can prove that bugs exist, but you can never prove that "there are none left."  
-* **Exhaustive testing is impossible:** You can't test every combination of data. You have to be strategic.  
-* **Early testing saves time and money:** QA must start with the requirements.  
-* **Defect grouping:** Typically, 80% of the problems are in 20% of the modules (**Pareto's principle**).  
-* **The Pesticide Paradox:** If you run the same tests over and over, they won't find new bugs. Tests need to be updated.  
-* **Testing depends on the context:** A banking app is tested differently than a phone game.  
-* **"Absence of errors" error:** There's no point in having bug-free software if it's not useful to the user or doesn't meet requirements.
+### 3.1 Two mindsets: the architect and the detective
 
-### **💡 Practical Examples for Discussion**
+The developer and the tester work towards the same goal, a good product delivered on time, but they look at the application from almost opposite angles. At QualiAdept we use a simple image: **the developer is the architect, the tester is the detective**.
 
-**Scenario A: "The Formed Eye"**
+- **The developer's mindset (the architect, the creator):**
+  - **Goal:** To build the feature and make it work.
+  - **Typical question:** "How do I make this button save the data to the database?"
+  - **The psychological barrier:** It is very hard to find your own mistakes. The brain tends to see what it *believes* it wrote, not what it actually wrote. The phenomenon has a name: **confirmation bias**.
+- **The tester's mindset (the detective):**
+  - **Goal:** To check compliance, resilience and the user's real experience.
+  - **Typical questions:** "What happens if I press the button 100 times?", "What happens if I lose the connection right while it's saving?", "What happens if I enter a 300-character name with emoji?"
+  - **Key traits:**
+    - **Curiosity:** the desire to explore the hidden corners of the application.
+    - **Professional pessimism:** the healthy assumption that "there's a bug somewhere, I just have to find it".
+    - **A critical eye:** attention to details that seem insignificant: a pixel out of place, an extra second of waiting, a missing comma in a message.
+    - **Systems thinking:** the ability to see how a change in one place can affect a seemingly unrelated module.
+    - **Patience and method:** a good detective accuses no one without evidence; a good tester reports nothing without reproduction steps.
 
-* **Context:** A programmer works 14 hours on a payment module. He is proud that everything compiles.  
-* **QA intervention:** The tester comes in and, instead of entering the amount “100,” enters “ABC” or “-50.” The system crashes.  
-* **Analysis:** The programmer focused on **as it should** to go. The tester focused on **how can it be fooled** the system.
+![Fig. 5 — Two complementary mindsets: the architect (developer) and the detective (tester)](/images/sessions/masterclass-qa-manual/qa_s1_en/fig05_mindsets.png)
+<span class="image-caption">**Fig. 5** — Two complementary mindsets: the architect (developer) and the detective (tester):</span>
 
-**Scenario B: Team Tension**
+- **Left:** The developer thinks constructively: "How do I make it work?".
+- **Right:** The tester thinks investigatively: "How can the system be fooled?".
+- **The common zone:** Both pursue the same result: a quality product for the customer.
+- **The message:** It's not a competition but two halves of the same process.
 
-* **Context:** A tester sends an email to everyone (including managers): "Ion's code is full of terrible errors, the application is a disaster."  
-* **Question:** What communication principle was violated?  
-* **Analysis:** He personalized the bug and created a hostile environment. A QualiAdept tester would have reported the bugs individually in Jira, describing the technical impact, not the quality of the colleague.
+> 💡 **Did you know?** The ISTQB CTFL v4.0 syllabus stresses that the tester's and the developer's mindsets can be combined in the same person, and in Agile teams this happens often. Still, someone who switches from "I build" to "I try to break what I built" needs discipline and, ideally, a second pair of eyes.
 
-### 
+### 3.2 Traps of the mind: the tester's cognitive biases
 
-### **Did you know that...?**
+Testers are human too, so they have their own blind spots. Let's know them in order to fight them:
 
-| 💡 There is a concept called „Blindness to Change” (Change blindness)? If you stare at a screen for too long, your brain starts to ignore small differences. That's why testers take regular breaks or switch modules between them. A fresh pair of eyes will always see the bug you've been "ignoring" for the past 2 hours. |
-| :---- |
+- **Confirmation bias:** We only test scenarios that confirm "it works", because that's what we're used to or because we're in a hurry.
+- **Change blindness:** After two hours staring at the same screen, the brain starts to ignore small differences. That's why testers take breaks and occasionally swap modules with each other.
+- **Anchoring:** The first number or estimate we hear influences us disproportionately. If the manager says "there are only a few minor bugs", we risk underestimating the problem.
+- **The familiarity effect:** The better you know an application, the harder it is to see it through a new user's eyes. That's why usability tests with people outside the team are so valuable.
 
-### **Applied Story: "The Writer and the Proofreader"**
+### 3.3 Communication and diplomacy in QA
 
-| 💰 Imagine a writer who has just finished a 500-page novel. The writer has read the text 10 times. He "knows" what he is writing in each sentence. When he gets to a page where he accidentally wrote "apple" instead of "blackberries", his brain will automatically read "blackberries", because that is what he meant to write. The Corrector (Tester) receives the book for the first time. He has no emotional connection to the text. He reads letter by letter. He will immediately see that "apple" does not make sense in the context of a mountain forest. Moral: No matter how smart the writer (Developer) is, he needs someone with a different mindset (Tester) to ensure that the message (Application) reaches the reader (Client) without mistakes that ruin their experience. |
-| :---- |
+A tester who finds 100 bugs but cannot communicate them will create tension in the team and, paradoxically, get fewer fixes. Reporting a defect means, in essence, delivering bad news about someone else's work. That is why communication must be:
 
-### **🕵️ Thinking Exercise: "Curiosity Challenge"** {#🕵️-thinking-exercise:-"curiosity-challenge"}
+- **Objective, not personal:** We don't say "You got this wrong", but "In this scenario the system behaves differently from requirement X".
+- **Fact-based:** A bug report contains clear steps, test data, evidence (screenshots, video recordings, logs), the actual result and the expected result.
+- **Diplomatic and collaborative:** The tester and the developer are not enemies but pilot and co-pilot. If one makes a mistake, they both go down.
+- **Solution-oriented, not blame-oriented:** The goal is to fix the defect and improve the process, not to find a scapegoat.
+- **Adapted to the audience:** You give the developer technical detail; you translate the impact for the manager into money, time and affected customers.
 
-We have an age input field on a website. Most people type "25", "30", "45".
+| Wording that hurts | Professional QualiAdept wording |
+|---|---|
+| "John's code is full of errors." | "I found 4 defects in the payments module; two of them block order completion." |
+| "Nothing works again!" | "Build 2.3.1 fails at login for users whose password contains '&'." |
+| "Who wrote this rubbish?" | "Requirement REQ-17 can be read in two ways; I suggest we clarify it with the Product Owner." |
+| "Not my job, I just test." | "I can help with extra test data so we can reproduce the problem faster." |
 
-Write a list of 5 "strange values" that a curious tester would enter to see if the system holds up. (Ex: 0, 150, "twenty", blank space, \-1).
+::: tip 💡 QualiAdept Analogy: "The writer and the proofreader"
+A writer has just finished a 500-page novel and read it ten times. They "know" what each sentence says. When they reach the page where they accidentally typed "mere" instead of "more", their brain automatically reads "more", because that's what they meant to write. The proofreader receives the book for the first time. They have no emotional connection to the text and read letter by letter, so they immediately notice that "mere" doesn't belong in that sentence. The moral: however talented the writer (the developer), they need someone with a different mindset (the tester) so that the message (the application) reaches the reader (the customer) without mistakes that spoil the experience.
+:::
 
-**Explain in class**: Why did I choose these values? (**Response**: Testing limits and data types).
+### 3.4 Levels of test independence
 
-## **Chapter 4: Risk Management in Testing (Product vs. Project)**
+Independence makes testing more effective: the further the person testing is from the person who created the product, the fewer prejudices they have about "how it should work". Building on the ISTQB syllabus, we use a four-step ladder in this course:
 
-|  🎯In an ideal world, we would have infinite time to test everything. In the real world, we have deadlines, fixed budgets, and limited resources. That's why testing is based on Risk. A QualiAdept tester does not test randomly; he tests the areas where the probability of failure is highest and where the impact of that failure would be most painful for the business. |
-| :---- |
+- **Level 0 – No independence:** The author tests their own code. It's the fastest option, but the author is the most exposed to confirmation bias.
+- **Level 1 – Low independence:** A colleague from the same team tests, for example another developer (peer review, pair testing).
+- **Level 2 – High independence:** A dedicated test team within the same organisation, reporting to a different manager. The testers know the product but did not write the code.
+- **Level 3 – Very high independence:** Testers from outside the organisation: consultancies, auditors, certification labs. They bring a completely fresh perspective.
 
-### **1\. What is Risk?**
+![Fig. 6 — The ladder of test independence: from the author to the external assessor](/images/sessions/masterclass-qa-manual/qa_s1_en/fig06_independence.png)
+<span class="image-caption">**Fig. 6** — The ladder of test independence: from the author to the external assessor:</span>
 
-**Definition:**A future, uncertain event that has a negative impact on objectives.
+- **The steps:** Each step moves testing further away from the product's author.
+- **The green arrow:** Objectivity and diversity of perspectives increase.
+- **The orange arrow:** Communication costs and the risk of isolation from the development team increase too.
+- **In practice:** Mature projects combine several levels: developers write unit tests (level 0), colleagues review (level 1), the QA team performs system testing (level 2), and an external auditor validates security (level 3).
 
-Risk is defined by two essential parameters:
+**Benefits of independence:**
 
-* **Likelihood/Probability:** How likely is it that the problem will occur?  
-* **Impact:** How much will it hurt if the problem arises?
+- Independent testers see defects that authors overlook out of habit.
+- They can challenge assumptions made by developers during implementation.
+- They bring different experiences and technical perspectives.
 
-**Risk Formula:** Risk \= Probability \* Impact
+**Drawbacks of independence:**
 
-As QA, our mission is to identify these risks early and use testing as a method of **mitigate** (reduction) of them.
+- Communication barriers and delays in the feedback loop can appear.
+- Developers may start to believe that "QA takes care of quality", losing their sense of responsibility.
+- Fully external testers may be seen as a "bottleneck" and may have less technical and business context.
 
-### **2\. Product Risk**
+> 💡 **Did you know?** We go into the principles of testing and levels of independence in detail in Session 1.2 (self-study), one of the richest sources of questions in the ISTQB exam.
 
-This refers to the possibility that the software will not meet user expectations or business requirements. It is the risk related to "what we deliver".
+::: warning 🕵️ The Tester's Eye: "The trained eye" and the unfortunate e-mail
+- **Scenario A – The trained eye:** A developer works 14 hours on the payment module and is proud that everything compiles. The tester comes in and, instead of the amount "100", enters "ABC", "-50", "0.001" and "99999999999". The system gives way on the second value. The developer thought about how it *should* work; the tester thought about how the system *can be fooled*.
+- **Scenario B – Tension in the team:** A tester sends an e-mail to everyone, managers included: "John's code is full of terrible errors, the app is a disaster." They made the problem personal and created a hostile environment. A QualiAdept tester would have reported each bug separately in Jira, with steps, evidence and technical impact, without judging their colleague.
+:::
 
-**Examples of Product Risks:**
+::: info 🧪 Reflection Exercise
+We have an "Age" field on a sign-up form. Most people type "25", "30" or "45".
 
-* **Functional faults:** The software does not do what it should (e.g. the "Complete Order" button does not respond).  
-* **Low non-functional quality:** The application is too slow (Performance), difficult to understand (Usability), or vulnerable to hackers (Security).  
-* **Inability to meet requirements:** The product technically works, but it doesn't solve the customer's need.  
-* **Defects that lead to failure:** The presence of critical bugs that block the use of the system.
+1. Write at least 8 "weird values" a curious tester would enter (starting examples: 0, -1, 150, "twenty", an empty space).
+2. Group them into three categories: boundary values, wrong data types and missing values.
+3. For each category, explain which defect you are trying to provoke.
+4. Bonus: What would happen if you pasted a 10,000-character text into the field?
+:::
 
-**QA role:** We identify product risks through requirements analysis and intensive testing on critical areas (e.g. payment processing in an online store).
+---
 
-### **3\. Project Risk**
+## Chapter 4: Risk management in testing – product vs. project ⚖️
 
-This refers to external factors or internal processes that may prevent the team from delivering the product on time or within budget. It is the risk related to “how we work.”
+::: info 🧠 Perspective
+In an ideal world we would have infinite time to test everything. In the real world we have deadlines, fixed budgets and small teams. We saw in Chapter 1 that exhaustive testing is not possible, and in Chapter 3 that people have limits. The logical conclusion: we must choose *what* to test first and *how much*. A QualiAdept tester doesn't test at random. They focus where the probability of failure is high and where its impact would hurt the business most. That is the essence of risk-based testing.
+:::
 
-**Examples of Project Risks:**
+### 4.1 What is risk?
 
-* **Organizational factors:** Lack of staff (QA goes on leave or resigns), lack of training (the team doesn't know how to use Jira).  
-* **Technical infrastructure issues:** The testing environment is not ready, the servers are always down, we don't have access to the database.  
-* **Management/supplier issues:** An external partner does not deliver the API on time, requirements change every day (Scope Creep).
+**Definition:** A factor that could result in future negative consequences. A risk is an *uncertain* event: it may or may not happen.
 
-**QA role:** Although we don't directly control project risks, we need to report them. If the test environment goes down daily, that's a project risk that will delay product testing.
+A risk is described by two parameters:
 
-### **🧪 Testing Prioritization Matrix**
+- **Likelihood:** How likely is the problem to occur?
+- **Impact:** How badly will it affect us if it does?
 
-A smart tester uses a matrix to decide what to test first:
+Combined, they give the **risk level**. In practice we often estimate it as the product of two scores, for example from 1 to 5:
 
-| Probability / Impact | Low Impact | High Impact |
-| :---- | :---- | :---- |
-| **High Probability** | We test if we have time. | **MAXIMUM PRIORITY** (We test immediately) |
-| **Low Probability** | We ignore / Test at the end | We test carefully |
+**Risk level = Likelihood × Impact**
 
-### **💡 Practical Examples for Discussion**
+A risk with likelihood 4 and impact 5 scores 20 and goes to the top of the list. One with likelihood 2 and impact 1 scores 2 and can wait. Our mission is to identify risks early and to use testing as a method of **risk mitigation**.
 
-**Scenario A: Banking Application (Product Risk)**
+![Fig. 7 — The risk matrix: likelihood × impact](/images/sessions/masterclass-qa-manual/qa_s1_en/fig07_risk_matrix.png)
+<span class="image-caption">**Fig. 7** — The risk matrix: likelihood × impact:</span>
 
-* **Risk:** There is a chance that the money transfer will be processed twice.  
-* **Analysis:** The probability is average (depends on the code), but**Impact**it is huge (financial losses, lawsuits).  
-* **QA decision:** This scenario is priority 1\. We don't launch the application until we are 200% sure that the transaction is unique.
+- **Horizontal axis:** Impact, from negligible (1) to catastrophic (5).
+- **Vertical axis:** Likelihood, from rare (1) to almost certain (5).
+- **The colours:** Green means low risk, yellow medium, orange high, red critical.
+- **The examples on the matrix:** double payment (red), profile background colour (green), slowness at peak hour (orange).
 
-**Scenario B: Christmas Launch (Project Risk)**
+### 4.2 Product risk
 
-* **Risk:** The online store is supposed to launch on December 1st, but the design team is 2 weeks late.  
-* **Analysis:** This is a project risk. Testing time is compressed.  
-* **QA decision:** QA must warn management that reducing testing time increases the risk of critical bugs reaching the customer.
+Product risk refers to the possibility that the software does not meet the needs of its users or of the business. It is the risk related to **"what we deliver"**. Examples:
 
-### **Did you know that...?**
+- **Functional defects:** The "Place order" button doesn't respond; an interest rate is calculated incorrectly.
+- **Poor non-functional quality:** The app is too slow (performance), hard to use (usability), vulnerable to attacks (security) or incompatible with certain browsers.
+- **Inadequate architecture or data:** A database that can't cope with the growing number of customers, data corrupted after a migration.
+- **Mismatch with the real need:** The product works technically but doesn't solve the customer's problem.
 
-|  💡 During the planning phase, testers participate in training sessions Risk-Based Testing (RBT)? In these meetings, the entire team brings up “what scares us the most.” The areas that scare stakeholders the most are the ones that will receive the most test scenarios. |
-| :---- |
+**The role of QA:** Identify product risks by analysing requirements and talking to stakeholders, then allocate more tests, earlier and with more rigorous techniques, to the critical areas, for example payment processing in an online shop.
 
-### **Applied Story: "The Bridge Over the River"**
+### 4.3 Project risk
 
-| 🧠 Imagine you are the safety inspector of a newly constructed bridge. Product Risk: You ask yourself: "Are the cables thick enough?", "Are the pillars earthquake-proof?", "Does the asphalt crack when frozen?". These are related to the construction itself. If the pillar fails, the bridge falls (Critical Failure). Project Risk: You ask yourself: “Do we have enough workers to finish before the fall floods?”, “Is the steel mill delivering the material on time?”, “Do we have the budget to pay for the crane?”. If the budget runs out, the bridge will never be finished. QA conclusion: For the user who wants to cross (the Customer), it doesn't matter why the bridge isn't safe or ready. They want a functional bridge. Your mission is to monitor both types of risks to ensure that, in the end, the river crossing is done safely.  |
-| :---- |
+Project risk refers to the factors that may prevent the team from delivering on time, on budget and at the desired quality. It is the risk related to **"how we work"**. Examples:
 
-### 
+- **Organisational issues:** Staff shortages, the only tester goes on holiday, the team hasn't been trained to use the tools.
+- **Technical and infrastructure issues:** The test environment isn't ready, servers go down, we have no access to the database or to test data.
+- **Supplier and management issues:** A partner doesn't deliver the API on time, requirements change every day (scope creep), the budget is cut.
+- **Communication issues:** Teams in different time zones, decisions taken without being documented.
 
-### **🕵️ Thinking Exercise: "Identification Session"** {#🕵️-thinking-exercise:-"identification-session"}
+**The role of QA:** We don't directly control project risks, but we are obliged to flag them. If the test environment goes down every day, that is a project risk that will delay product testing, and the manager must find out early, with concrete data.
 
-We have a project to launch a food delivery app (similar to Glovo). Identify and classify the following situations:
+![Fig. 8 — Product risk vs. project risk](/images/sessions/masterclass-qa-manual/qa_s1_en/fig08_product_vs_project_risk.png)
+<span class="image-caption">**Fig. 8** — Product risk vs. project risk:</span>
 
-* The server we are testing on is very old and restarts itself. (**Risk of: \_\_\_\_\_\_**)  
-* If a customer orders food worth 500 RON, the app incorrectly applies the 10% discount. (**Risk of: \_\_\_\_\_\_**)  
-* The only tester on the team doesn't know how to use the mobile app, only the web app. (**Risk of: \_\_\_\_\_\_**)  
-* When the phone switches from 4G to Wi-Fi, the command is lost. (**Risk of: \_\_\_\_\_\_**)
+- **Blue column (Product):** The quality of what we deliver: functionality, performance, security, usability.
+- **Orange column (Project):** The conditions we work in: people, deadlines, infrastructure, suppliers.
+- **The bottom arrow:** Both types of risk feed into the Test Plan (Session 2).
 
-## **Bonus Chapter: Testing vs. Debugging and the Role of Quality Advocate**
+### 4.4 Using risk in practice: the prioritisation matrix
 
-|  🧠 Often, people outside the industry (and even some beginners) confuse testing with fixing code. “If you’re a tester, you fix bugs, right?” – that’s the classic question. In this bonus chapter, we’ll clearly delineate responsibilities and explore the ethical dimension of the QA profession. |
-| :---- |
+A smart tester uses risk to decide the order of tests:
 
-### **1\. Testing vs. Debugging: Who, What and When?**
+| Likelihood / Impact | Low impact | High impact |
+|---|---|---|
+| **High likelihood** | Test if time allows | **TOP PRIORITY – test immediately and in depth** |
+| **Low likelihood** | Test at the end or accept the risk | Test carefully, with targeted scenarios |
 
-Although they are closely related activities, they have different purposes and performers. It is crucial to understand where the tester's work ends and the developer's begins.
+Beyond the order of tests, the risk level also influences the **depth** of testing (how many tests we write), the **techniques** chosen (for example decision tables for critical areas, Session 5), the **level of independence** (an external auditor for security) and the **exit criteria** (Session 2).
 
-#### **A. Testing (QA Activity)**
+::: tip 💡 QualiAdept Analogy: "The bridge over the river"
+You are the safety inspector of a new bridge. Product risks relate to the construction itself: are the cables thick enough, will the pillars withstand an earthquake, will the asphalt crack in the frost? If a pillar gives way, the bridge falls. Project risks relate to how the work is done: do we have enough workers to finish before the autumn floods, will the steel mill deliver on time, do we have the budget for the crane? If the money runs out, the bridge will never be finished. For the person who wants to cross the river, it doesn't matter why the bridge isn't safe or isn't ready: they just want to reach the other bank. Your mission is to watch both types of risk.
+:::
 
-* **Scope:** Identifying failures and verifying compliance with requirements.  
-* **Process:** The tester runs the software, observes its behavior, and reports discrepancies.  
-* **Result:** A bug report describing**This**does not work and under what conditions.  
-* **Mindset:** "I demonstrate that the system is not behaving as it should."
+![Photo 2 — The Tacoma Narrows Bridge (USA) collapsing on 7 November 1940](/images/sessions/masterclass-qa-manual/photos/qa_s1_tacoma.jpg)
+<span class="image-caption">**Photo 2** — The Tacoma Narrows Bridge collapsing just four months after it opened: a famous example of a product risk (aerodynamic behaviour) underestimated at the design stage. Source: UW Digital Collections, Wikimedia Commons, license No restrictions (public domain)</span>
 
-#### **B. Debugging (Developer Activity)**
+::: warning 🕵️ The Tester's Eye: the bank and the Christmas launch
+- **Scenario A – The banking app (product risk):** There is a chance a transfer is processed twice when the user quickly taps "Send" twice. The likelihood is medium, but the impact is huge: financial losses, complaints, fines. QA decision: priority 1. We test double clicks, page reloads, losing the connection and resuming, then check in the database that there is only one transaction (we'll learn how in Module 4, SQL).
+- **Scenario B – The Christmas launch (project risk):** The online shop must go live on 1 December, but the design team is two weeks late. Testing time is squeezed. QA decision: we warn management, in writing and with figures, that cutting test time increases the risk of critical defects reaching customers. We propose solutions: risk-prioritised testing, a temporary extra team or launching without the high-risk features.
+:::
 
-* **Scope:** Identifying the root cause of a defect, isolating it and eliminating it (repairing it).  
-* **Process:** The programmer analyzes the code, uses special tools (debuggers), monitors system logs, and makes changes to the source files to correct the error.  
-* **Result:** Corrected code and a new version of the application ready for re-testing.  
-* **Mindset:** "I find the technical reason why the error occurred and fix it."
+> 💡 **Did you know?** In Risk-Based Testing (RBT) sessions, the whole team puts on the table "what scares us most". The areas that scare stakeholders most get the most test scenarios. It is one of the few meetings where pessimism is a virtue.
 
-### **🧪 Collaboration Flow: Quality Circle**
+::: info 🧪 Reflection Exercise
+You are working on the launch of a food delivery app. Classify each situation as a product risk or a project risk and estimate the risk level (likelihood × impact, scores 1–5):
 
-* **Tester** finds a failure (Failure).  
-* **Tester** write a Bug Report (identify the Defect).  
-* **Developer** takes the report and begins the process **Debugging** to find the technical source.  
-* **Developer** fix the code.  
-* **Tester** re-test (Confirmation Testing) to ensure that the defect has disappeared and no new ones have appeared.
+1. The test server is very old and restarts by itself several times a day.
+2. For orders over 500, the 10% discount is applied incorrectly.
+3. The only tester on the team only knows how to test the web app, not the mobile app.
+4. When the phone switches from 4G to Wi-Fi, the order in progress is lost.
+5. The payment provider is a week late with its API documentation.
+:::
 
-### **2\. The Tester as a “Quality Advocate”**
+---
 
-An advanced concept in the QualiAdept model is that the tester is not just a "bug finder", but the voice of the customer within the team.
+## Chapter 5: Testing vs. debugging and the Quality Advocate role 🩺
 
-* **Professional Ethics:** The tester has a moral responsibility to report any risks, even when there is pressure from management to release the product faster.  
-* **The courage to say "No":** Sometimes, QA is the one who has to say, "This product is not safe for users," thus protecting the company's reputation and customer safety.  
-* **Empathy towards the user:** The tester must always ask themselves: "If my mother or my child used this app, would they be frustrated? Would they be in danger?"
+::: info 🧠 Perspective
+People outside the industry, and even many beginners, confuse testing with fixing code. "If you're a tester, you fix the bugs, right?" is the classic question at family gatherings. In this chapter we draw clear lines between responsibilities: where the tester's work ends and the developer's begins. Then we go one level up and discuss the ethical dimension of the profession: the tester as quality advocate and the customer's voice inside the team.
+:::
 
-### **💡 Practical Examples for Discussion**
+### 5.1 Testing and debugging: who, what and when?
 
-**Scenario A: "Pass the responsibility"**
+| Aspect | Testing (QA) | Debugging (Developer) |
+|---|---|---|
+| **Goal** | Triggers failures and shows that defects exist | Finds the cause of the defect, analyses it and removes it |
+| **Process** | Runs the application, compares behaviour with requirements, reports | Analyses the code, uses debuggers and logs, changes source files |
+| **Output** | A bug report: what doesn't work and under what conditions | Fixed code and a new build, ready for re-testing |
+| **Mindset** | "I show that the system doesn't behave as it should." | "I find the technical reason and fix it." |
 
-* **Context:** A developer says to the tester: "I fixed the bug, can you go into the code to check if it's written correctly?"  
-* **QA Analysis:** This is a critical moment. The tester should politely decline to check the source code (if we are doing Blackbox testing) and insist on checking the functional behavior. Debugging and checking the quality of the code at the syntax level is the programmer's job.
+**Confirmation testing and regression testing.** After the fix, the cycle isn't over. The tester performs two distinct checks, both defined by ISTQB:
 
-**Scenario B: "Minor" Bug with Major Impact**
+- **Confirmation testing (re-testing):** Checks whether the reported defect has really been removed, by repeating the steps that triggered it.
+- **Regression testing:** Checks that the fix hasn't broken something else in other parts of the application.
 
-* **Context:** There's a bug that causes text on a page to overlap on small screens. The manager says, "It's just visual, leave it like that, we need to launch\!"  
-* **Quality Advocate Perspective:** The tester should explain the impact: "If the text overlaps, the 'Confirm Payment' button becomes inaccessible on 40% of our users' phones. It's not just a visual bug, it's a business blocker."
+![Fig. 9 — The quality loop: collaboration between tester and developer](/images/sessions/masterclass-qa-manual/qa_s1_en/fig09_quality_cycle.png)
+<span class="image-caption">**Fig. 9** — The quality loop: collaboration between tester and developer:</span>
 
-### **Did you know that...?**
+- **Step 1:** The tester observes a failure.
+- **Step 2:** The tester writes the bug report, with steps, evidence and the expected result.
+- **Step 3:** The developer debugs and finds the cause.
+- **Step 4:** The developer fixes the code and delivers a new build.
+- **Step 5:** The tester performs confirmation and regression testing, then closes or reopens the bug.
 
-| 💡 There is a stage called Unit Testing where developers do "testing" on small pieces of code before it gets to QA? Although it's called testing, it's closer to debugging because it's done by the code author to validate their own logic. However, system testing (done by you, the QA) remains the only one that guarantees that all the pieces of the puzzle fit together in the real world. |
-| :---- |
+> 💡 **Did you know?** Unit tests are usually written by the developers themselves, on small pieces of code, before the code reaches QA. They are a form of testing with level-0 independence. They are extremely valuable, but they don't replace system testing, the only kind that checks whether all the pieces of the puzzle fit together in the real world.
 
-### **Applied Story: "The Doctor vs. the Surgeon"**
+### 5.2 The tester as a "Quality Advocate"
 
-| 🛑Imagine a modern hospital. The tester is the Diagnostician. You are the one who consults the patient (the Software). You do the analysis, observe the symptoms (the Failures) and make a diagnosis: "The patient has a heart problem" (Bug Report). You do not enter the operation, but you are the one who saved the patient's life because you noticed the problem in time. The developer is the Surgeon. He takes your diagnosis, opens the patient (Code), looks for exactly where the problem is (Debugging) and makes the necessary intervention to repair the diseased organ. Moral: The Surgeon (Dev) cannot operate without a correct diagnosis (QA), and the Physician's (QA) diagnosis is worthless if the patient is not operated on (Dev). Both roles are vital, but they are different professions. The Physician (Tester) watches over the patient's overall long-term health, being their "Health Advocate." |
-| :---- |
+In the QualiAdept model, the tester is not just a "bug finder" but the customer's voice inside the team:
 
-### **🕵️ The "Interview" Challenge: Testing vs Debugging** {#🕵️-the-"interview"-challenge:-testing-vs-debugging}
+- **Professional ethics:** The tester is responsible for reporting every significant risk, even when management pushes for a quick release. ISTQB has its own code of ethics, which asks testers to act in the interest of the public, the client and the employer.
+- **The courage to say "Not yet":** Sometimes QA is the one who has to say: "The product is not safe for users in its current form", protecting the company's reputation and its customers' safety. The final release decision belongs to management, but the correct information comes from us.
+- **Empathy for the user:** The tester always asks: "If my mother or an elderly person with poor eyesight used this app, would they manage? Would they be frustrated? Would they be at risk?"
+- **Quality as a shared responsibility:** A good Quality Advocate doesn't "guard the gate" alone but helps every colleague think in terms of quality.
 
-If in an interview you are asked:*"Why don't testers fix bugs if they keep finding them?"*, what would be your answer now?
+::: tip 💡 QualiAdept Analogy: "The diagnostician and the surgeon"
+In a modern hospital, the tester is the diagnostician. They examine the patient (the software), run tests, observe the symptoms (failures) and make a diagnosis: "The patient has a heart problem" (the bug report). They don't enter the operating theatre, but they saved the patient's life by spotting the problem in time. The developer is the surgeon: they take the diagnosis, open the patient (the code), find the exact location of the problem (debugging) and perform the operation. The surgeon can't operate without a correct diagnosis, and the diagnosis is useless if the patient isn't operated on. They are two different professions, equally vital.
+:::
 
-* **Ideal answer:** "For reasons of independence and efficiency. A tester has a critical mindset, focused on the whole and the user experience, while fixing requires a constructive mindset and intimate knowledge of the code architecture. Furthermore, if I were to fix the bug myself, I would fall into the 'Confirmation Bias' trap, losing the objectivity necessary to validate the solution later."
+::: warning 🕵️ The Tester's Eye: "Pass the buck" and the "just visual" bug
+- **Scenario A:** A developer tells the tester: "I fixed the bug, go into the code and see if it's well written." The tester politely declines to analyse the source code (in black-box testing it isn't their role) and proposes what they can do: re-test the functional behaviour, run regression on neighbouring modules and, possibly, ask another developer for a code review.
+- **Scenario B:** On small screens, a page's text overlaps. The manager says: "It's just visual, we need the release!" The tester explains the impact in business language: "Because of the overlap, the 'Confirm payment' button becomes inaccessible on phones with screens under 6 inches, which is about 40% of our customers according to traffic statistics. It's not a cosmetic defect; it's a sales blocker."
+:::
 
-## **Chapter 5: Recap, Conclusions and Practical Mission**
+::: info 🧪 Reflection Exercise
+In an interview you're asked: "Why don't testers fix the bugs, since they find them anyway?" Write a 4–5 sentence answer that uses at least three concepts from this session (for example independence, confirmation bias, debugging, confirmation testing). Then compare it with the model answer at the end of the session.
+:::
 
-| 💰A QualiAdept session isn’t complete until we make sure the information has moved from “I heard” to “I understand how to apply.” This final chapter serves as a compass for everything we’ve built today: from the economic necessity of testing to the subtle psychology behind every reported defect. |
-| :---- |
+---
 
-### **1\. Comprehensive Recap: What did I put in the "toolkit"?**
+## Chapter 6: Recap, conclusions and the practical mission 🎯
 
-Today we explored five fundamental pillars that define the Manual QA profession:
+::: info 🧠 Perspective
+A QualiAdept session isn't complete until the information moves from "I've heard of it" to "I know how to apply it". This chapter is the compass for everything we built today, from the economic necessity of testing to the subtle psychology behind every bug report. You can also use it as a revision sheet before the ISTQB exam.
+:::
 
-* **Pillar 1: The Need for Testing.** I understand that software is imperfect because it is a human creation. Testing is not a luxury, but a method of business survival, reducing the enormous costs of defects found too late.  
-* **Pillar 2: Quality Chain (Terminology).** I have clearly defined the triad:  
-  * **Error:** The mistake in the mind or hand of man.  
-  * **The defect (Bug):** The "frozen" error in the code or documentation.  
-  * **Failure:**The moment the user notices that the system is not working.  
-* **Pillar 3: Psychology and Independence.** I learned that a tester must be a “professional pessimist” and a “curious detective.” I saw why independence (the person testing should be different from the person writing) exponentially increases the chances of finding critical bugs.  
-* **Pillar 4: Risk Management.** We learned to prioritize. We don't have time to test everything, so we test where the probability is high and the impact is devastating (Product Risk) and monitor factors that can delay delivery (Project Risk).  
-* **Bonus Pillar: Testing vs. Debugging.** We have delimited the responsibilities. The QA diagnoses (identifies the failure), and the Developer operates (fixes the defect in the code).
+### 6.1 Recap: what we put in the toolbox
 
-### **2\. Session Conclusions: QualiAdept's "Golden Laws"**
+- **Pillar 1 – Why testing is needed:** Software is imperfect because it is a human creation. Testing is a survival method for the business, reducing the huge costs of defects found too late.
+- **Pillar 2 – The quality chain:** The error is the person's mistake, the defect is the mistake "frozen" into the product, the failure is the moment the system doesn't do what it should, at run time.
+- **Pillar 3 – Psychology and independence:** The tester is a curious detective and a professional pessimist who communicates objectively and diplomatically. Independence increases objectivity but must be dosed.
+- **Pillar 4 – Risk management:** We prioritise by likelihood and impact, separate product risks from project risks and flag them early.
+- **Pillar 5 – Testing vs. debugging:** QA diagnoses, the developer operates, then QA confirms the fix and checks for regression.
 
-If you were to leave with just a few ideas after this session, they should be:
+![Fig. 10 — The five pillars of Session 1](/images/sessions/masterclass-qa-manual/qa_s1_en/fig10_pillars.png)
+<span class="image-caption">**Fig. 10** — The five pillars of Session 1:</span>
 
-* **Testing does not guarantee the absence of bugs.** It only demonstrates the presence of those we were able to find. A "bug-free" software is a software that has not been tested enough.  
-* **Early testing is the cheapest.** The closer we find the problem to the idea (requirements) phase, the more money and time we save.  
-* **Communication is as important as technique.** An aggressively reported bug will be rejected; a diplomatically and reasoned bug will be fixed with priority.  
-* **You are the user's advocate.** Your mission is to ensure that the end customer experience is smooth and secure.
+- **The foundation:** The Quality Advocate mindset.
+- **The columns:** Why testing is needed, the quality chain, psychology, risk, testing vs. debugging.
+- **The roof:** A product the customer can trust.
 
-### **3\. Homework: "QA Detective Mission" 🚀**
+### 6.2 Quick glossary
 
-This assignment is designed to train your "tester's eye" on real scenarios. Please write your answers in a document (Word/PDF) and upload them to your personal folder until the next session.
+| Term | ISTQB term | In short |
+|---|---|---|
+| Error | Error / Mistake | A human action that produces an incorrect result |
+| Defect | Defect / Bug / Fault | An imperfection in a work product |
+| Failure | Failure | The system doesn't perform its function at run time |
+| Root cause | Root cause | The fundamental reason the defect occurred |
+| Verification | Verification | Did we build the product right (per specification)? |
+| Validation | Validation | Did we build the right product (for the real need)? |
+| Product risk | Product risk | Risk related to the quality of what we deliver |
+| Project risk | Project risk | Risk related to how we work (people, time, infrastructure) |
+| Debugging | Debugging | Finding, analysing and removing the cause of a failure |
+| Confirmation testing | Confirmation testing | Checking that a defect has been fixed |
+| Regression testing | Regression testing | Checking that changes haven't broken anything else |
 
-#### **Part A: Failure Chain Analysis (Mapping)**
+### 6.3 QualiAdept golden rules
 
-|  📈 Consider the following scenario: *“An airline is rolling out an update to its check-in system. Due to a misunderstanding between the analyst and the programmer, the system allows passengers to book seats numbered 0, even though the plane starts at row 1\. At the boarding gate, 20 passengers are unable to board the plane because their seats don’t physically exist.”* Identify Human error. Identify The Defect (Bug)from the system. Identify Failurenoticed by passengers. Explain: How could a tester have prevented this in the development phase? Static Testing (requirements analysis)? |
-| :---- |
+1. **Testing shows the presence of defects, not their absence.** "Bug-free" software is, most of the time, insufficiently tested software.
+2. **Early testing is the cheapest.** The closer to the idea stage we find a problem, the more we save.
+3. **Communication matters as much as technique.** An aggressively reported bug gets rejected; a diplomatic, well-argued one gets fixed first.
+4. **Risk decides the order.** We don't test everything equally; we test more where it would hurt more.
+5. **You are the user's advocate.** Your mission is to make the end customer's experience safe, correct and pleasant.
 
-🧠**Part B: Risk Assessment (Prioritization)**
+### 6.4 Homework: "The QA detective mission" 🚀
 
-| Imagine you are QA for an application like Mobile Banking (ex: Revolut/BT Pay in Romania). You need to test two new features, but you only have time for one before launch: Functionality 1: Changing the background color of the user profile (Personalization). Functionality 2: Money transfer via phone number (Payments). Classify the two functionalities according to Impact (Low/High). Which of them represents a Product Risk bigger if it fails? Why? If the test server is down for 3 days, this is a Product Risk or of Design? Justify.  |
-| :---- |
+Write your answers in a Word or PDF document and upload it to your personal folder before the next session.
 
- 🎯 **Part C: Critical Mindset (Creativity)**
+**Part A – Analysing the failure chain.** An airline releases an update to its check-in system. Because of a misunderstanding between the analyst and the developer, the system allows bookings in row 0, even though the plane starts at row 1. At the gate, 20 passengers can't board because their seats don't physically exist.
 
-| Choose a mundane object (e.g. a TV remote control). Write 3 type tests Happy Path (normal use). Write 3 type tests Negative/Stress (how would you try to "spoil" or trick her?). |
-| :---- |
+1. Identify the human error.
+2. Identify the defect in the system.
+3. Identify the failure observed by passengers.
+4. Explain how a tester could have prevented the problem through static testing (requirements analysis).
 
-### **💡 Final tip from the QualiAdept team** {#💡-final-tip-from-the-qualiadept-team}
+**Part B – Risk assessment.** You are QA for a mobile banking app. You have time to test only one new feature before launch: (1) changing the profile background colour, or (2) sending money by phone number.
 
-Don't be afraid to ask "stupid" questions. In testing, the question "What if we do this...?" is the one that uncovers the most dangerous bugs. See you in Session 2, where we'll learn how to put all these ideas into a **Testing Plan** professional\!
+1. Estimate the likelihood and impact for each.
+2. Which represents a greater product risk? Why?
+3. If the test server is unavailable for three days, is that a product or a project risk? Justify.
 
-## Resources
-[Download the PDF version of Session 1](/pdfs/sessions/masterclass-qa-manual/session-1-en.pdf)
+**Part C – Critical mindset.** Pick an ordinary object, for example a TV remote.
+
+1. Write 3 "Happy Path" tests (normal use).
+2. Write 3 negative or stress tests (how would you try to fool or break it?).
+3. Write a usability test for an elderly user.
+
+**Model answer for the interview exercise in Chapter 5:** "For reasons of independence and efficiency. A tester has a critical mindset focused on the whole system and the user's experience, while debugging requires a constructive mindset and detailed knowledge of the code. If I fixed the bug myself, I'd fall into the confirmation-bias trap and lose the objectivity I need when validating the fix. Separating the roles also means confirmation and regression testing are done with fresh eyes."
+
+> 💡 **Did you know?** Don't be afraid of "silly" questions. In testing, the question "But what if we do this…?" uncovers the most dangerous bugs. See you in Session 1.2, with the 7 principles of testing, and then in Session 2, where we turn all these ideas into a professional Test Plan.
+
+---
+
+## Bonus Chapter: Three incidents that changed how we see testing 🚀
+
+::: info 🧠 Perspective
+We've spent the whole session talking about errors, defects, failures and risks. Here are three real stories that bring them all to life: a real insect that gave our profession its name, a rocket that self-destructed because of a number that was too large, and a space probe lost because of units of measurement. For each incident, identify the error → defect → failure chain yourself.
+:::
+
+### B.1 The Harvard Mark II moth (1947): "the first actual bug"
+
+On 9 September 1947, operators of the Harvard Mark II electromechanical computer found the cause of a malfunction: a moth trapped between the contacts of a relay. They removed it, taped it into the logbook and wrote, with some humour: "First actual case of bug being found." Engineers had already been using the word "bug" for technical faults since Thomas Edison's time, but the story, popularised for years by Grace Hopper, became the founding legend of our profession. The logbook page with the moth is kept today at the Smithsonian National Museum of American History.
+
+![Photo 3 — The Harvard Mark II logbook page with the moth taped in, 9 September 1947](/images/sessions/masterclass-qa-manual/photos/qa_s1_first_bug.jpg)
+<span class="image-caption">**Photo 3** — The Harvard Mark II logbook page with the moth taped in and the note "First actual case of bug being found". Source: Naval Surface Warfare Center, Dahlgren, VA, Wikimedia Commons, license Public domain</span>
+
+![Photo 4 — Grace Hopper, programming pioneer, in 1984](/images/sessions/masterclass-qa-manual/photos/qa_s1_hopper.jpg)
+<span class="image-caption">**Photo 4** — Rear Admiral Grace Hopper, who worked on the Harvard Mark II team and popularised the story of the "first bug". Source: James S. Davis, U.S. Navy, Wikimedia Commons, license Public domain</span>
+
+- **The lesson for the tester:** The moth was an environmental cause, not a code defect, so a good example that a failure can also have external causes (Chapter 2.3). And the logbook is the ancestor of the bug report: date, time, symptom, cause, attached evidence.
+
+### B.2 Ariane 5, flight 501 (1996): 37 seconds and a number conversion
+
+On 4 June 1996, the European Space Agency's first Ariane 5 rocket veered off course and self-destructed about 37 seconds after lift-off. The inquiry found that the software of the inertial reference system, reused from Ariane 4, tried to convert a 64-bit floating-point value (related to horizontal velocity) into a 16-bit signed integer. The value was much larger than on Ariane 4, the conversion overflowed, and the unhandled exception shut down both the main system and the backup, which ran the same code. The losses are usually estimated at hundreds of millions of dollars.
+
+![Photo 5 — An Ariane 5 rocket on the launch pad at Kourou](/images/sessions/masterclass-qa-manual/photos/qa_s1_ariane5.jpg)
+<span class="image-caption">**Photo 5** — An Ariane 5 rocket at the Guiana Space Centre in Kourou. Source: ESA_events, Wikimedia Commons, license CC BY-SA 2.0</span>
+
+- **The error:** The assumption that flight values would stay within Ariane 4's limits, without it being re-checked for the new rocket.
+- **The defect:** The unprotected 64-bit to 16-bit conversion in the reused code.
+- **The failure:** Loss of control and self-destruction of the rocket.
+- **The lesson for the tester:** Testing is context dependent. Code that worked perfectly for years in one context can fail in another, and redundancy doesn't help if both systems contain the same defect. It is also a textbook example for boundary value analysis (Session 5).
+
+### B.3 Mars Climate Orbiter (1999): pound-force versus newtons
+
+In September 1999, NASA's Mars Climate Orbiter approached Mars far too low and was lost, most likely destroyed in the atmosphere. The investigation board found that ground software delivered by a contractor produced thruster impulse data in imperial units (pound-force seconds), while NASA's navigation software expected metric units (newton seconds), as required by the interface specification. The error accumulated over months along the trajectory. The spacecraft alone cost about 125 million dollars, and the full programme much more.
+
+![Photo 6 — Illustration of the Mars Climate Orbiter spacecraft (NASA)](/images/sessions/masterclass-qa-manual/photos/qa_s1_mco.jpg)
+<span class="image-caption">**Photo 6** — Artist's rendering of the Mars Climate Orbiter. Source: NASA/JPL/Corby Waste, Wikimedia Commons, license Public domain</span>
+
+- **The error:** The teams did not follow the same unit convention from the interface specification.
+- **The defect:** The data file contained values in the wrong unit.
+- **The failure:** The wrong trajectory and the loss of the spacecraft.
+- **The lesson for the tester:** Many serious defects sit at the interface between systems or between teams. A review of the interface specification (static testing, Session 3) and an integration test with real data could have caught the problem. Anomalies observed during the flight were flagged but not formally followed up: communicating and escalating risks matters as much as the tests themselves.
+
+::: info 🧪 Reflection Exercise
+Pick one of the three incidents and write a fictional bug report, as if you were the tester who discovered it before launch. Include: the title, the reproduction steps, the actual result, the expected result, the severity, the priority and the risk level (likelihood × impact).
+:::

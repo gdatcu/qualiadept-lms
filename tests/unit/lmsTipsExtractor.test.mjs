@@ -212,6 +212,24 @@ Construim structura aplicației pas cu pas cu atribute data-testid pentru ca Pla
     const raw = fs.readFileSync(sampleFile, 'utf-8')
     const tips = extractTipsFromMarkdown(raw, '/ro/sessions/masterclass-qa-manual/session-1')
     expect(tips.length).toBeGreaterThan(15)
+
+    const sqlFile = path.resolve(
+      process.cwd(),
+      'en/sessions/masterclass-qa-manual/session-14.md'
+    )
+    const sqlRaw = fs.readFileSync(sqlFile, 'utf-8')
+    const sqlTips = extractTipsFromMarkdown(sqlRaw, '/en/sessions/masterclass-qa-manual/session-14')
+    expect(sqlTips.length).toBeGreaterThan(15)
+    expect(sqlTips.some((t) => t.category === 'api-sql')).toBe(true)
+
+    const finalProjectFile = path.resolve(
+      process.cwd(),
+      'ro/sessions/masterclass-qa-manual/final-project.md'
+    )
+    const finalRaw = fs.readFileSync(finalProjectFile, 'utf-8')
+    const finalTips = extractTipsFromMarkdown(finalRaw, '/ro/sessions/masterclass-qa-manual/final-project')
+    expect(finalTips.length).toBeGreaterThan(10)
   })
 })
+
 
