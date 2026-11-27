@@ -39,6 +39,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  'ai-nu-a-micsorat-qa-l-a-facut-mai-mare': {
+    title: 'AI-ul nu a micșorat QA-ul. L-a făcut mai mare.',
+    description: 'AI-ul scrie cod tot mai bun, dar mult mai mult decât putem verifica. Descoperă de ce a crescut munca de verificare, cum un test generat din cod poate fixa un bug și ce înseamnă asta pentru rolul de QA.',
+    image: `${SITE_URL}/images/articles/ai-didnt-shrink-qa-og.jpg`
+  },
+  'ai-didnt-shrink-qa-it-made-it-bigger': {
+    title: 'AI Didn\'t Shrink QA. It Made It Bigger.',
+    description: 'AI writes better code every year, but far more of it than we can verify. Discover why verification work has grown, why a test generated from the code can lock a bug in instead of catching it, and what this means for QA roles.',
+    image: `${SITE_URL}/images/articles/ai-didnt-shrink-qa-og.jpg`
+  },
   'interviu-qa-automation-era-agentilor-ai': {
     title: 'Nu mai contează dacă știi să scrii testul. Contează dacă vezi de ce testul scris de agent nu verifică nimic.',
     description: 'Când un agent AI scrie un test Playwright în 30 de secunde, interviul tehnic de QA nu mai poate măsura sintaxa. Din perspectiva de interviewer, articolul arată ce întrebări au dispărut, ce exerciții le-au luat locul și cum se pot pregăti candidații și echipele de hiring.',
@@ -369,6 +379,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: 'AI-ul nu a micșorat QA-ul', link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare' },
                 { text: 'Interviul QA în Era Agenților AI', link: '/ro/articles/interviu-qa-automation-era-agentilor-ai' },
                 { text: 'QA Automation în 2029', link: '/ro/articles/qa-automation-2029-viitor' },
                 { text: 'CNP-ul din Perspectiva QA', link: '/ro/articles/cnp-din-perspectiva-qa' },
@@ -566,6 +577,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: 'AI Didn\'t Shrink QA', link: '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger' },
                 { text: 'QA Interview in the Age of Agents', link: '/en/articles/qa-automation-interview-ai-agents' },
                 { text: 'QA Automation in 2029', link: '/en/articles/qa-automation-in-2029' },
                 { text: 'Romanian CNP QA Guide', link: '/en/articles/romanian-cnp-qa-perspective' },

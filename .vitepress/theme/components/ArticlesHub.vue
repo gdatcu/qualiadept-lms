@@ -136,6 +136,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: 'AI-ul nu a micșorat QA-ul. L-a făcut mai mare.',
+          excerpt: 'AI-ul scrie cod tot mai bun, dar mult mai mult decât putem verifica. Descoperă de ce a crescut munca de verificare, cum un test generat din cod poate fixa un bug și ce înseamnă asta pentru rolul de QA.',
+          link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare',
+          tags: ['QA Strategy', 'AI & LLM', 'Mutation Testing'],
+          date: '2026-11-27',
+          displayDate: '27 Noiembrie 2026',
+          readTime: '8 min lectură',
+          readMinutes: 8
+        },
+        {
           title: 'Nu mai contează dacă știi să scrii testul. Contează dacă vezi de ce testul scris de agent nu verifică nimic.',
           excerpt: 'Când un agent AI scrie un test Playwright în 30 de secunde, interviul tehnic de QA nu mai poate măsura sintaxa. Din perspectiva de interviewer, articolul arată ce întrebări au dispărut, ce exerciții le-au luat locul și cum se pot pregăti candidații și echipele de hiring.',
           link: '/ro/articles/interviu-qa-automation-era-agentilor-ai',
@@ -187,6 +197,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: 'AI Didn\'t Shrink QA. It Made It Bigger.',
+          excerpt: 'AI writes better code every year, but far more of it than we can verify. Discover why verification work has grown, why a test generated from the code can lock a bug in instead of catching it, and what this means for QA roles.',
+          link: '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger',
+          tags: ['QA Strategy', 'AI & LLM', 'Mutation Testing'],
+          date: '2026-11-27',
+          displayDate: 'November 27, 2026',
+          readTime: '8 min read',
+          readMinutes: 8
+        },
         {
           title: 'Knowing How to Write the Test No Longer Matters. Seeing Why the Agent\'s Test Checks Nothing Does.',
           excerpt: 'When an AI agent can write a Playwright test in 30 seconds, the QA technical interview can\'t keep measuring syntax. Written from an interviewer\'s point of view, this article covers which questions have gone, which exercises replaced them, and how candidates and hiring teams can prepare.',
