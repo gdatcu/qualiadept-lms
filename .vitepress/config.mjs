@@ -346,7 +346,8 @@ export default defineConfig({
                 { text: 'Sesiunea 7: Tipizarea Statică (TypeScript)', link: '/ro/sessions/premium/typescript-playwright/session-7' },
                 { text: 'Sesiunea 8: Structuri Avansate în TS și OOP (Pregătirea pentru POM)', link: '/ro/sessions/premium/typescript-playwright/session-8' },
                 { text: 'Sesiunea 9: Setup și Arhitectură Playwright', link: '/ro/sessions/premium/typescript-playwright/session-9' },
-                { text: 'Sesiunea 10: Navigare și Acțiuni de Bază', link: '/ro/sessions/premium/typescript-playwright/session-10' }
+                { text: 'Sesiunea 10: Navigare și Acțiuni de Bază', link: '/ro/sessions/premium/typescript-playwright/session-10' },
+                { text: 'Sesiunea 11: Filosofia Localizatorilor (Locators)', link: '/ro/sessions/premium/typescript-playwright/session-11' }
               ]
             }
           ],
@@ -565,7 +566,8 @@ export default defineConfig({
                 { text: 'Session 7: Static Typing (TypeScript)', link: '/en/sessions/premium/typescript-playwright/session-7' },
                 { text: 'Session 8: Advanced TS Structures and OOP (Preparing for POM)', link: '/en/sessions/premium/typescript-playwright/session-8' },
                 { text: 'Session 9: Playwright Setup and Architecture', link: '/en/sessions/premium/typescript-playwright/session-9' },
-                { text: 'Session 10: Navigation and Basic Actions', link: '/en/sessions/premium/typescript-playwright/session-10' }
+                { text: 'Session 10: Navigation and Basic Actions', link: '/en/sessions/premium/typescript-playwright/session-10' },
+                { text: 'Session 11: Locator Philosophy (Locators)', link: '/en/sessions/premium/typescript-playwright/session-11' }
               ]
             }
           ],
