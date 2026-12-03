@@ -1,4 +1,8 @@
-# **QA & DevOps Automation Bootcamp**
+# **QA & DevOps Automation Bootcamp** <Badge type="tip" text="Gratuit" />
+
+::: tip 🎁 Curs 100% Gratuit
+Toate sesiunile și materialele PDF ale acestui curs sunt **complet gratuite**, fără cont și fără card. Poți începe studiul imediat, direct din browser.
+:::
 
 ## ***Automatizare inteligentă cu n8n, AI (OpenAI) și Arhitectură RAG***
 

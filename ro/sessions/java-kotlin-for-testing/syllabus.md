@@ -1,4 +1,8 @@
-# **Java vs. Kotlin pentru Testare Automată: Paralelă Practică & Ecosistemul JVM**
+# **Java vs. Kotlin pentru Testare Automată: Paralelă Practică & Ecosistemul JVM** <Badge type="tip" text="Gratuit" />
+
+::: tip 🎁 Curs 100% Gratuit
+Toate sesiunile și laboratoarele interactive Java & Kotlin din browser sunt **complet gratuite**, fără cont și fără card. Poți începe studiul imediat.
+:::
 
 - ☕ **Java 21 LTS** vs 🟣 **Kotlin 2.0**
 - 🎯 **Nivel:** Începător / Intermediar (QA Manual spre QA Automation & Arhitectură Testare)

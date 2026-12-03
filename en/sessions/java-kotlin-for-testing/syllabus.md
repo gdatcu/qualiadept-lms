@@ -1,4 +1,8 @@
-# **Java vs. Kotlin for Test Automation: Practical Comparison & JVM Ecosystem**
+# **Java vs. Kotlin for Test Automation: Practical Comparison & JVM Ecosystem** <Badge type="tip" text="Free" />
+
+::: tip 🎁 100% Free Course
+All sessions and interactive in-browser Java & Kotlin labs in this course are **completely free** — no account or credit card required. You can start learning right away.
+:::
 
 - ☕ **Java 21 LTS** vs 🟣 **Kotlin 2.0**
 - 🎯 **Level:** Beginner / Intermediate (Manual QA to QA Automation & Test Architecture)

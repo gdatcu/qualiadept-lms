@@ -1,4 +1,8 @@
-# **Linux for Testing: From Command Line to CI/CD & Docker**
+# **Linux for Testing: From Command Line to CI/CD & Docker** <Badge type="tip" text="Free" />
+
+::: tip 🎁 100% Free Course
+All sessions and the interactive in-browser Linux terminal in this course are **completely free** — no account or credit card required. You can start learning right away.
+:::
 
 - 🐧 **Format:** Interactive Theory & Live In-Browser Linux Terminal
 - 🎯 **Level:** Beginner / Intermediate (Manual QA, QA Automation, DevOps Starter)

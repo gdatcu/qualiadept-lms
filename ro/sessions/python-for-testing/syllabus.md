@@ -1,4 +1,8 @@
-# **Python for Test Automation: De la Fundamente la Selenium & Selene**
+# **Python for Test Automation: De la Fundamente la Selenium & Selene** <Badge type="tip" text="Gratuit" />
+
+::: tip 🎁 Curs 100% Gratuit
+Toate sesiunile și laboratoarele interactive Python din browser ale acestui curs sunt **complet gratuite**, fără cont și fără card. Poți începe studiul imediat.
+:::
 
 - 🐍 **Format:** Sesiuni Teoretice & Live Coding
 - 🎯 **Nivel:** Începător / Intermediar (QA Manual spre QA Automation)

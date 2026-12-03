@@ -1,4 +1,8 @@
-# QualiAdept: Masterclass QA Manual — From Zero to ISTQB Certified
+# QualiAdept: Masterclass QA Manual — From Zero to ISTQB Certified <Badge type="tip" text="Free" />
+
+::: tip 🎁 100% Free Course
+All sessions, the final project, the SQL database, and all PDF materials in this course are **completely free** — no account or credit card required. You can start learning right away in your browser.
+:::
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
   <a href="/pdfs/sessions/masterclass-qa-manual/syllabus-en.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>View the PDF version of the syllabus</a>

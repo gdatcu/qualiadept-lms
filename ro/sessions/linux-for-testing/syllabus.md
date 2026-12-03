@@ -1,4 +1,8 @@
-# **Linux pentru Testare: De la Linia de Comandă la CI/CD & Docker**
+# **Linux pentru Testare: De la Linia de Comandă la CI/CD & Docker** <Badge type="tip" text="Gratuit" />
+
+::: tip 🎁 Curs 100% Gratuit
+Toate sesiunile și terminalul virtual Linux interactiv din browser sunt **complet gratuite**, fără cont și fără card. Poți începe studiul imediat.
+:::
 
 - 🐧 **Format:** Sesiuni Teoretice & Terminal Interactiv Live în Browser
 - 🎯 **Nivel:** Începător / Intermediar (QA Manual, QA Automation, DevOps Starter)

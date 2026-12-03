@@ -1,4 +1,8 @@
-# **QA & DevOps Automation Bootcamp**
+# **QA & DevOps Automation Bootcamp** <Badge type="tip" text="Free" />
+
+::: tip 🎁 100% Free Course
+All sessions and PDF materials in this course are **completely free** — no account or credit card required. You can start learning right away in your browser.
+:::
 
 ## ***Intelligent Automation with n8n, AI (OpenAI) and RAG Architecture***
 

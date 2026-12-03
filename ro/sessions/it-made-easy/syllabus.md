@@ -1,4 +1,8 @@
-# QualiAdept: IT Masterclass — Cum funcționează cu adevărat tehnologia
+# QualiAdept: IT Masterclass — Cum funcționează cu adevărat tehnologia <Badge type="tip" text="Gratuit" />
+
+::: tip 🎁 Curs 100% Gratuit
+Toate sesiunile, diagramele și materialele PDF ale acestui curs sunt **complet gratuite**, fără cont și fără card. Poți începe studiul imediat, direct din browser.
+:::
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
   <a href="/pdfs/sessions/it-made-easy/syllabus.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Vizualizează versiunea PDF a programei</a>
