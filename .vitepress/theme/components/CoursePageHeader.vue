@@ -1,5 +1,5 @@
 <template>
-  <div v-if="course" class="course-lms-header">
+  <div v-if="course && !isSimulatorPage" class="course-lms-header">
     <!-- MODE A: SYLLABUS / COURSE LANDING BANNER -->
     <div v-if="isSyllabusPage" class="syllabus-banner" :style="{ background: course.accentBg }">
       <div class="banner-grid-bg" aria-hidden="true"></div>
@@ -39,9 +39,13 @@
                 : (isEn ? 'Start Session 1 →' : 'Începe Sesiunea 1 →')
               }}
             </a>
-            <div class="banner-tags">
-              <span v-for="t in course.tags" :key="t">{{ t }}</span>
-            </div>
+            <a
+              v-if="course.slug === 'masterclass-qa-manual'"
+              :href="isEn ? '/en/sessions/masterclass-qa-manual/istqb-simulator' : '/ro/sessions/masterclass-qa-manual/istqb-simulator'"
+              class="b-cta-sim"
+            >
+              {{ isEn ? 'ISTQB Exam Simulator (3,800+ Q) →' : 'Simulator Examen ISTQB (3.800+ Q) →' }}
+            </a>
           </div>
         </div>
 
@@ -99,6 +103,7 @@ const completedMap = ref({})
 
 const isEn = computed(() => (route.path || '').startsWith('/en/'))
 const course = computed(() => findCourseByRoute(route.path))
+const isSimulatorPage = computed(() => (route.path || '').toLowerCase().includes('/istqb-simulator'))
 
 const normalizedLessonKey = computed(() => {
   const clean = (route.path || '')
@@ -317,6 +322,27 @@ watch(() => route.path, loadProgress)
 .b-cta-primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35);
+}
+
+.b-cta-sim {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.22);
+  color: #ecfdf5 !important;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.b-cta-sim:hover {
+  background: rgba(16, 185, 129, 0.38);
+  border-color: #6ee7b7;
+  transform: translateY(-1px);
 }
 
 .banner-tags {

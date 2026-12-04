@@ -18,6 +18,7 @@ import AcademyHome from './components/AcademyHome.vue'
 import CourseCoverArt from './components/CourseCoverArt.vue'
 import CoursePageHeader from './components/CoursePageHeader.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
+import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import './custom.css'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
@@ -73,6 +74,7 @@ export default {
         app.component('AcademyHome', AcademyHome)
         app.component('CourseCoverArt', CourseCoverArt)
         app.component('CoursePageHeader', CoursePageHeader)
+        app.component('IstqbExamSimulator', IstqbExamSimulator)
 
         if (inBrowser) {
             // Intercept clicks on translation switcher in capture phase for instant, smooth mapping

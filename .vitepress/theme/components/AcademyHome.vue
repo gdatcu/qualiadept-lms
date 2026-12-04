@@ -105,8 +105,8 @@
               <a :href="isEn ? flagship.syllabusEn : flagship.syllabusRo" class="btn-spot-primary">
                 {{ isEn ? 'Open Full Syllabus' : 'Deschide Programa Completă' }} →
               </a>
-              <a :href="isEn ? flagship.firstLessonEn : flagship.firstLessonRo" class="btn-spot-ghost">
-                {{ isEn ? 'Jump to Session 1' : 'Începe Sesiunea 1' }}
+              <a :href="isEn ? '/en/sessions/masterclass-qa-manual/istqb-simulator' : '/ro/sessions/masterclass-qa-manual/istqb-simulator'" class="btn-spot-ghost">
+                {{ isEn ? 'ISTQB Exam Simulator (3,800+ Q)' : 'Simulator Examen ISTQB (3.800+ Q)' }}
               </a>
             </div>
           </div>

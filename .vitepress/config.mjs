@@ -289,7 +289,10 @@ export default defineConfig({
           '/ro/sessions/masterclass-qa-manual/': [
             {
               text: 'Introducere',
-              items: [{ text: 'Syllabus Curs', link: '/ro/sessions/masterclass-qa-manual/syllabus' }]
+              items: [
+                { text: 'Syllabus Curs', link: '/ro/sessions/masterclass-qa-manual/syllabus' },
+                { text: 'Simulator Examen ISTQB (3.800+ Q)', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' }
+              ]
             },
             {
               text: 'Modulul 1: Fundamentele și Mindset-ul de Tester',
@@ -330,6 +333,7 @@ export default defineConfig({
               text: 'Modulul 5: Pregătire Carieră și Certificare',
               items: [
                 { text: 'Sesiunea 15: Pregătire ISTQB Foundation Level (CTFL v4.0)', link: '/ro/sessions/masterclass-qa-manual/session-15' },
+                { text: 'Simulator Examen ISTQB CTFL v4.0 (Live)', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' },
                 { text: 'Proiectul Final: Testarea cap-la-cap a unei aplicații reale', link: '/ro/sessions/masterclass-qa-manual/final-project' }
               ]
             }
@@ -511,7 +515,10 @@ export default defineConfig({
           '/en/sessions/masterclass-qa-manual/': [
             {
               text: 'Introduction',
-              items: [{ text: 'Syllabus', link: '/en/sessions/masterclass-qa-manual/syllabus' }]
+              items: [
+                { text: 'Syllabus', link: '/en/sessions/masterclass-qa-manual/syllabus' },
+                { text: 'ISTQB Exam Simulator (3,800+ Q)', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' }
+              ]
             },
             {
               text: 'Module 1: Fundamentals and Tester Mindset',
@@ -552,6 +559,7 @@ export default defineConfig({
               text: 'Module 5: Career Preparation and Certification',
               items: [
                 { text: 'Session 15: ISTQB Foundation Level Preparation (CTFL v4.0)', link: '/en/sessions/masterclass-qa-manual/session-15' },
+                { text: 'ISTQB CTFL v4.0 Exam Simulator (Live)', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' },
                 { text: 'Final Project: End-to-End Testing of a Real Application', link: '/en/sessions/masterclass-qa-manual/final-project' }
               ]
             }
