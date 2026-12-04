@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="qa-cobalt" x1="4" y1="4" x2="26" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22A7F0"/>
+      <stop offset="100%" stop-color="#0B6BB8"/>
+    </linearGradient>
+    <linearGradient id="qa-emerald" x1="16" y1="14" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#0F9D58"/>
+    </linearGradient>
+  </defs>
+  <!-- Precision rounded architectural frame -->
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="#0B1929"/>
+  <rect x="2.75" y="2.75" width="34.5" height="34.5" rx="9.25" stroke="url(#qa-cobalt)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Stylized Q ring (Cobalt) -->
+  <path d="M20 9.5C14.201 9.5 9.5 14.201 9.5 20C9.5 25.799 14.201 30.5 20 30.5C22.41 30.5 24.63 29.687 26.4 28.32" stroke="url(#qa-cobalt)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M20 9.5C25.799 9.5 30.5 14.201 30.5 20C30.5 21.65 30.118 23.21 29.438 24.6" stroke="url(#qa-cobalt)" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.72"/>
+  <!-- Precision QA verification checkmark & Q tail (Emerald) -->
+  <path d="M16 20.2L19.1 23.3L29.5 13" stroke="url(#qa-emerald)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.8 25.2L30.2 30.6" stroke="url(#qa-emerald)" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

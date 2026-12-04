@@ -90,20 +90,19 @@ onUnmounted(() => {
 }
 
 .sidebar-nav-toggle-btn:hover {
-  color: var(--vp-c-brand-1);
-  background: rgba(129, 140, 248, 0.12);
-  border-color: rgba(129, 140, 248, 0.25);
-  transform: scale(1.04);
+  color: var(--qa-cobalt);
+  background: var(--qa-cobalt-soft);
+  border-color: rgba(11, 107, 184, 0.28);
 }
 
 .sidebar-nav-toggle-btn.is-collapsed {
-  color: var(--vp-c-brand-1);
-  background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.35);
+  color: var(--qa-cobalt);
+  background: var(--qa-cobalt-soft);
+  border-color: rgba(11, 107, 184, 0.35);
 }
 
 .sidebar-nav-toggle-btn.is-collapsed:hover {
-  background: rgba(99, 102, 241, 0.25);
+  border-color: var(--qa-cobalt);
 }
 
 /* Hide on mobile where VitePress already has a dedicated hamburger drawer */

@@ -14,8 +14,9 @@ import MobileLanguageSwitcher from './components/MobileLanguageSwitcher.vue'
 import CourseProgress from './components/CourseProgress.vue'
 import SessionBadge from './components/SessionBadge.vue'
 import GitHubSyncModal from './components/GitHubSyncModal.vue'
-import HeroInteractiveStage from './components/HeroInteractiveStage.vue'
-import CharacterPathShowcase from './components/CharacterPathShowcase.vue'
+import AcademyHome from './components/AcademyHome.vue'
+import CourseCoverArt from './components/CourseCoverArt.vue'
+import CoursePageHeader from './components/CoursePageHeader.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
 import './custom.css'
 
@@ -28,8 +29,7 @@ export default {
         return h(DefaultTheme.Layout, null, {
             'nav-bar-content-before': () => h(SidebarToggle),
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
-            'home-hero-image': () => h(HeroInteractiveStage),
-            'home-features-before': () => h(CharacterPathShowcase),
+            'doc-before': () => h(CoursePageHeader),
             'layout-bottom': () => h(CharacterCompanion)
         })
     },
@@ -70,6 +70,9 @@ export default {
         app.component('CourseProgress', CourseProgress)
         app.component('SessionBadge', SessionBadge)
         app.component('GitHubSyncModal', GitHubSyncModal)
+        app.component('AcademyHome', AcademyHome)
+        app.component('CourseCoverArt', CourseCoverArt)
+        app.component('CoursePageHeader', CoursePageHeader)
 
         if (inBrowser) {
             // Intercept clicks on translation switcher in capture phase for instant, smooth mapping

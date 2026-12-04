@@ -95,7 +95,11 @@ onUnmounted(() => {
   <div class="qa-progress-card">
     <div class="qa-progress-header">
       <div class="qa-progress-title-box">
-        <span class="qa-progress-icon">📊</span>
+        <span class="qa-progress-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+        </span>
         <div>
           <h4 class="qa-progress-title">
             {{ isEn ? 'Your Course Progress' : 'Progresul Tău în Curs' }}
@@ -220,10 +224,9 @@ onUnmounted(() => {
 .qa-progress-card {
   margin: 1.5rem 0 2rem 0;
   padding: 18px 20px;
-  background: var(--vp-c-bg-alt);
-  border: 1px solid var(--vp-c-divider);
+  background: var(--qa-surface-card);
+  border: 1px solid var(--qa-border-subtle);
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .qa-progress-header {
@@ -242,8 +245,15 @@ onUnmounted(() => {
 }
 
 .qa-progress-icon {
-  font-size: 26px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--qa-cobalt-soft);
+  color: var(--qa-cobalt);
+  flex-shrink: 0;
 }
 
 .qa-progress-title {

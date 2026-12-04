@@ -181,7 +181,7 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
-    ['meta', { name: 'theme-color', content: '#4f46e5' }],
+    ['meta', { name: 'theme-color', content: '#0B6BB8' }],
     ['meta', { property: 'og:site_name', content: 'QualiAdept LMS' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
@@ -213,19 +213,21 @@ export default defineConfig({
       title: "QualiAdept LMS",
       description: "Platforma oficială de cursuri QA",
       themeConfig: {
+        outline: { level: [2, 3], label: 'În această sesiune' },
+        docFooter: { prev: 'Înapoi', next: 'Înainte' },
         nav: [
           { text: 'Acasă', link: '/ro/' },
           {
             text: 'Cursuri',
             items: [
-              { text: 'IT-ul pe Înțelesul Tuturor', link: '/ro/sessions/it-made-easy/syllabus' },
               { text: 'Masterclass QA Manual', link: '/ro/sessions/masterclass-qa-manual/syllabus' },
+              { text: 'IT-ul pe Înțelesul Tuturor', link: '/ro/sessions/it-made-easy/syllabus' },
+              { text: 'TypeScript & Playwright (PRO)', link: '/ro/sessions/premium/typescript-playwright/syllabus' },
+              { text: 'Python for Testing', link: '/ro/sessions/python-for-testing/syllabus' },
+              { text: 'Linux pentru Testare', link: '/ro/sessions/linux-for-testing/syllabus' },
+              { text: 'Java vs. Kotlin pentru Testare', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
               { text: 'AI Automation (n8n & RAG)', link: '/ro/sessions/n8n-openai-rag/syllabus' },
-              { text: 'TypeScript & Playwright 🔒', link: '/ro/sessions/premium/typescript-playwright/syllabus' },
-              { text: 'Python for Testing 🐍', link: '/ro/sessions/python-for-testing/syllabus' },
-              { text: 'Linux pentru Testare 🐧', link: '/ro/sessions/linux-for-testing/syllabus' },
-              { text: 'Java vs. Kotlin pentru Testare ☕ vs 🟣', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
-              { text: 'Seminar Selenide vs Selenium', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              { text: 'Seminar Selenide vs. Selenium', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
           { text: 'Articole', link: '/ro/articles/' },
@@ -433,19 +435,21 @@ export default defineConfig({
       title: "QualiAdept LMS",
       description: "Official QA training platform",
       themeConfig: {
+        outline: { level: [2, 3], label: 'In this session' },
+        docFooter: { prev: 'Previous', next: 'Next' },
         nav: [
           { text: 'Home', link: '/en/' },
           {
             text: 'Courses',
             items: [
-              { text: 'IT Made Easy for Everyone', link: '/en/sessions/it-made-easy/syllabus' },
               { text: 'Masterclass QA Manual', link: '/en/sessions/masterclass-qa-manual/syllabus' },
+              { text: 'IT Made Easy for Everyone', link: '/en/sessions/it-made-easy/syllabus' },
+              { text: 'TypeScript & Playwright (PRO)', link: '/en/sessions/premium/typescript-playwright/syllabus' },
+              { text: 'Python for Testing', link: '/en/sessions/python-for-testing/syllabus' },
+              { text: 'Linux for Testing', link: '/en/sessions/linux-for-testing/syllabus' },
+              { text: 'Java vs. Kotlin for Testing', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
               { text: 'AI Automation (n8n & RAG)', link: '/en/sessions/n8n-openai-rag/syllabus' },
-              { text: 'TypeScript & Playwright 🔒', link: '/en/sessions/premium/typescript-playwright/syllabus' },
-              { text: 'Python for Testing 🐍', link: '/en/sessions/python-for-testing/syllabus' },
-              { text: 'Linux for Testing 🐧', link: '/en/sessions/linux-for-testing/syllabus' },
-              { text: 'Java vs. Kotlin for Testing ☕ vs 🟣', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
-              { text: 'Seminar Selenide vs Selenium', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              { text: 'Seminar Selenide vs. Selenium', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
           { text: 'Articles', link: '/en/articles/' },
@@ -649,9 +653,9 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.png',
-    search: { provider: 'local' }, // VitePress va gestiona automat traducerile căutării
-    outline: { level: [2, 3], label: 'În această sesiune / In this session' },
-    docFooter: { prev: 'Înapoi / Back', next: 'Înainte / Next' },
+    logo: '/logo-mark.svg',
+    search: { provider: 'local' },
+    outline: { level: [2, 3], label: 'În această sesiune' },
+    docFooter: { prev: 'Înapoi', next: 'Înainte' },
   }
 })

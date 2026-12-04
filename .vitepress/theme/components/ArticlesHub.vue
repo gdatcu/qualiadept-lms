@@ -103,15 +103,29 @@
         <h2 class="card-title">{{ article.title }}</h2>
         <p class="card-excerpt">{{ article.excerpt }}</p>
         <div class="card-footer">
-          <span>⏱️ {{ article.readTime }}</span>
-          <span>📅 {{ article.displayDate }}</span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+            </svg>
+            {{ article.readTime }}
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            {{ article.displayDate }}
+          </span>
         </div>
       </a>
     </div>
 
     <!-- Empty State -->
     <div v-else class="empty-articles">
-      <div class="empty-icon">🔍</div>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
       <p class="empty-text">{{ t.noArticles }}</p>
       <button @click="resetFilters" class="reset-filters-btn large" type="button">
         {{ t.resetFilters }}
@@ -367,11 +381,11 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: 2rem;
-  background: var(--vp-c-bg-soft);
+  margin-bottom: 1.75rem;
+  background: var(--qa-surface-card);
   padding: 1.25rem;
   border-radius: 14px;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--qa-border-subtle);
 }
 
 .hub-top-row {
@@ -399,18 +413,18 @@ export default {
   width: 100%;
   padding: 10px 36px 10px 38px;
   border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
+  border: 1px solid var(--qa-border-strong);
+  background: var(--qa-surface-recessed);
   color: var(--vp-c-text-1);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-family: inherit;
-  transition: all 0.2s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .hub-search-input:focus {
   outline: none;
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  border-color: var(--qa-cobalt);
+  box-shadow: 0 0 0 3px var(--qa-cobalt-soft);
 }
 
 .clear-search-btn {
@@ -440,7 +454,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--vp-c-text-2);
 }
@@ -454,28 +468,28 @@ export default {
   -webkit-appearance: none;
   padding: 8px 32px 8px 12px;
   border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background-color: var(--vp-c-bg);
+  border: 1px solid var(--qa-border-strong);
+  background-color: var(--qa-surface-recessed);
   color: var(--vp-c-text-1);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
-  transition: all 0.2s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .sort-select:focus {
   outline: none;
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  border-color: var(--qa-cobalt);
+  box-shadow: 0 0 0 3px var(--qa-cobalt-soft);
 }
 
 .tag-filters {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -484,29 +498,27 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-recessed);
   color: var(--vp-c-text-2);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.16s ease;
   user-select: none;
 }
 
 .tag-chip:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  transform: translateY(-1px);
+  border-color: var(--qa-cobalt);
+  color: var(--qa-cobalt);
 }
 
 .tag-chip.active {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
+  background: #0B6BB8;
+  border-color: #0B6BB8;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
 }
 
 .chip-count {
@@ -514,42 +526,49 @@ export default {
   align-items: center;
   justify-content: center;
   padding: 1px 6px;
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
-  font-size: 0.72rem;
+  border-radius: 999px;
+  background: var(--qa-surface-card);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.7rem;
   color: inherit;
 }
 
 .tag-chip.active .chip-count {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .filter-status-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--vp-c-text-2);
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--vp-c-divider);
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--qa-border-subtle);
 }
 
 .reset-filters-btn {
   background: none;
-  border: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-brand-1);
+  border: 1px solid var(--qa-border-strong);
+  color: var(--qa-cobalt);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 7px;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .reset-filters-btn:hover {
-  background: rgba(79, 70, 229, 0.1);
-  border-color: var(--vp-c-brand-1);
+  background: var(--qa-cobalt-soft);
+  border-color: var(--qa-cobalt);
 }
 
 .reset-filters-btn.large {
@@ -561,19 +580,26 @@ export default {
 .empty-articles {
   text-align: center;
   padding: 3.5rem 1rem;
-  background: var(--vp-c-bg-soft);
-  border: 1px dashed var(--vp-c-divider);
+  background: var(--qa-surface-card);
+  border: 1px dashed var(--qa-border-strong);
   border-radius: 14px;
   margin: 2rem 0;
 }
 
 .empty-icon {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--qa-cobalt-soft);
+  color: var(--qa-cobalt);
+  margin-bottom: 0.85rem;
 }
 
 .empty-text {
   color: var(--vp-c-text-2);
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 </style>
