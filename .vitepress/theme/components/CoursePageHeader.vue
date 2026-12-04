@@ -30,6 +30,23 @@
             <div class="prog-track">
               <div class="prog-fill" :style="{ width: `${progressPercent}%` }"></div>
             </div>
+            <div class="prog-sync-row">
+              <span v-if="syncState.isAuthenticated" class="sync-badge-banner">
+                <span class="sync-dot" :class="`dot-${syncState.status}`" aria-hidden="true"></span>
+                {{ syncLabel }}
+              </span>
+              <button
+                v-else
+                type="button"
+                class="sync-cta-banner"
+                @click="triggerFreeAccountSync"
+              >
+                <svg class="sync-svg-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+                <span>{{ isEn ? 'Free account: sync progress across phone & laptop →' : 'Cont gratuit: sincronizează progresul pe telefon & laptop →' }}</span>
+              </button>
+            </div>
           </div>
 
           <div class="banner-actions">
@@ -71,6 +88,27 @@
         <span class="lesson-progress-pill">
           {{ completedCount }}/{{ course.sessionsCount }} {{ isEn ? 'completed' : 'finalizate' }}
         </span>
+        <span
+          v-if="syncState.isAuthenticated"
+          class="lesson-sync-pill"
+          :class="`status-${syncState.status}`"
+          :title="syncState.user?.email || ''"
+        >
+          <span class="sync-dot" :class="`dot-${syncState.status}`" aria-hidden="true"></span>
+          {{ syncLabelShort }}
+        </span>
+        <button
+          v-else
+          type="button"
+          class="lesson-sync-btn"
+          @click="triggerFreeAccountSync"
+          :title="isEn ? 'Create a free account to sync progress across devices' : 'Creează un cont gratuit pentru a salva progresul între dispozitive'"
+        >
+          <svg class="sync-svg-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+          <span>{{ isEn ? 'Cloud Sync (Free)' : 'Salvează în cloud (Gratuit)' }}</span>
+        </button>
         <button
           type="button"
           class="lesson-complete-btn"
@@ -91,19 +129,34 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRoute } from 'vitepress'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
+import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 import CourseCoverArt from './CourseCoverArt.vue'
 
 const STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 const route = useRoute()
+const router = useRouter()
 
 const completedMap = ref({})
+const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', lastSyncedAt: null })
 
 const isEn = computed(() => (route.path || '').startsWith('/en/'))
 const course = computed(() => findCourseByRoute(route.path))
 const isSimulatorPage = computed(() => (route.path || '').toLowerCase().includes('/istqb-simulator'))
+
+const syncLabel = computed(() => {
+  if (syncState.value.status === 'syncing') return isEn.value ? 'Syncing to cloud...' : 'Se sincronizează...'
+  if (syncState.value.status === 'offline') return isEn.value ? 'Saved locally (offline)' : 'Salvat local (offline)'
+  return isEn.value ? 'Progress synced to cloud' : 'Progres sincronizat în cloud'
+})
+
+const syncLabelShort = computed(() => {
+  if (syncState.value.status === 'syncing') return isEn.value ? 'Syncing…' : 'Sync…'
+  if (syncState.value.status === 'offline') return isEn.value ? 'Local' : 'Local'
+  return isEn.value ? 'Cloud' : 'Cloud'
+})
 
 const normalizedLessonKey = computed(() => {
   const clean = (route.path || '')
@@ -144,6 +197,19 @@ function loadProgress() {
   }
 }
 
+function refreshSyncState() {
+  syncState.value = getSyncState()
+}
+
+function triggerFreeAccountSync() {
+  const target = isEn.value ? '/en/auth' : '/ro/auth'
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
+  }
+}
+
 function toggleLessonDone() {
   const key = normalizedLessonKey.value
   const next = { ...completedMap.value }
@@ -160,10 +226,34 @@ function toggleLessonDone() {
       // ignore storage quota errors
     }
   }
+  scheduleCloudSync()
 }
 
-onMounted(loadProgress)
-watch(() => route.path, loadProgress)
+function handleCloudSynced() {
+  loadProgress()
+  refreshSyncState()
+}
+
+onMounted(() => {
+  loadProgress()
+  refreshSyncState()
+  if (typeof window !== 'undefined') {
+    window.addEventListener('qualiadept-cloud-synced', handleCloudSynced)
+    window.addEventListener('qualiadept-sync-status', refreshSyncState)
+  }
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('qualiadept-cloud-synced', handleCloudSynced)
+    window.removeEventListener('qualiadept-sync-status', refreshSyncState)
+  }
+})
+
+watch(() => route.path, () => {
+  loadProgress()
+  refreshSyncState()
+})
 </script>
 
 <style scoped>
@@ -415,14 +505,110 @@ watch(() => route.path, loadProgress)
 
 .lesson-bar-right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .lesson-progress-pill {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11.5px;
   color: var(--vp-c-text-3);
+}
+
+.prog-sync-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.sync-badge-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a7f3d0;
+}
+
+.sync-cta-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  transition: color 0.15s ease;
+}
+
+.sync-cta-banner:hover {
+  color: #6ee7b7;
+  text-decoration-color: #6ee7b7;
+}
+
+.lesson-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #059669;
+}
+
+.dark .lesson-sync-pill {
+  color: #34d399;
+}
+
+.lesson-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--qa-border-strong);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.lesson-sync-btn:hover {
+  border-color: var(--qa-cobalt);
+  border-style: solid;
+  color: var(--qa-cobalt);
+  background: var(--qa-cobalt-soft);
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.sync-dot.dot-syncing {
+  background: #f59e0b;
+}
+
+.sync-dot.dot-offline {
+  background: #94a3b8;
 }
 
 .lesson-complete-btn {

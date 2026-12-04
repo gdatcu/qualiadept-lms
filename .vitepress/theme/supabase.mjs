@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 
 /**
  * Supabase Configuration for QualiAdept LMS
- * Enter your Supabase project URL and anon public key here:
+ * Project: uibnmpubdszfpuydefkg (Owner account hint: a•••••••d•••13@g••••.com)
  */
 export const SUPABASE_CONFIG = {
   url: typeof window !== 'undefined' && window.__QUALIANDEPT_SUPABASE_URL__ 

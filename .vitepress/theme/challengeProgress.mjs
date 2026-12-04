@@ -7,6 +7,7 @@
  */
 
 import { getVisitorIdentifier, getSupabaseClient } from './supabase.mjs'
+import { scheduleCloudSync } from './cloudProgressSync.mjs'
 
 const CODE_PREFIX = 'qa_py_code_'
 const STATUS_PREFIX = 'qa_py_status_'
@@ -112,6 +113,7 @@ export function markChallengeCompleted(challengeId, { code = '', durationMs = 0,
 
   // 2. Fire-and-forget Cloud Sync (Supabase)
   syncProgressToSupabase({ challengeId, passed: true, code, title, durationMs }).catch(() => {})
+  scheduleCloudSync()
 
   return payload
 }
@@ -242,10 +244,11 @@ export function importProgressData(jsonStringOrObject) {
       }
     }
 
-    // 3. Notify app components
+    // 3. Notify app components & sync to cloud if authenticated
     window.dispatchEvent(new CustomEvent('qualiadept-progress-updated', {
       detail: { imported: true, count: Object.keys(completedChallenges).length }
     }))
+    scheduleCloudSync({ immediate: true })
 
     return true
   } catch (e) {

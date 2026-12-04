@@ -335,6 +335,20 @@
             </button>
           </div>
 
+          <!-- Cloud Sync Banner inside Saved Bookmarks -->
+          <div v-if="notesView === 'saved'" class="hub-cloud-note">
+            <span v-if="syncState.isAuthenticated" class="hcn-synced">
+              <span class="hcn-dot" aria-hidden="true"></span>
+              {{ isEn ? 'Bookmarks synced to your account' : 'Favorite sincronizate în contul tău' }}
+            </span>
+            <button v-else type="button" class="hcn-cta" @click="triggerFreeAccountSync">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+              <span>{{ isEn ? 'Free account: sync bookmarks across devices →' : 'Cont gratuit: sincronizează favoritele între dispozitive →' }}</span>
+            </button>
+          </div>
+
           <!-- Empty Saved State -->
           <div v-if="notesView === 'saved' && savedBookmarks.length === 0" class="qa-empty-search">
             <p class="empty-title">{{ isEn ? 'No saved takeaways yet' : 'Niciun concept salvat încă' }}</p>
@@ -404,7 +418,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
-import { useRoute } from 'vitepress'
+import { useRoute, useRouter } from 'vitepress'
 import { MENTOR_TIPS_VAULT } from '../mentorTipsVault.mjs'
 import { data as extractedLmsTips } from '../lmsContentTips.data.mjs'
 import {
@@ -416,11 +430,14 @@ import {
 } from '../lmsTipsExtractor.mjs'
 import { generateExamSet } from '../istqb/istqbEngine.mjs'
 import { BUY_ME_A_COFFEE_URL } from '../supportConfig.mjs'
+import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 
 const BOOKMARKS_KEY = 'qualiadept_hub_bookmarks_v1'
 const route = useRoute()
+const router = useRouter()
 
 const isMounted = ref(false)
+const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', lastSyncedAt: null })
 const isOpen = ref(false)
 const activeTab = ref('search') // 'search' | 'quiz' | 'notes'
 const scrollPercent = ref(0)
@@ -555,6 +572,7 @@ function toggleBookmark(item) {
       // ignore storage errors
     }
   }
+  scheduleCloudSync()
 }
 
 function loadBookmarks() {
@@ -689,19 +707,43 @@ watch(
   }
 )
 
+function refreshSyncState() {
+  syncState.value = getSyncState()
+}
+
+function triggerFreeAccountSync() {
+  isOpen.value = false
+  const target = isEn.value ? '/en/auth' : '/ro/auth'
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
+  }
+}
+
+function handleCloudSynced() {
+  loadBookmarks()
+  refreshSyncState()
+}
+
 onMounted(() => {
   isMounted.value = true
   loadBookmarks()
+  refreshSyncState()
   updateScrollProgress()
   refreshLiveDomTips()
   window.addEventListener('scroll', updateScrollProgress, { passive: true })
   window.addEventListener('keydown', handleGlobalKeydown)
+  window.addEventListener('qualiadept-cloud-synced', handleCloudSynced)
+  window.addEventListener('qualiadept-sync-status', refreshSyncState)
 })
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('scroll', updateScrollProgress)
     window.removeEventListener('keydown', handleGlobalKeydown)
+    window.removeEventListener('qualiadept-cloud-synced', handleCloudSynced)
+    window.removeEventListener('qualiadept-sync-status', refreshSyncState)
   }
 })
 </script>
@@ -1421,6 +1463,49 @@ onUnmounted(() => {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   opacity: 0.85;
+}
+
+.hub-cloud-note {
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-recessed);
+  font-size: 11.5px;
+}
+
+.hcn-synced {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #10B981;
+}
+
+.hcn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+.hcn-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--qa-cobalt);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hcn-cta:hover {
+  text-decoration: underline;
 }
 
 .notes-feed {

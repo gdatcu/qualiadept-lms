@@ -20,6 +20,7 @@ import CoursePageHeader from './components/CoursePageHeader.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
 import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
+import { hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import './custom.css'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
@@ -111,29 +112,35 @@ export default {
                 let user = isAuth ? await kinde.getUser() : null
 
                 let cursuriPermise = ''
+                let decodedSubject = null
 
                 if (isAuth) {
                     try {
                         const rawIdToken = await kinde.getIdToken()
                         const decoded = parseJwt(rawIdToken)
+                        decodedSubject = decoded?.sub || null
                         cursuriPermise = extractAllowedCourses(decoded)
                     } catch (e) {
                         console.error("Eroare la citire proprietăți:", e)
                     }
                 } else if (typeof window !== 'undefined' && window.localStorage.getItem('e2e_mock_auth')) {
                     isAuth = true
-                    user = { name: 'Test Student', email: 'student@qualiadept.ro' }
+                    user = { id: 'e2e_mock_student', name: 'Test Student', email: 'student@qualiadept.ro' }
                     cursuriPermise = 'ts,qa_manual'
                 }
 
                 if (user) {
-                    sessionStorage.setItem('qualiadept_user', JSON.stringify({
+                    const authUser = {
+                        id: user.id || decodedSubject || user.email,
                         name: user.name || user.given_name || user.email,
                         email: user.email,
                         picture: user.picture
-                    }))
+                    }
+                    sessionStorage.setItem('qualiadept_user', JSON.stringify(authUser))
+                    hydrateCloudProgress(authUser).catch(() => {})
                 } else {
                     sessionStorage.removeItem('qualiadept_user')
+                    resetSyncMemory()
                 }
 
                 const applyUI = () => {

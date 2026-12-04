@@ -23,6 +23,21 @@
                 : 'Antrenează-te cu simulări cronometrate de 40 de întrebări pe ponderile oficiale CTFL v4.0 (8/6/4/11/9/2), probleme K3 dinamice (BVA, EP, Tabele de Decizie, Tranziții de Stare, PERT), tăiere a variantelor greșite (strikethrough), marcare ⚑ și analiză pe capitole.'
               }}
             </p>
+            <div class="sim-cloud-row">
+              <span v-if="syncState.isAuthenticated" class="sim-cloud-pill">
+                <span class="sim-cloud-dot" :class="`dot-${syncState.status}`" aria-hidden="true"></span>
+                {{ syncState.status === 'syncing'
+                  ? (isEn ? 'Syncing exam stats to cloud…' : 'Se sincronizează statisticile…')
+                  : (isEn ? 'Exam history synced to cloud' : 'Istoricul și scorurile sunt sincronizate în cloud')
+                }}
+              </span>
+              <button v-else type="button" class="sim-cloud-cta" @click="triggerFreeAccountSync">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+                <span>{{ isEn ? 'Free account: save your exam history & chapter stats across devices →' : 'Cont gratuit: salvează istoricul simulărilor și statisticile pe capitole →' }}</span>
+              </button>
+            </div>
           </div>
 
           <!-- Student Readiness Stats -->
@@ -677,6 +692,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vitepress'
 import {
   ISTQB_CHAPTERS,
   getTotalPoolStats,
@@ -685,6 +701,7 @@ import {
 } from '../istqb/istqbEngine.mjs'
 import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
 import { BUY_ME_A_COFFEE_URL, BUY_ME_A_COFFEE_SHOP_URL } from '../supportConfig.mjs'
+import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 
 const STORAGE_KEY = 'qualiadept_istqb_simulator_v1'
 const LETTERS = ['A', 'B', 'C', 'D', 'E']
@@ -693,8 +710,10 @@ const props = defineProps({
   lang: { type: String, default: 'ro' }
 })
 
+const router = useRouter()
 const isEn = computed(() => props.lang === 'en')
 const poolStats = getTotalPoolStats()
+const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', lastSyncedAt: null })
 
 // Lobby State
 const view = ref('lobby') // 'lobby' | 'exam' | 'results'
@@ -1086,6 +1105,7 @@ function saveStorage() {
   } catch {
     // ignore storage quota
   }
+  scheduleCloudSync()
 }
 
 function clearHistory() {
@@ -1094,8 +1114,40 @@ function clearHistory() {
   saveStorage()
 }
 
-onMounted(loadStorage)
-onUnmounted(stopTimer)
+function refreshSyncState() {
+  syncState.value = getSyncState()
+}
+
+function triggerFreeAccountSync() {
+  const target = isEn.value ? '/en/auth' : '/ro/auth'
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
+  }
+}
+
+function handleCloudSynced() {
+  loadStorage()
+  refreshSyncState()
+}
+
+onMounted(() => {
+  loadStorage()
+  refreshSyncState()
+  if (typeof window !== 'undefined') {
+    window.addEventListener('qualiadept-cloud-synced', handleCloudSynced)
+    window.addEventListener('qualiadept-sync-status', refreshSyncState)
+  }
+})
+
+onUnmounted(() => {
+  stopTimer()
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('qualiadept-cloud-synced', handleCloudSynced)
+    window.removeEventListener('qualiadept-sync-status', refreshSyncState)
+  }
+})
 </script>
 
 <style scoped>
@@ -1179,6 +1231,57 @@ onUnmounted(stopTimer)
   font-size: 14.2px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.86);
+}
+
+.sim-cloud-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.sim-cloud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a7f3d0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.sim-cloud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.sim-cloud-dot.dot-syncing { background: #fbbf24; }
+.sim-cloud-dot.dot-offline { background: #94a3b8; }
+
+.sim-cloud-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(6, 15, 28, 0.32);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.sim-cloud-cta:hover {
+  border-color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.18);
+  color: #ffffff;
 }
 
 .sim-stats-panel {

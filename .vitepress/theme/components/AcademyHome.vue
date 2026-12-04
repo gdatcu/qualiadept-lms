@@ -49,6 +49,31 @@
             </a>
           </div>
 
+          <!-- Free Account Cloud Sync Micro-Callout (Above the Fold) -->
+          <div class="hero-cloud-callout">
+            <span v-if="syncState.isAuthenticated" class="hc-synced-pill">
+              <span class="hc-dot" aria-hidden="true"></span>
+              <span>
+                {{ isEn
+                  ? `Signed in (${syncState.user?.email || 'Account'}) · Progress auto-synced to cloud`
+                  : `Conectat (${syncState.user?.email || 'Cont activ'}) · Progres salvat automat în cloud`
+                }}
+              </span>
+            </span>
+            <button v-else type="button" class="hc-guest-btn" @click="triggerFreeAccount">
+              <svg class="hc-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+              <span>
+                <strong>{{ isEn ? '100% Free Account:' : 'Cont 100% Gratuit:' }}</strong>
+                {{ isEn
+                  ? ' sync lessons, ISTQB exam history & bookmarks across phone and laptop →'
+                  : ' salvează-ți lecțiile, istoricul ISTQB și favoritele între telefon și laptop →'
+                }}
+              </span>
+            </button>
+          </div>
+
           <!-- Curriculum Stack Strip -->
           <div class="hero-stack-strip">
             <span class="stack-label">{{ isEn ? 'CURRICULUM STACK' : 'TEHNOLOGII & STANDARDE' }}</span>
@@ -312,6 +337,108 @@
     </section>
 
     <!-- ================================================================
+         3.5 FREE ACCOUNT — CLOUD PROGRESS SYNC ADVANTAGE BAND
+         ================================================================ -->
+    <section class="acad-section free-account-section">
+      <div class="acad-container">
+        <div class="free-account-card">
+          <div class="fa-top">
+            <div class="fa-copy">
+              <div class="fa-kicker-row">
+                <span class="fa-pill-free">{{ isEn ? '100% FREE ACCOUNT' : 'CONT 100% GRATUIT' }}</span>
+                <span class="fa-pill-meta">{{ isEn ? 'No credit card · Optional · Syncs in real time' : 'Fără card · Opțional · Sincronizare automată' }}</span>
+              </div>
+              <h2 class="fa-title">
+                {{ isEn
+                  ? 'Why create a free QualiAdept account?'
+                  : 'De ce merită să-ți creezi un cont gratuit pe QualiAdept?'
+                }}
+              </h2>
+              <p class="fa-desc">
+                {{ isEn
+                  ? 'All free courses and the ISTQB simulator work immediately without login. Creating a free account takes 30 seconds and automatically syncs everything you learn across phone, laptop, and work PC.'
+                  : 'Toate cursurile gratuite și simulatorul ISTQB merg și fără cont. Un cont gratuit durează 30 de secunde și îți salvează automat tot progresul în cloud, ca să nu pierzi nimic între telefon, laptop și PC.'
+                }}
+              </p>
+            </div>
+
+            <div class="fa-action-col">
+              <div v-if="syncState.isAuthenticated" class="fa-active-box">
+                <span class="fa-active-badge">
+                  <span class="hc-dot" aria-hidden="true"></span>
+                  {{ isEn ? 'Cloud Sync Active' : 'Sincronizare Cloud Activă' }}
+                </span>
+                <span class="fa-active-email">{{ syncState.user?.email || (isEn ? 'Signed in' : 'Cont conectat') }}</span>
+                <span class="fa-active-note">
+                  {{ isEn
+                    ? 'Your lessons, ISTQB scores, bookmarks & code solutions are backed up automatically.'
+                    : 'Lecțiile, scorurile ISTQB, favoritele și codul tău se salvează automat.'
+                  }}
+                </span>
+              </div>
+              <template v-else>
+                <button type="button" class="fa-cta-btn" @click="triggerFreeAccount">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                  </svg>
+                  <span>{{ isEn ? 'Create Free Account (30s) →' : 'Creează Cont Gratuit (30 sec) →' }}</span>
+                </button>
+                <span class="fa-reassure">
+                  {{ isEn
+                    ? 'Existing local progress merges automatically on first sign-in.'
+                    : 'Progresul lucrat deja pe acest browser se păstrează și se combină automat.'
+                  }}
+                </span>
+              </template>
+            </div>
+          </div>
+
+          <div class="fa-perks-grid">
+            <div class="fa-perk">
+              <span class="fa-perk-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div>
+                <strong>{{ isEn ? 'Synced Lessons (8 Courses)' : 'Lecții sincronizate (8 Cursuri)' }}</strong>
+                <p>{{ isEn ? 'Resume right where you left off across phone and desktop.' : 'Continui exact de unde ai rămas, pe telefon sau laptop.' }}</p>
+              </div>
+            </div>
+
+            <div class="fa-perk">
+              <span class="fa-perk-ico ico-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <div>
+                <strong>{{ isEn ? 'ISTQB Scores & Weak Chapters' : 'Istoric & Diagnostic ISTQB' }}</strong>
+                <p>{{ isEn ? 'Keep your 40-Q exam scores, streak, and weak-chapter coach.' : 'Păstrezi simulările, cel mai bun scor și capitolele slabe.' }}</p>
+              </div>
+            </div>
+
+            <div class="fa-perk">
+              <span class="fa-perk-ico ico-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <div>
+                <strong>{{ isEn ? 'QA Study Hub Bookmarks (★)' : 'Favorite QA Study Hub (★)' }}</strong>
+                <p>{{ isEn ? 'Your starred interview notes & definitions travel with you.' : 'Lista ta de concepte salvate pentru interviu te urmărește oriunde.' }}</p>
+              </div>
+            </div>
+
+            <div class="fa-perk">
+              <span class="fa-perk-ico ico-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div>
+                <strong>{{ isEn ? 'Saved Code & Challenge Solutions' : 'Cod & Provocări salvate' }}</strong>
+                <p>{{ isEn ? 'Python, Linux, and Java/Kotlin lab solutions backed up safely.' : 'Soluțiile tale Python, Linux și Java/Kotlin rămân în siguranță.' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
          4. INTERACTIVE 30-SECOND QA SKILL CHECK (Real Learning Engagement)
          ================================================================ -->
     <section class="acad-section challenge-section">
@@ -479,17 +606,50 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vitepress'
 import { COURSES_CATALOG } from '../coursesCatalog.mjs'
 import HeroInteractiveStage from './HeroInteractiveStage.vue'
 import CourseCoverArt from './CourseCoverArt.vue'
 import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
+import { getSyncState } from '../cloudProgressSync.mjs'
 
 const props = defineProps({
   lang: { type: String, default: 'ro' }
 })
 
+const router = useRouter()
 const isEn = computed(() => props.lang === 'en')
+const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', lastSyncedAt: null })
+
+function refreshSyncState() {
+  syncState.value = getSyncState()
+}
+
+function triggerFreeAccount() {
+  const target = isEn.value ? '/en/auth' : '/ro/auth'
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
+  }
+}
+
+onMounted(() => {
+  refreshSyncState()
+  if (typeof window !== 'undefined') {
+    window.addEventListener('qualiadept-sync-status', refreshSyncState)
+    window.addEventListener('qualiadept-cloud-synced', refreshSyncState)
+  }
+})
+
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('qualiadept-sync-status', refreshSyncState)
+    window.removeEventListener('qualiadept-cloud-synced', refreshSyncState)
+  }
+})
+
 const simulatorUrl = computed(() =>
   isEn.value
     ? '/en/sessions/masterclass-qa-manual/istqb-simulator'
@@ -2163,6 +2323,292 @@ const latestArticles = computed(() =>
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: rgba(203, 213, 225, 0.8);
+}
+
+/* ============================================================
+   HERO MICRO-CALLOUT + FREE ACCOUNT CLOUD SYNC BAND
+   ============================================================ */
+.hero-cloud-callout {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.hc-guest-btn {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-card);
+  color: var(--vp-c-text-2);
+  font-size: 12.8px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
+}
+
+.hc-guest-btn strong {
+  color: var(--qa-cobalt);
+  font-weight: 800;
+}
+
+.hc-guest-btn:hover {
+  border-color: var(--qa-cobalt);
+  color: var(--vp-c-text-1);
+  transform: translateY(-1px);
+}
+
+.hc-svg {
+  color: var(--qa-cobalt);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.hc-synced-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #047857;
+  font-size: 12.2px;
+  font-weight: 700;
+}
+
+.dark .hc-synced-pill {
+  color: #34d399;
+}
+
+.hc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.free-account-section {
+  padding: 16px 0 42px;
+}
+
+.free-account-card {
+  border-radius: 22px;
+  padding: 28px 30px;
+  border: 1px solid var(--qa-border-strong);
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(20, 110, 245, 0.12), transparent 65%),
+    radial-gradient(ellipse 45% 70% at 0% 100%, rgba(16, 185, 129, 0.1), transparent 65%),
+    var(--qa-surface-card);
+  box-shadow: 0 20px 44px -28px rgba(10, 37, 64, 0.28);
+}
+
+.fa-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--qa-border-subtle);
+}
+
+@media (min-width: 900px) {
+  .fa-top {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 28px;
+  }
+}
+
+.fa-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fa-pill-free {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #059669;
+}
+
+.dark .fa-pill-free {
+  color: #34d399;
+}
+
+.fa-pill-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--vp-c-text-3);
+}
+
+.fa-title {
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.fa-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.fa-action-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.fa-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 16px;
+  white-space: nowrap;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #146EF5 0%, #0B55CC 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -12px rgba(20, 110, 245, 0.65);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+@media (max-width: 440px) {
+  .fa-cta-btn {
+    font-size: 12.8px;
+    padding: 0 12px;
+  }
+}
+
+.fa-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -12px rgba(20, 110, 245, 0.78);
+}
+
+.fa-reassure {
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: var(--vp-c-text-3);
+  text-align: center;
+}
+
+.fa-active-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.fa-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #059669;
+}
+
+.dark .fa-active-badge { color: #34d399; }
+
+.fa-active-email {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+}
+
+.fa-active-note {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  line-height: 1.45;
+}
+
+.fa-perks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .fa-perks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .fa-perks-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.fa-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-recessed);
+}
+
+.fa-perk-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(20, 110, 245, 0.12);
+  color: #146EF5;
+}
+
+.fa-perk-ico.ico-emerald { background: rgba(16, 185, 129, 0.14); color: #10B981; }
+.fa-perk-ico.ico-amber { background: rgba(245, 158, 11, 0.15); color: #D97706; }
+.dark .fa-perk-ico.ico-amber { color: #FBBF24; }
+.fa-perk-ico.ico-violet { background: rgba(139, 92, 246, 0.14); color: #8B5CF6; }
+
+.fa-perk strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+  margin-bottom: 3px;
+}
+
+.fa-perk p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--vp-c-text-2);
 }
 
 /* ============================================================
