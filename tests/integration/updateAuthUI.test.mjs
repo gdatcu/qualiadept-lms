@@ -40,6 +40,20 @@ describe('updateAuthUI Integration Test', () => {
         expect(link.innerText).toBe('Logout')
     })
 
+    it('hides sign-up/register links when authenticated and shows them when logged out', () => {
+        const regLink = document.createElement('a')
+        regLink.setAttribute('href', '/ro/auth?mode=register')
+        regLink.innerText = 'Cont gratuit'
+        document.body.appendChild(regLink)
+
+        updateAuthUI({ isAuth: false, pathname: '/ro/', doc: document })
+        expect(regLink.style.display).toBe('')
+        expect(regLink.innerText).toBe('Cont gratuit')
+
+        updateAuthUI({ isAuth: true, pathname: '/ro/', doc: document })
+        expect(regLink.style.display).toBe('none')
+    })
+
     it('injects user badge element when authenticated', () => {
         updateAuthUI({ isAuth: true, user: { email: 'alex@qualiadept.ro' }, doc: document })
         const badge = document.getElementById('user-badge')

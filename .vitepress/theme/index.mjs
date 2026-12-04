@@ -20,7 +20,7 @@ import CoursePageHeader from './components/CoursePageHeader.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
 import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
-import { hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
+import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import './custom.css'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
@@ -109,19 +109,42 @@ export default {
                 })
 
                 let isAuth = await kinde.isAuthenticated()
-                let user = isAuth ? await kinde.getUser() : null
-
+                let user = null
                 let cursuriPermise = ''
-                let decodedSubject = null
+                let decoded = null
 
                 if (isAuth) {
                     try {
                         const rawIdToken = await kinde.getIdToken()
-                        const decoded = parseJwt(rawIdToken)
-                        decodedSubject = decoded?.sub || null
+                        decoded = parseJwt(rawIdToken)
                         cursuriPermise = extractAllowedCourses(decoded)
                     } catch (e) {
                         console.error("Eroare la citire proprietăți:", e)
+                    }
+
+                    try {
+                        user = (typeof kinde.getUser === 'function' ? await kinde.getUser() : null) || null
+                    } catch {}
+
+                    if (!user && typeof kinde.getUserProfile === 'function') {
+                        try {
+                            user = (await kinde.getUserProfile()) || null
+                        } catch {}
+                    }
+
+                    if (!user && decoded) {
+                        user = {
+                            id: decoded.sub,
+                            email: decoded.email || null,
+                            given_name: decoded.given_name || null,
+                            family_name: decoded.family_name || null,
+                            name: decoded.name || [decoded.given_name, decoded.family_name].filter(Boolean).join(' ') || decoded.email || 'Student',
+                            picture: decoded.picture || null
+                        }
+                    }
+
+                    if (!user) {
+                        user = { id: decoded?.sub || 'kinde_authenticated', name: 'Student', email: null }
                     }
                 } else if (typeof window !== 'undefined' && window.localStorage.getItem('e2e_mock_auth')) {
                     isAuth = true
@@ -129,18 +152,20 @@ export default {
                     cursuriPermise = 'ts,qa_manual'
                 }
 
-                if (user) {
+                if (isAuth && user) {
                     const authUser = {
-                        id: user.id || decodedSubject || user.email,
-                        name: user.name || user.given_name || user.email,
-                        email: user.email,
-                        picture: user.picture
+                        id: user.id || decoded?.sub || user.email || 'kinde_authenticated',
+                        name: user.name || [user.given_name, user.family_name].filter(Boolean).join(' ') || user.email || 'Student',
+                        email: user.email || decoded?.email || null,
+                        picture: user.picture || decoded?.picture || null
                     }
                     sessionStorage.setItem('qualiadept_user', JSON.stringify(authUser))
+                    window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
                     hydrateCloudProgress(authUser).catch(() => {})
                 } else {
                     sessionStorage.removeItem('qualiadept_user')
                     resetSyncMemory()
+                    window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
                 }
 
                 const applyUI = () => {
@@ -155,6 +180,7 @@ export default {
                         pathname: window.location.pathname,
                         doc: document
                     })
+                    window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
                 }
 
                 setTimeout(applyUI, 100)

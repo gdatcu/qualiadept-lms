@@ -27,7 +27,7 @@ describe('handleRouteGuard Integration Test', () => {
     })
 
     it('triggers logout for authenticated user when accessing auth route', async () => {
-        const mockKinde = { login: vi.fn(), logout: vi.fn() }
+        const mockKinde = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
         const result = await handleRouteGuard({
             to: '/ro/auth',
             isAuth: true,
@@ -35,6 +35,21 @@ describe('handleRouteGuard Integration Test', () => {
         })
         expect(result).toBe(false)
         expect(mockKinde.logout).toHaveBeenCalled()
+    })
+
+    it('never disconnects authenticated user when accessing register route and shows confirmation toast', async () => {
+        const mockKinde = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+        const mockToast = vi.fn()
+        const result = await handleRouteGuard({
+            to: '/ro/auth?mode=register',
+            isAuth: true,
+            pathname: '/ro/',
+            kindeClient: mockKinde,
+            showToastFn: mockToast
+        })
+        expect(result).toBe(false)
+        expect(mockKinde.logout).not.toHaveBeenCalled()
+        expect(mockToast).toHaveBeenCalledWith(expect.stringContaining('autentificat'), 'success')
     })
 
     it('redirects unauthenticated user trying to access premium routes', async () => {

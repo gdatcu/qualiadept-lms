@@ -240,7 +240,8 @@ export default defineConfig({
               { text: 'Suport Email', link: 'mailto:george@qualiadept.eu' }
             ]
           },
-          { text: 'Autentificare', link: '/ro/auth' }
+          { text: 'Autentificare', link: '/ro/auth' },
+          { text: 'Cont gratuit', link: '/ro/auth?mode=register' }
         ],
         sidebar: {
           '/ro/sessions/it-made-easy/': [
@@ -474,7 +475,8 @@ export default defineConfig({
               { text: 'Email Support', link: 'mailto:george@qualiadept.eu' }
             ]
           },
-          { text: 'Login', link: '/en/auth' }
+          { text: 'Login', link: '/en/auth' },
+          { text: 'Sign up', link: '/en/auth?mode=register' }
         ],
         sidebar: {
           '/en/sessions/it-made-easy/': [

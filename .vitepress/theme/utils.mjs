@@ -60,9 +60,15 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
     if (!doc) return;
     const isEn = pathname.startsWith('/en/');
 
-    // Bilingual Auth Links
+    // Bilingual Auth Links (separate sign-up links from login/logout links)
     const authLinks = doc.querySelectorAll('a[href*="/auth"]');
     authLinks.forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        if (href.includes('register')) {
+            link.style.display = isAuth ? 'none' : '';
+            link.innerText = isEn ? 'Sign up' : 'Cont gratuit';
+            return;
+        }
         link.innerText = isAuth ?
             (isEn ? 'Logout' : 'Deconectare') :
             (isEn ? 'Login' : 'Autentificare');
@@ -209,9 +215,19 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
     }
 
     if (to.includes('/auth')) {
-        if (isAuth && kindeClient?.logout) {
-            await kindeClient.logout();
-        } else if (!isAuth) {
+        if (isAuth) {
+            if (to.includes('register')) {
+                const isEn = pathname.startsWith('/en/');
+                showToastFn(
+                    isEn
+                        ? 'You are already signed in! Your progress is tracked automatically.'
+                        : 'Ești deja autentificat! Progresul tău este urmărit și salvat automat.',
+                    'success'
+                );
+                return false;
+            }
+            if (kindeClient?.logout) await kindeClient.logout();
+        } else {
             if (to.includes('register') && kindeClient?.register) {
                 await kindeClient.register();
             } else if (kindeClient?.login) {

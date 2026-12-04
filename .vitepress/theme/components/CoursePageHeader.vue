@@ -147,15 +147,15 @@ const course = computed(() => findCourseByRoute(route.path))
 const isSimulatorPage = computed(() => (route.path || '').toLowerCase().includes('/istqb-simulator'))
 
 const syncLabel = computed(() => {
-  if (syncState.value.status === 'syncing') return isEn.value ? 'Syncing to cloud...' : 'Se sincronizează...'
-  if (syncState.value.status === 'offline') return isEn.value ? 'Saved locally (offline)' : 'Salvat local (offline)'
-  return isEn.value ? 'Progress synced to cloud' : 'Progres sincronizat în cloud'
+  if (syncState.value.status === 'syncing') return isEn.value ? 'Signed in · Syncing progress to cloud...' : 'Autentificat · Se sincronizează progresul...'
+  if (syncState.value.status === 'offline') return isEn.value ? 'Signed in · Progress tracked locally (offline)' : 'Autentificat · Progres salvat local (offline)'
+  return isEn.value ? 'Signed in · Your progress is tracked & synced' : 'Autentificat · Progresul tău este urmărit și salvat în cloud'
 })
 
 const syncLabelShort = computed(() => {
-  if (syncState.value.status === 'syncing') return isEn.value ? 'Syncing…' : 'Sync…'
-  if (syncState.value.status === 'offline') return isEn.value ? 'Local' : 'Local'
-  return isEn.value ? 'Cloud' : 'Cloud'
+  if (syncState.value.status === 'syncing') return isEn.value ? 'Syncing…' : 'Se salvează…'
+  if (syncState.value.status === 'offline') return isEn.value ? 'Signed in · Local' : 'Autentificat · Local'
+  return isEn.value ? 'Signed in · Tracked' : 'Autentificat · Salvat'
 })
 
 const normalizedLessonKey = computed(() => {
