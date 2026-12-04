@@ -68,29 +68,29 @@ Spre deosebire de cursurile teoretice generice de programare, fiecare concept di
 
 *3 Sesiuni | Standardul Modern de Testare în Python*
 
-> * **Sesiunea 5: Pytest Fundamentals & Asertări Native**  
+> * **[Sesiunea 5: Pytest Fundamentals & Aserțiuni Native](/ro/sessions/python-for-testing/session-5.html)** <SessionBadge :challenges="['py-s5-c1', 'py-s5-c2']" lang="ro" />  
 >   * De ce `pytest` domină ecosistemul Python (comparație cu `unittest`).  
 >   * Convenții de numire pentru fișiere (`test_*.py`), clase și funcții de test.  
->   * Asertări native `assert` și rapoartele inteligente de eșec generate de pytest.  
+>   * Aserțiuni native `assert` și rapoartele inteligente de eșec generate de pytest.  
 >   * Rularea testelor din linia de comandă, flag-uri utile (`-v`, `-s`, `-k`, `-m`).  
 >   * Marcaje de test (`@pytest.mark.smoke`, `@pytest.mark.skip`, `@pytest.mark.xfail`).  
->   * *Provocări în compiler:* Suită de teste unitare cu asertări pentru o componentă de calcul prețuri cu reduceri.
+>   * *Provocări în compiler:* Calculator de preț cu prag de reducere și mini clasificator de rezultate pytest.
 >
-> * **Sesiunea 6: Fixtures, Parametrizare & Fișiere de Configurare**  
+> * **[Sesiunea 6: Fixtures, Parametrizare & Fișiere de Configurare](/ro/sessions/python-for-testing/session-6.html)** <SessionBadge :challenges="['py-s6-c1', 'py-s6-c2']" lang="ro" />  
 >   * Ce sunt `fixtures` și cum înlocuiesc vechiul model `setUp` / `tearDown`.  
 >   * Domeniul de viață al unui fixture (`scope="function"`, `"class"`, `"module"`, `"session"`).  
 >   * Organizarea fixture-urilor globale în `conftest.py`.  
 >   * Teste conduse de date prin `@pytest.mark.parametrize`.  
 >   * Fișierul de configurare `pytest.ini` și gestionarea dependențelor prin `requirements.txt`.  
->   * *Provocări în compiler:* Scenarii de testare parametrizate pentru login cu combinații de credențiale valide/invalide.
+>   * *Provocări în compiler:* Validator parametrizat de credențiale și resolver de configurare cu gardă de producție.
 >
-> * **Sesiunea 7: Testarea Automată a API-urilor REST cu Python**  
+> * **[Sesiunea 7: Testarea Automată a API-urilor REST cu Python](/ro/sessions/python-for-testing/session-7.html)** <SessionBadge :challenges="['py-s7-c1', 'py-s7-c2']" lang="ro" />  
 >   * Protocolul HTTP și biblioteca `requests` (GET, POST, PUT, DELETE, PATCH).  
 >   * Trimiterea headerelor de autentificare (Bearer tokens, API keys).  
 >   * Validarea codurilor de status HTTP, a timpilor de răspuns și a schemelor JSON.  
 >   * Serializarea și deserializarea payload-urilor complexe.  
 >   * Construirea unui client HTTP custom integrat cu fixtures din pytest.  
->   * *Provocări în compiler:* Test E2E de creare, interogare și ștergere resursă prin API REST.
+>   * *Provocări în compiler:* Validator de contract API REST și simulator de retry HTTP pentru erori tranzitorii.
 
 ---
 
@@ -98,32 +98,40 @@ Spre deosebire de cursurile teoretice generice de programare, fiecare concept di
 
 *3 Sesiuni | De la WebDriver la Sintaxă Fluentă & Raportare*
 
-> * **Sesiunea 8: Introducere în Selenium WebDriver & Strategii de Localizare**  
+> * **[Sesiunea 8: Introducere în Selenium WebDriver & Strategii de Localizare](/ro/sessions/python-for-testing/session-8.html)** <SessionBadge :challenges="['py-s8-c1', 'py-s8-c2']" lang="ro" />  
 >   * Arhitectura Selenium 4 și protocolul W3C WebDriver.  
 >   * Inițializarea driverului de browser (`webdriver.Chrome`, opțiuni headless).  
 >   * Strategii moderne de localizare a elementelor: CSS Selectors avansate vs. XPath relativ.  
 >   * Evitarea selectoarelor fragile și identificarea corectă a elementelor dinamice.  
->   * Interacțiuni de bază: `click()`, `send_keys()`, `clear()`, `text`, `get_attribute()`.
+>   * Interacțiuni de bază: `click()`, `send_keys()`, `clear()`, `text`, `get_attribute()`.  
+>   * *Provocări în compiler:* Audit automat de robustețe pentru locatori și motor simplificat de căutare în DOM.
 >
-> * **Sesiunea 9: Așteptări Explicite & Interacțiuni Web Avansate**  
+> * **[Sesiunea 9: Așteptări Explicite & Interacțiuni Web Avansate](/ro/sessions/python-for-testing/session-9.html)** <SessionBadge :challenges="['py-s9-c1', 'py-s9-c2']" lang="ro" />  
 >   * Capcana `time.sleep()` și pericolele `implicitly_wait()`.  
 >   * Stăpânirea așteptărilor explicite: `WebDriverWait` și `expected_conditions` (EC).  
 >   * Manipularea elementelor complexe: ferestre multiple, pop-ups, alerte native și iFrames.  
 >   * Lucrul cu dropdown-uri (`Select`), checkboxes și scroll prin pagină cu JavaScript Executor.  
->   * Capturi de ecran automate la eșecul testelor.
+>   * Capturi de ecran automate la eșecul testelor.  
+>   * *Provocări în compiler:* Motor de polling explicit (`WebDriverWait`) și navigator de context iFrame (`switch_to`).
 >
-> * **Sesiunea 10: Selene (Selenide în Python) & Page Object Model (POM)**  
->   * Introducere în **Selene**: conceptul de "Selenide for Python" (concise, smart auto-waiting, syntaxă fluentă `browser.element('#btn').click()`).  
+> * **[Sesiunea 10: Selene, Page Object Model & Framework-ul Final (Allure + GitHub Actions)](/ro/sessions/python-for-testing/session-10.html)** <SessionBadge :challenges="['py-s10-c1', 'py-s10-c2']" lang="ro" />  
+>   * Introducere în **Selene**: conceptul de "Selenide for Python" (concise, smart auto-waiting, sintaxă fluentă `browser.element('#btn').click()`).  
 >   * Selenium WebDriver tradițional vs. Selene: comparație directă de cod.  
 >   * Construirea framework-ului final conform arhitecturii **Page Object Model (POM)**.  
 >   * Generarea de rapoarte vizuale profesionale cu **Allure Report**.  
->   * Rularea testelor în pipeline-uri de CI/CD (GitHub Actions).
+>   * Rularea testelor în pipeline-uri de CI/CD (GitHub Actions).  
+>   * *Provocări în compiler:* Evaluator de condiții fluente stil Selene și Quality Gate automat pentru GitHub Actions.
 
 ---
 
 ## **🏆 Livrabilele Finale ale Cursanților (Portofoliu GitHub)**
 
-La finalul cursului, fiecare cursant va deține un repository GitHub profesional cu:
-1. **Core Automation Utilities:** Modul Python de parsare date de test și clienți API REST.
-2. **Framework de Teste E2E:** Construit cu `pytest`, `Selenium WebDriver` / `Selene` și structurat curat prin `Page Object Model`.
+La finalul cursului, poți descărca proiectul complet `qualiadept-python-for-testing` (cu codul tuturor celor 10 sesiuni, `pytest`, API, Selenium, Selene, Allure și GitHub Actions) gata de publicat pe GitHub:
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
+  <a href="/downloads/python-for-testing/QA_Python_Framework_Final.zip" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Framework-ul Final Complet (ZIP)</a>
+</div>
+
+1. **Core Automation Utilities:** Modul Python de parsare date de test (`qa_utils`) și clienți API REST.
+2. **Framework de Teste E2E:** Construit cu `pytest`, `Selenium WebDriver` și `Selene`, structurat curat prin `Page Object Model`.
 3. **Suport Multi-browser & Headless:** Configurat pentru rulare locală sau în GitHub Actions cu rapoarte Allure.

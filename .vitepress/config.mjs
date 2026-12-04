@@ -384,6 +384,22 @@ export default defineConfig({
               items: [
                 { text: 'Sesiunea 4: Clase, Obiecte și Relații între Ele', link: '/ro/sessions/python-for-testing/session-4' }
               ]
+            },
+            {
+              text: 'Modulul 3: Motorul de Testare (pytest) & Testare API',
+              items: [
+                { text: 'Sesiunea 5: Pytest Fundamentals & Aserțiuni Native', link: '/ro/sessions/python-for-testing/session-5' },
+                { text: 'Sesiunea 6: Fixtures, Parametrizare & Configurare', link: '/ro/sessions/python-for-testing/session-6' },
+                { text: 'Sesiunea 7: Testarea Automată a API-urilor REST', link: '/ro/sessions/python-for-testing/session-7' }
+              ]
+            },
+            {
+              text: 'Modulul 4: Testare Web UI (Selenium & Selene)',
+              items: [
+                { text: 'Sesiunea 8: Selenium WebDriver & Strategii de Localizare', link: '/ro/sessions/python-for-testing/session-8' },
+                { text: 'Sesiunea 9: Așteptări Explicite & Interacțiuni Avansate', link: '/ro/sessions/python-for-testing/session-9' },
+                { text: 'Sesiunea 10: Selene, POM, Allure & GitHub Actions', link: '/ro/sessions/python-for-testing/session-10' }
+              ]
             }
           ],
           '/ro/sessions/linux-for-testing/': [
@@ -618,6 +634,22 @@ export default defineConfig({
               text: 'Module 2: Object-Oriented Programming (OOP) for Testing',
               items: [
                 { text: 'Session 4: Classes, Objects, and Relationships', link: '/en/sessions/python-for-testing/session-4' }
+              ]
+            },
+            {
+              text: 'Module 3: Test Engine (pytest) & REST API Testing',
+              items: [
+                { text: 'Session 5: Pytest Fundamentals & Native Assertions', link: '/en/sessions/python-for-testing/session-5' },
+                { text: 'Session 6: Fixtures, Parametrization & Configuration', link: '/en/sessions/python-for-testing/session-6' },
+                { text: 'Session 7: Automated REST API Testing', link: '/en/sessions/python-for-testing/session-7' }
+              ]
+            },
+            {
+              text: 'Module 4: Web UI Automation (Selenium & Selene)',
+              items: [
+                { text: 'Session 8: Selenium WebDriver & Locator Strategies', link: '/en/sessions/python-for-testing/session-8' },
+                { text: 'Session 9: Explicit Waits & Advanced Interactions', link: '/en/sessions/python-for-testing/session-9' },
+                { text: 'Session 10: Selene, POM, Allure & GitHub Actions', link: '/en/sessions/python-for-testing/session-10' }
               ]
             }
           ],
