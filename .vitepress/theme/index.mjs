@@ -20,6 +20,7 @@ import CoursePageHeader from './components/CoursePageHeader.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
 import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
+import CloudAuthModal from './components/CloudAuthModal.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import './custom.css'
 
@@ -35,7 +36,7 @@ export default {
             'doc-before': () => h(CoursePageHeader),
             'doc-after': () => h(BuyMeACoffeeCard, { variant: 'doc' }),
             'aside-top': () => h(BuyMeACoffeeCard, { variant: 'aside' }),
-            'layout-bottom': () => h(CharacterCompanion)
+            'layout-bottom': () => [h(CharacterCompanion), h(CloudAuthModal)]
         })
     },
 

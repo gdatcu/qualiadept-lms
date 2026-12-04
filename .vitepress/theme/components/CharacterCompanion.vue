@@ -713,11 +713,8 @@ function refreshSyncState() {
 
 function triggerFreeAccountSync() {
   isOpen.value = false
-  const target = isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register'
-  if (router?.go) {
-    router.go(target)
-  } else if (typeof window !== 'undefined') {
-    window.location.href = target
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal'))
   }
 }
 

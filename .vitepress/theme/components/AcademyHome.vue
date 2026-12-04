@@ -60,15 +60,15 @@
                 }}
               </span>
             </span>
-            <button v-else type="button" class="hc-guest-btn" @click="triggerFreeAccount">
+            <button v-else type="button" class="hc-guest-btn" @click="openAuthChooser">
               <svg class="hc-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
               </svg>
               <span>
                 <strong>{{ isEn ? '100% Free Account:' : 'Cont 100% Gratuit:' }}</strong>
                 {{ isEn
-                  ? ' sync lessons, ISTQB exam history & bookmarks across phone and laptop →'
-                  : ' salvează-ți lecțiile, istoricul ISTQB și favoritele între telefon și laptop →'
+                  ? ' sync lessons, ISTQB exam history & bookmarks across phone and laptop — Sign up or Log in →'
+                  : ' salvează-ți lecțiile, istoricul ISTQB și favoritele între telefon și laptop — Cont nou sau Login →'
                 }}
               </span>
             </button>
@@ -383,6 +383,9 @@
                   </svg>
                   <span>{{ isEn ? 'Create Free Account (30s) →' : 'Creează Cont Gratuit (30 sec) →' }}</span>
                 </button>
+                <button type="button" class="fa-login-btn" @click="triggerLogin">
+                  {{ isEn ? 'Already have an account? Log In →' : 'Ai deja cont? Autentifică-te →' }}
+                </button>
                 <span class="fa-reassure">
                   {{ isEn
                     ? 'Existing local progress merges automatically on first sign-in.'
@@ -626,8 +629,23 @@ function refreshSyncState() {
   syncState.value = getSyncState()
 }
 
+function openAuthChooser() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal'))
+  }
+}
+
 function triggerFreeAccount() {
   const target = isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register'
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
+  }
+}
+
+function triggerLogin() {
+  const target = isEn.value ? '/en/auth' : '/ro/auth'
   if (router?.go) {
     router.go(target)
   } else if (typeof window !== 'undefined') {
@@ -2507,6 +2525,27 @@ const latestArticles = computed(() =>
 .fa-cta-btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 16px 32px -12px rgba(20, 110, 245, 0.78);
+}
+
+.fa-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--qa-border-strong);
+  background: var(--qa-surface-recessed);
+  color: var(--vp-c-text-1);
+  font-size: 12.8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.fa-login-btn:hover {
+  border-color: var(--qa-cobalt);
+  color: var(--qa-cobalt);
 }
 
 .fa-reassure {
