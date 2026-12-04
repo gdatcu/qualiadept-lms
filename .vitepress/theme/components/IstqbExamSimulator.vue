@@ -1119,7 +1119,7 @@ function refreshSyncState() {
 }
 
 function triggerFreeAccountSync() {
-  const target = isEn.value ? '/en/auth' : '/ro/auth'
+  const target = isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register'
   if (router?.go) {
     router.go(target)
   } else if (typeof window !== 'undefined') {

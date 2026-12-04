@@ -209,8 +209,15 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
     }
 
     if (to.includes('/auth')) {
-        if (isAuth && kindeClient?.logout) await kindeClient.logout();
-        else if (!isAuth && kindeClient?.login) await kindeClient.login();
+        if (isAuth && kindeClient?.logout) {
+            await kindeClient.logout();
+        } else if (!isAuth) {
+            if (to.includes('register') && kindeClient?.register) {
+                await kindeClient.register();
+            } else if (kindeClient?.login) {
+                await kindeClient.login();
+            }
+        }
         return false;
     }
 

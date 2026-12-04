@@ -3,7 +3,7 @@ import { handleRouteGuard } from '../../.vitepress/theme/utils.mjs'
 
 describe('handleRouteGuard Integration Test', () => {
     it('redirects unauthenticated user to login when accessing auth route', async () => {
-        const mockKinde = { login: vi.fn(), logout: vi.fn() }
+        const mockKinde = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
         const result = await handleRouteGuard({
             to: '/ro/auth',
             isAuth: false,
@@ -11,6 +11,19 @@ describe('handleRouteGuard Integration Test', () => {
         })
         expect(result).toBe(false)
         expect(mockKinde.login).toHaveBeenCalled()
+        expect(mockKinde.register).not.toHaveBeenCalled()
+    })
+
+    it('redirects unauthenticated user directly to register when accessing auth route with mode=register', async () => {
+        const mockKinde = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+        const result = await handleRouteGuard({
+            to: '/ro/auth?mode=register',
+            isAuth: false,
+            kindeClient: mockKinde
+        })
+        expect(result).toBe(false)
+        expect(mockKinde.register).toHaveBeenCalled()
+        expect(mockKinde.login).not.toHaveBeenCalled()
     })
 
     it('triggers logout for authenticated user when accessing auth route', async () => {
