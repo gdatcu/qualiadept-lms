@@ -19,6 +19,7 @@ import CourseCoverArt from './components/CourseCoverArt.vue'
 import CoursePageHeader from './components/CoursePageHeader.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
 import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
+import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import './custom.css'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
@@ -31,6 +32,7 @@ export default {
             'nav-bar-content-before': () => h(SidebarToggle),
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
             'doc-before': () => h(CoursePageHeader),
+            'doc-after': () => h(BuyMeACoffeeCard, { variant: 'doc' }),
             'layout-bottom': () => h(CharacterCompanion)
         })
     },
@@ -75,6 +77,7 @@ export default {
         app.component('CourseCoverArt', CourseCoverArt)
         app.component('CoursePageHeader', CoursePageHeader)
         app.component('IstqbExamSimulator', IstqbExamSimulator)
+        app.component('BuyMeACoffeeCard', BuyMeACoffeeCard)
 
         if (inBrowser) {
             // Intercept clicks on translation switcher in capture phase for instant, smooth mapping

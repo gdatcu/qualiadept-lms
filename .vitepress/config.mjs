@@ -230,8 +230,15 @@ export default defineConfig({
               { text: 'Seminar Selenide vs. Selenium', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
+          { text: 'Simulator ISTQB', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' },
           { text: 'Articole', link: '/ro/articles/' },
-          { text: 'Suport', link: 'mailto:george@qualiadept.eu' },
+          {
+            text: 'Susține',
+            items: [
+              { text: 'Oferă o cafea ☕', link: 'https://buymeacoffee.com/qualiadept' },
+              { text: 'Suport Email', link: 'mailto:george@qualiadept.eu' }
+            ]
+          },
           { text: 'Autentificare', link: '/ro/auth' }
         ],
         sidebar: {
@@ -456,8 +463,15 @@ export default defineConfig({
               { text: 'Seminar Selenide vs. Selenium', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
+          { text: 'ISTQB Simulator', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' },
           { text: 'Articles', link: '/en/articles/' },
-          { text: 'Support', link: 'mailto:george@qualiadept.eu' },
+          {
+            text: 'Support',
+            items: [
+              { text: 'Buy Me a Coffee ☕', link: 'https://buymeacoffee.com/qualiadept' },
+              { text: 'Email Support', link: 'mailto:george@qualiadept.eu' }
+            ]
+          },
           { text: 'Login', link: '/en/auth' }
         ],
         sidebar: {

@@ -581,6 +581,9 @@
         </section>
       </div>
 
+      <!-- Community Support (Buy Me a Coffee) -->
+      <BuyMeACoffeeCard variant="simulator" :lang="props.lang" :passed="results.passed" />
+
       <!-- Detailed Question-by-Question Review -->
       <section class="review-section">
         <div class="review-head">
@@ -653,6 +656,7 @@ import {
   generateExamSet,
   evaluateExamSession
 } from '../istqb/istqbEngine.mjs'
+import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
 
 const STORAGE_KEY = 'qualiadept_istqb_simulator_v1'
 const LETTERS = ['A', 'B', 'C', 'D', 'E']

@@ -10,7 +10,10 @@
           <div class="hero-eyebrow">
             <span class="eyebrow-badge">{{ isEn ? 'ACADEMY' : 'ACADEMIE' }}</span>
             <span class="eyebrow-text">
-              {{ isEn ? '8 Structured Courses · 3 Live Browser IDEs · RO & EN' : '8 Cursuri Structurate · 3 IDE-uri în Browser · RO & EN' }}
+              {{ isEn
+                ? '8 Courses · ISTQB Simulator (3,880+ Q) · 3 Browser IDEs · RO & EN'
+                : '8 Cursuri · Simulator ISTQB (3.880+ Q) · 3 IDE-uri în Browser · RO & EN'
+              }}
             </span>
           </div>
 
@@ -32,12 +35,17 @@
           </p>
 
           <div class="hero-cta-row">
+            <a :href="simulatorUrl" class="btn-sim-hero">
+              <span class="sim-live-dot" aria-hidden="true"></span>
+              <span>{{ isEn ? 'ISTQB Exam Simulator (3,880+ Q)' : 'Simulator ISTQB (3.880+ Q)' }}</span>
+              <span class="btn-arrow">→</span>
+            </a>
             <a :href="isEn ? '/en/sessions/masterclass-qa-manual/syllabus' : '/ro/sessions/masterclass-qa-manual/syllabus'" class="btn-primary">
-              <span>{{ isEn ? 'Start Manual QA Masterclass' : 'Începe Masterclass QA Manual' }}</span>
+              <span>{{ isEn ? 'Start Manual QA Masterclass' : 'Masterclass QA Manual' }}</span>
               <span class="btn-arrow">→</span>
             </a>
             <a href="#catalog" class="btn-secondary">
-              {{ isEn ? 'Browse all 8 courses' : 'Explorează cele 8 cursuri' }}
+              {{ isEn ? 'All 8 courses' : 'Cele 8 cursuri' }}
             </a>
           </div>
 
@@ -64,7 +72,87 @@
     </section>
 
     <!-- ================================================================
-         2. FLAGSHIP "START HERE" SPOTLIGHT BANNER (Webflow University Pattern)
+         2. ISTQB CTFL v4.0 EXAM SIMULATOR FRONT-PAGE FEATURE BAND
+         ================================================================ -->
+    <section class="acad-section istqb-feature-section">
+      <div class="acad-container">
+        <div class="istqb-showcase-card">
+          <div class="istqb-showcase-copy">
+            <div class="istqb-badges">
+              <span class="istqb-pill pill-live">
+                <span class="sim-live-dot" aria-hidden="true"></span>
+                {{ isEn ? 'NEW · ISTQB® CTFL v4.0 EXAM SIMULATOR' : 'NOU · SIMULATOR EXAMEN ISTQB® CTFL v4.0' }}
+              </span>
+              <span class="istqb-pill pill-bilingual">
+                {{ isEn ? '100% FREE · RO & EN' : '100% GRATUIT · RO & EN' }}
+              </span>
+            </div>
+
+            <h2 class="istqb-showcase-title">
+              {{ isEn
+                ? 'Practice like the real Pearson VUE exam with 3,880+ unique questions.'
+                : 'Antrenează-te ca la examenul real ISTQB cu 3.880+ întrebări unice.'
+              }}
+            </h2>
+
+            <p class="istqb-showcase-desc">
+              {{ isEn
+                ? 'Exact official 40-question chapter distribution (8/6/4/11/9/2), 60/75-minute timer, 65% pass threshold (26/40), option strikethrough, question flagging, and instant K1–K3 analytics — zero signup required.'
+                : 'Distribuție oficială de 40 întrebări pe capitole (8/6/4/11/9/2), cronometru 60/75 minute, prag promovare 65% (26/40), tăiere variante (strikethrough), marcare întrebări și analiză instant K1–K3 — fără cont.'
+              }}
+            </p>
+
+            <div class="istqb-mode-chips">
+              <span class="mode-chip">{{ isEn ? 'Official Exam · 40 Q / 60m' : 'Examen Oficial · 40 Q / 60m' }}</span>
+              <span class="mode-chip">{{ isEn ? 'Guided Tutor · Instant Feedback' : 'Antrenament Tutor · Explicații' }}</span>
+              <span class="mode-chip">{{ isEn ? 'Speed Blitz · 5 min' : 'Speed Blitz · 5 min' }}</span>
+              <span class="mode-chip">{{ isEn ? 'Chapter & K1–K3 Drill' : 'Drill Capitole & K1–K3' }}</span>
+            </div>
+
+            <div class="istqb-showcase-actions">
+              <a :href="simulatorUrl" class="btn-istqb-launch">
+                <span>{{ isEn ? 'Launch Free Exam Simulation' : 'Lansează Simularea Gratuită' }}</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <span class="istqb-no-signup">
+                {{ isEn ? 'Instant start · Saves progress locally' : 'Pornire instant · Salvează progresul local' }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Handcrafted Official Blueprint Telemetry Panel (Zero AI Art) -->
+          <div class="istqb-blueprint-panel">
+            <div class="bp-top">
+              <span class="bp-title">{{ isEn ? 'OFFICIAL CTFL v4.0 BLUEPRINT' : 'STRUCTURĂ OFICIALĂ CTFL v4.0' }}</span>
+              <span class="bp-pass-tag">{{ isEn ? 'PASS ≥ 26/40 (65%)' : 'PROMOVARE ≥ 26/40 (65%)' }}</span>
+            </div>
+
+            <div class="bp-chapters">
+              <div v-for="ch in istqbBlueprint" :key="ch.num" class="bp-row">
+                <div class="bp-row-meta">
+                  <span class="bp-ch-num">{{ ch.num }}</span>
+                  <span class="bp-ch-name">{{ isEn ? ch.en : ch.ro }}</span>
+                  <strong class="bp-ch-quota">{{ ch.quota }} Q</strong>
+                </div>
+                <div class="bp-bar-track">
+                  <div class="bp-bar-fill" :style="{ width: `${Math.round((ch.quota / 11) * 100)}%` }"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-footer">
+              <span>✕ Strikethrough</span>
+              <span>⚑ {{ isEn ? 'Flag & Navigator' : 'Marcare & Navigator' }}</span>
+              <span>K1 · K2 · K3</span>
+              <span>1-of-4 &amp; 2-of-5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. FLAGSHIP "START HERE" SPOTLIGHT BANNER (Webflow University Pattern)
          ================================================================ -->
     <section class="acad-section spotlight-section">
       <div class="acad-container">
@@ -378,6 +466,15 @@
         </div>
       </div>
     </section>
+
+    <!-- ================================================================
+         7. COMMUNITY SUPPORT — BUY ME A COFFEE BANNER
+         ================================================================ -->
+    <section class="acad-section support-section">
+      <div class="acad-container">
+        <BuyMeACoffeeCard variant="banner" :lang="props.lang" />
+      </div>
+    </section>
   </div>
 </template>
 
@@ -386,13 +483,28 @@ import { ref, computed } from 'vue'
 import { COURSES_CATALOG } from '../coursesCatalog.mjs'
 import HeroInteractiveStage from './HeroInteractiveStage.vue'
 import CourseCoverArt from './CourseCoverArt.vue'
+import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
 
 const props = defineProps({
   lang: { type: String, default: 'ro' }
 })
 
 const isEn = computed(() => props.lang === 'en')
+const simulatorUrl = computed(() =>
+  isEn.value
+    ? '/en/sessions/masterclass-qa-manual/istqb-simulator'
+    : '/ro/sessions/masterclass-qa-manual/istqb-simulator'
+)
 const activeCategory = ref('all')
+
+const istqbBlueprint = [
+  { num: 'Ch. 1', ro: 'Fundamentele Testării', en: 'Fundamentals of Testing', quota: 8 },
+  { num: 'Ch. 2', ro: 'Testarea în SDLC', en: 'Testing Throughout SDLC', quota: 6 },
+  { num: 'Ch. 3', ro: 'Testarea Statică', en: 'Static Testing', quota: 4 },
+  { num: 'Ch. 4', ro: 'Analiză & Test Design (BVA/EP/DT/ST)', en: 'Test Analysis & Design (BVA/EP/DT/ST)', quota: 11 },
+  { num: 'Ch. 5', ro: 'Managementul Testării', en: 'Managing Test Activities', quota: 9 },
+  { num: 'Ch. 6', ro: 'Instrumente de Testare', en: 'Test Tools', quota: 2 }
+]
 
 const flagship = COURSES_CATALOG[0]
 const flagshipModules = computed(() => (isEn.value ? flagship.modulesEn : flagship.modulesRo))
@@ -1697,7 +1809,7 @@ const latestArticles = computed(() =>
    ============================================================ */
 .articles-strip-section {
   border-top: 1px solid var(--qa-border-subtle);
-  padding-bottom: 96px;
+  padding-bottom: 44px;
 }
 
 .latest-articles-grid {
@@ -1775,5 +1887,288 @@ const latestArticles = computed(() =>
   font-size: 13.5px;
   font-weight: 700;
   color: var(--qa-cobalt);
+}
+
+/* ============================================================
+   HERO ISTQB SIMULATOR CTA & FRONT-PAGE FEATURE BAND
+   ============================================================ */
+.btn-sim-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  color: #ffffff !important;
+  font-weight: 800;
+  font-size: 14.8px;
+  text-decoration: none !important;
+  box-shadow: 0 12px 26px -10px rgba(16, 185, 129, 0.65);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.btn-sim-hero:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 32px -10px rgba(16, 185, 129, 0.78);
+}
+
+.sim-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #A7F3D0;
+  box-shadow: 0 0 0 3px rgba(167, 243, 208, 0.3);
+  flex-shrink: 0;
+}
+
+.istqb-feature-section {
+  padding: 52px 0 12px;
+}
+
+.istqb-showcase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 0%, rgba(16, 185, 129, 0.18), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 95% 100%, rgba(20, 110, 245, 0.16), transparent 60%),
+    linear-gradient(140deg, #0B1520 0%, #0D1F2D 55%, #0A2536 100%);
+  color: #F8FAFC;
+  box-shadow: 0 26px 58px -24px rgba(6, 20, 34, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .istqb-showcase-card {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+    padding: 40px 44px;
+    gap: 40px;
+    align-items: center;
+  }
+}
+
+.istqb-showcase-copy,
+.istqb-blueprint-panel {
+  min-width: 0;
+}
+
+.istqb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.istqb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.pill-live {
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+
+.pill-bilingual {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #E2E8F0;
+}
+
+.istqb-showcase-title {
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: clamp(1.65rem, 2.85vw, 2.35rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.03em !important;
+  color: #FFFFFF !important;
+}
+
+.istqb-showcase-desc {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.64;
+  color: rgba(241, 245, 249, 0.84);
+}
+
+.istqb-mode-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.mode-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+}
+
+.istqb-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.btn-istqb-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: #10B981;
+  color: #052E1E !important;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none !important;
+  box-shadow: 0 12px 26px -10px rgba(16, 185, 129, 0.65);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-istqb-launch:hover {
+  background: #34D399;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(52, 211, 153, 0.72);
+}
+
+.istqb-no-signup {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.istqb-blueprint-panel {
+  background: rgba(5, 12, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 18px 20px;
+  backdrop-filter: blur(10px);
+}
+
+.bp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bp-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.bp-pass-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.18);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.bp-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bp-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  margin-bottom: 5px;
+}
+
+.bp-ch-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #38BDF8;
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.bp-ch-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #E2E8F0;
+  font-weight: 500;
+}
+
+.bp-ch-quota {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.bp-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.bp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #146EF5 0%, #10B981 100%);
+}
+
+.bp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+/* ============================================================
+   7. COMMUNITY SUPPORT SECTION
+   ============================================================ */
+.support-section {
+  padding: 20px 0 92px;
 }
 </style>

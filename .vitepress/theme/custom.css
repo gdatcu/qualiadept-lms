@@ -210,6 +210,28 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
   color: var(--qa-cobalt) !important;
 }
 
+/* Subtle live-emerald indicator for the promoted ISTQB Exam Simulator nav item */
+.VPNavBarMenu .VPNavBarMenuLink[href*="istqb-simulator"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPNavBarMenu .VPNavBarMenuLink[href*="istqb-simulator"]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  flex-shrink: 0;
+}
+
+.VPNavBarMenu .VPNavBarMenuLink[href*="istqb-simulator"]:hover {
+  color: #10B981 !important;
+}
+
 /* Search Trigger */
 .VPNavBarSearch .DocSearch-Button {
   background: var(--qa-surface-recessed) !important;
