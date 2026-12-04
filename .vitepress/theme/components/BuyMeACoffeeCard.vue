@@ -5,8 +5,40 @@
     :class="[`variant-${variant}`, { 'is-passed': variant === 'simulator' && passed }]"
     :aria-label="isEn ? 'Support QualiAdept Academy' : 'Susține QualiAdept Academy'"
   >
-    <!-- FULL HOMEPAGE COMMUNITY BANNER -->
-    <template v-if="variant === 'banner'">
+    <!-- VARIANT 0: STICKY RIGHT-SIDEBAR MINI CARD (EVERY LESSON & ARTICLE) -->
+    <template v-if="variant === 'aside'">
+      <div class="bmc-aside-head">
+        <span class="bmc-aside-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" width="16" height="16">
+            <path d="M9 7.2C9 5.6 10.2 5 10.2 3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M14 6.8C14 5.1 15.2 4.4 15.2 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M5.5 10.5H19.5V16.8C19.5 20.5 16.5 23.5 12.8 23.5H12.2C8.5 23.5 5.5 20.5 5.5 16.8V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M19.5 12.2H21.2C22.8 12.2 24 13.4 24 15C24 16.6 22.8 17.8 21.2 17.8H19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <strong class="bmc-aside-title">{{ copy.asideTitle }}</strong>
+      </div>
+      <p class="bmc-aside-desc">{{ copy.asideDesc }}</p>
+      <a
+        :href="BUY_ME_A_COFFEE_URL"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bmc-aside-btn"
+      >
+        {{ copy.asideCta }}
+      </a>
+      <a
+        :href="BUY_ME_A_COFFEE_SHOP_URL"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bmc-aside-shop"
+      >
+        {{ copy.asideShopCta }}
+      </a>
+    </template>
+
+    <!-- VARIANT 1: FULL HOMEPAGE COMMUNITY BANNER -->
+    <template v-else-if="variant === 'banner'">
       <div class="bmc-banner-inner">
         <div class="bmc-banner-left">
           <div class="bmc-kicker-row">
@@ -44,13 +76,21 @@
               <span>{{ copy.bannerCta }}</span>
               <span class="bmc-arrow" aria-hidden="true">↗</span>
             </a>
+            <a
+              :href="BUY_ME_A_COFFEE_SHOP_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bmc-shop-link"
+            >
+              {{ copy.bannerShopCta }}
+            </a>
             <span class="bmc-secure-note">{{ copy.bannerNote }}</span>
           </div>
         </div>
       </div>
     </template>
 
-    <!-- COMPACT CONTEXTUAL CARD (SIMULATOR RESULTS OR DOC FOOTER) -->
+    <!-- VARIANT 2 & 3: COMPACT CONTEXTUAL CARD (SIMULATOR RESULTS OR DOC FOOTER) -->
     <template v-else>
       <div class="bmc-compact-inner">
         <div class="bmc-compact-icon" aria-hidden="true">
@@ -93,6 +133,16 @@
             <span>{{ copy.compactCta }}</span>
             <span class="bmc-arrow" aria-hidden="true">↗</span>
           </a>
+          <a
+            v-if="variant === 'simulator'"
+            :href="BUY_ME_A_COFFEE_SHOP_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bmc-secondary-btn"
+          >
+            <span>{{ copy.simWorkbookCta }}</span>
+            <span class="bmc-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </template>
@@ -102,13 +152,13 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vitepress'
-import { BUY_ME_A_COFFEE_URL, SUPPORT_COPY } from '../supportConfig.mjs'
+import { BUY_ME_A_COFFEE_URL, BUY_ME_A_COFFEE_SHOP_URL, SUPPORT_COPY } from '../supportConfig.mjs'
 
 const props = defineProps({
   variant: {
     type: String,
-    default: 'doc', // 'banner' | 'simulator' | 'doc'
-    validator: (v) => ['banner', 'simulator', 'doc'].includes(v)
+    default: 'doc', // 'banner' | 'simulator' | 'doc' | 'aside'
+    validator: (v) => ['banner', 'simulator', 'doc', 'aside'].includes(v)
   },
   lang: {
     type: String,
@@ -129,11 +179,10 @@ const isEn = computed(() => {
 
 const copy = computed(() => (isEn.value ? SUPPORT_COPY.en : SUPPORT_COPY.ro))
 
-// When mounted in VitePress `doc-after` slot (`variant === 'doc'`),
-// render only on course sessions, syllabi, and individual technical articles
-// (exclude homepage, auth page, articles index, and ISTQB simulator which has its own results card).
+// Auto-scope for doc-after and aside-outline-after slots:
+// Render on course sessions, syllabi, and individual technical articles.
 const shouldRender = computed(() => {
-  if (props.variant !== 'doc') return true
+  if (props.variant !== 'doc' && props.variant !== 'aside') return true
   const p = (route.path || '').toLowerCase()
   if (p.includes('/istqb-simulator') || p.includes('/auth')) return false
   if (p.includes('/sessions/')) return true
@@ -159,6 +208,89 @@ const shouldRender = computed(() => {
   --bmc-amber-bright: #f59e0b;
   --bmc-amber-soft: rgba(251, 191, 36, 0.12);
   --bmc-amber-border: rgba(251, 191, 36, 0.26);
+}
+
+/* ============================================================
+   VARIANT 0: STICKY RIGHT-SIDEBAR MINI CARD (ASIDE)
+   ============================================================ */
+.variant-aside {
+  margin-top: 0;
+  margin-bottom: 18px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--bmc-amber-border);
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(245, 158, 11, 0.13), transparent 70%),
+    var(--qa-surface-card, var(--vp-c-bg-soft));
+}
+
+.bmc-aside-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.bmc-aside-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bmc-amber-soft);
+  border: 1px solid var(--bmc-amber-border);
+  color: var(--bmc-amber);
+  flex-shrink: 0;
+}
+
+.bmc-aside-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+}
+
+.bmc-aside-desc {
+  margin: 0 0 11px !important;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+  color: var(--vp-c-text-2) !important;
+}
+
+.bmc-aside-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0b1220 !important;
+  font-weight: 800;
+  font-size: 12.5px;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.bmc-aside-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.bmc-aside-shop {
+  display: block;
+  margin-top: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--qa-cobalt, #146ef5) !important;
+  text-decoration: none !important;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.bmc-aside-shop:hover {
+  text-decoration: underline !important;
 }
 
 /* ============================================================
@@ -261,7 +393,7 @@ const shouldRender = computed(() => {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
+  gap: 11px;
   padding: 24px 22px;
   border-radius: 16px;
   background: var(--qa-surface-recessed, var(--vp-c-bg-alt));
@@ -292,6 +424,17 @@ const shouldRender = computed(() => {
   color: var(--vp-c-text-2);
 }
 
+.bmc-shop-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--qa-cobalt, #146ef5) !important;
+  text-decoration: none !important;
+}
+
+.bmc-shop-link:hover {
+  text-decoration: underline !important;
+}
+
 .bmc-secure-note {
   font-size: 11.5px;
   color: var(--vp-c-text-3);
@@ -299,7 +442,7 @@ const shouldRender = computed(() => {
 }
 
 /* ============================================================
-   CTA BUTTON (SHARED)
+   CTA BUTTONS (SHARED)
    ============================================================ */
 .bmc-cta-btn {
   display: inline-flex;
@@ -323,6 +466,34 @@ const shouldRender = computed(() => {
   transform: translateY(-2px);
   filter: brightness(1.04);
   box-shadow: 0 14px 26px -10px rgba(217, 119, 6, 0.78);
+}
+
+.bmc-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669 !important;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.dark .bmc-secondary-btn {
+  color: #6ee7b7 !important;
+}
+
+.bmc-secondary-btn:hover {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  transform: translateY(-1px);
 }
 
 .bmc-cta-full {
@@ -430,11 +601,15 @@ const shouldRender = computed(() => {
 
 .bmc-compact-action {
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 @media (max-width: 719px) {
   .bmc-compact-action,
-  .bmc-compact-action .bmc-cta-btn {
+  .bmc-compact-action .bmc-cta-btn,
+  .bmc-compact-action .bmc-secondary-btn {
     width: 100%;
   }
 }

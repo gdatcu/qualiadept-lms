@@ -33,6 +33,7 @@ export default {
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
             'doc-before': () => h(CoursePageHeader),
             'doc-after': () => h(BuyMeACoffeeCard, { variant: 'doc' }),
+            'aside-top': () => h(BuyMeACoffeeCard, { variant: 'aside' }),
             'layout-bottom': () => h(CharacterCompanion)
         })
     },

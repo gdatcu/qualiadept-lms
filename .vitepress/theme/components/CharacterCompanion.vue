@@ -5,84 +5,143 @@
       <div class="qa-reading-progress-fill" :style="{ width: `${scrollPercent}%` }"></div>
     </div>
 
-    <!-- Discreet Floating QA Knowledge Assistant Trigger -->
+    <!-- Elevated Studio Floating Trigger: QA Study Hub -->
     <button
       type="button"
-      class="qa-assistant-fab"
+      class="qa-hub-fab"
       :class="{ 'is-open': isOpen }"
       @click="toggleOpen"
       :aria-expanded="isOpen"
-      :aria-label="isEn ? 'Open QA Knowledge Assistant (Alt+Q)' : 'Deschide Asistentul QA (Alt+Q)'"
+      :aria-label="isEn ? 'Open QA Study Hub (Alt+Q)' : 'Deschide QA Study Hub (Alt+Q)'"
     >
       <span class="fab-icon" aria-hidden="true">
-        <svg v-if="!isOpen" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a7 7 0 0 0-4 12.75V18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.25A7 7 0 0 0 12 3z" />
-          <line x1="9" y1="22" x2="15" y2="22" />
+        <svg v-if="!isOpen" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          <path d="M3 17.5h7M6.5 14v7" />
         </svg>
-        <svg v-else viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg v-else viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </span>
-      <span class="fab-label">{{ isEn ? 'QA Tips' : 'Sfaturi QA' }}</span>
-      <span v-if="!isOpen && contextBadgeCount > 0" class="fab-count">{{ contextBadgeCount }}</span>
+      <span class="fab-label">{{ isOpen ? (isEn ? 'Close Hub' : 'Închide') : 'QA Study Hub' }}</span>
+      <span v-if="!isOpen" class="fab-live-dot" aria-hidden="true"></span>
       <kbd v-if="!isOpen" class="fab-kbd">Alt+Q</kbd>
     </button>
 
-    <!-- Studio-Grade QA Knowledge Popover Panel -->
+    <!-- Studio-Grade 3-Tab QA Study Hub Drawer -->
     <transition name="qa-panel-fade">
       <aside
         v-if="isOpen"
-        class="qa-assistant-panel"
+        class="qa-hub-panel"
         role="dialog"
-        :aria-label="isEn ? 'QA Knowledge Assistant' : 'Asistent Cunoștințe QA'"
+        aria-label="QA Study Hub"
       >
-        <!-- Panel Header -->
-        <header class="panel-header">
-          <div class="panel-title-wrap">
-            <span class="panel-status-dot" aria-hidden="true"></span>
-            <div>
-              <h3 class="panel-title">{{ isEn ? 'QA Knowledge Assistant' : 'Asistent Cunoștințe QA' }}</h3>
-              <p class="panel-subtitle">
+        <!-- Header -->
+        <header class="hub-header">
+          <div class="hub-brand">
+            <span class="hub-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </span>
+            <div class="hub-brand-copy">
+              <h3 class="hub-title">QA Study Hub</h3>
+              <p class="hub-subtitle">
                 {{ !isHomePage && contextData.courseLabel
                   ? contextData.courseLabel
-                  : (isEn ? `${totalIndexedCount}+ indexed concepts` : `${totalIndexedCount}+ concepte indexate`)
+                  : (isEn ? `${totalIndexedCount}+ concepts · ISTQB Engine` : `${totalIndexedCount}+ concepte · Motor ISTQB`)
                 }}
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            class="panel-close-btn"
-            @click="isOpen = false"
-            :aria-label="isEn ? 'Close assistant' : 'Închide asistentul'"
-          >
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
+
+          <div class="hub-header-right">
+            <span v-if="quizStats.total > 0" class="hub-score-pill" :title="isEn ? 'Mini-Quiz session score' : 'Scor sesiune Mini-Quiz'">
+              ✓ {{ quizStats.correct }}/{{ quizStats.total }}
+            </span>
+            <button
+              type="button"
+              class="hub-close-btn"
+              @click="isOpen = false"
+              :aria-label="isEn ? 'Close QA Study Hub' : 'Închide QA Study Hub'"
+            >
+              ×
+            </button>
+          </div>
         </header>
 
-        <!-- Instant Q&A Search Input -->
-        <div class="panel-search-wrap">
-          <div class="panel-search-box">
-            <svg class="panel-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        <!-- 3-Tab Navigation Bar -->
+        <nav class="hub-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === 'search'"
+            class="hub-tab"
+            :class="{ 'is-active': activeTab === 'search' }"
+            @click="switchTab('search')"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>{{ isEn ? 'Search' : 'Caută' }}</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === 'quiz'"
+            class="hub-tab"
+            :class="{ 'is-active': activeTab === 'quiz' }"
+            @click="switchTab('quiz')"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>Mini-Quiz</span>
+            <span class="tab-pill-new">ISTQB</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === 'notes'"
+            class="hub-tab"
+            :class="{ 'is-active': activeTab === 'notes' }"
+            @click="switchTab('notes')"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>{{ isEn ? 'Notes' : 'Rezumat' }}</span>
+            <span v-if="savedBookmarks.length > 0" class="tab-count">{{ savedBookmarks.length }}</span>
+          </button>
+        </nav>
+
+        <!-- ============================================================
+             TAB 1: INSTANT QA KNOWLEDGE SEARCH
+             ============================================================ -->
+        <div v-if="activeTab === 'search'" class="hub-body">
+          <div class="hub-search-box">
+            <svg class="hub-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
             <input
               ref="searchInputRef"
               v-model="searchQuery"
               type="text"
-              class="panel-search-input"
-              :placeholder="isEn ? 'Ask about BVA, Playwright, SQL, HTTP, Linux...' : 'Caută: BVA, Playwright, SQL, HTTP, Linux...'"
+              class="hub-search-input"
+              :placeholder="isEn ? 'Search BVA, Playwright, SQL JOIN, HTTP 403...' : 'Caută: Valori Limită, Playwright, SQL JOIN, HTTP 403...'"
               @keydown.esc="handleEsc"
             />
             <button
               v-if="searchQuery"
               type="button"
-              class="panel-search-clear"
+              class="hub-search-clear"
               @click="searchQuery = ''"
               :aria-label="isEn ? 'Clear search' : 'Șterge căutarea'"
             >
@@ -90,84 +149,168 @@
             </button>
           </div>
 
-          <!-- Quick Query Suggestions -->
-          <div v-if="!searchQuery.trim()" class="quick-prompts">
-            <button
-              v-for="chip in quickPrompts"
-              :key="chip"
-              type="button"
-              class="quick-chip"
-              @click="searchQuery = chip"
-            >
-              {{ chip }}
-            </button>
+          <!-- Quick Prompts when empty -->
+          <div v-if="!searchQuery.trim()" class="hub-empty-idle">
+            <span class="idle-label">{{ isEn ? 'POPULAR QA LOOKUPS' : 'CĂUTĂRI RAPIDE QA' }}</span>
+            <div class="quick-prompts">
+              <button
+                v-for="chip in contextualQuickPrompts"
+                :key="chip"
+                type="button"
+                class="quick-chip"
+                @click="searchQuery = chip"
+              >
+                {{ chip }}
+              </button>
+            </div>
+
+            <div class="hub-spotlight-tip" v-if="featuredLessonTip">
+              <div class="st-top">
+                <span class="st-badge">{{ isEn ? 'HIGHLIGHT FROM THIS PAGE' : 'IDEI CHEIE DIN PAGINA CURENTĂ' }}</span>
+                <button
+                  type="button"
+                  class="bm-icon-btn"
+                  :class="{ 'is-saved': isBookmarked(featuredLessonTip) }"
+                  @click="toggleBookmark(featuredLessonTip)"
+                  :title="isEn ? 'Save bookmark' : 'Salvează la favorite'"
+                >
+                  {{ isBookmarked(featuredLessonTip) ? '★' : '☆' }}
+                </button>
+              </div>
+              <h4 v-if="featuredLessonTip.tipTitle" class="st-title">{{ featuredLessonTip.tipTitle }}</h4>
+              <p class="st-body">{{ truncate(featuredLessonTip.tipBody || featuredLessonTip.text, 220) }}</p>
+              <button type="button" class="st-more-btn" @click="switchTab('notes')">
+                {{ isEn ? 'View all lesson takeaways →' : 'Vezi tot rezumatul lecției →' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Search Results -->
+          <div v-else class="hub-results">
+            <div v-if="searchResult && searchResult.found" class="qa-answer-card">
+              <div class="answer-meta">
+                <span class="answer-badge">{{ isEn ? 'VERIFIED MATCH' : 'RĂSPUNS VERIFICAT' }}</span>
+                <span v-if="searchResult.courseLabel" class="answer-course">{{ searchResult.courseLabel }}</span>
+                <button
+                  type="button"
+                  class="bm-icon-btn ml-auto"
+                  :class="{ 'is-saved': isBookmarked(searchResult) }"
+                  @click="toggleBookmark(searchResult)"
+                  :title="isEn ? 'Bookmark concept' : 'Salvează conceptul'"
+                >
+                  {{ isBookmarked(searchResult) ? '★' : '☆' }}
+                </button>
+              </div>
+              <h4 class="answer-title">{{ searchResult.tipTitle }}</h4>
+              <p class="answer-body">{{ searchResult.tipBody }}</p>
+              <div class="answer-footer" v-if="searchResult.sourceUrl">
+                <span class="answer-source">{{ searchResult.sourceTitle }}</span>
+                <a :href="searchResult.sourceUrl" class="answer-link" @click="isOpen = false">
+                  {{ isEn ? 'Open lesson' : 'Deschide lecția' }} →
+                </a>
+              </div>
+            </div>
+
+            <div v-else class="qa-empty-search">
+              <p class="empty-title">{{ isEn ? 'No exact match found' : 'Nicio potrivire exactă' }}</p>
+              <p class="empty-desc">
+                {{ isEn
+                  ? 'Try terms like "Boundary Value", "getByRole", "SQL JOIN", "Postman", "Static Testing", or "grep".'
+                  : 'Încearcă termeni precum „Valori Limită”, „getByRole”, „SQL JOIN”, „Postman”, „Testare Statică” sau „grep”.'
+                }}
+              </p>
+            </div>
+
+            <div v-if="searchResult && searchResult.alternatives && searchResult.alternatives.length > 0" class="alt-matches">
+              <span class="alt-heading">{{ isEn ? 'Related concepts' : 'Concepte conexe' }}</span>
+              <div v-for="(alt, i) in searchResult.alternatives" :key="i" class="alt-item">
+                <div class="alt-item-top">
+                  <strong class="alt-title">{{ alt.tipTitle }}</strong>
+                  <a v-if="alt.url" :href="alt.url" class="alt-link" @click="isOpen = false">→</a>
+                </div>
+                <p class="alt-body">{{ truncate(alt.tipBody || alt.text, 125) }}</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Mode A: Search Results -->
-        <div v-if="searchQuery.trim()" class="panel-body">
-          <div v-if="searchResult && searchResult.found" class="qa-answer-card">
-            <div class="answer-meta">
-              <span class="answer-badge">{{ isEn ? 'VERIFIED MATCH' : 'RĂSPUNS VERIFICAT' }}</span>
-              <span v-if="searchResult.courseLabel" class="answer-course">{{ searchResult.courseLabel }}</span>
+        <!-- ============================================================
+             TAB 2: LIVE ISTQB MINI-QUIZ (POWERED BY ISTQB ENGINE)
+             ============================================================ -->
+        <div v-else-if="activeTab === 'quiz'" class="hub-body">
+          <div v-if="miniQuestion" class="mini-quiz-shell">
+            <div class="mq-meta">
+              <span class="mq-pill mq-ch">Ch.{{ miniQuestion.chapter }}</span>
+              <span class="mq-pill mq-lo">{{ miniQuestion.lo }}</span>
+              <span class="mq-pill" :class="`mq-${miniQuestion.kLevel.toLowerCase()}`">{{ miniQuestion.kLevel }}</span>
+              <span class="mq-counter">
+                {{ isEn ? 'Score:' : 'Scor:' }} <strong>{{ quizStats.correct }}/{{ quizStats.total }}</strong>
+              </span>
             </div>
-            <h4 class="answer-title">{{ searchResult.tipTitle }}</h4>
-            <p class="answer-body">{{ searchResult.tipBody }}</p>
-            <div class="answer-footer" v-if="searchResult.sourceUrl">
-              <span class="answer-source">{{ searchResult.sourceTitle }}</span>
-              <a :href="searchResult.sourceUrl" class="answer-link" @click="isOpen = false">
-                {{ isEn ? 'Open lesson' : 'Vezi lecția' }} →
+
+            <p class="mq-prompt">{{ miniQuestion.prompt }}</p>
+            <pre v-if="miniQuestion.code" class="mq-code"><code>{{ miniQuestion.code }}</code></pre>
+
+            <div class="mq-options">
+              <button
+                v-for="(opt, idx) in miniQuestion.options"
+                :key="idx"
+                type="button"
+                class="mq-opt"
+                :class="{
+                  'is-correct': miniSelected !== null && miniQuestion.correct.includes(idx),
+                  'is-wrong': miniSelected === idx && !miniQuestion.correct.includes(idx)
+                }"
+                :disabled="miniSelected !== null"
+                @click="answerMiniQuestion(idx)"
+              >
+                <span class="mq-key">{{ ['A', 'B', 'C', 'D'][idx] }}</span>
+                <span class="mq-text">{{ opt }}</span>
+              </button>
+            </div>
+
+            <div v-if="miniSelected !== null" class="mq-feedback" :class="miniIsCorrect ? 'mq-fb-ok' : 'mq-fb-err'">
+              <strong>
+                {{ miniIsCorrect
+                  ? (isEn ? '✓ Correct!' : '✓ Corect!')
+                  : (isEn ? '✗ Not quite — explanation:' : '✗ Greșit — explicație:')
+                }}
+              </strong>
+              <p>{{ miniQuestion.explanation }}</p>
+            </div>
+
+            <div class="mq-actions">
+              <button type="button" class="mq-next-btn" @click="loadNextMiniQuestion">
+                {{ isEn ? 'Next Question →' : 'Întrebare Nouă →' }}
+              </button>
+              <a :href="simulatorUrl" class="mq-full-link" @click="isOpen = false">
+                {{ isEn ? 'Full 40-Q Simulator →' : 'Simulator 40 Q →' }}
               </a>
             </div>
           </div>
-
-          <div v-else class="qa-empty-search">
-            <p class="empty-title">{{ isEn ? 'No exact match found' : 'Nicio potrivire exactă' }}</p>
-            <p class="empty-desc">
-              {{ isEn
-                ? 'Try keywords like "Boundary Value", "getByRole", "SQL JOIN", "Postman", "Static Testing", or "grep".'
-                : 'Încearcă termeni precum „Valori Limită”, „getByRole”, „SQL JOIN”, „Postman”, „Testare Statică” sau „grep”.'
-              }}
-            </p>
-          </div>
-
-          <!-- Related Alternative Matches -->
-          <div v-if="searchResult && searchResult.alternatives && searchResult.alternatives.length > 0" class="alt-matches">
-            <span class="alt-heading">{{ isEn ? 'Related concepts' : 'Concepte conexe' }}</span>
-            <div
-              v-for="(alt, i) in searchResult.alternatives"
-              :key="i"
-              class="alt-item"
-            >
-              <div class="alt-item-top">
-                <strong class="alt-title">{{ alt.tipTitle }}</strong>
-                <a v-if="alt.url" :href="alt.url" class="alt-link" @click="isOpen = false">→</a>
-              </div>
-              <p class="alt-body">{{ truncate(alt.tipBody || alt.text, 130) }}</p>
-            </div>
-          </div>
         </div>
 
-        <!-- Mode B: Contextual Tips Browser -->
-        <div v-else class="panel-body">
-          <!-- Scope Switcher (only shown on lesson/article pages where page/course tips exist) -->
-          <div v-if="!isHomePage && (contextData.counts.page > 0 || contextData.counts.course > 0)" class="scope-bar">
+        <!-- ============================================================
+             TAB 3: SCANNABLE LESSON TAKEAWAYS & BOOKMARKS
+             ============================================================ -->
+        <div v-else class="hub-body">
+          <div class="scope-bar">
             <button
-              v-if="contextData.counts.page > 0"
+              v-if="!isHomePage && contextData.counts.page > 0"
               type="button"
               class="scope-btn"
-              :class="{ 'is-active': activeScope === 'page' }"
-              @click="setScope('page')"
+              :class="{ 'is-active': notesView === 'page' }"
+              @click="setNotesView('page')"
             >
-              {{ isEn ? 'This lesson' : 'Această lecție' }}
+              {{ isEn ? 'This lesson' : 'Lecția curentă' }}
               <span>{{ contextData.counts.page }}</span>
             </button>
             <button
-              v-if="contextData.counts.course > 0"
+              v-if="!isHomePage && contextData.counts.course > 0"
               type="button"
               class="scope-btn"
-              :class="{ 'is-active': activeScope === 'course' }"
-              @click="setScope('course')"
+              :class="{ 'is-active': notesView === 'course' }"
+              @click="setNotesView('course')"
             >
               {{ isEn ? 'Course' : 'Curs' }}
               <span>{{ contextData.counts.course }}</span>
@@ -175,58 +318,85 @@
             <button
               type="button"
               class="scope-btn"
-              :class="{ 'is-active': activeScope === 'all' }"
-              @click="setScope('all')"
+              :class="{ 'is-active': notesView === 'all' }"
+              @click="setNotesView('all')"
             >
-              {{ isEn ? 'All LMS' : 'Toate' }}
+              {{ isEn ? 'All' : 'Toate' }}
               <span>{{ contextData.counts.all }}</span>
             </button>
-          </div>
-
-          <!-- Category Filter Row (shown when browsing All LMS) -->
-          <div v-if="activeScope === 'all'" class="category-row">
             <button
-              v-for="cat in cleanCategories"
-              :key="cat.id"
               type="button"
-              class="cat-chip"
-              :class="{ 'is-active': selectedCategory === cat.id }"
-              @click="selectCategory(cat.id)"
+              class="scope-btn scope-saved"
+              :class="{ 'is-active': notesView === 'saved' }"
+              @click="setNotesView('saved')"
             >
-              {{ isEn ? cat.labelEn : cat.labelRo }}
+              ★ {{ isEn ? 'Saved' : 'Salvate' }}
+              <span>{{ savedBookmarks.length }}</span>
             </button>
           </div>
 
-          <!-- Active Tip Card -->
-          <div v-if="currentTip" class="tip-card">
-            <div class="tip-card-meta">
-              <span class="tip-source-pill">{{ currentTip.courseLabel || 'QualiAdept' }}</span>
-              <span class="tip-counter">{{ currentTipIdx + 1 }} / {{ activeTips.length }}</span>
-            </div>
-            <h4 v-if="currentTip.tipTitle" class="tip-card-title">{{ currentTip.tipTitle }}</h4>
-            <p class="tip-card-body">{{ currentTip.tipBody || currentTip.text }}</p>
-            <div v-if="currentTip.url && !isCurrentRoute(currentTip.url)" class="tip-card-link-row">
-              <a :href="currentTip.url" class="answer-link" @click="isOpen = false">
-                {{ isEn ? 'Read full lesson' : 'Deschide lecția completă' }} →
-              </a>
-            </div>
+          <!-- Empty Saved State -->
+          <div v-if="notesView === 'saved' && savedBookmarks.length === 0" class="qa-empty-search">
+            <p class="empty-title">{{ isEn ? 'No saved takeaways yet' : 'Niciun concept salvat încă' }}</p>
+            <p class="empty-desc">
+              {{ isEn
+                ? 'Tap the ☆ star on any search result or lesson note to build your personal QA revision sheet.'
+                : 'Apasă pe steluța ☆ pe orice rezultat sau idee din lecție pentru a-ți construi lista personală de recapitulare.'
+              }}
+            </p>
           </div>
 
-          <!-- Tip Navigation Footer -->
-          <div class="panel-nav-footer">
-            <div class="nav-group">
-              <button type="button" class="nav-btn" @click="prevTip" :aria-label="isEn ? 'Previous tip' : 'Sfat anterior'">
-                ← {{ isEn ? 'Prev' : 'Anterior' }}
-              </button>
-              <button type="button" class="nav-btn" @click="nextTip" :aria-label="isEn ? 'Next tip' : 'Sfat următor'">
-                {{ isEn ? 'Next' : 'Următor' }} →
-              </button>
-            </div>
-            <button type="button" class="nav-btn nav-btn-accent" @click="randomTip">
-              {{ isEn ? 'Shuffle' : 'Aleatoriu' }}
+          <!-- Scrollable List of Takeaways -->
+          <div v-else class="notes-feed">
+            <article v-for="(item, idx) in visibleNotesList" :key="itemKey(item) + '-' + idx" class="note-card">
+              <div class="note-top">
+                <span class="note-course">{{ item.courseLabel || 'QualiAdept' }}</span>
+                <button
+                  type="button"
+                  class="bm-icon-btn"
+                  :class="{ 'is-saved': isBookmarked(item) }"
+                  @click="toggleBookmark(item)"
+                  :title="isEn ? 'Toggle bookmark' : 'Salvează / Șterge din favorite'"
+                >
+                  {{ isBookmarked(item) ? '★' : '☆' }}
+                </button>
+              </div>
+              <h4 v-if="item.tipTitle" class="note-title">{{ item.tipTitle }}</h4>
+              <p class="note-body">{{ truncate(item.tipBody || item.text, 220) }}</p>
+              <a
+                v-if="item.url && !isCurrentRoute(item.url)"
+                :href="item.url"
+                class="note-link"
+                @click="isOpen = false"
+              >
+                {{ isEn ? 'Open lesson →' : 'Deschide lecția →' }}
+              </a>
+            </article>
+
+            <button
+              v-if="notesList.length > notesLimit"
+              type="button"
+              class="load-more-btn"
+              @click="notesLimit += 10"
+            >
+              {{ isEn
+                ? `Show more (${notesList.length - notesLimit} remaining)`
+                : `Încarcă mai multe (${notesList.length - notesLimit} rămase)`
+              }}
             </button>
           </div>
         </div>
+
+        <!-- Clean Sticky Footer Bar -->
+        <footer class="hub-footer">
+          <a :href="simulatorUrl" class="hf-link hf-sim" @click="isOpen = false">
+            <span class="hf-dot" aria-hidden="true"></span>
+            <span>{{ isEn ? 'ISTQB Simulator' : 'Simulator ISTQB' }}</span>
+          </a>
+          <a :href="BUY_ME_A_COFFEE_URL" target="_blank" rel="noopener noreferrer" class="hf-link hf-bmc">
+            <span>{{ isEn ? 'Support & Shop ☕' : 'Susține & Shop ☕' }}</span>
+          </a>
+        </footer>
       </aside>
     </transition>
   </div>
@@ -235,7 +405,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
-import { MENTOR_TIPS_VAULT, TIP_CATEGORIES } from '../mentorTipsVault.mjs'
+import { MENTOR_TIPS_VAULT } from '../mentorTipsVault.mjs'
 import { data as extractedLmsTips } from '../lmsContentTips.data.mjs'
 import {
   isHomePageRoute,
@@ -244,18 +414,28 @@ import {
   getContextualTipsForRoute,
   queryMentorKnowledgeBase
 } from '../lmsTipsExtractor.mjs'
+import { generateExamSet } from '../istqb/istqbEngine.mjs'
+import { BUY_ME_A_COFFEE_URL } from '../supportConfig.mjs'
 
+const BOOKMARKS_KEY = 'qualiadept_hub_bookmarks_v1'
 const route = useRoute()
 
 const isMounted = ref(false)
 const isOpen = ref(false)
+const activeTab = ref('search') // 'search' | 'quiz' | 'notes'
 const scrollPercent = ref(0)
 const searchQuery = ref('')
-const requestedScope = ref('auto')
-const selectedCategory = ref('all')
-const currentTipIdx = ref(0)
+const notesView = ref('auto') // 'auto' | 'page' | 'course' | 'all' | 'saved'
+const notesLimit = ref(10)
 const liveDomTips = ref([])
 const searchInputRef = ref(null)
+const savedBookmarks = ref([])
+
+// Mini-Quiz State
+const miniQuestion = ref(null)
+const miniSelected = ref(null)
+const quizStats = ref({ correct: 0, total: 0 })
+let quizSeedCounter = 1
 
 const isEn = computed(() => {
   const path = route.path || (typeof window !== 'undefined' ? window.location.pathname : '/ro/')
@@ -263,22 +443,35 @@ const isEn = computed(() => {
 })
 
 const currentLang = computed(() => (isEn.value ? 'en' : 'ro'))
-
 const isHomePage = computed(() => isHomePageRoute(route.path))
-
-const cleanCategories = computed(() =>
-  TIP_CATEGORIES.map((c) => ({
-    id: c.id,
-    labelRo: c.id === 'all' ? 'Toate' : c.labelRo,
-    labelEn: c.id === 'all' ? 'All' : c.labelEn
-  }))
-)
-
-const quickPrompts = computed(() =>
+const simulatorUrl = computed(() =>
   isEn.value
-    ? ['BVA', 'Playwright getByRole', 'SQL JOIN', 'ISTQB', 'Linux grep']
-    : ['Valori Limită', 'Playwright getByRole', 'SQL JOIN', 'ISTQB', 'Linux grep']
+    ? '/en/sessions/masterclass-qa-manual/istqb-simulator'
+    : '/ro/sessions/masterclass-qa-manual/istqb-simulator'
 )
+
+const contextualQuickPrompts = computed(() => {
+  const p = (route.path || '').toLowerCase()
+  if (p.includes('playwright')) {
+    return isEn.value
+      ? ['getByRole', 'POM', 'Fixtures', 'API Mocking', 'Trace Viewer']
+      : ['getByRole', 'POM', 'Fixtures', 'API Mocking', 'Trace Viewer']
+  }
+  if (p.includes('python')) {
+    return ['pytest', 'OOP', 'requests', 'Selenium', 'List comprehension']
+  }
+  if (p.includes('linux')) {
+    return ['grep', 'chmod', 'pipe', 'SSH', 'Bash']
+  }
+  return isEn.value
+    ? ['Boundary Value', 'Playwright getByRole', 'SQL JOIN', 'ISTQB', 'HTTP 403']
+    : ['Valori Limită', 'Playwright getByRole', 'SQL JOIN', 'ISTQB', 'Testare Statică']
+})
+
+const effectiveScope = computed(() => {
+  if (notesView.value === 'saved') return 'all'
+  return notesView.value
+})
 
 const contextData = computed(() =>
   getContextualTipsForRoute({
@@ -287,25 +480,25 @@ const contextData = computed(() =>
     extractedTips: Array.isArray(extractedLmsTips) ? extractedLmsTips : [],
     liveDomTips: liveDomTips.value,
     baseVaultTips: MENTOR_TIPS_VAULT,
-    requestedScope: requestedScope.value,
-    categoryFilter: selectedCategory.value
+    requestedScope: effectiveScope.value,
+    categoryFilter: 'all'
   })
 )
 
-const activeScope = computed(() => contextData.value.activeScope)
-const activeTips = computed(() => contextData.value.tips || [])
-
-const currentTip = computed(() => {
-  if (!activeTips.value.length) return null
-  return activeTips.value[currentTipIdx.value % activeTips.value.length]
-})
-
 const totalIndexedCount = computed(() => contextData.value.counts?.all || MENTOR_TIPS_VAULT.length)
 
-const contextBadgeCount = computed(() => {
-  if (isHomePage.value) return 0
-  return contextData.value.counts?.page || 0
+const featuredLessonTip = computed(() => {
+  if (isHomePage.value) return null
+  const tips = contextData.value.tips || []
+  return tips.length > 0 ? tips[0] : null
 })
+
+const notesList = computed(() => {
+  if (notesView.value === 'saved') return savedBookmarks.value
+  return contextData.value.tips || []
+})
+
+const visibleNotesList = computed(() => notesList.value.slice(0, notesLimit.value))
 
 const searchResult = computed(() => {
   const q = searchQuery.value.trim()
@@ -320,11 +513,113 @@ const searchResult = computed(() => {
   })
 })
 
+const miniIsCorrect = computed(() => {
+  if (!miniQuestion.value || miniSelected.value === null) return false
+  return miniQuestion.value.correct.includes(miniSelected.value)
+})
+
+function itemKey(item) {
+  if (!item) return ''
+  const title = (item.tipTitle || '').trim().toLowerCase()
+  const body = (item.tipBody || item.text || '').trim().slice(0, 60).toLowerCase()
+  return `${title}|${body}`
+}
+
+function isBookmarked(item) {
+  const key = itemKey(item)
+  if (!key) return false
+  return savedBookmarks.value.some((b) => itemKey(b) === key)
+}
+
+function toggleBookmark(item) {
+  const key = itemKey(item)
+  if (!key) return
+  const exists = savedBookmarks.value.some((b) => itemKey(b) === key)
+  if (exists) {
+    savedBookmarks.value = savedBookmarks.value.filter((b) => itemKey(b) !== key)
+  } else {
+    savedBookmarks.value = [
+      {
+        tipTitle: item.tipTitle || '',
+        tipBody: item.tipBody || item.text || '',
+        courseLabel: item.courseLabel || 'QualiAdept',
+        url: item.url || item.sourceUrl || route.path
+      },
+      ...savedBookmarks.value
+    ].slice(0, 40)
+  }
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(savedBookmarks.value))
+    } catch {
+      // ignore storage errors
+    }
+  }
+}
+
+function loadBookmarks() {
+  if (typeof window === 'undefined') return
+  try {
+    const raw = window.localStorage.getItem(BOOKMARKS_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    savedBookmarks.value = Array.isArray(parsed) ? parsed : []
+  } catch {
+    savedBookmarks.value = []
+  }
+}
+
+function loadNextMiniQuestion() {
+  miniSelected.value = null
+  const seed = Date.now() + quizSeedCounter * 7919
+  quizSeedCounter += 1
+  try {
+    const batch = generateExamSet({
+      mode: 'practice',
+      lang: currentLang.value,
+      chapters: [1, 2, 3, 4, 5, 6],
+      count: 10,
+      seed
+    })
+    // Pick a crisp single-choice (1-of-4) question so the mini-quiz stays instant & 1-click
+    const picked = batch.find((q) => !q.multi && q.options.length === 4) || batch[0]
+    miniQuestion.value = picked || null
+  } catch {
+    miniQuestion.value = null
+  }
+}
+
+function answerMiniQuestion(idx) {
+  if (miniSelected.value !== null || !miniQuestion.value) return
+  miniSelected.value = idx
+  quizStats.value.total += 1
+  if (miniQuestion.value.correct.includes(idx)) {
+    quizStats.value.correct += 1
+  }
+}
+
+function switchTab(tab) {
+  activeTab.value = tab
+  if (tab === 'search') {
+    nextTick(() => searchInputRef.value?.focus())
+  } else if (tab === 'quiz' && !miniQuestion.value) {
+    loadNextMiniQuestion()
+  } else if (tab === 'notes') {
+    if (notesView.value === 'auto') {
+      notesView.value = !isHomePage.value && contextData.value.counts.page > 0 ? 'page' : 'all'
+    }
+  }
+}
+
+function setNotesView(view) {
+  notesView.value = view
+  notesLimit.value = 10
+}
+
 function isCurrentRoute(url) {
   return normalizeRouteUrl(url) === normalizeRouteUrl(route.path)
 }
 
-function truncate(text = '', max = 130) {
+function truncate(text = '', max = 140) {
   const clean = String(text || '').trim()
   if (clean.length <= max) return clean
   return clean.slice(0, max - 1).trimEnd() + '…'
@@ -333,9 +628,11 @@ function truncate(text = '', max = 130) {
 function toggleOpen() {
   isOpen.value = !isOpen.value
   if (isOpen.value) {
-    nextTick(() => {
-      searchInputRef.value?.focus()
-    })
+    if (activeTab.value === 'search') {
+      nextTick(() => searchInputRef.value?.focus())
+    } else if (activeTab.value === 'quiz' && !miniQuestion.value) {
+      loadNextMiniQuestion()
+    }
   }
 }
 
@@ -345,35 +642,6 @@ function handleEsc() {
   } else {
     isOpen.value = false
   }
-}
-
-function setScope(scope) {
-  requestedScope.value = scope
-  currentTipIdx.value = 0
-}
-
-function selectCategory(catId) {
-  selectedCategory.value = catId
-  currentTipIdx.value = 0
-}
-
-function nextTip() {
-  if (!activeTips.value.length) return
-  currentTipIdx.value = (currentTipIdx.value + 1) % activeTips.value.length
-}
-
-function prevTip() {
-  if (!activeTips.value.length) return
-  currentTipIdx.value = (currentTipIdx.value - 1 + activeTips.value.length) % activeTips.value.length
-}
-
-function randomTip() {
-  if (activeTips.value.length <= 1) return
-  let next = currentTipIdx.value
-  while (next === currentTipIdx.value) {
-    next = Math.floor(Math.random() * activeTips.value.length)
-  }
-  currentTipIdx.value = next
 }
 
 function refreshLiveDomTips() {
@@ -409,10 +677,12 @@ function handleGlobalKeydown(e) {
 watch(
   () => route.path,
   () => {
-    requestedScope.value = 'auto'
-    currentTipIdx.value = 0
+    notesView.value = 'auto'
+    notesLimit.value = 10
     searchQuery.value = ''
     scrollPercent.value = 0
+    miniQuestion.value = null
+    miniSelected.value = null
     nextTick(() => {
       setTimeout(refreshLiveDomTips, 150)
     })
@@ -421,6 +691,7 @@ watch(
 
 onMounted(() => {
   isMounted.value = true
+  loadBookmarks()
   updateScrollProgress()
   refreshLiveDomTips()
   window.addEventListener('scroll', updateScrollProgress, { passive: true })
@@ -455,406 +726,464 @@ onUnmounted(() => {
 
 .qa-reading-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--qa-cobalt, #0B6BB8) 0%, var(--qa-emerald, #10B981) 100%);
+  background: linear-gradient(90deg, #146EF5 0%, #10B981 100%);
   transition: width 0.12s linear;
 }
 
-/* Discreet Floating Trigger */
-.qa-assistant-fab {
+/* ============================================================
+   ELEVATED FLOATING TRIGGER PILL (QA STUDY HUB)
+   ============================================================ */
+.qa-hub-fab {
   position: fixed;
   right: 22px;
   bottom: 22px;
   z-index: 80;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px;
+  gap: 9px;
+  height: 44px;
+  padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--qa-border-strong, rgba(148, 163, 184, 0.25));
-  background: var(--qa-surface-card, #ffffff);
-  color: var(--vp-c-text-1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, #0B1D34 0%, #113B73 60%, #146EF5 100%);
+  color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  box-shadow: 0 14px 34px -8px rgba(10, 37, 64, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-.qa-assistant-fab:hover {
+.qa-hub-fab:hover {
   transform: translateY(-2px);
-  border-color: var(--qa-cobalt, #0B6BB8);
-  box-shadow: 0 14px 32px -10px rgba(11, 107, 184, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 40px -8px rgba(20, 110, 245, 0.55);
 }
 
-.qa-assistant-fab.is-open {
-  background: var(--qa-cobalt, #0B6BB8);
-  border-color: var(--qa-cobalt, #0B6BB8);
-  color: #ffffff;
+.qa-hub-fab.is-open {
+  background: var(--qa-surface-card, #0F172A);
+  color: var(--vp-c-text-1);
+  border-color: var(--qa-border-strong);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.3);
 }
 
 .fab-icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: var(--qa-cobalt, #0B6BB8);
+  color: #6EE7B7;
 }
 
-.qa-assistant-fab.is-open .fab-icon {
-  color: #ffffff;
+.qa-hub-fab.is-open .fab-icon {
+  color: var(--vp-c-text-2);
 }
 
-.fab-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--qa-emerald-soft, rgba(16, 185, 129, 0.14));
-  color: var(--qa-emerald, #10B981);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 700;
+.fab-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
 }
 
 .fab-kbd {
-  padding: 2px 5px;
-  border-radius: 5px;
-  border: 1px solid var(--qa-border-subtle, rgba(148, 163, 184, 0.2));
-  background: var(--qa-surface-recessed, rgba(148, 163, 184, 0.1));
-  color: var(--vp-c-text-3);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
 }
 
-/* Popover Knowledge Panel */
-.qa-assistant-panel {
+/* ============================================================
+   3-TAB STUDIO PANEL
+   ============================================================ */
+.qa-hub-panel {
   position: fixed;
   right: 22px;
-  bottom: 74px;
-  z-index: 85;
-  width: 400px;
-  max-width: calc(100vw - 28px);
-  max-height: min(560px, calc(100vh - 110px));
+  bottom: 76px;
+  z-index: 82;
+  width: min(430px, calc(100vw - 28px));
+  max-height: min(640px, calc(100vh - 108px));
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
-  border: 1px solid var(--qa-border-strong, rgba(148, 163, 184, 0.25));
-  background: var(--qa-surface-card, #ffffff);
-  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 18px;
+  border: 1px solid var(--qa-border-strong);
+  background: var(--qa-surface-card);
+  color: var(--vp-c-text-1);
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-.panel-header {
+.hub-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid var(--qa-border-subtle, rgba(148, 163, 184, 0.18));
-  background: var(--qa-surface-recessed, rgba(148, 163, 184, 0.06));
+  background: linear-gradient(135deg, #09192D 0%, #0E2B52 100%);
+  color: #FFFFFF;
 }
 
-.panel-title-wrap {
+.hub-brand {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
-.panel-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--qa-emerald, #10B981);
+.hub-badge-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(20, 110, 245, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #6EE7B7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
-.panel-title {
-  margin: 0;
-  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  line-height: 1.2;
+.hub-brand-copy { min-width: 0; }
+
+.hub-title {
+  margin: 0 !important;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  color: #FFFFFF !important;
 }
 
-.panel-subtitle {
+.hub-subtitle {
   margin: 2px 0 0;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--vp-c-text-3);
+  font-size: 10.5px;
+  color: rgba(203, 213, 225, 0.85);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.panel-close-btn {
+.hub-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hub-score-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+
+.hub-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+}
+
+.hub-close-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+/* 3-Tab Navigation Bar */
+.hub-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--qa-surface-recessed);
+  border-bottom: 1px solid var(--qa-border-subtle);
+}
+
+.hub-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 6px;
+  white-space: nowrap;
+  border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--vp-c-text-2);
+  font-size: 12.5px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.panel-close-btn:hover {
-  background: var(--qa-surface-card);
-  border-color: var(--qa-border-subtle);
+.hub-tab:hover {
   color: var(--vp-c-text-1);
+  background: var(--qa-surface-card);
 }
 
-/* Search Section */
-.panel-search-wrap {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--qa-border-subtle, rgba(148, 163, 184, 0.16));
+.hub-tab.is-active {
+  background: var(--qa-surface-card);
+  border-color: var(--qa-border-strong);
+  color: var(--qa-cobalt);
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.18);
 }
 
-.panel-search-box {
+.tab-pill-new {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10B981;
+}
+
+.tab-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--qa-cobalt-soft);
+  color: var(--qa-cobalt);
+}
+
+/* Body Container */
+.hub-body {
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 220px;
+}
+
+/* Search Box */
+.hub-search-box {
   position: relative;
   display: flex;
   align-items: center;
+  margin-bottom: 12px;
 }
 
-.panel-search-icon {
+.hub-search-icon {
   position: absolute;
   left: 11px;
   color: var(--vp-c-text-3);
   pointer-events: none;
 }
 
-.panel-search-input {
+.hub-search-input {
   width: 100%;
-  height: 36px;
-  padding: 0 30px 0 34px;
-  border-radius: 8px;
-  border: 1px solid var(--qa-border-strong, rgba(148, 163, 184, 0.25));
+  height: 38px;
+  padding: 0 32px 0 34px;
+  border-radius: 10px;
+  border: 1px solid var(--qa-border-strong);
   background: var(--qa-surface-recessed);
   color: var(--vp-c-text-1);
   font-size: 13px;
-  font-family: inherit;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.panel-search-input:focus {
   outline: none;
-  border-color: var(--qa-cobalt, #0B6BB8);
-  box-shadow: 0 0 0 3px var(--qa-cobalt-soft, rgba(11, 107, 184, 0.15));
+  transition: border-color 0.15s ease;
 }
 
-.panel-search-clear {
+.hub-search-input:focus {
+  border-color: #146EF5;
+}
+
+.hub-search-clear {
   position: absolute;
   right: 8px;
   width: 22px;
   height: 22px;
   border: none;
-  background: transparent;
-  color: var(--vp-c-text-3);
-  font-size: 16px;
-  line-height: 1;
+  border-radius: 50%;
+  background: var(--qa-border-subtle);
+  color: var(--vp-c-text-2);
   cursor: pointer;
-  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1;
 }
 
-.panel-search-clear:hover {
-  color: var(--vp-c-text-1);
+.idle-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-text-3);
+  margin-bottom: 8px;
 }
 
 .quick-prompts {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 9px;
+  margin-bottom: 14px;
 }
 
 .quick-chip {
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
   border: 1px solid var(--qa-border-subtle);
-  background: transparent;
-  color: var(--vp-c-text-2);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.quick-chip:hover {
-  border-color: var(--qa-cobalt);
-  color: var(--qa-cobalt);
-  background: var(--qa-cobalt-soft);
-}
-
-/* Body Content */
-.panel-body {
-  padding: 14px 16px 16px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Scope Bar */
-.scope-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 6px;
-  padding: 3px;
-  border-radius: 9px;
   background: var(--qa-surface-recessed);
-  border: 1px solid var(--qa-border-subtle);
-}
-
-.scope-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
   color: var(--vp-c-text-2);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.14s ease, color 0.14s ease;
 }
 
-.scope-btn span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  opacity: 0.75;
+.quick-chip:hover {
+  border-color: #146EF5;
+  color: var(--qa-cobalt);
 }
 
-.scope-btn.is-active {
-  background: var(--qa-surface-card);
-  color: var(--vp-c-text-1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-}
-
-/* Category Row */
-.category-row {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-}
-.category-row::-webkit-scrollbar {
-  display: none;
-}
-
-.cat-chip {
-  flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+.hub-spotlight-tip {
+  padding: 13px 14px;
+  border-radius: 12px;
   border: 1px solid var(--qa-border-subtle);
-  background: transparent;
-  color: var(--vp-c-text-2);
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.cat-chip:hover {
-  border-color: var(--qa-cobalt);
-  color: var(--vp-c-text-1);
-}
-
-.cat-chip.is-active {
-  background: var(--qa-cobalt);
-  border-color: var(--qa-cobalt);
-  color: #ffffff;
-}
-
-/* Tip Card & Search Answer Card */
-.tip-card,
-.qa-answer-card {
-  padding: 14px 15px;
-  border-radius: 10px;
-  border: 1px solid var(--qa-border-subtle);
-  border-left: 3px solid var(--qa-cobalt, #0B6BB8);
   background: var(--qa-surface-recessed);
 }
 
-.qa-answer-card {
-  border-left-color: var(--qa-emerald, #10B981);
-}
-
-.tip-card-meta,
-.answer-meta {
+.st-top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  align-items: center;
+  margin-bottom: 6px;
 }
 
-.tip-source-pill,
-.answer-badge {
+.st-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--qa-cobalt, #0B6BB8);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--qa-cobalt);
 }
 
-.answer-badge {
-  color: var(--qa-emerald, #10B981);
+.st-title {
+  margin: 0 0 5px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: var(--vp-c-text-1) !important;
 }
 
-.answer-course,
-.tip-counter {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--vp-c-text-3);
-}
-
-.tip-card-title,
-.answer-title {
-  margin: 0 0 6px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  line-height: 1.35;
-}
-
-.tip-card-body,
-.answer-body {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
+.st-body {
+  margin: 0 0 10px;
+  font-size: 12.6px;
+  line-height: 1.5;
   color: var(--vp-c-text-2);
 }
 
-.tip-card-link-row,
-.answer-footer {
+.st-more-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--qa-cobalt);
+  font-size: 12.2px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Bookmark Star Button */
+.bm-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-card);
+  color: var(--vp-c-text-3);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bm-icon-btn.is-saved {
+  color: #F59E0B;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.ml-auto { margin-left: auto; }
+
+/* Answer & Related Cards */
+.qa-answer-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(20, 110, 245, 0.35);
+  background: var(--qa-surface-recessed);
+}
+
+.answer-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 11px;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.answer-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10B981;
+}
+
+.answer-course {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vp-c-text-3);
+}
+
+.answer-title {
+  margin: 0 0 6px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.answer-body {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.54;
+  color: var(--vp-c-text-2);
+}
+
+.answer-footer {
+  margin-top: 10px;
   padding-top: 9px;
   border-top: 1px solid var(--qa-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
 .answer-source {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--vp-c-text-3);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -864,135 +1193,337 @@ onUnmounted(() => {
 .answer-link {
   font-size: 12px;
   font-weight: 700;
-  color: var(--qa-cobalt, #0B6BB8);
-  text-decoration: none;
+  color: var(--qa-cobalt) !important;
+  text-decoration: none !important;
   white-space: nowrap;
 }
 
-.answer-link:hover {
-  text-decoration: underline;
+.alt-matches { margin-top: 12px; }
+.alt-heading {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+  margin-bottom: 7px;
 }
 
-/* Alternative Matches */
-.alt-matches {
+.alt-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-recessed);
+  margin-bottom: 6px;
+}
+
+.alt-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.alt-title { font-size: 12.5px; color: var(--vp-c-text-1); }
+.alt-link { font-weight: 800; color: var(--qa-cobalt) !important; text-decoration: none !important; }
+.alt-body { margin: 3px 0 0; font-size: 11.8px; color: var(--vp-c-text-2); line-height: 1.45; }
+
+.qa-empty-search {
+  text-align: center;
+  padding: 20px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--qa-border-strong);
+}
+
+.empty-title { margin: 0 0 4px; font-weight: 700; font-size: 13.5px; color: var(--vp-c-text-1); }
+.empty-desc { margin: 0; font-size: 12.2px; color: var(--vp-c-text-2); line-height: 1.5; }
+
+/* ============================================================
+   TAB 2: MINI-QUIZ
+   ============================================================ */
+.mq-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+}
+
+.mq-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-weight: 800;
+  background: var(--qa-surface-recessed);
+  border: 1px solid var(--qa-border-subtle);
+  color: var(--vp-c-text-2);
+}
+
+.mq-k1 { color: #10B981; border-color: rgba(16, 185, 129, 0.35); }
+.mq-k2 { color: #146EF5; border-color: rgba(20, 110, 245, 0.35); }
+.mq-k3 { color: #D97706; border-color: rgba(217, 119, 6, 0.35); }
+
+.mq-counter { margin-left: auto; color: var(--vp-c-text-2); }
+
+.mq-prompt {
+  margin: 0 0 10px;
+  font-size: 13.4px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+  white-space: pre-line;
+}
+
+.mq-code {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg, #101720);
+  border: 1px solid var(--qa-border-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.mq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mq-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--qa-border-strong);
+  background: var(--qa-surface-recessed);
+  color: var(--vp-c-text-1);
+  font-size: 12.3px;
+  line-height: 1.38;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.mq-opt:hover:not(:disabled) {
+  border-color: #146EF5;
+}
+
+.mq-opt.is-correct {
+  border-color: #10B981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.mq-opt.is-wrong {
+  border-color: #EF4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.mq-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 10.5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--qa-surface-card);
+  border: 1px solid var(--qa-border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mq-feedback {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 11.8px;
+  line-height: 1.44;
+}
+
+.mq-fb-ok {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.mq-fb-err {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.mq-feedback p { margin: 3px 0 0; color: var(--vp-c-text-2); }
+
+.mq-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.mq-next-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: none;
+  background: #146EF5;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.mq-next-btn:hover { background: #0F5CD1; }
+
+.mq-full-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #10B981 !important;
+  text-decoration: none !important;
+}
+
+/* ============================================================
+   TAB 3: SCANNABLE NOTES & BOOKMARKS
+   ============================================================ */
+.scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.scope-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--qa-border-subtle);
+  background: var(--qa-surface-recessed);
+  color: var(--vp-c-text-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scope-btn.is-active {
+  border-color: #146EF5;
+  background: var(--qa-cobalt-soft);
+  color: var(--qa-cobalt);
+}
+
+.scope-btn span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.notes-feed {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.alt-heading {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--vp-c-text-3);
-}
-
-.alt-item {
-  padding: 10px 12px;
-  border-radius: 8px;
+.note-card {
+  padding: 11px 12px;
+  border-radius: 11px;
   border: 1px solid var(--qa-border-subtle);
-  background: transparent;
+  background: var(--qa-surface-recessed);
 }
 
-.alt-item-top {
+.note-top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 3px;
+  align-items: center;
+  margin-bottom: 4px;
 }
 
-.alt-title {
-  font-size: 12.5px;
-  color: var(--vp-c-text-1);
-}
-
-.alt-link {
-  font-size: 12.5px;
+.note-course {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
   font-weight: 700;
   color: var(--qa-cobalt);
-  text-decoration: none;
 }
 
-.alt-body {
+.note-title {
+  margin: 0 0 4px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.note-body {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 12.2px;
+  line-height: 1.48;
   color: var(--vp-c-text-2);
 }
 
-/* Empty Search */
-.qa-empty-search {
-  padding: 18px 14px;
-  text-align: center;
-  border-radius: 10px;
-  border: 1px dashed var(--qa-border-strong);
-}
-
-.empty-title {
-  margin: 0 0 4px;
-  font-size: 13.5px;
+.note-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.8px;
   font-weight: 700;
-  color: var(--vp-c-text-1);
+  color: var(--qa-cobalt) !important;
+  text-decoration: none !important;
 }
 
-.empty-desc {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--vp-c-text-2);
-}
-
-/* Footer Controls */
-.panel-nav-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.nav-group {
-  display: flex;
-  gap: 6px;
-}
-
-.nav-btn {
-  padding: 6px 11px;
-  border-radius: 7px;
+.load-more-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
   border: 1px solid var(--qa-border-strong);
-  background: transparent;
+  background: var(--qa-surface-card);
   color: var(--vp-c-text-1);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12.2px;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
-.nav-btn:hover {
-  border-color: var(--qa-cobalt);
-  color: var(--qa-cobalt);
-  background: var(--qa-cobalt-soft);
+/* ============================================================
+   STICKY FOOTER BAR
+   ============================================================ */
+.hub-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--qa-surface-recessed);
+  border-top: 1px solid var(--qa-border-subtle);
 }
 
-.nav-btn-accent {
-  border-color: transparent;
-  background: var(--qa-emerald-soft, rgba(16, 185, 129, 0.14));
-  color: var(--qa-emerald, #10B981);
+.hf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none !important;
 }
 
-.nav-btn-accent:hover {
-  background: var(--qa-emerald, #10B981);
-  color: #ffffff;
-  border-color: var(--qa-emerald, #10B981);
+.hf-sim { color: #10B981 !important; }
+.hf-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
 }
 
-/* Transition */
+.hf-bmc { color: #D97706 !important; }
+.dark .hf-bmc { color: #FBBF24 !important; }
+
+/* Transitions & Responsive */
 .qa-panel-fade-enter-active,
 .qa-panel-fade-leave-active {
-  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.16s ease, transform 0.18s ease;
 }
+
 .qa-panel-fade-enter-from,
 .qa-panel-fade-leave-to {
   opacity: 0;
@@ -1000,20 +1531,31 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
-  .qa-assistant-fab {
+  .qa-hub-fab {
     right: 14px;
     bottom: 14px;
-    height: 38px;
-    padding: 0 12px;
+    height: 40px;
+    padding: 0 13px;
+    font-size: 12.8px;
   }
-  .fab-kbd {
-    display: none;
-  }
-  .qa-assistant-panel {
-    right: 14px;
-    left: 14px;
-    width: auto;
+  .fab-kbd { display: none; }
+  .qa-hub-panel {
+    right: 12px;
     bottom: 62px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 88px);
+  }
+  .hub-tabs {
+    gap: 4px;
+    padding: 8px 8px;
+  }
+  .hub-tab {
+    font-size: 11.5px;
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .tab-pill-new {
+    display: none;
   }
 }
 </style>

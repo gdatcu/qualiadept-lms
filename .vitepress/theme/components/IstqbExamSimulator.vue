@@ -238,6 +238,33 @@
           </table>
         </div>
       </section>
+
+      <!-- Printable 120-Q Master Workbook & Support Resource Bar -->
+      <section class="lobby-resource-strip">
+        <div class="lrs-copy">
+          <span class="lrs-kicker">{{ isEn ? 'OFFLINE STUDY & COMMUNITY SUPPORT' : 'STUDIU OFFLINE & SUSȚINERE COMUNITATE' }}</span>
+          <h4>
+            {{ isEn
+              ? 'Prefer paper-exam practice? Get the 74-page 120-Question ISTQB® Workbook (EN + RO)'
+              : 'Vrei să exersezi pe hârtie? Descarcă Caietul Printabil cu 120 Întrebări Unice (74 pagini EN + RO)'
+            }}
+          </h4>
+          <p>
+            {{ isEn
+              ? '3 full zero-duplicate mock exams (8/6/4/11/9/2), printable bubble sheets, worked K3 formulas & full solutions — or support this free simulator with a coffee.'
+              : '3 examene complete fără duplicate (8/6/4/11/9/2), foi de răspuns printabile, formule K3 rezolvate și barem complet — sau susține simulatorul gratuit cu o cafea.'
+            }}
+          </p>
+        </div>
+        <div class="lrs-actions">
+          <a :href="BUY_ME_A_COFFEE_SHOP_URL" target="_blank" rel="noopener noreferrer" class="lrs-btn-primary">
+            {{ isEn ? 'Get 120-Q Workbook (€19) ↗' : 'Caiet Printabil 120 Q (€19) ↗' }}
+          </a>
+          <a :href="BUY_ME_A_COFFEE_URL" target="_blank" rel="noopener noreferrer" class="lrs-btn-coffee">
+            {{ isEn ? 'Buy a coffee ☕' : 'Oferă o cafea ☕' }}
+          </a>
+        </div>
+      </section>
     </div>
 
     <!-- ================================================================
@@ -657,6 +684,7 @@ import {
   evaluateExamSession
 } from '../istqb/istqbEngine.mjs'
 import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
+import { BUY_ME_A_COFFEE_URL, BUY_ME_A_COFFEE_SHOP_URL } from '../supportConfig.mjs'
 
 const STORAGE_KEY = 'qualiadept_istqb_simulator_v1'
 const LETTERS = ['A', 'B', 'C', 'D', 'E']
@@ -2272,5 +2300,108 @@ onUnmounted(stopTimer)
   color: var(--vp-c-text-2);
   padding-top: 10px;
   border-top: 1px dashed var(--qa-border-strong);
+}
+
+/* Lobby Printable Workbook & Support Bar */
+.lobby-resource-strip {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  background:
+    radial-gradient(ellipse 48% 90% at 100% 0%, rgba(245, 158, 11, 0.11), transparent 70%),
+    radial-gradient(ellipse 45% 90% at 0% 100%, rgba(16, 185, 129, 0.08), transparent 70%),
+    var(--qa-surface-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .lobby-resource-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+.lrs-copy { flex: 1; min-width: 0; }
+.lrs-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--qa-emerald);
+}
+
+.lrs-copy h4 {
+  margin: 4px 0 0 !important;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.lrs-copy p {
+  margin: 5px 0 0 !important;
+  font-size: 13.2px !important;
+  line-height: 1.52 !important;
+  color: var(--vp-c-text-2) !important;
+}
+
+.lrs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lrs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #10B981;
+  color: #052E1E !important;
+  font-weight: 800;
+  font-size: 13.2px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.lrs-btn-primary:hover {
+  background: #34D399;
+  transform: translateY(-1px);
+}
+
+.lrs-btn-coffee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 119, 6, 0.38);
+  background: rgba(245, 158, 11, 0.12);
+  color: #B45309 !important;
+  font-weight: 800;
+  font-size: 13.2px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.dark .lrs-btn-coffee {
+  color: #FBBF24 !important;
+}
+
+.lrs-btn-coffee:hover {
+  background: rgba(245, 158, 11, 0.2);
+  transform: translateY(-1px);
 }
 </style>

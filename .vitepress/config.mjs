@@ -236,6 +236,7 @@ export default defineConfig({
             text: 'Susține',
             items: [
               { text: 'Oferă o cafea ☕', link: 'https://buymeacoffee.com/qualiadept' },
+              { text: 'Shop (Caiet ISTQB & Mentorat)', link: 'https://buymeacoffee.com/qualiadept/extras' },
               { text: 'Suport Email', link: 'mailto:george@qualiadept.eu' }
             ]
           },
@@ -469,6 +470,7 @@ export default defineConfig({
             text: 'Support',
             items: [
               { text: 'Buy Me a Coffee ☕', link: 'https://buymeacoffee.com/qualiadept' },
+              { text: 'Shop (ISTQB Book & Mentoring)', link: 'https://buymeacoffee.com/qualiadept/extras' },
               { text: 'Email Support', link: 'mailto:george@qualiadept.eu' }
             ]
           },
