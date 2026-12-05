@@ -17,6 +17,14 @@ Options -Indexes
     RewriteEngine On
     RewriteBase /
 
+    # Force non-www and HTTPS canonical host (scoped strictly to qualiadept.eu)
+    RewriteCond %{HTTP_HOST} ^www\.qualiadept\.eu$ [NC]
+    RewriteRule ^(.*)$ https://qualiadept.eu/$1 [R=301,L,NE]
+
+    RewriteCond %{HTTP_HOST} ^qualiadept\.eu$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^(.*)$ https://qualiadept.eu/$1 [R=301,L,NE]
+
     # Route /ro/sessions/python-for-testing/ to syllabus
     RewriteRule ^ro/sessions/python-for-testing/?$ /ro/sessions/python-for-testing/syllabus.html [R=301,L]
     RewriteRule ^en/sessions/python-for-testing/?$ /en/sessions/python-for-testing/syllabus.html [R=301,L]

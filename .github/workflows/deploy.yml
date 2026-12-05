@@ -34,4 +34,4 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: .vitepress/dist/
-        server-dir: / # Aici punem / deoarece contul de FTP este deja blocat pe folderul lms
+        server-dir: / # Aici punem / deoarece contul de FTP (deploy@qualiadept.eu) este blocat pe folderul public_html (qualiadept.eu)

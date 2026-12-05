@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const SITE_URL = 'https://lms.qualiadept.eu'
+const SITE_URL = 'https://qualiadept.eu'
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview.jpg`
 
 const COURSE_META = {
