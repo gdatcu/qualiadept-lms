@@ -158,6 +158,9 @@ Install Node.js, Newman and the htmlextra reporter on your computer and write do
 
 ---
 
+
+<InteractiveChallenge id="qa-s10-1" />
+
 ## Chapter 3: The First Newman Run 🚀
 
 ::: info 🧠 Perspective
@@ -433,6 +436,9 @@ Generate an htmlextra report for the whole collection, with 2 iterations. Open t
 
 ---
 
+
+<InteractiveChallenge id="qa-s10-2" />
+
 ## Chapter 6: CI/CD Integration – Tests That Run by Themselves 🏭
 
 ::: info 🧠 Perspective
@@ -679,3 +685,6 @@ In April 2021, Codecov announced that attackers had gained access to its infrast
 **The lesson for the tester**: the CI pipeline is a privileged environment with access to secrets. Every tool and script you add to it (including Newman reporters or npm packages) is code that runs with access to those secrets. The good practices in this session are also security measures: pinned and verified versions (`package-lock.json`, `npm ci`), secrets passed only through the dedicated mechanism (`${{ secrets.… }}`), tokens with minimal rights and short lifetimes, and reports checked before publishing.
 
 > 💡 **Did you know?** This session concludes **Module 3 – Web and API Testing**. You started from the pixels of the graphical interface (Session 7), went down into the HTTP conversations (Session 8), automated them in Postman (Session 9) and turned them into a safety net that runs by itself (Session 10). In Module 4 we go down one more floor, to the foundation of every application: **the database**. You will learn to check directly, with SQL, that what the API "said" is exactly what was saved.
+
+
+<InteractiveChallenge id="qa-s10-3" />

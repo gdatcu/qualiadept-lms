@@ -217,6 +217,9 @@ Definește criteriile de ieșire pentru testarea modulului Recruitment din Orang
 
 ---
 
+
+<InteractiveChallenge id="qa-s2-1" />
+
 ## Capitolul 3: Analiza cerințelor, condițiile de testare și trasabilitatea 🔎
 
 ::: info 🧠 Perspectivă
@@ -491,6 +494,9 @@ S-a modificat doar logo-ul companiei din antetul paginilor OrangeHRM.
 
 ---
 
+
+<InteractiveChallenge id="qa-s2-2" />
+
 ## Capitolul 6: Testarea scriptată și testarea exploratorie 🧭
 
 ::: info 🧠 Perspectivă
@@ -664,3 +670,6 @@ Noul aeroport internațional din Denver (SUA) urma să aibă cel mai avansat sis
 ::: info 🧪 Exercițiu de reflexie
 Alege unul dintre cele trei proiecte. Scrie trei criterii de ieșire și două riscuri (unul de produs, unul de proiect) care, dacă ar fi fost incluse și respectate în planul de testare, ar fi putut preveni sau reduce dezastrul.
 :::
+
+
+<InteractiveChallenge id="qa-s2-3" />

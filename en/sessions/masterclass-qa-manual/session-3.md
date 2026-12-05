@@ -147,6 +147,9 @@ For each defect, say whether it would be found more easily statically, dynamical
 
 ---
 
+
+<InteractiveChallenge id="qa-s3-1" />
+
 ## Chapter 3: The review process and the roles around the table 👥
 
 ::: info 🧠 Perspective
@@ -408,6 +411,9 @@ function bonus(salary, seniority, rating) {
 
 ---
 
+
+<InteractiveChallenge id="qa-s3-2" />
+
 ## Chapter 6: Case study, recap and the practical mission 🧪
 
 ::: info 🧠 Perspective
@@ -537,3 +543,6 @@ On 3 December 1999, NASA's Mars Polar Lander lost contact with Earth during its 
 ::: info 🧪 Reflection Exercise
 For each of the three incidents, complete: (1) the work product in which the defect was located; (2) the type of review or static analysis best suited to catch it; (3) the role that should have flagged it.
 :::
+
+
+<InteractiveChallenge id="qa-s3-3" />

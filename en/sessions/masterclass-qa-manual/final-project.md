@@ -204,6 +204,9 @@ For the requirement "the employee's name has between 1 and 30 characters", write
 
 ---
 
+
+<InteractiveChallenge id="qa-fp-1" />
+
 ## Chapter 4: Stage 3 – Execution and Defect Reporting in Jira 🐞
 
 ::: info 🧠 Perspective
@@ -527,6 +530,9 @@ Write the executive summary of your report in at most 7 lines. Give it to someon
 
 ---
 
+
+<InteractiveChallenge id="qa-fp-2" />
+
 ## Chapter 8: The Grading Rubric, the Schedule and the Submission Checklist ✅
 
 ::: info 🧠 Perspective
@@ -679,3 +685,6 @@ For each of the three stories, phrase the exit criterion that, had it been respe
 ---
 
 **Good luck with the Final Project!** You now have everything you need to see it through: the mindset, the techniques, the tools and a clear grading rubric. And when you finish it, you will have more than a submitted project. You will have the first piece of your portfolio as a professional tester.
+
+
+<InteractiveChallenge id="qa-fp-3" />

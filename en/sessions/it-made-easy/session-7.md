@@ -218,6 +218,9 @@ Run `ipconfig /all` (on Windows) or `ip addr` (on Linux). Identify: your local I
 
 ---
 
+
+<InteractiveChallenge id="it-s7-1" />
+
 ## Chapter 3: DNS (Domain Name System) — The Phonebook of the Internet 📖
 
 ::: info 🧠 Perspective
@@ -566,6 +569,9 @@ Open Chrome DevTools (`F12`) → *Network* tab, then load the homepage of a majo
 
 ---
 
+
+<InteractiveChallenge id="it-s7-2" />
+
 ## Chapter 6: Network Security — Firewalls, VPNs, and DDoS Attacks 🛡️
 
 ::: info 🧠 Perspective
@@ -805,3 +811,6 @@ Picture a vast metropolis of millions of homes and shops connected to the outsid
 ::: info 🧪 Reflection Exercise
 Think about the apps and websites you use every single day. How many of them likely depend on the same cloud provider or the same identity service (such as "Sign in with Google")? If that single service went down for six hours, what could you still get done—and what would grind to a halt? How would you design a test plan to verify how your application behaves when an external third-party service stops responding?
 :::
+
+
+<InteractiveChallenge id="it-s7-3" />

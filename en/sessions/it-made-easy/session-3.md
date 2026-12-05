@@ -157,6 +157,9 @@ Did you know that standard SMS messages have a strict limit of 160 characters? H
 
 ---
 
+
+<InteractiveChallenge id="it-s3-1" />
+
 ## Chapter 3: Image and Sound Representation (Pixels, Colors, Sampling) 🎨🎵
 
 ::: info 🧠 Perspective
@@ -398,6 +401,9 @@ Look at the second diagram (the Ripple Carry Adder). What happens at the last ad
 
 ---
 
+
+<InteractiveChallenge id="it-s3-2" />
+
 ## Chapter 6: Boolean Algebra - The Math Behind Digital Decisions 🧮
 
 ::: info 🧠 Perspective
@@ -536,3 +542,6 @@ This is known as **Y2K38 (The Year 2038 Problem)**.
 
 - *Do some quick research: What internal counter, hidden deep inside nearly every operating system (Unix/Linux), measures time in seconds starting from January 1, 1970? What kind of binary register (how many bits) does it use, and why will millions of servers suddenly freeze in the year 2038 if they aren't updated?*
 :::
+
+
+<InteractiveChallenge id="it-s3-3" />

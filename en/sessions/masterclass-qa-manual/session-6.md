@@ -142,6 +142,9 @@ Draw the control flow graph for the following pseudocode and calculate the cyclo
 
 ---
 
+
+<InteractiveChallenge id="qa-s6-1" />
+
 ## Chapter 3: Statement Coverage 📝
 
 ::: info 🧠 Perspective
@@ -354,6 +357,9 @@ QualiMarket adds a new rule: "Customers with more than 1,000 accumulated points 
 
 ---
 
+
+<InteractiveChallenge id="qa-s6-2" />
+
 ## Chapter 6: White-box in Practice and Recap 🧰
 
 ::: info 🧠 Perspective
@@ -478,3 +484,6 @@ Between 2009 and 2011, Toyota recalled millions of vehicles following allegation
 ::: info 🧪 Reflection Exercise
 Take the Zune code from section 7.1. Draw the control flow graph, calculate the cyclomatic complexity and write the minimum set of tests (values for `days` and `year`) that achieves 100% Decision Coverage. Which of the tests would have triggered the infinite loop? How would you fix the code?
 :::
+
+
+<InteractiveChallenge id="qa-s6-3" />

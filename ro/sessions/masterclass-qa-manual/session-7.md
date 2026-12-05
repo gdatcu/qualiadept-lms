@@ -252,6 +252,9 @@ Deschide pagina de login OrangeHRM (`https://opensource-demo.orangehrmlive.com`)
 
 ---
 
+
+<InteractiveChallenge id="qa-s7-1" />
+
 ## Capitolul 3: Verificările vizuale – aliniere, tipografie, culori și responsive 🎨
 
 ::: info 🧠 Perspectivă
@@ -610,6 +613,9 @@ Rampele pentru scaune cu rotile au fost construite pentru persoanele cu dizabili
 
 ---
 
+
+<InteractiveChallenge id="qa-s7-2" />
+
 ## Capitolul 6: Practică – auditul GUI al aplicației OrangeHRM 🧪
 
 ::: info 🧠 Perspectivă
@@ -738,3 +744,6 @@ Cazul a declanșat un val de verificări de accesibilitate în comerțul online 
 **Lecția pentru tester**: un formular care „funcționează perfect” cu mouse-ul poate fi complet inutilizabil pentru un utilizator nevăzător. Testul tastaturii și verificarea etichetelor din capitolul 5 nu sunt un lux. Sunt, din ce în ce mai des, o **cerință legală**. Pentru produsele vândute în UE, acest lucru este valabil explicit din iunie 2025, odată cu aplicarea Actului European privind Accesibilitatea.
 
 > 💡 **Știai că?** În sesiunea următoare coborâm sub interfață, în stratul de comunicare dintre browser și server: **API-ul**. Vei descoperi că o mare parte dintre informațiile pe care le-ai văzut azi în tab-ul *Network* sunt, de fapt, conversații API pe care le poți testa direct, fără interfață grafică.
+
+
+<InteractiveChallenge id="qa-s7-3" />

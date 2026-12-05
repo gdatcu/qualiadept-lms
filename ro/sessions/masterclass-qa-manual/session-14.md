@@ -284,6 +284,9 @@ Scrie o interogare care afișează pentru fiecare angajat numele complet, salari
 
 ---
 
+
+<InteractiveChallenge id="qa-s14-1" />
+
 ## Capitolul 3: Filtrarea rândurilor cu WHERE 🎯
 
 ::: info 🧠 Perspectivă
@@ -792,6 +795,9 @@ Scrie interogarea care afișează, pentru fiecare angajat, numărul de proiecte 
 
 ---
 
+
+<InteractiveChallenge id="qa-s14-2" />
+
 ## Capitolul 6: Subinterogări, CTE și biblioteca de verificări QA 🧪
 
 ::: info 🧠 Perspectivă
@@ -1131,3 +1137,6 @@ Pentru fiecare dintre cele trei povești, scrie interogarea SQL (sau verificarea
 ---
 
 **Felicitări!** Ai terminat Modulul 4. Acum poți coborî de la ecran până la date și poți dovedi, cu interogări precise, ce face cu adevărat o aplicație. În Sesiunea 15 ne pregătim pentru examenul ISTQB Foundation Level, iar în Proiectul Final vei pune cap la cap tot ce ai învățat: plan de testare, bug-uri în Jira, teste API în Postman și verificări SQL.
+
+
+<InteractiveChallenge id="qa-s14-3" />

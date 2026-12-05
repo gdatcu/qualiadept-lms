@@ -200,6 +200,9 @@ Creează în Postman mediul „Simple Books – Public” cu variabilele din tab
 
 ---
 
+
+<InteractiveChallenge id="qa-s9-1" />
+
 ## Capitolul 3: Scripturi și teste automate în Postman ⚙️
 
 ::: info 🧠 Perspectivă
@@ -661,6 +664,9 @@ Construiește folderul **E2E Order Flow** cu cele 8 pași din Fig. 9 și scrie p
 
 ---
 
+
+<InteractiveChallenge id="qa-s9-2" />
+
 ## Capitolul 6: Collection Runner și organizarea unei colecții profesioniste 🏃
 
 ::: info 🧠 Perspectivă
@@ -778,3 +784,6 @@ Un studiu publicat în 2016 a constatat că aproximativ **o cincime** dintre art
 **Lecția pentru tester**: conversiile automate de tip („ghicirea” tipului unei valori) sunt o sursă clasică de defecte. În API-uri le întâlnești când `"00123"` devine `123` (zerourile pierdute din coduri poștale sau numere de telefon), când `"1e5"` devine `100000` sau când o dată calendaristică este interpretată în alt fus orar. Testele de tip din capitolul 4 (`.to.be.a("string")`) și validarea pe schemă sunt apărarea ta.
 
 > 💡 **Știai că?** În sesiunea următoare scoatem colecția din Postman și o rulăm cu **Newman**, direct din terminal: o singură comandă, rapoarte HTML profesionale și rulare automată la fiecare modificare de cod, într-un pipeline CI/CD. Testele pe care le-ai scris azi vor deveni o „plasă de siguranță” care rulează singură, zi și noapte.
+
+
+<InteractiveChallenge id="qa-s9-3" />

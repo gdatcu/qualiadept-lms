@@ -154,6 +154,9 @@ Scrie un mini-plan de testare pentru propriul tău examen: obiectiv, criteriu de
 
 ---
 
+
+<InteractiveChallenge id="qa-s15-1" />
+
 ## Capitolul 3: Harta programei și planul de studiu 🗺️
 
 ::: info 🧠 Perspectivă
@@ -625,6 +628,9 @@ Care este numărul minim de teste pentru 100% acoperire a instrucțiunilor (*sta
 
 ---
 
+
+<InteractiveChallenge id="qa-s15-2" />
+
 ## Capitolul 6: Cheia răspunsurilor și analiza fiecărei întrebări 🔑
 
 ::: info 🧠 Perspectivă
@@ -862,3 +868,6 @@ Alege una dintre cele trei povești și explică, în cinci fraze, cum s-ar apli
 ---
 
 **Felicitări!** Ai ajuns la finalul ultimei sesiuni a Masterclass-ului QA Manual. Ai acum tot ce îți trebuie: mentalitatea de detectiv, tehnicile de design al testelor, instrumentele (Jira, Postman, Newman, SQL) și o strategie clară pentru examenul ISTQB. Ultimul pas este **Proiectul Final**, în care pui totul cap la cap pe o aplicație reală. Mult succes la examen!
+
+
+<InteractiveChallenge id="qa-s15-3" />

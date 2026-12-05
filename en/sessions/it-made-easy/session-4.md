@@ -182,6 +182,9 @@ Think back to the last time an application froze on you. Did only the applicatio
 
 ---
 
+
+<InteractiveChallenge id="it-s4-1" />
+
 ## Chapter 3: Process Management — How the OS Shares CPU Time (Scheduling & Context Switching) ⏱️
 
 ::: info 🧠 Perspective
@@ -461,6 +464,9 @@ Open *File Explorer* (*This PC*), right-click the `C:` drive → *Properties*. W
 
 ---
 
+
+<InteractiveChallenge id="it-s4-2" />
+
 ## Chapter 6: Drivers and Interrupts — How the OS Communicates with Peripherals 🔌
 
 ::: info 🧠 Perspective
@@ -608,3 +614,6 @@ The Operating System is like the air traffic control tower of a busy airport. Ai
 ::: info 🧪 Reflection Exercise
 Think of a critical app you use regularly (your banking app, a ride-hailing app, or a food-delivery service). If its servers became overloaded on New Year's Eve, which features must stay available at all costs, and which ones could be temporarily disabled? How would you write a test case to verify that behavior?
 :::
+
+
+<InteractiveChallenge id="it-s4-3" />

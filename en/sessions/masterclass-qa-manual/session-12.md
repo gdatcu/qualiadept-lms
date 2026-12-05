@@ -171,6 +171,9 @@ Write the `CREATE TABLE` statement for a `training_courses` table with: an auto-
 
 ---
 
+
+<InteractiveChallenge id="qa-s12-1" />
+
 ## Chapter 3: Data types in detail – where boundary values hide 🔢
 
 ::: info 🧠 Perspective
@@ -544,6 +547,9 @@ When a release contains schema changes, add the following checks to the test pla
 
 ---
 
+
+<InteractiveChallenge id="qa-s12-2" />
+
 ## Chapter 6: DROP, TRUNCATE and DELETE – three ways to "delete" 🧨
 
 ::: info 🧠 Perspective
@@ -758,3 +764,6 @@ The consequence: a great many applications created in the 2000s and early 2010s 
 ::: info 🧪 Reflection Exercise
 Put together a set of 10 "awkward" test values for the "Last Name" field of a registration form, thinking about the three stories above. For each value, write down what should happen in the UI and what you should find in the database.
 :::
+
+
+<InteractiveChallenge id="qa-s12-3" />

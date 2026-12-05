@@ -154,6 +154,9 @@ Write a mini test plan for your own exam: objective, exit criterion (the target 
 
 ---
 
+
+<InteractiveChallenge id="qa-s15-1" />
+
 ## Chapter 3: The Syllabus Map and the Study Plan 🗺️
 
 ::: info 🧠 Perspective
@@ -625,6 +628,9 @@ What is the minimum number of tests for 100% statement coverage and, respectivel
 
 ---
 
+
+<InteractiveChallenge id="qa-s15-2" />
+
 ## Chapter 6: The Answer Key and the Analysis of Each Question 🔑
 
 ::: info 🧠 Perspective
@@ -862,3 +868,6 @@ Choose one of the three stories and explain, in five sentences, how its idea wou
 ---
 
 **Congratulations!** You have reached the end of the last session of the QA Manual Masterclass. You now have everything you need: the detective mindset, the test design techniques, the tools (Jira, Postman, Newman, SQL) and a clear strategy for the ISTQB exam. The last step is the **Final Project**, in which you bring everything together on a real application. Good luck in the exam!
+
+
+<InteractiveChallenge id="qa-s15-3" />

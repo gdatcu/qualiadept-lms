@@ -182,6 +182,9 @@ Gândește-te la ultima aplicație care ți s-a blocat. S-a închis doar aplica�
 
 ---
 
+
+<InteractiveChallenge id="it-s4-1" />
+
 ## Capitolul 3: Managementul Proceselor — Cum împarte SO-ul timpul CPU (Scheduling & Context Switching) ⏱️
 
 ::: info 🧠 Perspectivă
@@ -461,6 +464,9 @@ Deschide *File Explorer* (*This PC*), dă click dreapta pe discul `C:` → *Prop
 
 ---
 
+
+<InteractiveChallenge id="it-s4-2" />
+
 ## Capitolul 6: Driverele și Întreruperile — Cum comunică OS-ul cu perifericele 🔌
 
 ::: info 🧠 Perspectivă
@@ -607,3 +613,6 @@ Sistemul de Operare este ca un turn de control al unui aeroport aglomerat. Avioa
 ::: info 🧪 Exercițiu de reflexie
 Gândește-te la o aplicație critică pe care o folosești (aplicația băncii, o aplicație de transport sau de livrare de mâncare). Dacă serverele ei ar fi supraîncărcate în seara de Revelion, ce funcționalități ar trebui să rămână disponibile cu orice preț și la care s-ar putea renunța temporar? Cum ai scrie un caz de test care să verifice acest comportament?
 :::
+
+
+<InteractiveChallenge id="it-s4-3" />

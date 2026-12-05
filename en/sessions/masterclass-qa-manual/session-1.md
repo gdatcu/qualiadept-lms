@@ -205,6 +205,9 @@ Analyse the situation and identify the error, the defect and the failure:
 
 ---
 
+
+<InteractiveChallenge id="qa-s1-1" />
+
 ## Chapter 3: The psychology of testing and levels of independence 🧩
 
 ::: info 🧠 Perspective
@@ -466,6 +469,9 @@ In an interview you're asked: "Why don't testers fix the bugs, since they find t
 
 ---
 
+
+<InteractiveChallenge id="qa-s1-2" />
+
 ## Chapter 6: Recap, conclusions and the practical mission 🎯
 
 ::: info 🧠 Perspective
@@ -585,3 +591,6 @@ In September 1999, NASA's Mars Climate Orbiter approached Mars far too low and w
 ::: info 🧪 Reflection Exercise
 Pick one of the three incidents and write a fictional bug report, as if you were the tester who discovered it before launch. Include: the title, the reproduction steps, the actual result, the expected result, the severity, the priority and the risk level (likelihood × impact).
 :::
+
+
+<InteractiveChallenge id="qa-s1-3" />

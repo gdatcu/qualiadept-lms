@@ -227,6 +227,9 @@ Pentru fiecare afirmație, scrie numărul principiului care o contrazice sau o e
 
 ---
 
+
+<InteractiveChallenge id="qa-s1p2-1" />
+
 ## Capitolul 3: QA vs. QC vs. testare – cine ce face în lumea calității 🏭
 
 ::: info 🧠 Perspectivă
@@ -360,6 +363,9 @@ Pentru fiecare situație, alege nivelul de independență potrivit și justific�
 
 ---
 
+
+<InteractiveChallenge id="qa-s1p2-2" />
+
 ## Capitolul 5: Recapitulare și test de autoevaluare în stil ISTQB ✅
 
 ::: info 🧠 Perspectivă
@@ -467,3 +473,6 @@ Pe 25 februarie 1991, în timpul Războiului din Golf, o baterie de rachete anti
 ::: info 🧪 Exercițiu de reflexie
 Alege unul dintre cele trei incidente și scrie, în 5–6 rânduri, ce ai fi propus tu, ca tester, ca să fie prins înainte: ce teste, în ce fază și cu ce nivel de independență.
 :::
+
+
+<InteractiveChallenge id="qa-s1p2-3" />

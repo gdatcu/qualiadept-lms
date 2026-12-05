@@ -284,6 +284,9 @@ Write a query that displays, for each employee, the full name, the annual salary
 
 ---
 
+
+<InteractiveChallenge id="qa-s14-1" />
+
 ## Chapter 3: Filtering Rows with WHERE 🎯
 
 ::: info 🧠 Perspective
@@ -792,6 +795,9 @@ Write the query that displays, for each employee, the number of projects they wo
 
 ---
 
+
+<InteractiveChallenge id="qa-s14-2" />
+
 ## Chapter 6: Subqueries, CTEs and the QA Check Library 🧪
 
 ::: info 🧠 Perspective
@@ -1131,3 +1137,6 @@ For each of the three stories, write the SQL query (or the check) that would hav
 ---
 
 **Congratulations!** You have finished Module 4. You can now go down from the screen all the way to the data and prove, with precise queries, what an application really does. In Session 15 we prepare for the ISTQB Foundation Level exam, and in the Final Project you will bring together everything you have learned: a test plan, bugs in Jira, API tests in Postman and SQL checks.
+
+
+<InteractiveChallenge id="qa-s14-3" />

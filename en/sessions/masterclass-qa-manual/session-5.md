@@ -129,6 +129,9 @@ The "Gross monthly salary" field in OrangeHRM accepts values between 2,500 and 1
 
 ---
 
+
+<InteractiveChallenge id="qa-s5-1" />
+
 ## Chapter 3: Boundary Value Analysis 📏
 
 ::: info 🧠 Perspective
@@ -396,6 +399,9 @@ An OrangeHRM user account has the following rules: after 5 consecutive failed lo
 
 ---
 
+
+<InteractiveChallenge id="qa-s5-2" />
+
 ## Chapter 6: Choosing the Right Technique and Recap 🧭
 
 ::: info 🧠 Perspective
@@ -502,3 +508,6 @@ In 2015, the US Federal Aviation Administration (FAA) issued an airworthiness di
 ::: info 🧪 Reflection Exercise
 For each of the three stories, write the exact boundary value and the two test values (2-value BVA) that would have revealed the problem. Then think of an application you test or use: what hidden counters could it have (number of orders, of messages, of days of uptime) and what would happen at their limit?
 :::
+
+
+<InteractiveChallenge id="qa-s5-3" />

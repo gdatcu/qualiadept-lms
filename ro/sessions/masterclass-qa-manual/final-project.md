@@ -204,6 +204,9 @@ Pentru cerința „numele angajatului are între 1 și 30 de caractere”, scrie
 
 ---
 
+
+<InteractiveChallenge id="qa-fp-1" />
+
 ## Capitolul 4: Etapa 3 – Execuția și raportarea defectelor în Jira 🐞
 
 ::: info 🧠 Perspectivă
@@ -527,6 +530,9 @@ Scrie rezumatul executiv al raportului tău în cel mult 7 rânduri. Dă-l unei 
 
 ---
 
+
+<InteractiveChallenge id="qa-fp-2" />
+
 ## Capitolul 8: Grila de evaluare, calendarul și lista de predare ✅
 
 ::: info 🧠 Perspectivă
@@ -679,3 +685,6 @@ Pentru fiecare dintre cele trei povești, formulează criteriul de ieșire care,
 ---
 
 **Succes la Proiectul Final!** Ai acum tot ce îți trebuie ca să-l duci la capăt: mentalitatea, tehnicile, instrumentele și o grilă clară de evaluare. Iar când îl termini, ai mai mult decât un proiect predat. Ai prima piesă din portofoliul tău de tester profesionist.
+
+
+<InteractiveChallenge id="qa-fp-3" />

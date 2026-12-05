@@ -217,6 +217,9 @@ Define the exit criteria for testing OrangeHRM's Recruitment module:
 
 ---
 
+
+<InteractiveChallenge id="qa-s2-1" />
+
 ## Chapter 3: Requirements analysis, test conditions and traceability 🔎
 
 ::: info 🧠 Perspective
@@ -491,6 +494,9 @@ Only the company logo in the header of the OrangeHRM pages has changed.
 
 ---
 
+
+<InteractiveChallenge id="qa-s2-2" />
+
 ## Chapter 6: Scripted testing and exploratory testing 🧭
 
 ::: info 🧠 Perspective
@@ -664,3 +670,6 @@ Denver's new international airport (USA) was to have the most advanced automated
 ::: info 🧪 Reflection Exercise
 Pick one of the three projects. Write three exit criteria and two risks (one product, one project) which, had they been included in the test plan and respected, could have prevented or reduced the disaster.
 :::
+
+
+<InteractiveChallenge id="qa-s2-3" />

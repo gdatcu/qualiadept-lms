@@ -203,6 +203,9 @@ Ai două aplicații: un joc video 3D, care trebuie să extragă fiecare picătur
 
 ---
 
+
+<InteractiveChallenge id="it-s5-1" />
+
 ## Capitolul 3: Mașini Virtuale și Limbaje Hibride (JVM, CLR, Compilare JIT) ☕
 
 ::: info 🧠 Perspectivă
@@ -486,6 +489,9 @@ Deschide consola browserului și scrie: `function f() { return f(); } f();`. Ce 
 
 ---
 
+
+<InteractiveChallenge id="it-s5-2" />
+
 ## Capitolul 6: Ciclul de Viață al Software-ului — De la codul sursă la distribuție 🚀
 
 ::: info 🧠 Perspectivă
@@ -612,3 +618,6 @@ Imaginează-ți software-ul modern ca pe un turn Jenga uriaș. Piesele de sus (a
 ::: info 🧪 Exercițiu de reflexie
 Dacă ai un proiect JavaScript pe calculatorul tău (de exemplu, un proiect Playwright), deschide fișierul `package.json` și numără câte dependențe sunt listate direct. Apoi deschide folderul `node_modules` și uită-te câte foldere conține. De ce crezi că diferența este atât de mare? Câți autori necunoscuți crezi că ai „angajat”, fără să știi, în proiectul tău?
 :::
+
+
+<InteractiveChallenge id="it-s5-3" />

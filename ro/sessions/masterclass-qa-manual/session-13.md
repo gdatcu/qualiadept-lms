@@ -182,6 +182,9 @@ Scrie un script care adaugă un proiect nou, „Mobile App QA”, și apoi aloc�
 
 ---
 
+
+<InteractiveChallenge id="qa-s13-1" />
+
 ## Capitolul 3: UPDATE – modificarea datelor existente ✏️
 
 ::: info 🧠 Perspectivă
@@ -493,6 +496,9 @@ Deschide două ferestre de interogare în MySQL Workbench (două conexiuni separ
 
 ---
 
+
+<InteractiveChallenge id="qa-s13-2" />
+
 ## Capitolul 6: Testarea integrității datelor 🔍
 
 ::: info 🧠 Perspectivă
@@ -734,3 +740,6 @@ Doar un an mai târziu, în 2008, realitatea a depășit gluma. Atacatorii au p�
 ::: info 🧪 Exercițiu de reflexie
 Pentru fiecare dintre cele trei povești, scrie un singur caz de test care, rulat la momentul potrivit, ar fi putut semnala problema înainte să devină un incident. Ce date de test ai folosi? Ce verificare ai face în baza de date?
 :::
+
+
+<InteractiveChallenge id="qa-s13-3" />

@@ -281,6 +281,9 @@ Citește următoarele descrieri și decide dacă sunt Epic, Story, Task, Sub-tas
 
 ---
 
+
+<InteractiveChallenge id="qa-s4-1" />
+
 ## Capitolul 3: Workflow-ul și Ciclul de Viață al unui Bug 🐞
 
 ::: info 🧠 Perspectivă
@@ -587,6 +590,9 @@ La final de Sprint, PO-ul sau Test Manager-ul te va întreba: „Sunt toate ceri
 
 ---
 
+
+<InteractiveChallenge id="qa-s4-2" />
+
 ## Capitolul 6: Secretele unui QA Senior în Jira (JQL, Dashboards, AI) 🔎
 
 ::: info 🧠 Perspectivă
@@ -720,3 +726,6 @@ La începutul anilor 2000, FBI-ul a lansat proiectul **Virtual Case File (VCF)**
 ::: info 🧪 Exercițiu de reflexie
 Alege una dintre cele trei povești și imaginează-ți că ai fost QA Lead în proiect cu șase luni înainte de dezastru. Scrie trei tichete Jira (un Task, un Story și un Bug sau risc) pe care le-ai fi creat ca să previi problema. Pentru fiecare, scrie titlul, descrierea și Criteriile de Acceptare sau pașii de verificare.
 :::
+
+
+<InteractiveChallenge id="qa-s4-3" />

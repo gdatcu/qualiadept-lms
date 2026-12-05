@@ -157,6 +157,9 @@ Dar cum salvăm aceste numere uriașe în memorie fără a irosi spațiu? Aici i
 
 ---
 
+
+<InteractiveChallenge id="it-s3-1" />
+
 ## Capitolul 3: Reprezentarea Imaginilor și Sunetului (Pixeli, Culori, Eșantionare) 🎨🎵
 
 ::: info 🧠 Perspectivă
@@ -398,6 +401,9 @@ Uită-te la a doua diagramă (Sumatorul în cascadă). Ce se întâmplă la ulti
 
 ---
 
+
+<InteractiveChallenge id="it-s3-2" />
+
 ## Capitolul 6: Algebra Booleană - Matematica din spatele deciziilor digitale 🧮
 
 ::: info 🧠 Perspectivă
@@ -538,3 +544,6 @@ Acesta este cunoscut sub numele de **Y2K38 (Problema Anului 2038)**.
 
 - *Fă puțin research rapid: Ce contor intern, ascuns adânc în aproape toate sistemele de operare (Unix/Linux), măsoară timpul în secunde începând cu 1 ianuarie 1970? Ce fel de registru binar (câți biți) folosește acesta și de ce se vor bloca brusc milioane de servere în anul 2038 dacă nu sunt actualizate?*
 :::
+
+
+<InteractiveChallenge id="it-s3-3" />

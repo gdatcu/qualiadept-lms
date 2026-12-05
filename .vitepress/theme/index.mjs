@@ -21,6 +21,7 @@ import CharacterCompanion from './components/CharacterCompanion.vue'
 import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
+import InteractiveChallenge from './components/InteractiveChallenge.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import './custom.css'
 
@@ -81,6 +82,7 @@ export default {
         app.component('CoursePageHeader', CoursePageHeader)
         app.component('IstqbExamSimulator', IstqbExamSimulator)
         app.component('BuyMeACoffeeCard', BuyMeACoffeeCard)
+        app.component('InteractiveChallenge', InteractiveChallenge)
 
         if (inBrowser) {
             // Intercept clicks on translation switcher in capture phase for instant, smooth mapping

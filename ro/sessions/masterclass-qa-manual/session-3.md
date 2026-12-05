@@ -147,6 +147,9 @@ Pentru fiecare defect, spune dacă ar fi găsit mai ușor static, dinamic sau la
 
 ---
 
+
+<InteractiveChallenge id="qa-s3-1" />
+
 ## Capitolul 3: Procesul de review și rolurile din jurul mesei 👥
 
 ::: info 🧠 Perspectivă
@@ -408,6 +411,9 @@ function bonus(salariu, vechime, evaluare) {
 
 ---
 
+
+<InteractiveChallenge id="qa-s3-2" />
+
 ## Capitolul 6: Studiu de caz, recapitulare și misiunea practică 🧪
 
 ::: info 🧠 Perspectivă
@@ -537,3 +543,6 @@ Pe 3 decembrie 1999, sonda Mars Polar Lander a NASA a pierdut legătura cu Păm�
 ::: info 🧪 Exercițiu de reflexie
 Pentru fiecare dintre cele trei incidente, completează: (1) produsul de lucru în care se afla defectul; (2) tipul de review sau de analiză statică cel mai potrivit ca să-l prindă; (3) rolul care ar fi trebuit să-l semnaleze.
 :::
+
+
+<InteractiveChallenge id="qa-s3-3" />

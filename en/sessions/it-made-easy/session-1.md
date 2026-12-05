@@ -143,6 +143,9 @@ Think about an ATM (cash machine).
 
 ---
 
+
+<InteractiveChallenge id="it-s1-1" />
+
 ## Chapter 3: Internal Units - ALU and CU (The Calculator and the Manager) ⚙️
 
 ::: info 🧠 Perspective
@@ -359,6 +362,9 @@ Think about a video game. When you press the "Jump" key, the processor must run 
 
 ---
 
+
+<InteractiveChallenge id="it-s1-2" />
+
 ## Chapter 6: Clock Speed, Cores, and Threads 🚀
 
 ::: info 🧠 Perspective
@@ -497,3 +503,6 @@ Think back to a laptop from 10 years ago. It was thick, heavy, and the battery l
 
 - *What role did "nanometers" play in this transformation? What would have happened if we had stayed on the 2010 manufacturing process?*
 :::
+
+
+<InteractiveChallenge id="it-s1-3" />

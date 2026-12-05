@@ -158,6 +158,9 @@ Instalează Node.js, Newman și reporterul htmlextra pe calculatorul tău și no
 
 ---
 
+
+<InteractiveChallenge id="qa-s10-1" />
+
 ## Capitolul 3: Prima rulare Newman 🚀
 
 ::: info 🧠 Perspectivă
@@ -433,6 +436,9 @@ Generează un raport htmlextra pentru întreaga colecție, cu 2 iterații. Desch
 
 ---
 
+
+<InteractiveChallenge id="qa-s10-2" />
+
 ## Capitolul 6: Integrarea în CI/CD – testele care rulează singure 🏭
 
 ::: info 🧠 Perspectivă
@@ -679,3 +685,6 @@ Codecov este un serviciu popular care măsoară acoperirea codului de către tes
 **Lecția pentru tester**: pipeline-ul CI este un mediu privilegiat, cu acces la secrete. Fiecare instrument și script pe care îl adaugi în el (inclusiv reporteri Newman sau pachete npm) este cod care rulează cu acces la acele secrete. Bunele practici din această sesiune sunt și măsuri de securitate: versiuni fixate și verificate (`package-lock.json`, `npm ci`), secrete transmise doar prin mecanismul dedicat (`${{ secrets.… }}`), token-uri cu drepturi minime și durată scurtă și rapoarte verificate înainte de publicare.
 
 > 💡 **Știai că?** Cu această sesiune încheiem **Modulul 3 – Testare Web și API**. Ai pornit de la pixelii interfeței grafice (Sesiunea 7), ai coborât în conversațiile HTTP (Sesiunea 8), le-ai automatizat în Postman (Sesiunea 9) și le-ai transformat într-o plasă de siguranță care rulează singură (Sesiunea 10). În Modulul 4 coborâm încă un etaj, la fundația oricărei aplicații: **baza de date**. Vei învăța să verifici direct, cu SQL, că ce a „spus” API-ul este exact ce s-a salvat.
+
+
+<InteractiveChallenge id="qa-s10-3" />

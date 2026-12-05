@@ -205,6 +205,9 @@ Analizează situația și identifică eroarea, defectul și eșecul:
 
 ---
 
+
+<InteractiveChallenge id="qa-s1-1" />
+
 ## Capitolul 3: Psihologia testării și nivelurile de independență 🧩
 
 ::: info 🧠 Perspectivă
@@ -466,6 +469,9 @@ La un interviu ești întrebat: „De ce nu repară testerii bug-urile, dacă to
 
 ---
 
+
+<InteractiveChallenge id="qa-s1-2" />
+
 ## Capitolul 6: Recapitulare, concluzii și misiunea practică 🎯
 
 ::: info 🧠 Perspectivă
@@ -585,3 +591,6 @@ Pe 4 iunie 1996, prima rachetă Ariane 5 a Agenției Spațiale Europene s-a abă
 ::: info 🧪 Exercițiu de reflexie
 Alege unul dintre cele trei incidente și scrie un raport de bug fictiv, ca și cum ai fi fost testerul care l-a descoperit înainte de lansare. Include: titlul, pașii de reproducere, rezultatul obținut, rezultatul așteptat, severitatea, prioritatea și nivelul riscului (probabilitate × impact).
 :::
+
+
+<InteractiveChallenge id="qa-s1-3" />

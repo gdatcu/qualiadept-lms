@@ -171,6 +171,9 @@ Open DevTools on `https://simple-books-api.click/books`, directly in the browser
 
 ---
 
+
+<InteractiveChallenge id="qa-s8-1" />
+
 ## Chapter 3: Anatomy of a Request – URL, Method, Headers and Body ✉️
 
 ::: info 🧠 Perspective
@@ -473,6 +476,9 @@ Extend the matrix above with at least five new cases for the endpoints `GET /ord
 
 ---
 
+
+<InteractiveChallenge id="qa-s8-2" />
+
 ## Chapter 6: First Steps in Postman 🚀
 
 ::: info 🧠 Perspective
@@ -644,3 +650,6 @@ The API even accepted **wildcard searches**, which could return whole lists of r
 **The lesson for the tester**: search and filter parameters are input data too and must be tested with the techniques from Session 5. What happens with an empty filter, with `*`, with `%` or with a very general value? Do you get only your own data, or everyone's? And a defect that is reported and ignored remains a risk. Following defects through to closure (Session 4) is as important as finding them.
 
 > 💡 **Did you know?** In the next session we turn the manual checks into **automated tests written in JavaScript**, directly in Postman. We will chain the requests together so that the token obtained at registration is used automatically by the next order. We will also test the security scenarios from this Bonus Chapter: without a token, with a wrong token and with another client's resources.
+
+
+<InteractiveChallenge id="qa-s8-3" />

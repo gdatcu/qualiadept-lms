@@ -218,6 +218,9 @@ Rulează comanda `ipconfig /all` (pe Windows) sau `ip addr` (pe Linux). Identifi
 
 ---
 
+
+<InteractiveChallenge id="it-s7-1" />
+
 ## Capitolul 3: DNS (Domain Name System) — Agenda telefonică a Internetului 📖
 
 ::: info 🧠 Perspectivă
@@ -566,6 +569,9 @@ Deschide Chrome DevTools (`F12`) → tab-ul *Network*, apoi încarcă pagina pri
 
 ---
 
+
+<InteractiveChallenge id="it-s7-2" />
+
 ## Capitolul 6: Securitatea Rețelelor — Firewall, VPN și Atacuri DDoS 🛡️
 
 ::: info 🧠 Perspectivă
@@ -805,3 +811,6 @@ Imaginează-ți un oraș uriaș, cu milioane de case și magazine, legat de rest
 ::: info 🧪 Exercițiu de reflexie
 Gândește-te la aplicațiile pe care le folosești zilnic. Câte dintre ele depind, probabil, de același furnizor de cloud sau de același serviciu de autentificare (de exemplu, „Login with Google”)? Dacă acel serviciu ar fi indisponibil timp de șase ore, ce ai mai putea face și ce nu? Cum ai scrie un plan de test pentru a verifica comportamentul unei aplicații atunci când o dependență externă nu răspunde?
 :::
+
+
+<InteractiveChallenge id="it-s7-3" />

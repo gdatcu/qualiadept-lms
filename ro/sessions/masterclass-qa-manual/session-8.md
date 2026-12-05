@@ -171,6 +171,9 @@ Deschide DevTools pe `https://simple-books-api.click/books`, direct în browser,
 
 ---
 
+
+<InteractiveChallenge id="qa-s8-1" />
+
 ## Capitolul 3: Anatomia unei cereri – URL, metodă, headere și body ✉️
 
 ::: info 🧠 Perspectivă
@@ -473,6 +476,9 @@ Completează matricea de mai sus cu cel puțin cinci cazuri noi pentru endpoint-
 
 ---
 
+
+<InteractiveChallenge id="qa-s8-2" />
+
 ## Capitolul 6: Primii pași în Postman 🚀
 
 ::: info 🧠 Perspectivă
@@ -644,3 +650,6 @@ API-ul accepta chiar și **căutări cu caractere wildcard**, prin care se putea
 **Lecția pentru tester**: parametrii de căutare și de filtrare sunt și ei date de intrare și trebuie testați cu tehnicile din Sesiunea 5. Ce se întâmplă cu un filtru gol, cu `*`, cu `%` sau cu o valoare foarte generală? Primești doar datele tale sau ale tuturor? Iar un defect raportat și ignorat rămâne un risc. Urmărirea defectelor până la închidere (Sesiunea 4) este la fel de importantă ca găsirea lor.
 
 > 💡 **Știai că?** În sesiunea următoare transformăm verificările manuale în **teste automate scrise în JavaScript**, direct în Postman. Vom lega cererile între ele, astfel încât token-ul obținut la înregistrare să fie folosit automat de comanda următoare. Vom testa și scenariile de securitate din acest Capitol Bonus: fără token, cu token greșit și cu resursele altui client.
+
+
+<InteractiveChallenge id="qa-s8-3" />

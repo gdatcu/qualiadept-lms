@@ -129,6 +129,9 @@ Câmpul „Salariu lunar brut” din OrangeHRM acceptă valori între 2.500 și 
 
 ---
 
+
+<InteractiveChallenge id="qa-s5-1" />
+
 ## Capitolul 3: Boundary Value Analysis – Analiza Valorilor-Limită 📏
 
 ::: info 🧠 Perspectivă
@@ -396,6 +399,9 @@ Un cont de utilizator OrangeHRM are următoarele reguli: după 5 încercări con
 
 ---
 
+
+<InteractiveChallenge id="qa-s5-2" />
+
 ## Capitolul 6: Alegerea Tehnicii Potrivite și Recapitulare 🧭
 
 ::: info 🧠 Perspectivă
@@ -502,3 +508,6 @@ Toată sesiunea am vorbit despre margini. Poveștile de mai jos arată că grani
 ::: info 🧪 Exercițiu de reflexie
 Pentru fiecare dintre cele trei povești, scrie valoarea-limită exactă și cele două valori de test (BVA cu 2 valori) care ar fi descoperit problema. Apoi gândește-te la o aplicație pe care o testezi sau o folosești: ce contoare ascunse ar putea avea (numărul de comenzi, de mesaje, de zile de funcționare) și ce s-ar întâmpla la limita lor?
 :::
+
+
+<InteractiveChallenge id="qa-s5-3" />

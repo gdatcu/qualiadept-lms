@@ -227,6 +227,9 @@ For each statement, write the number of the principle that contradicts or explai
 
 ---
 
+
+<InteractiveChallenge id="qa-s1p2-1" />
+
 ## Chapter 3: QA vs. QC vs. testing – who does what in the world of quality 🏭
 
 ::: info 🧠 Perspective
@@ -360,6 +363,9 @@ For each situation, choose the appropriate level of independence and justify it 
 
 ---
 
+
+<InteractiveChallenge id="qa-s1p2-2" />
+
 ## Chapter 5: Recap and an ISTQB-style self-assessment test ✅
 
 ::: info 🧠 Perspective
@@ -467,3 +473,6 @@ On 25 February 1991, during the Gulf War, a Patriot air-defence battery near Dha
 ::: info 🧪 Reflection Exercise
 Pick one of the three incidents and write, in 5–6 lines, what you would have proposed as a tester to catch it beforehand: which tests, in which phase and with what level of independence.
 :::
+
+
+<InteractiveChallenge id="qa-s1p2-3" />

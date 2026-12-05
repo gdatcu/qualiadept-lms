@@ -218,6 +218,9 @@ Deschide consola browserului (`F12` → *Console*) și scrie `btoa("Parola123")`
 
 ---
 
+
+<InteractiveChallenge id="it-s8-1" />
+
 ## Capitolul 3: Certificate SSL/TLS și Semnătura Digitală ✍️
 
 ::: info 🧠 Perspectivă
@@ -563,6 +566,9 @@ Deschide un asistent AI pe care îl folosești (ChatGPT, Copilot, Gemini) și ce
 
 ---
 
+
+<InteractiveChallenge id="it-s8-2" />
+
 ## Capitolul 6: Imaginea de Ansamblu — Ce se întâmplă în milisecunda în care apeși Enter în browser ⏎
 
 ::: info 🧠 Perspectivă
@@ -708,3 +714,6 @@ Gândește-te la datele tale personale cele mai importante (fotografii, document
 
 > 🎓 **Final de curs.** Ai parcurs drumul complet: de la atomul de siliciu și curentul electric, prin biți, memorie, Sisteme de Operare, programe, grafică și rețele, până la cloud, criptografie și inteligența artificială. Data viitoare când apeși Enter, vei ști exact câte sute de mecanisme, construite de-a lungul a peste 80 de ani de inginerie, lucrează împreună în acea milisecundă. Și, ca tester, vei ști unde să cauți atunci când una dintre ele se rupe.
 :::
+
+
+<InteractiveChallenge id="it-s8-3" />

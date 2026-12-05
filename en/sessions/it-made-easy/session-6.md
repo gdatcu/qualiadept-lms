@@ -175,6 +175,9 @@ Visit **testufo.com** (the Blur Busters UFO Test) on your computer. The page mea
 
 ---
 
+
+<InteractiveChallenge id="it-s6-1" />
+
 ## Chapter 3: 3D Rendering, Shaders, and Ray Tracing — Building Virtual Worlds 🫖
 
 ::: info 🧠 Perspective
@@ -371,6 +374,9 @@ Open a login page (for instance, your email provider) and try signing in **witho
 
 ---
 
+
+<InteractiveChallenge id="it-s6-2" />
+
 ## Chapter 5: Digital Audio — From Sound Waves to Analog Signals and PCM 🔊
 
 ::: info 🧠 Perspective
@@ -529,3 +535,6 @@ A game or graphical interface is like a live stage play performed 60 times every
 ::: info 🧪 Reflection Exercise
 Pick an application you use every day (a game, a photo editor, a video-calling app, or even your web browser). What would you define as its realistic "minimum hardware configuration" for testing, and which three concrete metrics would you measure to decide whether it runs smoothly enough to ship?
 :::
+
+
+<InteractiveChallenge id="it-s6-3" />

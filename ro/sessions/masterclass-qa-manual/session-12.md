@@ -171,6 +171,9 @@ Scrie comanda `CREATE TABLE` pentru un tabel `training_courses` cu: un ID genera
 
 ---
 
+
+<InteractiveChallenge id="qa-s12-1" />
+
 ## Capitolul 3: Tipurile de date în detaliu – unde se ascund valorile-limită 🔢
 
 ::: info 🧠 Perspectivă
@@ -544,6 +547,9 @@ Când un *release* conține modificări de schemă, adaugă în planul de testar
 
 ---
 
+
+<InteractiveChallenge id="qa-s12-2" />
+
 ## Capitolul 6: DROP, TRUNCATE și DELETE – trei feluri de a „șterge” 🧨
 
 ::: info 🧠 Perspectivă
@@ -758,3 +764,6 @@ Consecința: o mulțime de aplicații create în anii 2000–2010 cu `CHARACTER 
 ::: info 🧪 Exercițiu de reflexie
 Alcătuiește un set de 10 valori de test „incomode” pentru câmpul „Last Name” al unui formular de înregistrare, gândindu-te la cele trei povești de mai sus. Pentru fiecare valoare, notează ce ar trebui să se întâmple în UI și ce ar trebui să găsești în baza de date.
 :::
+
+
+<InteractiveChallenge id="qa-s12-3" />

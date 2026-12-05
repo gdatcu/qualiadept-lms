@@ -158,6 +158,9 @@ Imaginează-ți că citești un manual mare.
 
 ---
 
+
+<InteractiveChallenge id="it-s2-1" />
+
 ## Capitolul 3: Stocarea Permanentă - HDD vs. SSD (SATA, NVMe, NAND Flash) 💾
 
 ::: info 🧠 Perspectivă
@@ -343,6 +346,9 @@ Gândește-te la momentul în care îți instalezi un Windows complet nou de pe 
 
 ---
 
+
+<InteractiveChallenge id="it-s2-2" />
+
 ## Capitolul 6: Motherboard și Chipset-ul - Autostrăzile de date (Bus-uri, PCIe, USB) 🛣️
 
 ::: info 🧠 Perspectivă
@@ -459,3 +465,6 @@ Deschide **Task Manager** (Ctrl+Shift+Esc în Windows) -> Mergi la tab-ul **Perf
 
 **Felicitări! Acum deții vederea cu raze X a unui tester hardware. Poți privi dincolo de abțibildurile strălucitoare și poți înțelege exact ce se întâmplă în interiorul siliciului!**
 :::
+
+
+<InteractiveChallenge id="it-s2-3" />

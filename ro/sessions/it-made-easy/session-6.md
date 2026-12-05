@@ -175,6 +175,9 @@ Deschide pe calculatorul tău site-ul **testufo.com** (Blur Busters UFO Test). P
 
 ---
 
+
+<InteractiveChallenge id="it-s6-1" />
+
 ## Capitolul 3: Randare 3D, Shaders și Ray Tracing — Cum construim lumi virtuale 🫖
 
 ::: info 🧠 Perspectivă
@@ -371,6 +374,9 @@ Deschide o pagină de autentificare (de exemplu, a contului tău de e-mail) și 
 
 ---
 
+
+<InteractiveChallenge id="it-s6-2" />
+
 ## Capitolul 5: Audio Digital — De la unda sonoră la semnal analogic și PCM 🔊
 
 ::: info 🧠 Perspectivă
@@ -529,3 +535,6 @@ Un joc sau o interfață grafică este ca un spectacol de teatru jucat de 60 de 
 ::: info 🧪 Exercițiu de reflexie
 Alege o aplicație pe care o folosești zilnic (un joc, o aplicație de editare foto sau chiar browserul). Care ar fi „configurația minimă” pe care ai testa-o și ce trei metrici ai măsura pentru a decide dacă aplicația este „suficient de fluidă” pentru a fi lansată?
 :::
+
+
+<InteractiveChallenge id="it-s6-3" />

@@ -200,6 +200,9 @@ Create the environment "Simple Books – Public" in Postman with the variables f
 
 ---
 
+
+<InteractiveChallenge id="qa-s9-1" />
+
 ## Chapter 3: Scripts and Automated Tests in Postman ⚙️
 
 ::: info 🧠 Perspective
@@ -661,6 +664,9 @@ Build the **E2E Order Flow** folder with the 8 steps in Fig. 9 and write at leas
 
 ---
 
+
+<InteractiveChallenge id="qa-s9-2" />
+
 ## Chapter 6: The Collection Runner and a Professionally Organised Collection 🏃
 
 ::: info 🧠 Perspective
@@ -778,3 +784,6 @@ A study published in 2016 found that about **one fifth** of the scientific paper
 **The lesson for the tester**: automatic type conversions ("guessing" the type of a value) are a classic source of defects. In APIs you meet them when `"00123"` becomes `123` (the zeros lost from postcodes or phone numbers), when `"1e5"` becomes `100000`, or when a date is interpreted in a different time zone. The type tests from Chapter 4 (`.to.be.a("string")`) and schema validation are your defence.
 
 > 💡 **Did you know?** In the next session we take the collection out of Postman and run it with **Newman**, straight from the terminal: a single command, professional HTML reports and automatic runs on every code change, in a CI/CD pipeline. The tests you wrote today will become a "safety net" that runs by itself, day and night.
+
+
+<InteractiveChallenge id="qa-s9-3" />

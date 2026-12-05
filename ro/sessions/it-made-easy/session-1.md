@@ -143,6 +143,9 @@ Gândește-te la un bancomat (ATM).
 
 ---
 
+
+<InteractiveChallenge id="it-s1-1" />
+
 ## Capitolul 3: Unitățile Interne - ALU și CU (Calculatorul și Managerul) ⚙️
 
 ::: info 🧠 Perspectivă
@@ -359,6 +362,9 @@ Gândește-te la un joc video. Când apeși tasta „Săritură”, procesorul t
 
 ---
 
+
+<InteractiveChallenge id="it-s1-2" />
+
 ## Capitolul 6: Frecvență, Nuclee și Fire de execuție (Threads) 🚀
 
 ::: info 🧠 Perspectivă
@@ -497,3 +503,6 @@ Gândește-te la un laptop de acum 10 ani. Era gros, greu și bateria ținea 2 o
 
 - *Care este rolul „nanometrilor” în această transformare? Ce s-ar fi întâmplat dacă rămâneam la procesul de fabricație din 2010?*
 :::
+
+
+<InteractiveChallenge id="it-s1-3" />

@@ -203,6 +203,9 @@ You have two applications: a 3D video game that needs to squeeze every drop of p
 
 ---
 
+
+<InteractiveChallenge id="it-s5-1" />
+
 ## Chapter 3: Virtual Machines and Hybrid Languages (JVM, CLR, JIT Compilation) ☕
 
 ::: info 🧠 Perspective
@@ -486,6 +489,9 @@ Open your browser console and run: `function f() { return f(); } f();`. What err
 
 ---
 
+
+<InteractiveChallenge id="it-s5-2" />
+
 ## Chapter 6: The Software Lifecycle — From Source Code to Distribution 🚀
 
 ::: info 🧠 Perspective
@@ -612,3 +618,6 @@ Picture modern software as a giant Jenga tower. The blocks at the very top (your
 ::: info 🧪 Reflection Exercise
 If you have a JavaScript project on your computer (for example, a Playwright test suite), open `package.json` and count how many direct dependencies are listed. Then open the `node_modules` folder and see how many folders live inside it. Why do you think the gap between those two numbers is so huge? How many unknown authors have you unknowingly "hired" into your project?
 :::
+
+
+<InteractiveChallenge id="it-s5-3" />

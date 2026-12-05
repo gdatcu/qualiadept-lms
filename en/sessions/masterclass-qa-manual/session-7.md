@@ -252,6 +252,9 @@ Open the OrangeHRM login page (`https://opensource-demo.orangehrmlive.com`). Rig
 
 ---
 
+
+<InteractiveChallenge id="qa-s7-1" />
+
 ## Chapter 3: Visual Checks – Alignment, Typography, Colours and Responsiveness 🎨
 
 ::: info 🧠 Perspective
@@ -610,6 +613,9 @@ Wheelchair ramps were built for people with disabilities. Yet they are used ever
 
 ---
 
+
+<InteractiveChallenge id="qa-s7-2" />
+
 ## Chapter 6: Practice – a GUI Audit of the OrangeHRM Application 🧪
 
 ::: info 🧠 Perspective
@@ -738,3 +744,6 @@ The case triggered a wave of accessibility checks in American e-commerce and bec
 **The lesson for the tester**: a form that "works perfectly" with a mouse can be completely unusable for a blind user. The keyboard test and the label checks from Chapter 5 are not a luxury. They are, more and more often, a **legal requirement**. For products sold in the EU this has been explicitly true since June 2025, when the European Accessibility Act started to apply.
 
 > 💡 **Did you know?** In the next session we go below the interface, into the communication layer between the browser and the server: **the API**. You will discover that much of the information you saw today in the *Network* tab is, in fact, API conversations that you can test directly, without any graphical interface.
+
+
+<InteractiveChallenge id="qa-s7-3" />

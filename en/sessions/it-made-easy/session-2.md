@@ -158,6 +158,9 @@ Imagine you are reading a thick textbook.
 
 ---
 
+
+<InteractiveChallenge id="it-s2-1" />
+
 ## Chapter 3: Permanent Storage - HDD vs. SSD (SATA, NVMe, NAND Flash) 💾
 
 ::: info 🧠 Perspective
@@ -343,6 +346,9 @@ Think about installing a brand-new copy of Windows from a USB flash drive onto a
 
 ---
 
+
+<InteractiveChallenge id="it-s2-2" />
+
 ## Chapter 6: Motherboard and Chipset - The Data Highways (Buses, PCIe, USB) 🛣️
 
 ::: info 🧠 Perspective
@@ -459,3 +465,6 @@ Open **Task Manager** (Ctrl+Shift+Esc in Windows) -> Go to the **Performance** t
 
 **Congratulations! You now possess the X-ray vision of a hardware tester. You can look right past shiny stickers and understand what is truly happening inside the silicon!**
 :::
+
+
+<InteractiveChallenge id="it-s2-3" />

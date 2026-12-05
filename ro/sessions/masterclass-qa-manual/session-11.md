@@ -204,6 +204,9 @@ Privește pagina „PIM → Employee List” din OrangeHRM. Încearcă să desen
 
 ---
 
+
+<InteractiveChallenge id="qa-s11-1" />
+
 ## Capitolul 3: Cheile – identitatea datelor 🔑
 
 ::: info 🧠 Perspectivă
@@ -490,6 +493,9 @@ Ai primit un tabel `comenzi` cu coloanele: `id_comanda`, `data`, `nume_client`, 
 
 ---
 
+
+<InteractiveChallenge id="qa-s11-2" />
+
 ## Capitolul 6: SGBD-uri, limbajul SQL și laboratorul tău 🛠️
 
 ::: info 🧠 Perspectivă
@@ -638,3 +644,6 @@ Portofelele s-au vândut în toată țara prin magazinele Woolworth. Mii de cump
 ::: info 🧪 Exercițiu de reflexie
 Gândește-te la ultimul proiect (sau la ultima aplicație) cu care ai lucrat. Unde existau date copiate manual dintr-un loc în altul (un export Excel, un raport, o listă trimisă pe e-mail)? Ce test de reconciliere ai putea propune echipei pentru a te asigura că nicio informație nu se pierde sau nu se modifică pe drum?
 :::
+
+
+<InteractiveChallenge id="qa-s11-3" />

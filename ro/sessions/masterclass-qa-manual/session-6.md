@@ -142,6 +142,9 @@ Desenează graful fluxului de control pentru următorul pseudocod și calculeaz�
 
 ---
 
+
+<InteractiveChallenge id="qa-s6-1" />
+
 ## Capitolul 3: Statement Coverage – Acoperirea Instrucțiunilor 📝
 
 ::: info 🧠 Perspectivă
@@ -354,6 +357,9 @@ QualiMarket adaugă o regulă nouă: „Clienții care au peste 1.000 de puncte 
 
 ---
 
+
+<InteractiveChallenge id="qa-s6-2" />
+
 ## Capitolul 6: Whitebox în Practică și Recapitulare 🧰
 
 ::: info 🧠 Perspectivă
@@ -478,3 +484,6 @@ Pe 1 august 2012, **Knight Capital Group**, una dintre cele mai mari firme de tr
 ::: info 🧪 Exercițiu de reflexie
 Reia codul Zune din secțiunea 7.1. Desenează graful fluxului de control, calculează complexitatea ciclomatică și scrie setul minim de teste (valori pentru `zile` și `an`) care atinge 100% Decision Coverage. Care dintre teste ar fi provocat bucla infinită? Cum ai corecta codul?
 :::
+
+
+<InteractiveChallenge id="qa-s6-3" />

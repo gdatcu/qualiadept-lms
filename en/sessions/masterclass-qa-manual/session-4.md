@@ -281,6 +281,9 @@ Read the following descriptions and decide whether they are an Epic, Story, Task
 
 ---
 
+
+<InteractiveChallenge id="qa-s4-1" />
+
 ## Chapter 3: The Workflow and the Life Cycle of a Bug 🐞
 
 ::: info 🧠 Perspective
@@ -587,6 +590,9 @@ In the matrix above, the most dangerous row is not the red one but the grey one.
 
 ---
 
+
+<InteractiveChallenge id="qa-s4-2" />
+
 ## Chapter 6: The Secrets of a Senior QA in Jira (JQL, Dashboards, AI) 🔎
 
 ::: info 🧠 Perspective
@@ -720,3 +726,6 @@ In February 2016, the Government of Canada launched **Phoenix**, a centralised p
 ::: info 🧪 Reflection Exercise
 Choose one of the three stories and imagine you were the QA Lead on the project six months before the disaster. Write three Jira issues (a Task, a Story and a Bug or risk) that you would have created to prevent the problem. For each one, write the title, the description and the Acceptance Criteria or verification steps.
 :::
+
+
+<InteractiveChallenge id="qa-s4-3" />

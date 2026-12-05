@@ -204,6 +204,9 @@ Look at the "PIM → Employee List" page in OrangeHRM. Try to draw on paper the 
 
 ---
 
+
+<InteractiveChallenge id="qa-s11-1" />
+
 ## Chapter 3: Keys – the identity of data 🔑
 
 ::: info 🧠 Perspective
@@ -490,6 +493,9 @@ You have received an `orders` table with the columns: `order_id`, `date`, `custo
 
 ---
 
+
+<InteractiveChallenge id="qa-s11-2" />
+
 ## Chapter 6: DBMSs, the SQL language and your lab 🛠️
 
 ::: info 🧠 Perspective
@@ -638,3 +644,6 @@ In 2012, the investment division of JPMorgan Chase lost about **6.2 billion doll
 ::: info 🧪 Reflection Exercise
 Think of the last project (or the last application) you worked with. Where was data copied manually from one place to another (an Excel export, a report, a list sent by e-mail)? What reconciliation test could you propose to the team to make sure no information is lost or changed along the way?
 :::
+
+
+<InteractiveChallenge id="qa-s11-3" />

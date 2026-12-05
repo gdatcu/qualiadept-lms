@@ -218,6 +218,9 @@ Open your browser's developer console (`F12` → *Console*) and run `btoa("Passw
 
 ---
 
+
+<InteractiveChallenge id="it-s8-1" />
+
 ## Chapter 3: SSL/TLS Certificates and Digital Signatures ✍️
 
 ::: info 🧠 Perspective
@@ -563,6 +566,9 @@ Open an AI assistant you use (ChatGPT, Copilot, Claude, or Gemini) and ask it th
 
 ---
 
+
+<InteractiveChallenge id="it-s8-2" />
+
 ## Chapter 6: The Big Picture — What Happens in the Millisecond You Press Enter in Your Browser ⏎
 
 ::: info 🧠 Perspective
@@ -708,3 +714,6 @@ Think about your own most irreplaceable personal data (family photos, important 
 
 > 🎓 **End of course.** You have traveled the entire path: from silicon atoms and electric current, through bits, memory hierarchies, Operating Systems, programming languages, graphics pipelines, and global networks, all the way to cloud computing, cryptography, databases, and artificial intelligence. Next time you press Enter, you will know how hundreds of ingenious mechanisms—refined across more than 80 years of computer engineering—work in harmony inside that single second. And as a tester, you will know right where to look when one of them breaks.
 :::
+
+
+<InteractiveChallenge id="it-s8-3" />

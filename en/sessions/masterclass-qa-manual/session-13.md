@@ -182,6 +182,9 @@ Write a script that adds a new project, "Mobile App QA", and then assigns to it 
 
 ---
 
+
+<InteractiveChallenge id="qa-s13-1" />
+
 ## Chapter 3: UPDATE – modifying existing data ✏️
 
 ::: info 🧠 Perspective
@@ -493,6 +496,9 @@ Open two query windows in MySQL Workbench (two separate connections). In the fir
 
 ---
 
+
+<InteractiveChallenge id="qa-s13-2" />
+
 ## Chapter 6: Data integrity testing 🔍
 
 ::: info 🧠 Perspective
@@ -734,3 +740,6 @@ Only a year later, in 2008, reality outdid the joke. Attackers broke into the ne
 ::: info 🧪 Reflection Exercise
 For each of the three stories, write a single test case which, run at the right time, could have flagged the problem before it became an incident. What test data would you use? What check would you do in the database?
 :::
+
+
+<InteractiveChallenge id="qa-s13-3" />
