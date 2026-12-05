@@ -461,6 +461,317 @@ const jvm_s1_c5_tests = [
     "expected": " (admin)"
   }
 ]
+
+// jvm-s1-ch1
+const jvm_s1_ch1_title = "Mini-Lab Ch. 1: The JVM Ecosystem (isJvmTool)"
+const jvm_s1_ch1_description = "Return true if toolName belongs to the JVM testing ecosystem (\"Selenium\", \"RestAssured\", \"JUnit\", \"Kotest\", \"Appium\"), false otherwise."
+const jvm_s1_ch1_hint = "Check equality with .equals(...) in Java or listOf(...).contains(toolName) in Kotlin."
+const jvm_s1_ch1_initialJava = `public class JvmEcosystem {
+    public static boolean isJvmTool(String toolName) {
+        // TODO: returneaza true pentru Selenium, RestAssured, JUnit, Kotest, Appium
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isJvmTool("RestAssured"));
+    }
+}`
+const jvm_s1_ch1_initialKotlin = `fun isJvmTool(toolName: String): Boolean {
+    // TODO: returneaza true pentru Selenium, RestAssured, JUnit, Kotest, Appium
+    return false
+}
+
+fun main() {
+    println(isJvmTool("RestAssured"))
+}`
+const jvm_s1_ch1_javaSolution = `import java.util.List;
+
+public class JvmEcosystem {
+    public static boolean isJvmTool(String toolName) {
+        List<String> jvmTools = List.of("Selenium", "RestAssured", "JUnit", "Kotest", "Appium");
+        return jvmTools.contains(toolName);
+    }
+}`
+const jvm_s1_ch1_kotlinSolution = `fun isJvmTool(toolName: String): Boolean {
+    val jvmTools = listOf("Selenium", "RestAssured", "JUnit", "Kotest", "Appium")
+    return jvmTools.contains(toolName)
+}`
+const jvm_s1_ch1_tests = [
+  {
+    "name": "RestAssured runs on the JVM",
+    "call": "isJvmTool(\"RestAssured\")",
+    "expected": true
+  },
+  {
+    "name": "Kotest runs on the JVM",
+    "call": "isJvmTool(\"Kotest\")",
+    "expected": true
+  },
+  {
+    "name": "Pytest is not a JVM tool",
+    "call": "isJvmTool(\"Pytest\")",
+    "expected": false
+  }
+]
+
+// jvm-s1-ch2
+const jvm_s1_ch2_title = "Mini-Lab Ch. 2: JDK LTS Version Check (isSupportedJdk)"
+const jvm_s1_ch2_description = "Return true if the JDK version is a modern LTS release (17 or 21), false otherwise."
+const jvm_s1_ch2_hint = "Check version == 17 || version == 21."
+const jvm_s1_ch2_initialJava = `public class JdkCheck {
+    public static boolean isSupportedJdk(int version) {
+        // TODO: accepta doar JDK 17 sau JDK 21
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isSupportedJdk(21));
+    }
+}`
+const jvm_s1_ch2_initialKotlin = `fun isSupportedJdk(version: Int): Boolean {
+    // TODO: accepta doar JDK 17 sau JDK 21
+    return false
+}
+
+fun main() {
+    println(isSupportedJdk(21))
+}`
+const jvm_s1_ch2_javaSolution = `public class JdkCheck {
+    public static boolean isSupportedJdk(int version) {
+        return version == 17 || version == 21;
+    }
+}`
+const jvm_s1_ch2_kotlinSolution = `fun isSupportedJdk(version: Int): Boolean = version == 17 || version == 21`
+const jvm_s1_ch2_tests = [
+  {
+    "name": "JDK 21 LTS supported",
+    "call": "isSupportedJdk(21)",
+    "expected": true
+  },
+  {
+    "name": "JDK 17 LTS supported",
+    "call": "isSupportedJdk(17)",
+    "expected": true
+  },
+  {
+    "name": "JDK 8 outdated",
+    "call": "isSupportedJdk(8)",
+    "expected": false
+  }
+]
+
+// jvm-s1-ch3
+const jvm_s1_ch3_title = "Mini-Lab Ch. 3: Suite Startup Banner (buildBanner)"
+const jvm_s1_ch3_description = "Return the exact text \"[QA-JVM] Running: <suiteName>\" for the given suite name."
+const jvm_s1_ch3_hint = "In Java use \"[QA-JVM] Running: \" + suiteName; in Kotlin \"[QA-JVM] Running: $suiteName\"."
+const jvm_s1_ch3_initialJava = `public class SuiteBanner {
+    public static String buildBanner(String suiteName) {
+        // TODO: returneaza "[QA-JVM] Running: " + suiteName
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildBanner("SmokeAPI"));
+    }
+}`
+const jvm_s1_ch3_initialKotlin = `fun buildBanner(suiteName: String): String {
+    // TODO: returneaza "[QA-JVM] Running: $suiteName"
+    return ""
+}
+
+fun main() {
+    println(buildBanner("SmokeAPI"))
+}`
+const jvm_s1_ch3_javaSolution = `public class SuiteBanner {
+    public static String buildBanner(String suiteName) {
+        return "[QA-JVM] Running: " + suiteName;
+    }
+}`
+const jvm_s1_ch3_kotlinSolution = `fun buildBanner(suiteName: String): String = "[QA-JVM] Running: $suiteName" `
+const jvm_s1_ch3_tests = [
+  {
+    "name": "SmokeAPI banner",
+    "call": "buildBanner(\"SmokeAPI\")",
+    "expected": "[QA-JVM] Running: SmokeAPI"
+  },
+  {
+    "name": "Regression banner",
+    "call": "buildBanner(\"Regression\")",
+    "expected": "[QA-JVM] Running: Regression"
+  }
+]
+
+// jvm-s1-ch4
+const jvm_s1_ch4_title = "Mini-Lab Ch. 4: Money Without Float Errors (totalBudgetCents)"
+const jvm_s1_ch4_description = "Calculate total amount in cents: priceCents * qty. If priceCents < 0 or qty < 0, return 0."
+const jvm_s1_ch4_hint = "Use int / Int and a guard check before multiplying."
+const jvm_s1_ch4_initialJava = `public class CartMath {
+    public static int totalBudgetCents(int priceCents, int qty) {
+        // TODO: evita valori negative si returneaza priceCents * qty
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(totalBudgetCents(1999, 3));
+    }
+}`
+const jvm_s1_ch4_initialKotlin = `fun totalBudgetCents(priceCents: Int, qty: Int): Int {
+    // TODO: evita valori negative si returneaza priceCents * qty
+    return 0
+}
+
+fun main() {
+    println(totalBudgetCents(1999, 3))
+}`
+const jvm_s1_ch4_javaSolution = `public class CartMath {
+    public static int totalBudgetCents(int priceCents, int qty) {
+        if (priceCents < 0 || qty < 0) return 0;
+        return priceCents * qty;
+    }
+}`
+const jvm_s1_ch4_kotlinSolution = `fun totalBudgetCents(priceCents: Int, qty: Int): Int {
+    if (priceCents < 0 || qty < 0) return 0
+    return priceCents * qty
+}`
+const jvm_s1_ch4_tests = [
+  {
+    "name": "3 items x 1999 cents",
+    "call": "totalBudgetCents(1999, 3)",
+    "expected": 5997
+  },
+  {
+    "name": "Zero quantity",
+    "call": "totalBudgetCents(500, 0)",
+    "expected": 0
+  },
+  {
+    "name": "Negative price -> 0",
+    "call": "totalBudgetCents(-100, 2)",
+    "expected": 0
+  }
+]
+
+// jvm-s1-ch6
+const jvm_s1_ch6_title = "Mini-Lab Ch. 6: URL Builder Without Double Slash (buildEndpointUrl)"
+const jvm_s1_ch6_description = "Join baseUrl and path with exactly one '/' between them (e.g. \"https://api.test/\" + \"/users\" -> \"https://api.test/users\")."
+const jvm_s1_ch6_hint = "Strip trailing '/' from baseUrl and leading '/' from path using endsWith/startsWith/substring."
+const jvm_s1_ch6_initialJava = `public class UrlBuilder {
+    public static String buildEndpointUrl(String baseUrl, String path) {
+        // TODO: normalizeaza slash-ul dintre baseUrl si path
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildEndpointUrl("https://api.test/", "/users"));
+    }
+}`
+const jvm_s1_ch6_initialKotlin = `fun buildEndpointUrl(baseUrl: String, path: String): String {
+    // TODO: normalizeaza slash-ul dintre baseUrl si path
+    return ""
+}
+
+fun main() {
+    println(buildEndpointUrl("https://api.test/", "/users"))
+}`
+const jvm_s1_ch6_javaSolution = `public class UrlBuilder {
+    public static String buildEndpointUrl(String baseUrl, String path) {
+        String cleanBase = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        String cleanPath = path.startsWith("/") ? path.substring(1) : path;
+        return cleanBase + "/" + cleanPath;
+    }
+}`
+const jvm_s1_ch6_kotlinSolution = `fun buildEndpointUrl(baseUrl: String, path: String): String {
+    var cleanBase = baseUrl
+    if (cleanBase.endsWith("/")) {
+        cleanBase = cleanBase.substring(0, cleanBase.length - 1)
+    }
+    var cleanPath = path
+    if (cleanPath.startsWith("/")) {
+        cleanPath = cleanPath.substring(1)
+    }
+    return "$cleanBase/$cleanPath"
+}`
+const jvm_s1_ch6_tests = [
+  {
+    "name": "Both have slashes",
+    "call": "buildEndpointUrl(\"https://api.test/\", \"/users\")",
+    "expected": "https://api.test/users"
+  },
+  {
+    "name": "Neither has slash",
+    "call": "buildEndpointUrl(\"https://api.test\", \"orders\")",
+    "expected": "https://api.test/orders"
+  },
+  {
+    "name": "Only path has slash",
+    "call": "buildEndpointUrl(\"https://api.test\", \"/health\")",
+    "expected": "https://api.test/health"
+  }
+]
+
+// jvm-s1-ch8
+const jvm_s1_ch8_title = "Mini-Lab Ch. 8: Sum of Within-SLA Durations (sumPassingDurations)"
+const jvm_s1_ch8_description = "Loop over durationsMs and return the sum of all durations that are <= limitMs."
+const jvm_s1_ch8_hint = "Initialize sum = 0 and add each d in the list when d <= limitMs."
+const jvm_s1_ch8_initialJava = `import java.util.List;
+
+public class SlaSum {
+    public static int sumPassingDurations(List<Integer> durationsMs, int limitMs) {
+        // TODO: sumeaza duratele <= limitMs
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumPassingDurations(List.of(120, 450, 800, 200), 500));
+    }
+}`
+const jvm_s1_ch8_initialKotlin = `fun sumPassingDurations(durationsMs: List<Int>, limitMs: Int): Int {
+    // TODO: sumeaza duratele <= limitMs
+    return 0
+}
+
+fun main() {
+    println(sumPassingDurations(listOf(120, 450, 800, 200), 500))
+}`
+const jvm_s1_ch8_javaSolution = `import java.util.List;
+
+public class SlaSum {
+    public static int sumPassingDurations(List<Integer> durationsMs, int limitMs) {
+        int sum = 0;
+        for (int d : durationsMs) {
+            if (d <= limitMs) {
+                sum = sum + d;
+            }
+        }
+        return sum;
+    }
+}`
+const jvm_s1_ch8_kotlinSolution = `fun sumPassingDurations(durationsMs: List<Int>, limitMs: Int): Int {
+    var sum = 0
+    for (d in durationsMs) {
+        if (d <= limitMs) {
+            sum = sum + d
+        }
+    }
+    return sum
+}`
+const jvm_s1_ch8_tests = [
+  {
+    "name": "Sums only tests <= 500ms",
+    "call": "sumPassingDurations([120, 450, 800, 200], 500)",
+    "expected": 770
+  },
+  {
+    "name": "Includes exact boundary value",
+    "call": "sumPassingDurations([500, 501], 500)",
+    "expected": 500
+  },
+  {
+    "name": "Empty list -> 0",
+    "call": "sumPassingDurations([], 500)",
+    "expected": 0
+  }
+]
 </script>
 
 # **Session 1: First Steps in the JVM — Syntax, Variables, Data Types and Control Structures in Java vs. Kotlin**
@@ -556,6 +867,25 @@ Say you join an e-commerce project. The existing API tests were written in Java,
 #### 🧪 Reflection Exercise
 
 Open three job ads for "QA Automation" or "SDET" in your country. Note which languages they ask for (Java, Kotlin, Python, TypeScript) and which tools (Selenium, RestAssured, Appium). How many of these tools run on the JVM? Keep the list: at the end of the course you will tick how many of them you already know how to use.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 1: The JVM Ecosystem (isJvmTool)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch1"
+  :title="jvm_s1_ch1_title"
+  :description="jvm_s1_ch1_description"
+  :initial-java="jvm_s1_ch1_initialJava"
+  :initial-kotlin="jvm_s1_ch1_initialKotlin"
+  :java-solution="jvm_s1_ch1_javaSolution"
+  :kotlin-solution="jvm_s1_ch1_kotlinSolution"
+  :hint="jvm_s1_ch1_hint"
+  :test-cases="jvm_s1_ch1_tests"
+/>
 
 ---
 
@@ -670,6 +1000,25 @@ On your computer, run `java -version` and `javac -version` in a terminal. Do you
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 2: JDK LTS Version Check (isSupportedJdk)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch2"
+  :title="jvm_s1_ch2_title"
+  :description="jvm_s1_ch2_description"
+  :initial-java="jvm_s1_ch2_initialJava"
+  :initial-kotlin="jvm_s1_ch2_initialKotlin"
+  :java-solution="jvm_s1_ch2_javaSolution"
+  :kotlin-solution="jvm_s1_ch2_kotlinSolution"
+  :hint="jvm_s1_ch2_hint"
+  :test-cases="jvm_s1_ch2_tests"
+/>
+
+---
+
 ## **Chapter 3: Program structure: "Hello, QA World!" 🚀**
 
 **🧠 Perspective**
@@ -778,6 +1127,25 @@ A colleague sends you a script "that quickly checks the test environment". You r
 #### 🧪 Reflection Exercise
 
 Write, in both languages, a program that prints on three lines: your name, the test environment (`staging`) and the suite version (`1.0.0`). How many lines does each version have? Which lines of the Java version have no counterpart in Kotlin?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 3: Suite Startup Banner (buildBanner)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch3"
+  :title="jvm_s1_ch3_title"
+  :description="jvm_s1_ch3_description"
+  :initial-java="jvm_s1_ch3_initialJava"
+  :initial-kotlin="jvm_s1_ch3_initialKotlin"
+  :java-solution="jvm_s1_ch3_javaSolution"
+  :kotlin-solution="jvm_s1_ch3_kotlinSolution"
+  :hint="jvm_s1_ch3_hint"
+  :test-cases="jvm_s1_ch3_tests"
+/>
 
 ---
 
@@ -1179,6 +1547,25 @@ Two concert tickets printed separately, with the same row and the same seat, are
 #### 🧪 Reflection Exercise
 
 Search a Java test suite you have access to (or an open-source project on GitHub) for expressions like `getText() == "..."` or `status == expectedStatus`, with `String` or `Integer`. How many do you find? For each one, decide: should it have been `equals`?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 4: Money Without Float Errors (totalBudgetCents)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch4"
+  :title="jvm_s1_ch4_title"
+  :description="jvm_s1_ch4_description"
+  :initial-java="jvm_s1_ch4_initialJava"
+  :initial-kotlin="jvm_s1_ch4_initialKotlin"
+  :java-solution="jvm_s1_ch4_javaSolution"
+  :kotlin-solution="jvm_s1_ch4_kotlinSolution"
+  :hint="jvm_s1_ch4_hint"
+  :test-cases="jvm_s1_ch4_tests"
+/>
 
 ---
 
@@ -1738,6 +2125,25 @@ Think about the last error message from an automated test that you did not under
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 6: URL Builder Without Double Slash (buildEndpointUrl)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch6"
+  :title="jvm_s1_ch6_title"
+  :description="jvm_s1_ch6_description"
+  :initial-java="jvm_s1_ch6_initialJava"
+  :initial-kotlin="jvm_s1_ch6_initialKotlin"
+  :java-solution="jvm_s1_ch6_javaSolution"
+  :kotlin-solution="jvm_s1_ch6_kotlinSolution"
+  :hint="jvm_s1_ch6_hint"
+  :test-cases="jvm_s1_ch6_tests"
+/>
+
+---
+
 ## **Chapter 7: Control structures: decisions in testing 🔀**
 
 **🧠 Perspective**
@@ -2225,6 +2631,25 @@ A 10-metre fence with a post every metre has 11 posts, not 10. The "fencepost er
 #### 🧪 Reflection Exercise
 
 Write, in both languages, a loop that prints the page numbers for `total = 47` and `pageSize = 20`, computing the number of pages with the formula above. Then check the boundary cases: `total = 0`, `total = 20`, `total = 21`. How many pages do you expect in each case?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 8: Sum of Within-SLA Durations (sumPassingDurations)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch8"
+  :title="jvm_s1_ch8_title"
+  :description="jvm_s1_ch8_description"
+  :initial-java="jvm_s1_ch8_initialJava"
+  :initial-kotlin="jvm_s1_ch8_initialKotlin"
+  :java-solution="jvm_s1_ch8_javaSolution"
+  :kotlin-solution="jvm_s1_ch8_kotlinSolution"
+  :hint="jvm_s1_ch8_hint"
+  :test-cases="jvm_s1_ch8_tests"
+/>
 
 ---
 

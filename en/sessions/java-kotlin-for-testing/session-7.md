@@ -336,6 +336,336 @@ const jvm_s7_c4_tests = [
     "expected": "INVALID"
   }
 ]
+
+// jvm-s7-ch1
+const jvm_s7_ch1_title = "Mini-Lab Ch. 1: POM Maintenance Savings (pomMaintenanceSavings)"
+const jvm_s7_ch1_description = "Compute how many selector edits POM saves: testCount * selectorsPerTest - selectorsPerTest (0 if testCount <= 1)."
+const jvm_s7_ch1_hint = "If testCount <= 1 return 0; otherwise (testCount - 1) * selectorsPerTest."
+const jvm_s7_ch1_initialJava = `public class PomRoi {
+    public static int pomMaintenanceSavings(int testCount, int selectorsPerTest) {
+        // TODO: (testCount - 1) * selectorsPerTest
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(pomMaintenanceSavings(20, 3));
+    }
+}`
+const jvm_s7_ch1_initialKotlin = `fun pomMaintenanceSavings(testCount: Int, selectorsPerTest: Int): Int {
+    // TODO: (testCount - 1) * selectorsPerTest
+    return 0
+}
+
+fun main() {
+    println(pomMaintenanceSavings(20, 3))
+}`
+const jvm_s7_ch1_javaSolution = `public class PomRoi {
+    public static int pomMaintenanceSavings(int testCount, int selectorsPerTest) {
+        if (testCount <= 1) return 0;
+        return (testCount - 1) * selectorsPerTest;
+    }
+}`
+const jvm_s7_ch1_kotlinSolution = `fun pomMaintenanceSavings(testCount: Int, selectorsPerTest: Int): Int {
+    if (testCount <= 1) return 0
+    return (testCount - 1) * selectorsPerTest
+}`
+const jvm_s7_ch1_tests = [
+  {
+    "name": "20 tests x 3 selectors -> 57 saved",
+    "call": "pomMaintenanceSavings(20, 3)",
+    "expected": 57
+  },
+  {
+    "name": "1 test -> 0",
+    "call": "pomMaintenanceSavings(1, 5)",
+    "expected": 0
+  }
+]
+
+// jvm-s7-ch2
+const jvm_s7_ch2_title = "Mini-Lab Ch. 2: Dashboard URL Check (isDashboardUrl)"
+const jvm_s7_ch2_description = "Return true if url is not null and contains \"/dashboard\"."
+const jvm_s7_ch2_hint = "Check url != null && url.contains(\"/dashboard\")."
+const jvm_s7_ch2_initialJava = `public class PageCheck {
+    public static boolean isDashboardUrl(String url) {
+        // TODO: null-safe contains("/dashboard")
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isDashboardUrl("https://app.test/web/dashboard/index"));
+    }
+}`
+const jvm_s7_ch2_initialKotlin = `fun isDashboardUrl(url: String?): Boolean {
+    // TODO: null-safe contains("/dashboard")
+    return false
+}
+
+fun main() {
+    println(isDashboardUrl("https://app.test/web/dashboard/index"))
+}`
+const jvm_s7_ch2_javaSolution = `public class PageCheck {
+    public static boolean isDashboardUrl(String url) {
+        return url != null && url.contains("/dashboard");
+    }
+}`
+const jvm_s7_ch2_kotlinSolution = `fun isDashboardUrl(url: String?): Boolean {
+    if (url == null) return false
+    return url.contains("/dashboard")
+}`
+const jvm_s7_ch2_tests = [
+  {
+    "name": "Valid dashboard URL",
+    "call": "isDashboardUrl(\"https://app.test/web/dashboard/index\")",
+    "expected": true
+  },
+  {
+    "name": "Login URL -> false",
+    "call": "isDashboardUrl(\"https://app.test/login\")",
+    "expected": false
+  },
+  {
+    "name": "Null -> false",
+    "call": "isDashboardUrl(null)",
+    "expected": false
+  }
+]
+
+// jvm-s7-ch3
+const jvm_s7_ch3_title = "Mini-Lab Ch. 3: data-testid Selector Builder (buildDataTestIdSelector)"
+const jvm_s7_ch3_description = "Return the exact CSS selector [data-testid=\"<testId>\"] for the given testId."
+const jvm_s7_ch3_hint = "Escape double quotes: \"[data-testid=\\\"\" + testId + \"\\\"]\"."
+const jvm_s7_ch3_initialJava = `public class SelectorBuilder {
+    public static String buildDataTestIdSelector(String testId) {
+        // TODO: returneaza [data-testid="<testId>"]
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildDataTestIdSelector("submit-btn"));
+    }
+}`
+const jvm_s7_ch3_initialKotlin = `fun buildDataTestIdSelector(testId: String): String {
+    // TODO: returneaza [data-testid="$testId"]
+    return ""
+}
+
+fun main() {
+    println(buildDataTestIdSelector("submit-btn"))
+}`
+const jvm_s7_ch3_javaSolution = `public class SelectorBuilder {
+    public static String buildDataTestIdSelector(String testId) {
+        return "[data-testid=\\"" + testId + "\\"]";
+    }
+}`
+const jvm_s7_ch3_kotlinSolution = `fun buildDataTestIdSelector(testId: String): String = "[data-testid=\\"$testId\\"]" `
+const jvm_s7_ch3_tests = [
+  {
+    "name": "submit-btn",
+    "call": "buildDataTestIdSelector(\"submit-btn\")",
+    "expected": "[data-testid=\"submit-btn\"]"
+  },
+  {
+    "name": "email-input",
+    "call": "buildDataTestIdSelector(\"email-input\")",
+    "expected": "[data-testid=\"email-input\"]"
+  }
+]
+
+// jvm-s7-ch4
+const jvm_s7_ch4_title = "Mini-Lab Ch. 4: DSL Step Reporter (formatDslStep)"
+const jvm_s7_ch4_description = "Format a Page Object DSL step as \"[<pageName>] -> <actionName>\"."
+const jvm_s7_ch4_hint = "Java: \"[\" + pageName + \"] -> \" + actionName; Kotlin: \"[$pageName] -> $actionName\"."
+const jvm_s7_ch4_initialJava = `public class DslLogger {
+    public static String formatDslStep(String pageName, String actionName) {
+        // TODO: "[<pageName>] -> <actionName>"
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(formatDslStep("LoginPage", "submitCredentials"));
+    }
+}`
+const jvm_s7_ch4_initialKotlin = `fun formatDslStep(pageName: String, actionName: String): String {
+    // TODO: "[$pageName] -> $actionName"
+    return ""
+}
+
+fun main() {
+    println(formatDslStep("LoginPage", "submitCredentials"))
+}`
+const jvm_s7_ch4_javaSolution = `public class DslLogger {
+    public static String formatDslStep(String pageName, String actionName) {
+        return "[" + pageName + "] -> " + actionName;
+    }
+}`
+const jvm_s7_ch4_kotlinSolution = `fun formatDslStep(pageName: String, actionName: String): String = "[$pageName] -> $actionName" `
+const jvm_s7_ch4_tests = [
+  {
+    "name": "LoginPage step",
+    "call": "formatDslStep(\"LoginPage\", \"submit\")",
+    "expected": "[LoginPage] -> submit"
+  },
+  {
+    "name": "CartPage step",
+    "call": "formatDslStep(\"CartPage\", \"checkout\")",
+    "expected": "[CartPage] -> checkout"
+  }
+]
+
+// jvm-s7-ch5
+const jvm_s7_ch5_title = "Mini-Lab Ch. 5: Playwright Auto-Wait Actions (isPlaywrightAutoWaitAction)"
+const jvm_s7_ch5_description = "Return true if action is a Playwright auto-waiting action: \"click\", \"fill\", \"check\", or \"selectOption\"."
+const jvm_s7_ch5_hint = "Use List.of(...).contains(action) / listOf(...).contains(action)."
+const jvm_s7_ch5_initialJava = `import java.util.List;
+
+public class PlaywrightActions {
+    public static boolean isPlaywrightAutoWaitAction(String action) {
+        // TODO: click, fill, check, selectOption -> true
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPlaywrightAutoWaitAction("click"));
+    }
+}`
+const jvm_s7_ch5_initialKotlin = `fun isPlaywrightAutoWaitAction(action: String): Boolean {
+    // TODO: click, fill, check, selectOption -> true
+    return false
+}
+
+fun main() {
+    println(isPlaywrightAutoWaitAction("click"))
+}`
+const jvm_s7_ch5_javaSolution = `import java.util.List;
+
+public class PlaywrightActions {
+    public static boolean isPlaywrightAutoWaitAction(String action) {
+        return List.of("click", "fill", "check", "selectOption").contains(action);
+    }
+}`
+const jvm_s7_ch5_kotlinSolution = `fun isPlaywrightAutoWaitAction(action: String): Boolean {
+    return listOf("click", "fill", "check", "selectOption").contains(action)
+}`
+const jvm_s7_ch5_tests = [
+  {
+    "name": "click auto-waits",
+    "call": "isPlaywrightAutoWaitAction(\"click\")",
+    "expected": true
+  },
+  {
+    "name": "fill auto-waits",
+    "call": "isPlaywrightAutoWaitAction(\"fill\")",
+    "expected": true
+  },
+  {
+    "name": "sleep is not auto-wait",
+    "call": "isPlaywrightAutoWaitAction(\"sleep\")",
+    "expected": false
+  }
+]
+
+// jvm-s7-ch6
+const jvm_s7_ch6_title = "Mini-Lab Ch. 6: Selector Stability Scorer (scoreSelectorStability)"
+const jvm_s7_ch6_description = "Score selector stability: contains \"data-testid\" -> 100, starts with \"#\" -> 80, starts with \"//\" (XPath) -> 30, else 50."
+const jvm_s7_ch6_hint = "Check in order: contains(\"data-testid\"), startsWith(\"#\"), startsWith(\"//\")."
+const jvm_s7_ch6_initialJava = `public class SelectorScore {
+    public static int scoreSelectorStability(String selector) {
+        // TODO: data-testid -> 100, # -> 80, // -> 30, altfel 50
+        return 50;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(scoreSelectorStability("[data-testid='buy']"));
+    }
+}`
+const jvm_s7_ch6_initialKotlin = `fun scoreSelectorStability(selector: String): Int {
+    // TODO: data-testid -> 100, # -> 80, // -> 30, altfel 50
+    return 50
+}
+
+fun main() {
+    println(scoreSelectorStability("[data-testid='buy']"))
+}`
+const jvm_s7_ch6_javaSolution = `public class SelectorScore {
+    public static int scoreSelectorStability(String selector) {
+        if (selector.contains("data-testid")) return 100;
+        if (selector.startsWith("#")) return 80;
+        if (selector.startsWith("//")) return 30;
+        return 50;
+    }
+}`
+const jvm_s7_ch6_kotlinSolution = `fun scoreSelectorStability(selector: String): Int {
+    if (selector.contains("data-testid")) return 100
+    if (selector.startsWith("#")) return 80
+    if (selector.startsWith("//")) return 30
+    return 50
+}`
+const jvm_s7_ch6_tests = [
+  {
+    "name": "data-testid -> 100",
+    "call": "scoreSelectorStability(\"[data-testid=\\\"buy\\\"]\")",
+    "expected": 100
+  },
+  {
+    "name": "ID #login -> 80",
+    "call": "scoreSelectorStability(\"#login\")",
+    "expected": 80
+  },
+  {
+    "name": "XPath //div -> 30",
+    "call": "scoreSelectorStability(\"//div/button\")",
+    "expected": 30
+  }
+]
+
+// jvm-s7-ch7
+const jvm_s7_ch7_title = "Mini-Lab Ch. 7: POM Anti-Pattern Detector (isAntiPattern)"
+const jvm_s7_ch7_description = "Return true if a Page Object code line contains \"Thread.sleep\" or \"/html/body/\"."
+const jvm_s7_ch7_hint = "Use .contains(...) for both anti-patterns."
+const jvm_s7_ch7_initialJava = `public class PomAudit {
+    public static boolean isAntiPattern(String codeLine) {
+        // TODO: detecteaza Thread.sleep sau /html/body/
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isAntiPattern("Thread.sleep(5000);"));
+    }
+}`
+const jvm_s7_ch7_initialKotlin = `fun isAntiPattern(codeLine: String): Boolean {
+    // TODO: detecteaza Thread.sleep sau /html/body/
+    return false
+}
+
+fun main() {
+    println(isAntiPattern("Thread.sleep(5000)"))
+}`
+const jvm_s7_ch7_javaSolution = `public class PomAudit {
+    public static boolean isAntiPattern(String codeLine) {
+        return codeLine.contains("Thread.sleep") || codeLine.contains("/html/body/");
+    }
+}`
+const jvm_s7_ch7_kotlinSolution = `fun isAntiPattern(codeLine: String): Boolean {
+    return codeLine.contains("Thread.sleep") || codeLine.contains("/html/body/")
+}`
+const jvm_s7_ch7_tests = [
+  {
+    "name": "Thread.sleep -> true",
+    "call": "isAntiPattern(\"Thread.sleep(5000);\")",
+    "expected": true
+  },
+  {
+    "name": "Absolute XPath -> true",
+    "call": "isAntiPattern(\"/html/body/div[1]/a\")",
+    "expected": true
+  },
+  {
+    "name": "Explicit wait -> false",
+    "call": "isAntiPattern(\"wait.until(visibilityOf(btn));\")",
+    "expected": false
+  }
+]
 </script>
 
 # **Session 7: The Page Object Model (POM) Architecture in Selenium & Playwright – Java vs. Kotlin**
@@ -457,6 +787,25 @@ On 4 December 2026, while I was checking the selectors for this session, the "Ad
 #### 🧪 Reflection exercise
 
 Open your UI test suite (or, if you don't have one yet, the list of manual test cases for OrangeHRM from QA Manual, Session 4). Count how many times login appears as the first step. Then answer: if tomorrow the "Username" field gets a different `name` attribute, how many places do you have to change? If the answer is more than 1, you already have the reason for the rest of this session.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 1: POM Maintenance Savings (pomMaintenanceSavings)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch1"
+  :title="jvm_s7_ch1_title"
+  :description="jvm_s7_ch1_description"
+  :initial-java="jvm_s7_ch1_initialJava"
+  :initial-kotlin="jvm_s7_ch1_initialKotlin"
+  :java-solution="jvm_s7_ch1_javaSolution"
+  :kotlin-solution="jvm_s7_ch1_kotlinSolution"
+  :hint="jvm_s7_ch1_hint"
+  :test-cases="jvm_s7_ch1_tests"
+/>
 
 ---
 
@@ -721,6 +1070,25 @@ A fake is only valuable if it faithfully imitates the real application in the th
 #### 🧪 Reflection exercise
 
 Add (on paper or in the editor) a `pressKey(String locator, String key)` method to the `UiDriver` contract. What do you have to change in `FakeOrangeHrm`? And in the two real adapters? What does that tell you about how small a contract should be?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 2: Dashboard URL Check (isDashboardUrl)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch2"
+  :title="jvm_s7_ch2_title"
+  :description="jvm_s7_ch2_description"
+  :initial-java="jvm_s7_ch2_initialJava"
+  :initial-kotlin="jvm_s7_ch2_initialKotlin"
+  :java-solution="jvm_s7_ch2_javaSolution"
+  :kotlin-solution="jvm_s7_ch2_kotlinSolution"
+  :hint="jvm_s7_ch2_hint"
+  :test-cases="jvm_s7_ch2_tests"
+/>
 
 ---
 
@@ -1207,6 +1575,25 @@ In `LoginPage` (the Selenium version) we have two methods, `loginAs` and `loginE
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 3: data-testid Selector Builder (buildDataTestIdSelector)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch3"
+  :title="jvm_s7_ch3_title"
+  :description="jvm_s7_ch3_description"
+  :initial-java="jvm_s7_ch3_initialJava"
+  :initial-kotlin="jvm_s7_ch3_initialKotlin"
+  :java-solution="jvm_s7_ch3_javaSolution"
+  :kotlin-solution="jvm_s7_ch3_kotlinSolution"
+  :hint="jvm_s7_ch3_hint"
+  :test-cases="jvm_s7_ch3_tests"
+/>
+
+---
+
 ## **Chapter 4: Page Objects in Kotlin – `by lazy`, properties and a DSL 🟣**
 
 **🧠 Perspective**
@@ -1498,6 +1885,25 @@ Notice three things. `WebDriverWait` is `by lazy` (a stable object, so it is saf
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 4: DSL Step Reporter (formatDslStep)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch4"
+  :title="jvm_s7_ch4_title"
+  :description="jvm_s7_ch4_description"
+  :initial-java="jvm_s7_ch4_initialJava"
+  :initial-kotlin="jvm_s7_ch4_initialKotlin"
+  :java-solution="jvm_s7_ch4_javaSolution"
+  :kotlin-solution="jvm_s7_ch4_kotlinSolution"
+  :hint="jvm_s7_ch4_hint"
+  :test-cases="jvm_s7_ch4_tests"
+/>
+
+---
+
 ## **Chapter 5: Playwright for Java – locators that wait on their own 🎭**
 
 **🧠 Perspective**
@@ -1763,6 +2169,25 @@ Here `by lazy` on a `Locator` is safe, unlike a `WebElement` in Selenium: the lo
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 5: Playwright Auto-Wait Actions (isPlaywrightAutoWaitAction)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch5"
+  :title="jvm_s7_ch5_title"
+  :description="jvm_s7_ch5_description"
+  :initial-java="jvm_s7_ch5_initialJava"
+  :initial-kotlin="jvm_s7_ch5_initialKotlin"
+  :java-solution="jvm_s7_ch5_javaSolution"
+  :kotlin-solution="jvm_s7_ch5_kotlinSolution"
+  :hint="jvm_s7_ch5_hint"
+  :test-cases="jvm_s7_ch5_tests"
+/>
+
+---
+
 ## **Chapter 6: Robust selectors and synchronisation on a real application 🎯**
 
 **🧠 Perspective**
@@ -1902,6 +2327,25 @@ Open OrangeHRM, the PIM page, with DevTools on the Network tab. Press "Search" a
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 6: Selector Stability Scorer (scoreSelectorStability)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch6"
+  :title="jvm_s7_ch6_title"
+  :description="jvm_s7_ch6_description"
+  :initial-java="jvm_s7_ch6_initialJava"
+  :initial-kotlin="jvm_s7_ch6_initialKotlin"
+  :java-solution="jvm_s7_ch6_javaSolution"
+  :kotlin-solution="jvm_s7_ch6_kotlinSolution"
+  :hint="jvm_s7_ch6_hint"
+  :test-cases="jvm_s7_ch6_tests"
+/>
+
+---
+
 ## **Chapter 7: Anti-patterns, the Decision Matrix and AI Guardrails 🧭**
 
 **🧠 Perspective**
@@ -1968,6 +2412,25 @@ An AI assistant is like an extremely fast intern who has read the whole internet
 #### 🧪 Reflection exercise
 
 Ask an AI assistant for a Page Object for the OrangeHRM PIM page (in Java or Kotlin, your choice). Check every selector in DevTools and note how many really exist. Then look in the code for `sleep`, `findElement` in tests and assertions in the page. Keep the result: you will use it as input in challenge 4.
+
+
+---
+
+### ⚡ Mini-Lab Ch. 7: POM Anti-Pattern Detector (isAntiPattern)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s7-ch7"
+  :title="jvm_s7_ch7_title"
+  :description="jvm_s7_ch7_description"
+  :initial-java="jvm_s7_ch7_initialJava"
+  :initial-kotlin="jvm_s7_ch7_initialKotlin"
+  :java-solution="jvm_s7_ch7_javaSolution"
+  :kotlin-solution="jvm_s7_ch7_kotlinSolution"
+  :hint="jvm_s7_ch7_hint"
+  :test-cases="jvm_s7_ch7_tests"
+/>
+
+---
 
 ## **Chapter 8: Interactive challenges – Java and Kotlin 💻**
 

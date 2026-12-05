@@ -466,6 +466,317 @@ const jvm_s1_c5_tests = [
     "expected": " (admin)"
   }
 ]
+
+// jvm-s1-ch1
+const jvm_s1_ch1_title = "Mini-Lab Cap. 1: Ecosistemul JVM (isJvmTool)"
+const jvm_s1_ch1_description = "Returnează true dacă toolName aparține ecosistemului JVM (\"Selenium\", \"RestAssured\", \"JUnit\", \"Kotest\", \"Appium\"), false altfel."
+const jvm_s1_ch1_hint = "Verifică egalitatea cu .equals(...) în Java sau == / listOf(...).contains(toolName) în Kotlin."
+const jvm_s1_ch1_initialJava = `public class JvmEcosystem {
+    public static boolean isJvmTool(String toolName) {
+        // TODO: returneaza true pentru Selenium, RestAssured, JUnit, Kotest, Appium
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isJvmTool("RestAssured"));
+    }
+}`
+const jvm_s1_ch1_initialKotlin = `fun isJvmTool(toolName: String): Boolean {
+    // TODO: returneaza true pentru Selenium, RestAssured, JUnit, Kotest, Appium
+    return false
+}
+
+fun main() {
+    println(isJvmTool("RestAssured"))
+}`
+const jvm_s1_ch1_javaSolution = `import java.util.List;
+
+public class JvmEcosystem {
+    public static boolean isJvmTool(String toolName) {
+        List<String> jvmTools = List.of("Selenium", "RestAssured", "JUnit", "Kotest", "Appium");
+        return jvmTools.contains(toolName);
+    }
+}`
+const jvm_s1_ch1_kotlinSolution = `fun isJvmTool(toolName: String): Boolean {
+    val jvmTools = listOf("Selenium", "RestAssured", "JUnit", "Kotest", "Appium")
+    return jvmTools.contains(toolName)
+}`
+const jvm_s1_ch1_tests = [
+  {
+    "name": "RestAssured rulează pe JVM",
+    "call": "isJvmTool(\"RestAssured\")",
+    "expected": true
+  },
+  {
+    "name": "Kotest rulează pe JVM",
+    "call": "isJvmTool(\"Kotest\")",
+    "expected": true
+  },
+  {
+    "name": "Pytest nu este pe JVM",
+    "call": "isJvmTool(\"Pytest\")",
+    "expected": false
+  }
+]
+
+// jvm-s1-ch2
+const jvm_s1_ch2_title = "Mini-Lab Cap. 2: Validare Versiune JDK LTS (isSupportedJdk)"
+const jvm_s1_ch2_description = "Returnează true dacă versiunea JDK este o versiune LTS modernă (17 sau 21), false altfel."
+const jvm_s1_ch2_hint = "Verifică version == 17 || version == 21."
+const jvm_s1_ch2_initialJava = `public class JdkCheck {
+    public static boolean isSupportedJdk(int version) {
+        // TODO: accepta doar JDK 17 sau JDK 21
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isSupportedJdk(21));
+    }
+}`
+const jvm_s1_ch2_initialKotlin = `fun isSupportedJdk(version: Int): Boolean {
+    // TODO: accepta doar JDK 17 sau JDK 21
+    return false
+}
+
+fun main() {
+    println(isSupportedJdk(21))
+}`
+const jvm_s1_ch2_javaSolution = `public class JdkCheck {
+    public static boolean isSupportedJdk(int version) {
+        return version == 17 || version == 21;
+    }
+}`
+const jvm_s1_ch2_kotlinSolution = `fun isSupportedJdk(version: Int): Boolean = version == 17 || version == 21`
+const jvm_s1_ch2_tests = [
+  {
+    "name": "JDK 21 LTS acceptat",
+    "call": "isSupportedJdk(21)",
+    "expected": true
+  },
+  {
+    "name": "JDK 17 LTS acceptat",
+    "call": "isSupportedJdk(17)",
+    "expected": true
+  },
+  {
+    "name": "JDK 8 depășit",
+    "call": "isSupportedJdk(8)",
+    "expected": false
+  }
+]
+
+// jvm-s1-ch3
+const jvm_s1_ch3_title = "Mini-Lab Cap. 3: Banner Pornire Suită (buildBanner)"
+const jvm_s1_ch3_description = "Returnează textul exact \"[QA-JVM] Running: <suiteName>\" pentru numele suitei primit."
+const jvm_s1_ch3_hint = "În Java folosește \"[QA-JVM] Running: \" + suiteName; în Kotlin \"[QA-JVM] Running: $suiteName\"."
+const jvm_s1_ch3_initialJava = `public class SuiteBanner {
+    public static String buildBanner(String suiteName) {
+        // TODO: returneaza "[QA-JVM] Running: " + suiteName
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildBanner("SmokeAPI"));
+    }
+}`
+const jvm_s1_ch3_initialKotlin = `fun buildBanner(suiteName: String): String {
+    // TODO: returneaza "[QA-JVM] Running: $suiteName"
+    return ""
+}
+
+fun main() {
+    println(buildBanner("SmokeAPI"))
+}`
+const jvm_s1_ch3_javaSolution = `public class SuiteBanner {
+    public static String buildBanner(String suiteName) {
+        return "[QA-JVM] Running: " + suiteName;
+    }
+}`
+const jvm_s1_ch3_kotlinSolution = `fun buildBanner(suiteName: String): String = "[QA-JVM] Running: $suiteName" `
+const jvm_s1_ch3_tests = [
+  {
+    "name": "Banner SmokeAPI",
+    "call": "buildBanner(\"SmokeAPI\")",
+    "expected": "[QA-JVM] Running: SmokeAPI"
+  },
+  {
+    "name": "Banner Regression",
+    "call": "buildBanner(\"Regression\")",
+    "expected": "[QA-JVM] Running: Regression"
+  }
+]
+
+// jvm-s1-ch4
+const jvm_s1_ch4_title = "Mini-Lab Cap. 4: Bani fără Erori de Virgulă (totalBudgetCents)"
+const jvm_s1_ch4_description = "Calculează suma totală în cenți: priceCents * qty. Dacă priceCents < 0 sau qty < 0, returnează 0."
+const jvm_s1_ch4_hint = "Folosește tipul int / Int și o verificare de gardă înainte de înmulțire."
+const jvm_s1_ch4_initialJava = `public class CartMath {
+    public static int totalBudgetCents(int priceCents, int qty) {
+        // TODO: evita valori negative si returneaza priceCents * qty
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(totalBudgetCents(1999, 3));
+    }
+}`
+const jvm_s1_ch4_initialKotlin = `fun totalBudgetCents(priceCents: Int, qty: Int): Int {
+    // TODO: evita valori negative si returneaza priceCents * qty
+    return 0
+}
+
+fun main() {
+    println(totalBudgetCents(1999, 3))
+}`
+const jvm_s1_ch4_javaSolution = `public class CartMath {
+    public static int totalBudgetCents(int priceCents, int qty) {
+        if (priceCents < 0 || qty < 0) return 0;
+        return priceCents * qty;
+    }
+}`
+const jvm_s1_ch4_kotlinSolution = `fun totalBudgetCents(priceCents: Int, qty: Int): Int {
+    if (priceCents < 0 || qty < 0) return 0
+    return priceCents * qty
+}`
+const jvm_s1_ch4_tests = [
+  {
+    "name": "3 produse x 1999 cenți",
+    "call": "totalBudgetCents(1999, 3)",
+    "expected": 5997
+  },
+  {
+    "name": "Cantitate 0",
+    "call": "totalBudgetCents(500, 0)",
+    "expected": 0
+  },
+  {
+    "name": "Preț negativ -> 0",
+    "call": "totalBudgetCents(-100, 2)",
+    "expected": 0
+  }
+]
+
+// jvm-s1-ch6
+const jvm_s1_ch6_title = "Mini-Lab Cap. 6: Construcție URL fără Slash Dublu (buildEndpointUrl)"
+const jvm_s1_ch6_description = "Combină baseUrl și path astfel încât să existe exact un singur '/' între ele (ex: \"https://api.test/\" + \"/users\" -> \"https://api.test/users\")."
+const jvm_s1_ch6_hint = "Elimină '/' de la finalul lui baseUrl cu endsWith/substring și '/' de la începutul lui path cu startsWith/substring."
+const jvm_s1_ch6_initialJava = `public class UrlBuilder {
+    public static String buildEndpointUrl(String baseUrl, String path) {
+        // TODO: normalizeaza slash-ul dintre baseUrl si path
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildEndpointUrl("https://api.test/", "/users"));
+    }
+}`
+const jvm_s1_ch6_initialKotlin = `fun buildEndpointUrl(baseUrl: String, path: String): String {
+    // TODO: normalizeaza slash-ul dintre baseUrl si path
+    return ""
+}
+
+fun main() {
+    println(buildEndpointUrl("https://api.test/", "/users"))
+}`
+const jvm_s1_ch6_javaSolution = `public class UrlBuilder {
+    public static String buildEndpointUrl(String baseUrl, String path) {
+        String cleanBase = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        String cleanPath = path.startsWith("/") ? path.substring(1) : path;
+        return cleanBase + "/" + cleanPath;
+    }
+}`
+const jvm_s1_ch6_kotlinSolution = `fun buildEndpointUrl(baseUrl: String, path: String): String {
+    var cleanBase = baseUrl
+    if (cleanBase.endsWith("/")) {
+        cleanBase = cleanBase.substring(0, cleanBase.length - 1)
+    }
+    var cleanPath = path
+    if (cleanPath.startsWith("/")) {
+        cleanPath = cleanPath.substring(1)
+    }
+    return "$cleanBase/$cleanPath"
+}`
+const jvm_s1_ch6_tests = [
+  {
+    "name": "Ambele au slash",
+    "call": "buildEndpointUrl(\"https://api.test/\", \"/users\")",
+    "expected": "https://api.test/users"
+  },
+  {
+    "name": "Niciunul nu are slash",
+    "call": "buildEndpointUrl(\"https://api.test\", \"orders\")",
+    "expected": "https://api.test/orders"
+  },
+  {
+    "name": "Doar path are slash",
+    "call": "buildEndpointUrl(\"https://api.test\", \"/health\")",
+    "expected": "https://api.test/health"
+  }
+]
+
+// jvm-s1-ch8
+const jvm_s1_ch8_title = "Mini-Lab Cap. 8: Suma Duratelor în SLA (sumPassingDurations)"
+const jvm_s1_ch8_description = "Parcurge lista durationsMs și returnează suma tuturor duratelor care sunt <= limitMs."
+const jvm_s1_ch8_hint = "Inițializează un sum = 0 și adună fiecare d din listă dacă d <= limitMs."
+const jvm_s1_ch8_initialJava = `import java.util.List;
+
+public class SlaSum {
+    public static int sumPassingDurations(List<Integer> durationsMs, int limitMs) {
+        // TODO: sumeaza duratele <= limitMs
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumPassingDurations(List.of(120, 450, 800, 200), 500));
+    }
+}`
+const jvm_s1_ch8_initialKotlin = `fun sumPassingDurations(durationsMs: List<Int>, limitMs: Int): Int {
+    // TODO: sumeaza duratele <= limitMs
+    return 0
+}
+
+fun main() {
+    println(sumPassingDurations(listOf(120, 450, 800, 200), 500))
+}`
+const jvm_s1_ch8_javaSolution = `import java.util.List;
+
+public class SlaSum {
+    public static int sumPassingDurations(List<Integer> durationsMs, int limitMs) {
+        int sum = 0;
+        for (int d : durationsMs) {
+            if (d <= limitMs) {
+                sum = sum + d;
+            }
+        }
+        return sum;
+    }
+}`
+const jvm_s1_ch8_kotlinSolution = `fun sumPassingDurations(durationsMs: List<Int>, limitMs: Int): Int {
+    var sum = 0
+    for (d in durationsMs) {
+        if (d <= limitMs) {
+            sum = sum + d
+        }
+    }
+    return sum
+}`
+const jvm_s1_ch8_tests = [
+  {
+    "name": "Sumează doar testele <= 500ms",
+    "call": "sumPassingDurations([120, 450, 800, 200], 500)",
+    "expected": 770
+  },
+  {
+    "name": "Include valoarea exactă pe limită",
+    "call": "sumPassingDurations([500, 501], 500)",
+    "expected": 500
+  },
+  {
+    "name": "Listă goală -> 0",
+    "call": "sumPassingDurations([], 500)",
+    "expected": 0
+  }
+]
 </script>
 
 # **Sesiunea 1: Primii Pași în JVM — Sintaxă, Variabile, Tipuri de Date și Structuri de Control în Java vs. Kotlin**
@@ -561,6 +872,25 @@ Să zicem că intri într-un proiect de e-commerce. Testele de API existente sun
 #### 🧪 Exercițiu de reflexie
 
 Deschide trei anunțuri de angajare pentru „QA Automation” sau „SDET” din România. Notează ce limbaje cer (Java, Kotlin, Python, TypeScript) și ce unelte (Selenium, RestAssured, Appium). Câte dintre aceste unelte rulează pe JVM? Păstrează lista: la finalul cursului vei bifa câte dintre ele știi deja să folosești.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 1: Ecosistemul JVM (isJvmTool)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch1"
+  :title="jvm_s1_ch1_title"
+  :description="jvm_s1_ch1_description"
+  :initial-java="jvm_s1_ch1_initialJava"
+  :initial-kotlin="jvm_s1_ch1_initialKotlin"
+  :java-solution="jvm_s1_ch1_javaSolution"
+  :kotlin-solution="jvm_s1_ch1_kotlinSolution"
+  :hint="jvm_s1_ch1_hint"
+  :test-cases="jvm_s1_ch1_tests"
+/>
 
 ---
 
@@ -675,6 +1005,25 @@ Rulează pe calculatorul tău `java -version` și `javac -version`, într-un ter
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Cap. 2: Validare Versiune JDK LTS (isSupportedJdk)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch2"
+  :title="jvm_s1_ch2_title"
+  :description="jvm_s1_ch2_description"
+  :initial-java="jvm_s1_ch2_initialJava"
+  :initial-kotlin="jvm_s1_ch2_initialKotlin"
+  :java-solution="jvm_s1_ch2_javaSolution"
+  :kotlin-solution="jvm_s1_ch2_kotlinSolution"
+  :hint="jvm_s1_ch2_hint"
+  :test-cases="jvm_s1_ch2_tests"
+/>
+
+---
+
 ## **Capitolul 3: Structura programului: „Hello, QA World!” 🚀**
 
 **🧠 Perspectivă**
@@ -783,6 +1132,25 @@ Un coleg îți trimite un script „care verifică rapid mediul de test”. Îl 
 #### 🧪 Exercițiu de reflexie
 
 Scrie, în ambele limbaje, un program care afișează pe trei rânduri: numele tău, mediul de test (`staging`) și versiunea suitei (`1.0.0`). Câte linii are fiecare variantă? Ce linii din varianta Java nu au niciun corespondent în Kotlin?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 3: Banner Pornire Suită (buildBanner)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch3"
+  :title="jvm_s1_ch3_title"
+  :description="jvm_s1_ch3_description"
+  :initial-java="jvm_s1_ch3_initialJava"
+  :initial-kotlin="jvm_s1_ch3_initialKotlin"
+  :java-solution="jvm_s1_ch3_javaSolution"
+  :kotlin-solution="jvm_s1_ch3_kotlinSolution"
+  :hint="jvm_s1_ch3_hint"
+  :test-cases="jvm_s1_ch3_tests"
+/>
 
 ---
 
@@ -1182,6 +1550,25 @@ Două bilete de concert tipărite separat, cu același rând și același loc, s
 #### 🧪 Exercițiu de reflexie
 
 Caută într-o suită de teste Java la care ai acces (sau într-un proiect open-source de pe GitHub) expresii de forma `getText() == "..."` sau `status == expectedStatus`, cu `String` sau `Integer`. Câte găsești? Pentru fiecare, decide: ar fi trebuit `equals`?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 4: Bani fără Erori de Virgulă (totalBudgetCents)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch4"
+  :title="jvm_s1_ch4_title"
+  :description="jvm_s1_ch4_description"
+  :initial-java="jvm_s1_ch4_initialJava"
+  :initial-kotlin="jvm_s1_ch4_initialKotlin"
+  :java-solution="jvm_s1_ch4_javaSolution"
+  :kotlin-solution="jvm_s1_ch4_kotlinSolution"
+  :hint="jvm_s1_ch4_hint"
+  :test-cases="jvm_s1_ch4_tests"
+/>
 
 ---
 
@@ -1739,6 +2126,25 @@ Gândește-te la ultimul mesaj de eroare dintr-un test automat pe care nu l-ai �
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Cap. 6: Construcție URL fără Slash Dublu (buildEndpointUrl)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch6"
+  :title="jvm_s1_ch6_title"
+  :description="jvm_s1_ch6_description"
+  :initial-java="jvm_s1_ch6_initialJava"
+  :initial-kotlin="jvm_s1_ch6_initialKotlin"
+  :java-solution="jvm_s1_ch6_javaSolution"
+  :kotlin-solution="jvm_s1_ch6_kotlinSolution"
+  :hint="jvm_s1_ch6_hint"
+  :test-cases="jvm_s1_ch6_tests"
+/>
+
+---
+
 ## **Capitolul 7: Structuri de control: decizii în testare 🔀**
 
 **🧠 Perspectivă**
@@ -2226,6 +2632,25 @@ Un gard de 10 metri, cu un stâlp la fiecare metru, are 11 stâlpi, nu 10. Probl
 #### 🧪 Exercițiu de reflexie
 
 Scrie, în ambele limbaje, o buclă care afișează numerele paginilor pentru `total = 47` și `pageSize = 20`, calculând numărul de pagini cu formula de mai sus. Verifică apoi cazurile limită: `total = 0`, `total = 20`, `total = 21`. Câte pagini te aștepți în fiecare caz?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 8: Suma Duratelor în SLA (sumPassingDurations)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-ch8"
+  :title="jvm_s1_ch8_title"
+  :description="jvm_s1_ch8_description"
+  :initial-java="jvm_s1_ch8_initialJava"
+  :initial-kotlin="jvm_s1_ch8_initialKotlin"
+  :java-solution="jvm_s1_ch8_javaSolution"
+  :kotlin-solution="jvm_s1_ch8_kotlinSolution"
+  :hint="jvm_s1_ch8_hint"
+  :test-cases="jvm_s1_ch8_tests"
+/>
 
 ---
 

@@ -325,6 +325,302 @@ const jvm_s6_c4_tests = [
     "expected": true
   }
 ]
+
+// jvm-s6-ch1
+const jvm_s6_ch1_title = "Mini-Lab Ch. 1: Idempotent HTTP Methods (isIdempotentMethod)"
+const jvm_s6_ch1_description = "Return true for \"GET\", \"PUT\", \"DELETE\", \"HEAD\" (case-insensitive), false for \"POST\", \"PATCH\", or others."
+const jvm_s6_ch1_hint = "Normalize with .toUpperCase() / .uppercase() and check membership in the idempotent methods list."
+const jvm_s6_ch1_initialJava = `import java.util.List;
+
+public class HttpMethods {
+    public static boolean isIdempotentMethod(String method) {
+        // TODO: GET, PUT, DELETE, HEAD -> true
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isIdempotentMethod("GET"));
+    }
+}`
+const jvm_s6_ch1_initialKotlin = `fun isIdempotentMethod(method: String): Boolean {
+    // TODO: GET, PUT, DELETE, HEAD -> true
+    return false
+}
+
+fun main() {
+    println(isIdempotentMethod("GET"))
+}`
+const jvm_s6_ch1_javaSolution = `import java.util.List;
+
+public class HttpMethods {
+    public static boolean isIdempotentMethod(String method) {
+        return List.of("GET", "PUT", "DELETE", "HEAD").contains(method.toUpperCase());
+    }
+}`
+const jvm_s6_ch1_kotlinSolution = `fun isIdempotentMethod(method: String): Boolean {
+    return listOf("GET", "PUT", "DELETE", "HEAD").contains(method.uppercase())
+}`
+const jvm_s6_ch1_tests = [
+  {
+    "name": "GET is idempotent",
+    "call": "isIdempotentMethod(\"get\")",
+    "expected": true
+  },
+  {
+    "name": "POST is not idempotent",
+    "call": "isIdempotentMethod(\"POST\")",
+    "expected": false
+  },
+  {
+    "name": "DELETE is idempotent",
+    "call": "isIdempotentMethod(\"DELETE\")",
+    "expected": true
+  }
+]
+
+// jvm-s6-ch2
+const jvm_s6_ch2_title = "Mini-Lab Ch. 2: API Healthcheck Assertion (isHealthOk)"
+const jvm_s6_ch2_description = "Return true only if statusCode == 200 AND body contains \"UP\" or \"ok\"."
+const jvm_s6_ch2_hint = "Check statusCode == 200 && (body.contains(\"UP\") || body.contains(\"ok\"))."
+const jvm_s6_ch2_initialJava = `public class HealthCheck {
+    public static boolean isHealthOk(int statusCode, String body) {
+        // TODO: 200 si body contine UP sau ok
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isHealthOk(200, "{\\"status\\":\\"UP\\"}"));
+    }
+}`
+const jvm_s6_ch2_initialKotlin = `fun isHealthOk(statusCode: Int, body: String): Boolean {
+    // TODO: 200 si body contine UP sau ok
+    return false
+}
+
+fun main() {
+    println(isHealthOk(200, "{\\"status\\":\\"UP\\"}"))
+}`
+const jvm_s6_ch2_javaSolution = `public class HealthCheck {
+    public static boolean isHealthOk(int statusCode, String body) {
+        return statusCode == 200 && (body.contains("UP") || body.contains("ok"));
+    }
+}`
+const jvm_s6_ch2_kotlinSolution = `fun isHealthOk(statusCode: Int, body: String): Boolean {
+    return statusCode == 200 && (body.contains("UP") || body.contains("ok"))
+}`
+const jvm_s6_ch2_tests = [
+  {
+    "name": "200 + UP -> true",
+    "call": "isHealthOk(200, \"status: UP\")",
+    "expected": true
+  },
+  {
+    "name": "503 + UP -> false",
+    "call": "isHealthOk(503, \"status: UP\")",
+    "expected": false
+  },
+  {
+    "name": "200 + DOWN -> false",
+    "call": "isHealthOk(200, \"status: DOWN\")",
+    "expected": false
+  }
+]
+
+// jvm-s6-ch3
+const jvm_s6_ch3_title = "Mini-Lab Ch. 3: Bearer JWT Header Builder (buildBearerHeader)"
+const jvm_s6_ch3_description = "Return \"Bearer <token>\" if token is non-null and non-blank; otherwise return \"MISSING_TOKEN\"."
+const jvm_s6_ch3_hint = "Check token == null || token.trim().equals(\"\")."
+const jvm_s6_ch3_initialJava = `public class AuthHeader {
+    public static String buildBearerHeader(String token) {
+        // TODO: "Bearer " + token sau "MISSING_TOKEN"
+        return "MISSING_TOKEN";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildBearerHeader("eyJhbGci"));
+    }
+}`
+const jvm_s6_ch3_initialKotlin = `fun buildBearerHeader(token: String?): String {
+    // TODO: "Bearer $token" sau "MISSING_TOKEN"
+    return "MISSING_TOKEN"
+}
+
+fun main() {
+    println(buildBearerHeader("eyJhbGci"))
+}`
+const jvm_s6_ch3_javaSolution = `public class AuthHeader {
+    public static String buildBearerHeader(String token) {
+        if (token == null || token.trim().equals("")) return "MISSING_TOKEN";
+        return "Bearer " + token.trim();
+    }
+}`
+const jvm_s6_ch3_kotlinSolution = `fun buildBearerHeader(token: String?): String {
+    if (token == null || token.trim().equals("")) return "MISSING_TOKEN"
+    val clean = token.trim()
+    return "Bearer $clean"
+}`
+const jvm_s6_ch3_tests = [
+  {
+    "name": "Valid token",
+    "call": "buildBearerHeader(\"abc123\")",
+    "expected": "Bearer abc123"
+  },
+  {
+    "name": "Null -> MISSING_TOKEN",
+    "call": "buildBearerHeader(null)",
+    "expected": "MISSING_TOKEN"
+  },
+  {
+    "name": "Blank -> MISSING_TOKEN",
+    "call": "buildBearerHeader(\"  \")",
+    "expected": "MISSING_TOKEN"
+  }
+]
+
+// jvm-s6-ch4
+const jvm_s6_ch4_title = "Mini-Lab Ch. 4: Versioned API Route (buildApiRoute)"
+const jvm_s6_ch4_description = "Build the route \"<baseUrl>/v<version>/<resource>\", stripping any trailing '/' from baseUrl."
+const jvm_s6_ch4_hint = "Strip trailing '/' from baseUrl and concatenate \"/v\" + version + \"/\" + resource."
+const jvm_s6_ch4_initialJava = `public class ApiRoute {
+    public static String buildApiRoute(String baseUrl, int version, String resource) {
+        // TODO: "<baseUrl>/v<version>/<resource>"
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildApiRoute("https://api.hapifyme.com/", 1, "profile"));
+    }
+}`
+const jvm_s6_ch4_initialKotlin = `fun buildApiRoute(baseUrl: String, version: Int, resource: String): String {
+    // TODO: "$baseUrl/v$version/$resource"
+    return ""
+}
+
+fun main() {
+    println(buildApiRoute("https://api.hapifyme.com/", 1, "profile"))
+}`
+const jvm_s6_ch4_javaSolution = `public class ApiRoute {
+    public static String buildApiRoute(String baseUrl, int version, String resource) {
+        String clean = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        return clean + "/v" + version + "/" + resource;
+    }
+}`
+const jvm_s6_ch4_kotlinSolution = `fun buildApiRoute(baseUrl: String, version: Int, resource: String): String {
+    var clean = baseUrl
+    if (clean.endsWith("/")) {
+        clean = clean.substring(0, clean.length - 1)
+    }
+    return "$clean/v$version/$resource"
+}`
+const jvm_s6_ch4_tests = [
+  {
+    "name": "With trailing slash",
+    "call": "buildApiRoute(\"https://api.hapifyme.com/\", 1, \"profile\")",
+    "expected": "https://api.hapifyme.com/v1/profile"
+  },
+  {
+    "name": "Without trailing slash",
+    "call": "buildApiRoute(\"https://api.hapifyme.com\", 2, \"posts\")",
+    "expected": "https://api.hapifyme.com/v2/posts"
+  }
+]
+
+// jvm-s6-ch5
+const jvm_s6_ch5_title = "Mini-Lab Ch. 5: JSON Contract Fields (hasRequiredJsonFields)"
+const jvm_s6_ch5_description = "Return true if the JSON string contains both required keys (e.g. \"id\" and \"email\" enclosed in quotes)."
+const jvm_s6_ch5_hint = "Check json.contains(\"\\\"\" + field1 + \"\\\"\") && json.contains(\"\\\"\" + field2 + \"\\\"\")."
+const jvm_s6_ch5_initialJava = `public class JsonContract {
+    public static boolean hasRequiredJsonFields(String json, String field1, String field2) {
+        // TODO: verifica prezenta ambelor chei JSON
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(hasRequiredJsonFields("{\\"id\\":1,\\"email\\":\\"a@b.ro\\"}", "id", "email"));
+    }
+}`
+const jvm_s6_ch5_initialKotlin = `fun hasRequiredJsonFields(json: String, field1: String, field2: String): Boolean {
+    // TODO: verifica prezenta ambelor chei JSON
+    return false
+}
+
+fun main() {
+    println(hasRequiredJsonFields("{\\"id\\":1,\\"email\\":\\"a@b.ro\\"}", "id", "email"))
+}`
+const jvm_s6_ch5_javaSolution = `public class JsonContract {
+    public static boolean hasRequiredJsonFields(String json, String field1, String field2) {
+        return json.contains("\\"" + field1 + "\\"") && json.contains("\\"" + field2 + "\\"");
+    }
+}`
+const jvm_s6_ch5_kotlinSolution = `fun hasRequiredJsonFields(json: String, field1: String, field2: String): Boolean {
+    val k1 = "\\"$field1\\""
+    val k2 = "\\"$field2\\""
+    return json.contains(k1) && json.contains(k2)
+}`
+const jvm_s6_ch5_tests = [
+  {
+    "name": "Both fields present",
+    "call": "hasRequiredJsonFields(\"{\\\"id\\\":1,\\\"email\\\":\\\"a@b.ro\\\"}\", \"id\", \"email\")",
+    "expected": true
+  },
+  {
+    "name": "Missing email",
+    "call": "hasRequiredJsonFields(\"{\\\"id\\\":1}\", \"id\", \"email\")",
+    "expected": false
+  }
+]
+
+// jvm-s6-ch6
+const jvm_s6_ch6_title = "Mini-Lab Ch. 6: API SLA Evaluator (evaluateSla)"
+const jvm_s6_ch6_description = "Return \"FAST\" if responseMs <= warnMs, \"SLOW\" if responseMs <= failMs, otherwise \"SLA_BREACH\"."
+const jvm_s6_ch6_hint = "Check thresholds in ascending order with if / else if."
+const jvm_s6_ch6_initialJava = `public class SlaEvaluator {
+    public static String evaluateSla(int responseMs, int warnMs, int failMs) {
+        // TODO: FAST / SLOW / SLA_BREACH
+        return "SLA_BREACH";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(evaluateSla(180, 200, 500));
+    }
+}`
+const jvm_s6_ch6_initialKotlin = `fun evaluateSla(responseMs: Int, warnMs: Int, failMs: Int): String {
+    // TODO: FAST / SLOW / SLA_BREACH
+    return "SLA_BREACH"
+}
+
+fun main() {
+    println(evaluateSla(180, 200, 500))
+}`
+const jvm_s6_ch6_javaSolution = `public class SlaEvaluator {
+    public static String evaluateSla(int responseMs, int warnMs, int failMs) {
+        if (responseMs <= warnMs) return "FAST";
+        if (responseMs <= failMs) return "SLOW";
+        return "SLA_BREACH";
+    }
+}`
+const jvm_s6_ch6_kotlinSolution = `fun evaluateSla(responseMs: Int, warnMs: Int, failMs: Int): String {
+    if (responseMs <= warnMs) return "FAST"
+    if (responseMs <= failMs) return "SLOW"
+    return "SLA_BREACH"
+}`
+const jvm_s6_ch6_tests = [
+  {
+    "name": "180ms -> FAST",
+    "call": "evaluateSla(180, 200, 500)",
+    "expected": "FAST"
+  },
+  {
+    "name": "350ms -> SLOW",
+    "call": "evaluateSla(350, 200, 500)",
+    "expected": "SLOW"
+  },
+  {
+    "name": "750ms -> SLA_BREACH",
+    "call": "evaluateSla(750, 200, 500)",
+    "expected": "SLA_BREACH"
+  }
+]
 </script>
 
 # **Session 6: REST API Testing with RestAssured in Java & Kotlin**
@@ -499,6 +795,25 @@ We continue in the multi-module project `qualiadept-java-kotlin-for-testing`. On
 
 Pick an application you test (or use every day). Open DevTools → Network and perform a simple action (a login, a "like"). How many API requests do you see? Which status codes? Which of them could you test directly, without opening the browser at all?
 
+
+---
+
+### ⚡ Mini-Lab Ch. 1: Idempotent HTTP Methods (isIdempotentMethod)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch1"
+  :title="jvm_s6_ch1_title"
+  :description="jvm_s6_ch1_description"
+  :initial-java="jvm_s6_ch1_initialJava"
+  :initial-kotlin="jvm_s6_ch1_initialKotlin"
+  :java-solution="jvm_s6_ch1_javaSolution"
+  :kotlin-solution="jvm_s6_ch1_kotlinSolution"
+  :hint="jvm_s6_ch1_hint"
+  :test-cases="jvm_s6_ch1_tests"
+/>
+
+---
+
 ## **Chapter 2: The first test – given / when / then 🧭**
 
 **🧠 Perspective**
@@ -653,6 +968,25 @@ In real pipelines, the health check runs **before** the rest of the suite, as a 
 #### 🧪 Reflection exercise
 
 Our test checks `data.database` = `"connected"`, but it doesn't check `data.latency_ms`. Would an assertion on this field make sense? What threshold would you choose, and what risk would a too-strict threshold bring?
+
+
+---
+
+### ⚡ Mini-Lab Ch. 2: API Healthcheck Assertion (isHealthOk)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch2"
+  :title="jvm_s6_ch2_title"
+  :description="jvm_s6_ch2_description"
+  :initial-java="jvm_s6_ch2_initialJava"
+  :initial-kotlin="jvm_s6_ch2_initialKotlin"
+  :java-solution="jvm_s6_ch2_javaSolution"
+  :kotlin-solution="jvm_s6_ch2_kotlinSolution"
+  :hint="jvm_s6_ch2_hint"
+  :test-cases="jvm_s6_ch2_tests"
+/>
+
+---
 
 ## **Chapter 3: Authentication – tokens, headers and negative tests 🔐**
 
@@ -960,6 +1294,25 @@ The two codes are often confused, by developers too. **401 Unauthorized** means 
 
 Our list of wrong headers has four cases. What other variants should a tester try? Think of an expired token, a valid token with one character changed in the signature, two `Authorization` headers in the same request, and a very long token.
 
+
+---
+
+### ⚡ Mini-Lab Ch. 3: Bearer JWT Header Builder (buildBearerHeader)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch3"
+  :title="jvm_s6_ch3_title"
+  :description="jvm_s6_ch3_description"
+  :initial-java="jvm_s6_ch3_initialJava"
+  :initial-kotlin="jvm_s6_ch3_initialKotlin"
+  :java-solution="jvm_s6_ch3_javaSolution"
+  :kotlin-solution="jvm_s6_ch3_kotlinSolution"
+  :hint="jvm_s6_ch3_hint"
+  :test-cases="jvm_s6_ch3_tests"
+/>
+
+---
+
 ## **Chapter 4: Reusable specifications – write once, use everywhere ♻️**
 
 **🧠 Perspective**
@@ -1177,6 +1530,25 @@ The `okJson(201)` specification also checks `success: true` and a time under 2 s
 #### 🧪 Reflection exercise
 
 What would happen if `HapifySpecs.authenticated(token)` were built only once, as a static constant, with the first user's token? Think of tests run in parallel and of a test that closes the account.
+
+
+---
+
+### ⚡ Mini-Lab Ch. 4: Versioned API Route (buildApiRoute)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch4"
+  :title="jvm_s6_ch4_title"
+  :description="jvm_s6_ch4_description"
+  :initial-java="jvm_s6_ch4_initialJava"
+  :initial-kotlin="jvm_s6_ch4_initialKotlin"
+  :java-solution="jvm_s6_ch4_javaSolution"
+  :kotlin-solution="jvm_s6_ch4_kotlinSolution"
+  :hint="jvm_s6_ch4_hint"
+  :test-cases="jvm_s6_ch4_tests"
+/>
+
+---
 
 ## **Chapter 5: From JSON to objects – serialisation with Jackson, Gson and kotlinx.serialization 🔄**
 
@@ -1498,6 +1870,25 @@ A JSON document is like a freely written letter: you can read it, but you have t
 #### 🧪 Reflection exercise
 
 The `image_url` field is `null` in posts without an image. How would you declare it in the record and in the data class, so the test fails neither for posts with an image nor for those without? What test would you write to check that, after an image is uploaded, the field is no longer `null`?
+
+
+---
+
+### ⚡ Mini-Lab Ch. 5: JSON Contract Fields (hasRequiredJsonFields)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch5"
+  :title="jvm_s6_ch5_title"
+  :description="jvm_s6_ch5_description"
+  :initial-java="jvm_s6_ch5_initialJava"
+  :initial-kotlin="jvm_s6_ch5_initialKotlin"
+  :java-solution="jvm_s6_ch5_javaSolution"
+  :kotlin-solution="jvm_s6_ch5_kotlinSolution"
+  :hint="jvm_s6_ch5_hint"
+  :test-cases="jvm_s6_ch5_tests"
+/>
+
+---
 
 ## **Chapter 6: Validating the whole response – codes, schema, time and the CRUD cycle ✅**
 
@@ -2269,6 +2660,25 @@ AI assistants write REST Assured tests very quickly. They also very often write 
 #### 🧪 Reflection exercise
 
 Take the matrix in Fig. 13 and fill it in for `PUT /posts/{id}`. What tests would you add compared with `POST /posts`? (Hint: we observed live `403` when editing someone else's post, `404` for a non-existent id and `422` for an empty text.)
+
+
+---
+
+### ⚡ Mini-Lab Ch. 6: API SLA Evaluator (evaluateSla)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch6"
+  :title="jvm_s6_ch6_title"
+  :description="jvm_s6_ch6_description"
+  :initial-java="jvm_s6_ch6_initialJava"
+  :initial-kotlin="jvm_s6_ch6_initialKotlin"
+  :java-solution="jvm_s6_ch6_javaSolution"
+  :kotlin-solution="jvm_s6_ch6_kotlinSolution"
+  :hint="jvm_s6_ch6_hint"
+  :test-cases="jvm_s6_ch6_tests"
+/>
+
+---
 
 ## **Chapter 7: Hands-on lab – challenges in Java and Kotlin 💻**
 

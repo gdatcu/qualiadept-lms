@@ -280,7 +280,7 @@ describe('jvmRunner - In-Browser Java & Kotlin Execution Engine', () => {
         }
       }
     }
-    expect(totalVerified).toBe(80)
+    expect(totalVerified).toBe(186)
   })
 
   it('executes Java 21 via Godbolt and Kotlin 2.0.21 via Kotlin Playground (mocked fetch)', async () => {

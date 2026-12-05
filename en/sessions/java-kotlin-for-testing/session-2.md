@@ -481,6 +481,343 @@ const jvm_s2_c5_tests = [
     "expected": 88
   }
 ]
+
+// jvm-s2-ch1
+const jvm_s2_ch1_title = "Mini-Lab Ch. 1: Quick Failure Detector (hasFailures)"
+const jvm_s2_ch1_description = "Return true if the statuses list contains at least one \"FAIL\" entry, false otherwise."
+const jvm_s2_ch1_hint = "Use statuses.contains(\"FAIL\") in both Java and Kotlin."
+const jvm_s2_ch1_initialJava = `import java.util.List;
+
+public class SuiteHealth {
+    public static boolean hasFailures(List<String> statuses) {
+        // TODO: returneaza true daca lista contine "FAIL"
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(hasFailures(List.of("PASS", "FAIL", "PASS")));
+    }
+}`
+const jvm_s2_ch1_initialKotlin = `fun hasFailures(statuses: List<String>): Boolean {
+    // TODO: returneaza true daca lista contine "FAIL"
+    return false
+}
+
+fun main() {
+    println(hasFailures(listOf("PASS", "FAIL", "PASS")))
+}`
+const jvm_s2_ch1_javaSolution = `import java.util.List;
+
+public class SuiteHealth {
+    public static boolean hasFailures(List<String> statuses) {
+        return statuses.contains("FAIL");
+    }
+}`
+const jvm_s2_ch1_kotlinSolution = `fun hasFailures(statuses: List<String>): Boolean = statuses.contains("FAIL")`
+const jvm_s2_ch1_tests = [
+  {
+    "name": "Detects FAIL in list",
+    "call": "hasFailures([\"PASS\", \"FAIL\", \"PASS\"])",
+    "expected": true
+  },
+  {
+    "name": "All PASS -> false",
+    "call": "hasFailures([\"PASS\", \"PASS\"])",
+    "expected": false
+  },
+  {
+    "name": "Empty list -> false",
+    "call": "hasFailures([])",
+    "expected": false
+  }
+]
+
+// jvm-s2-ch2
+const jvm_s2_ch2_title = "Mini-Lab Ch. 2: First and Last Test in a List (firstAndLast)"
+const jvm_s2_ch2_description = "Return \"<first> -> <last>\" for a non-empty list, or \"EMPTY\" if the list is empty."
+const jvm_s2_ch2_hint = "Iterate with for-each tracking first and last, returning \"EMPTY\" if no items were seen."
+const jvm_s2_ch2_initialJava = `import java.util.List;
+
+public class ListBounds {
+    public static String firstAndLast(List<String> items) {
+        // TODO: returneaza "<first> -> <last>" sau "EMPTY"
+        return "EMPTY";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(firstAndLast(List.of("T1", "T2", "T3")));
+    }
+}`
+const jvm_s2_ch2_initialKotlin = `fun firstAndLast(items: List<String>): String {
+    // TODO: returneaza "<first> -> <last>" sau "EMPTY"
+    return "EMPTY"
+}
+
+fun main() {
+    println(firstAndLast(listOf("T1", "T2", "T3")))
+}`
+const jvm_s2_ch2_javaSolution = `import java.util.List;
+
+public class ListBounds {
+    public static String firstAndLast(List<String> items) {
+        String first = null;
+        String last = null;
+        for (String item : items) {
+            if (first == null) first = item;
+            last = item;
+        }
+        if (first == null) return "EMPTY";
+        return first + " -> " + last;
+    }
+}`
+const jvm_s2_ch2_kotlinSolution = `fun firstAndLast(items: List<String>): String {
+    var first: String? = null
+    var last: String? = null
+    for (item in items) {
+        if (first == null) first = item
+        last = item
+    }
+    if (first == null) return "EMPTY"
+    return "$first -> $last"
+}`
+const jvm_s2_ch2_tests = [
+  {
+    "name": "List of 3 items",
+    "call": "firstAndLast([\"T1\", \"T2\", \"T3\"])",
+    "expected": "T1 -> T3"
+  },
+  {
+    "name": "Single-item list",
+    "call": "firstAndLast([\"ONLY\"])",
+    "expected": "ONLY -> ONLY"
+  },
+  {
+    "name": "Empty list",
+    "call": "firstAndLast([])",
+    "expected": "EMPTY"
+  }
+]
+
+// jvm-s2-ch5
+const jvm_s2_ch5_title = "Mini-Lab Ch. 5: Functional Pipeline Stream vs. Kotlin (extractSlowNames)"
+const jvm_s2_ch5_description = "Given log entries (e.g. \"SLOW:checkout\", \"OK:login\"), return only the test names starting with \"SLOW:\" with the prefix stripped."
+const jvm_s2_ch5_hint = "Java: entries.stream().filter(e -> e.startsWith(\"SLOW:\")).map(e -> e.substring(5)).toList(). Kotlin: entries.filter { it.startsWith(\"SLOW:\") }.map { it.substring(5) }."
+const jvm_s2_ch5_initialJava = `import java.util.List;
+
+public class SlowExtractor {
+    public static List<String> extractSlowNames(List<String> entries) {
+        // TODO: filtreaza prefixul "SLOW:" si extrage numele
+        return List.of();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(extractSlowNames(List.of("SLOW:checkout", "OK:login", "SLOW:search")));
+    }
+}`
+const jvm_s2_ch5_initialKotlin = `fun extractSlowNames(entries: List<String>): List<String> {
+    // TODO: filtreaza prefixul "SLOW:" si extrage numele
+    return listOf()
+}
+
+fun main() {
+    println(extractSlowNames(listOf("SLOW:checkout", "OK:login", "SLOW:search")))
+}`
+const jvm_s2_ch5_javaSolution = `import java.util.List;
+
+public class SlowExtractor {
+    public static List<String> extractSlowNames(List<String> entries) {
+        return entries.stream()
+            .filter(e -> e.startsWith("SLOW:"))
+            .map(e -> e.substring(5))
+            .toList();
+    }
+}`
+const jvm_s2_ch5_kotlinSolution = `fun extractSlowNames(entries: List<String>): List<String> {
+    return entries.filter { it.startsWith("SLOW:") }.map { it.substring(5) }
+}`
+const jvm_s2_ch5_tests = [
+  {
+    "name": "Extracts only SLOW tests",
+    "call": "extractSlowNames([\"SLOW:checkout\", \"OK:login\", \"SLOW:search\"])",
+    "expected": [
+      "checkout",
+      "search"
+    ]
+  },
+  {
+    "name": "No slow tests -> empty list",
+    "call": "extractSlowNames([\"OK:a\", \"OK:b\"])",
+    "expected": []
+  }
+]
+
+// jvm-s2-ch6
+const jvm_s2_ch6_title = "Mini-Lab Ch. 6: Short-Circuit Search (firstMatchingTag)"
+const jvm_s2_ch6_description = "Return the first tag in the list starting with prefix (stopping immediately), or \"NONE\" if none matches."
+const jvm_s2_ch6_hint = "Use a for-each loop with an immediate return when t.startsWith(prefix) is true."
+const jvm_s2_ch6_initialJava = `import java.util.List;
+
+public class TagFinder {
+    public static String firstMatchingTag(List<String> tags, String prefix) {
+        // TODO: returneaza primul tag care incepe cu prefix sau "NONE"
+        return "NONE";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(firstMatchingTag(List.of("@ui", "@api-v1", "@api-v2"), "@api"));
+    }
+}`
+const jvm_s2_ch6_initialKotlin = `fun firstMatchingTag(tags: List<String>, prefix: String): String {
+    // TODO: returneaza primul tag care incepe cu prefix sau "NONE"
+    return "NONE"
+}
+
+fun main() {
+    println(firstMatchingTag(listOf("@ui", "@api-v1", "@api-v2"), "@api"))
+}`
+const jvm_s2_ch6_javaSolution = `import java.util.List;
+
+public class TagFinder {
+    public static String firstMatchingTag(List<String> tags, String prefix) {
+        for (String t : tags) {
+            if (t.startsWith(prefix)) {
+                return t;
+            }
+        }
+        return "NONE";
+    }
+}`
+const jvm_s2_ch6_kotlinSolution = `fun firstMatchingTag(tags: List<String>, prefix: String): String {
+    for (t in tags) {
+        if (t.startsWith(prefix)) {
+            return t
+        }
+    }
+    return "NONE"
+}`
+const jvm_s2_ch6_tests = [
+  {
+    "name": "Finds first @api tag",
+    "call": "firstMatchingTag([\"@ui\", \"@api-v1\", \"@api-v2\"], \"@api\")",
+    "expected": "@api-v1"
+  },
+  {
+    "name": "No match -> NONE",
+    "call": "firstMatchingTag([\"@ui\", \"@smoke\"], \"@db\")",
+    "expected": "NONE"
+  }
+]
+
+// jvm-s2-ch7
+const jvm_s2_ch7_title = "Mini-Lab Ch. 7: Non-Mutating Cleanup (removeEmptyEntries)"
+const jvm_s2_ch7_description = "Return a new list keeping only non-blank strings (after .trim()), without mutating the original list."
+const jvm_s2_ch7_hint = "Java: values.stream().filter(s -> !s.trim().equals(\"\")).toList(). Kotlin: values.filter { !it.trim().equals(\"\") }."
+const jvm_s2_ch7_initialJava = `import java.util.List;
+
+public class CleanList {
+    public static List<String> removeEmptyEntries(List<String> values) {
+        // TODO: elimina elementele goale sau doar cu spatii
+        return List.of();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(removeEmptyEntries(List.of("smoke", "", "  ", "api")));
+    }
+}`
+const jvm_s2_ch7_initialKotlin = `fun removeEmptyEntries(values: List<String>): List<String> {
+    // TODO: elimina elementele goale sau doar cu spatii
+    return listOf()
+}
+
+fun main() {
+    println(removeEmptyEntries(listOf("smoke", "", "  ", "api")))
+}`
+const jvm_s2_ch7_javaSolution = `import java.util.List;
+
+public class CleanList {
+    public static List<String> removeEmptyEntries(List<String> values) {
+        return values.stream()
+            .filter(s -> !s.trim().equals(""))
+            .toList();
+    }
+}`
+const jvm_s2_ch7_kotlinSolution = `fun removeEmptyEntries(values: List<String>): List<String> {
+    return values.filter { it.trim() != "" }
+}`
+const jvm_s2_ch7_tests = [
+  {
+    "name": "Removes empty and whitespace",
+    "call": "removeEmptyEntries([\"smoke\", \"\", \"  \", \"api\"])",
+    "expected": [
+      "smoke",
+      "api"
+    ]
+  },
+  {
+    "name": "All blank -> empty list",
+    "call": "removeEmptyEntries([\"\", \"   \"])",
+    "expected": []
+  }
+]
+
+// jvm-s2-ch8
+const jvm_s2_ch8_title = "Mini-Lab Ch. 8: Report Status Counter (countByStatus)"
+const jvm_s2_ch8_description = "Count how many items in statuses equal target."
+const jvm_s2_ch8_hint = "Use a for-each loop and a counter; compare strings with .equals(target)."
+const jvm_s2_ch8_initialJava = `import java.util.List;
+
+public class StatusCounter {
+    public static int countByStatus(List<String> statuses, String target) {
+        // TODO: numara cate elemente sunt egale cu target
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countByStatus(List.of("PASS", "FAIL", "PASS", "SKIP"), "PASS"));
+    }
+}`
+const jvm_s2_ch8_initialKotlin = `fun countByStatus(statuses: List<String>, target: String): Int {
+    // TODO: numara cate elemente sunt egale cu target
+    return 0
+}
+
+fun main() {
+    println(countByStatus(listOf("PASS", "FAIL", "PASS", "SKIP"), "PASS"))
+}`
+const jvm_s2_ch8_javaSolution = `import java.util.List;
+
+public class StatusCounter {
+    public static int countByStatus(List<String> statuses, String target) {
+        int count = 0;
+        for (String s : statuses) {
+            if (s.equals(target)) {
+                count++;
+            }
+        }
+        return count;
+    }
+}`
+const jvm_s2_ch8_kotlinSolution = `fun countByStatus(statuses: List<String>, target: String): Int {
+    var count = 0
+    for (s in statuses) {
+        if (s == target) {
+            count++
+        }
+    }
+    return count
+}`
+const jvm_s2_ch8_tests = [
+  {
+    "name": "Counts PASS",
+    "call": "countByStatus([\"PASS\", \"FAIL\", \"PASS\", \"SKIP\"], \"PASS\")",
+    "expected": 2
+  },
+  {
+    "name": "Missing status -> 0",
+    "call": "countByStatus([\"PASS\", \"PASS\"], \"FAIL\")",
+    "expected": 0
+  }
+]
 </script>
 
 # **Session 2: Data Structures & Collections in Testing — Lists, Sets, Maps and Functional Operations (Java Streams vs. Kotlin Collections)**
@@ -590,6 +927,25 @@ In an API test, a tester checks that a user's list of roles is `[admin, editor]`
 #### 🧪 Reflection Exercise
 
 Think about the last test you wrote or ran manually. What input data did it have? What did it check? Try to classify each group of data: is it a list (order matters), a set (only presence matters) or a map (you look up by key)? If you found a group that you checked as a list even though the order did not matter, you have just identified a possible source of flaky tests.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 1: Quick Failure Detector (hasFailures)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-ch1"
+  :title="jvm_s2_ch1_title"
+  :description="jvm_s2_ch1_description"
+  :initial-java="jvm_s2_ch1_initialJava"
+  :initial-kotlin="jvm_s2_ch1_initialKotlin"
+  :java-solution="jvm_s2_ch1_javaSolution"
+  :kotlin-solution="jvm_s2_ch1_kotlinSolution"
+  :hint="jvm_s2_ch1_hint"
+  :test-cases="jvm_s2_ch1_tests"
+/>
 
 ---
 
@@ -831,6 +1187,25 @@ In Kotlin, `null` is part of the type (Session 1, Chapter 5): `listOf("admin", n
 #### 🧪 Reflection Exercise
 
 You have a CSV file with test data from which you read a list of e-mail addresses. One of the cells is empty and reaches the program as `null`. What happens if you build the list with `List.of(...)` in Java? And if you build it with `listOf(...)` in Kotlin and declare it `List<String>`? Which of the two behaviours seems more useful to a tester, and why?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 2: First and Last Test in a List (firstAndLast)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-ch2"
+  :title="jvm_s2_ch2_title"
+  :description="jvm_s2_ch2_description"
+  :initial-java="jvm_s2_ch2_initialJava"
+  :initial-kotlin="jvm_s2_ch2_initialKotlin"
+  :java-solution="jvm_s2_ch2_javaSolution"
+  :kotlin-solution="jvm_s2_ch2_kotlinSolution"
+  :hint="jvm_s2_ch2_hint"
+  :test-cases="jvm_s2_ch2_tests"
+/>
 
 ---
 
@@ -1757,6 +2132,25 @@ Our recommendation: in Kotlin, use the functions on collections directly. In Jav
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 5: Functional Pipeline Stream vs. Kotlin (extractSlowNames)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-ch5"
+  :title="jvm_s2_ch5_title"
+  :description="jvm_s2_ch5_description"
+  :initial-java="jvm_s2_ch5_initialJava"
+  :initial-kotlin="jvm_s2_ch5_initialKotlin"
+  :java-solution="jvm_s2_ch5_javaSolution"
+  :kotlin-solution="jvm_s2_ch5_kotlinSolution"
+  :hint="jvm_s2_ch5_hint"
+  :test-cases="jvm_s2_ch5_tests"
+/>
+
+---
+
 ## **Chapter 6: Lazy evaluation, `Sequence` and the collectors that surprise you ⏳**
 
 **🧠 Perspective**
@@ -1929,6 +2323,25 @@ When you build a map from data received from the system under test, **do not ass
 #### 🧪 Reflection Exercise
 
 Rewrite the Kotlin example so that it prints the list of duplicate e-mail addresses (`[ana@qa.ro]`) instead of building the map. Which functions do you use? Compare your solution with the one in section 3.2, which detected duplicate IDs.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 6: Short-Circuit Search (firstMatchingTag)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-ch6"
+  :title="jvm_s2_ch6_title"
+  :description="jvm_s2_ch6_description"
+  :initial-java="jvm_s2_ch6_initialJava"
+  :initial-kotlin="jvm_s2_ch6_initialKotlin"
+  :java-solution="jvm_s2_ch6_javaSolution"
+  :kotlin-solution="jvm_s2_ch6_kotlinSolution"
+  :hint="jvm_s2_ch6_hint"
+  :test-cases="jvm_s2_ch6_tests"
+/>
 
 ---
 
@@ -2146,6 +2559,25 @@ A shared static collection is like the whiteboard in a meeting room used by ever
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 7: Non-Mutating Cleanup (removeEmptyEntries)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-ch7"
+  :title="jvm_s2_ch7_title"
+  :description="jvm_s2_ch7_description"
+  :initial-java="jvm_s2_ch7_initialJava"
+  :initial-kotlin="jvm_s2_ch7_initialKotlin"
+  :java-solution="jvm_s2_ch7_javaSolution"
+  :kotlin-solution="jvm_s2_ch7_kotlinSolution"
+  :hint="jvm_s2_ch7_hint"
+  :test-cases="jvm_s2_ch7_tests"
+/>
+
+---
+
 ## **Chapter 8: Collections in real test data 🧾**
 
 **🧠 Perspective**
@@ -2341,6 +2773,25 @@ The four cases were not picked at random: they are **boundary values** and **equ
 - **Does only presence matter, with no duplicates?** → set: `LinkedHashSet` / `setOf`, `TreeSet` / `toSortedSet`, `HashSet`.
 - **Does order matter, or do you need duplicates?** → list: `List.of` / `listOf` for fixed data, `ArrayList` / `mutableListOf` for collected data.
 - **At the end, the same question:** does it need to change? If not, choose the immutable or read-only version.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 8: Report Status Counter (countByStatus)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-ch8"
+  :title="jvm_s2_ch8_title"
+  :description="jvm_s2_ch8_description"
+  :initial-java="jvm_s2_ch8_initialJava"
+  :initial-kotlin="jvm_s2_ch8_initialKotlin"
+  :java-solution="jvm_s2_ch8_javaSolution"
+  :kotlin-solution="jvm_s2_ch8_kotlinSolution"
+  :hint="jvm_s2_ch8_hint"
+  :test-cases="jvm_s2_ch8_tests"
+/>
 
 ---
 

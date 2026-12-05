@@ -325,6 +325,302 @@ const jvm_s6_c4_tests = [
     "expected": true
   }
 ]
+
+// jvm-s6-ch1
+const jvm_s6_ch1_title = "Mini-Lab Cap. 1: Metode HTTP Idempotente (isIdempotentMethod)"
+const jvm_s6_ch1_description = "Returnează true pentru \"GET\", \"PUT\", \"DELETE\", \"HEAD\" (indiferent de majuscule/minuscule), false pentru \"POST\", \"PATCH\" sau altele."
+const jvm_s6_ch1_hint = "Normalizează cu .toUpperCase() / .uppercase() și verifică în lista metodelor idempotente."
+const jvm_s6_ch1_initialJava = `import java.util.List;
+
+public class HttpMethods {
+    public static boolean isIdempotentMethod(String method) {
+        // TODO: GET, PUT, DELETE, HEAD -> true
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isIdempotentMethod("GET"));
+    }
+}`
+const jvm_s6_ch1_initialKotlin = `fun isIdempotentMethod(method: String): Boolean {
+    // TODO: GET, PUT, DELETE, HEAD -> true
+    return false
+}
+
+fun main() {
+    println(isIdempotentMethod("GET"))
+}`
+const jvm_s6_ch1_javaSolution = `import java.util.List;
+
+public class HttpMethods {
+    public static boolean isIdempotentMethod(String method) {
+        return List.of("GET", "PUT", "DELETE", "HEAD").contains(method.toUpperCase());
+    }
+}`
+const jvm_s6_ch1_kotlinSolution = `fun isIdempotentMethod(method: String): Boolean {
+    return listOf("GET", "PUT", "DELETE", "HEAD").contains(method.uppercase())
+}`
+const jvm_s6_ch1_tests = [
+  {
+    "name": "GET este idempotent",
+    "call": "isIdempotentMethod(\"get\")",
+    "expected": true
+  },
+  {
+    "name": "POST nu este idempotent",
+    "call": "isIdempotentMethod(\"POST\")",
+    "expected": false
+  },
+  {
+    "name": "DELETE este idempotent",
+    "call": "isIdempotentMethod(\"DELETE\")",
+    "expected": true
+  }
+]
+
+// jvm-s6-ch2
+const jvm_s6_ch2_title = "Mini-Lab Cap. 2: Verificare Healthcheck API (isHealthOk)"
+const jvm_s6_ch2_description = "Returnează true doar dacă statusCode == 200 ȘI body conține \"UP\" sau \"ok\"."
+const jvm_s6_ch2_hint = "Verifică statusCode == 200 && (body.contains(\"UP\") || body.contains(\"ok\"))."
+const jvm_s6_ch2_initialJava = `public class HealthCheck {
+    public static boolean isHealthOk(int statusCode, String body) {
+        // TODO: 200 si body contine UP sau ok
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isHealthOk(200, "{\\"status\\":\\"UP\\"}"));
+    }
+}`
+const jvm_s6_ch2_initialKotlin = `fun isHealthOk(statusCode: Int, body: String): Boolean {
+    // TODO: 200 si body contine UP sau ok
+    return false
+}
+
+fun main() {
+    println(isHealthOk(200, "{\\"status\\":\\"UP\\"}"))
+}`
+const jvm_s6_ch2_javaSolution = `public class HealthCheck {
+    public static boolean isHealthOk(int statusCode, String body) {
+        return statusCode == 200 && (body.contains("UP") || body.contains("ok"));
+    }
+}`
+const jvm_s6_ch2_kotlinSolution = `fun isHealthOk(statusCode: Int, body: String): Boolean {
+    return statusCode == 200 && (body.contains("UP") || body.contains("ok"))
+}`
+const jvm_s6_ch2_tests = [
+  {
+    "name": "200 + UP -> true",
+    "call": "isHealthOk(200, \"status: UP\")",
+    "expected": true
+  },
+  {
+    "name": "503 + UP -> false",
+    "call": "isHealthOk(503, \"status: UP\")",
+    "expected": false
+  },
+  {
+    "name": "200 + DOWN -> false",
+    "call": "isHealthOk(200, \"status: DOWN\")",
+    "expected": false
+  }
+]
+
+// jvm-s6-ch3
+const jvm_s6_ch3_title = "Mini-Lab Cap. 3: Constructor Header Bearer JWT (buildBearerHeader)"
+const jvm_s6_ch3_description = "Returnează \"Bearer <token>\" dacă token nu este null/gol; altfel returnează \"MISSING_TOKEN\"."
+const jvm_s6_ch3_hint = "Verifică token == null || token.trim().equals(\"\")."
+const jvm_s6_ch3_initialJava = `public class AuthHeader {
+    public static String buildBearerHeader(String token) {
+        // TODO: "Bearer " + token sau "MISSING_TOKEN"
+        return "MISSING_TOKEN";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildBearerHeader("eyJhbGci"));
+    }
+}`
+const jvm_s6_ch3_initialKotlin = `fun buildBearerHeader(token: String?): String {
+    // TODO: "Bearer $token" sau "MISSING_TOKEN"
+    return "MISSING_TOKEN"
+}
+
+fun main() {
+    println(buildBearerHeader("eyJhbGci"))
+}`
+const jvm_s6_ch3_javaSolution = `public class AuthHeader {
+    public static String buildBearerHeader(String token) {
+        if (token == null || token.trim().equals("")) return "MISSING_TOKEN";
+        return "Bearer " + token.trim();
+    }
+}`
+const jvm_s6_ch3_kotlinSolution = `fun buildBearerHeader(token: String?): String {
+    if (token == null || token.trim().equals("")) return "MISSING_TOKEN"
+    val clean = token.trim()
+    return "Bearer $clean"
+}`
+const jvm_s6_ch3_tests = [
+  {
+    "name": "Token valid",
+    "call": "buildBearerHeader(\"abc123\")",
+    "expected": "Bearer abc123"
+  },
+  {
+    "name": "Null -> MISSING_TOKEN",
+    "call": "buildBearerHeader(null)",
+    "expected": "MISSING_TOKEN"
+  },
+  {
+    "name": "Gol -> MISSING_TOKEN",
+    "call": "buildBearerHeader(\"  \")",
+    "expected": "MISSING_TOKEN"
+  }
+]
+
+// jvm-s6-ch4
+const jvm_s6_ch4_title = "Mini-Lab Cap. 4: Rută API Versiune (buildApiRoute)"
+const jvm_s6_ch4_description = "Construiește ruta \"<baseUrl>/v<version>/<resource>\" eliminând eventualul '/' de la finalul lui baseUrl."
+const jvm_s6_ch4_hint = "Curăță '/' de la finalul lui baseUrl și concatenează \"/v\" + version + \"/\" + resource."
+const jvm_s6_ch4_initialJava = `public class ApiRoute {
+    public static String buildApiRoute(String baseUrl, int version, String resource) {
+        // TODO: "<baseUrl>/v<version>/<resource>"
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildApiRoute("https://api.hapifyme.com/", 1, "profile"));
+    }
+}`
+const jvm_s6_ch4_initialKotlin = `fun buildApiRoute(baseUrl: String, version: Int, resource: String): String {
+    // TODO: "$baseUrl/v$version/$resource"
+    return ""
+}
+
+fun main() {
+    println(buildApiRoute("https://api.hapifyme.com/", 1, "profile"))
+}`
+const jvm_s6_ch4_javaSolution = `public class ApiRoute {
+    public static String buildApiRoute(String baseUrl, int version, String resource) {
+        String clean = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        return clean + "/v" + version + "/" + resource;
+    }
+}`
+const jvm_s6_ch4_kotlinSolution = `fun buildApiRoute(baseUrl: String, version: Int, resource: String): String {
+    var clean = baseUrl
+    if (clean.endsWith("/")) {
+        clean = clean.substring(0, clean.length - 1)
+    }
+    return "$clean/v$version/$resource"
+}`
+const jvm_s6_ch4_tests = [
+  {
+    "name": "Cu slash final",
+    "call": "buildApiRoute(\"https://api.hapifyme.com/\", 1, \"profile\")",
+    "expected": "https://api.hapifyme.com/v1/profile"
+  },
+  {
+    "name": "Fără slash final",
+    "call": "buildApiRoute(\"https://api.hapifyme.com\", 2, \"posts\")",
+    "expected": "https://api.hapifyme.com/v2/posts"
+  }
+]
+
+// jvm-s6-ch5
+const jvm_s6_ch5_title = "Mini-Lab Cap. 5: Contract Câmpuri JSON (hasRequiredJsonFields)"
+const jvm_s6_ch5_description = "Returnează true dacă string-ul JSON conține ambele câmpuri obligatorii (ex: \"id\" și \"email\", căutate cu ghilimele în jur)."
+const jvm_s6_ch5_hint = "Verifică json.contains(\"\\\"\" + field1 + \"\\\"\") && json.contains(\"\\\"\" + field2 + \"\\\"\")."
+const jvm_s6_ch5_initialJava = `public class JsonContract {
+    public static boolean hasRequiredJsonFields(String json, String field1, String field2) {
+        // TODO: verifica prezenta ambelor chei JSON
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(hasRequiredJsonFields("{\\"id\\":1,\\"email\\":\\"a@b.ro\\"}", "id", "email"));
+    }
+}`
+const jvm_s6_ch5_initialKotlin = `fun hasRequiredJsonFields(json: String, field1: String, field2: String): Boolean {
+    // TODO: verifica prezenta ambelor chei JSON
+    return false
+}
+
+fun main() {
+    println(hasRequiredJsonFields("{\\"id\\":1,\\"email\\":\\"a@b.ro\\"}", "id", "email"))
+}`
+const jvm_s6_ch5_javaSolution = `public class JsonContract {
+    public static boolean hasRequiredJsonFields(String json, String field1, String field2) {
+        return json.contains("\\"" + field1 + "\\"") && json.contains("\\"" + field2 + "\\"");
+    }
+}`
+const jvm_s6_ch5_kotlinSolution = `fun hasRequiredJsonFields(json: String, field1: String, field2: String): Boolean {
+    val k1 = "\\"$field1\\""
+    val k2 = "\\"$field2\\""
+    return json.contains(k1) && json.contains(k2)
+}`
+const jvm_s6_ch5_tests = [
+  {
+    "name": "Ambele câmpuri prezente",
+    "call": "hasRequiredJsonFields(\"{\\\"id\\\":1,\\\"email\\\":\\\"a@b.ro\\\"}\", \"id\", \"email\")",
+    "expected": true
+  },
+  {
+    "name": "Lipsește email",
+    "call": "hasRequiredJsonFields(\"{\\\"id\\\":1}\", \"id\", \"email\")",
+    "expected": false
+  }
+]
+
+// jvm-s6-ch6
+const jvm_s6_ch6_title = "Mini-Lab Cap. 6: Evaluare SLA API (evaluateSla)"
+const jvm_s6_ch6_description = "Returnează \"FAST\" dacă responseMs <= warnMs, \"SLOW\" dacă responseMs <= failMs, altfel \"SLA_BREACH\"."
+const jvm_s6_ch6_hint = "Verifică pragurile crescător cu if / else if."
+const jvm_s6_ch6_initialJava = `public class SlaEvaluator {
+    public static String evaluateSla(int responseMs, int warnMs, int failMs) {
+        // TODO: FAST / SLOW / SLA_BREACH
+        return "SLA_BREACH";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(evaluateSla(180, 200, 500));
+    }
+}`
+const jvm_s6_ch6_initialKotlin = `fun evaluateSla(responseMs: Int, warnMs: Int, failMs: Int): String {
+    // TODO: FAST / SLOW / SLA_BREACH
+    return "SLA_BREACH"
+}
+
+fun main() {
+    println(evaluateSla(180, 200, 500))
+}`
+const jvm_s6_ch6_javaSolution = `public class SlaEvaluator {
+    public static String evaluateSla(int responseMs, int warnMs, int failMs) {
+        if (responseMs <= warnMs) return "FAST";
+        if (responseMs <= failMs) return "SLOW";
+        return "SLA_BREACH";
+    }
+}`
+const jvm_s6_ch6_kotlinSolution = `fun evaluateSla(responseMs: Int, warnMs: Int, failMs: Int): String {
+    if (responseMs <= warnMs) return "FAST"
+    if (responseMs <= failMs) return "SLOW"
+    return "SLA_BREACH"
+}`
+const jvm_s6_ch6_tests = [
+  {
+    "name": "180ms -> FAST",
+    "call": "evaluateSla(180, 200, 500)",
+    "expected": "FAST"
+  },
+  {
+    "name": "350ms -> SLOW",
+    "call": "evaluateSla(350, 200, 500)",
+    "expected": "SLOW"
+  },
+  {
+    "name": "750ms -> SLA_BREACH",
+    "call": "evaluateSla(750, 200, 500)",
+    "expected": "SLA_BREACH"
+  }
+]
 </script>
 
 # **Sesiunea 6: Testarea API-urilor REST cu RestAssured în Java & Kotlin**
@@ -499,6 +795,25 @@ Continuăm în proiectul multi-modul `qualiadept-java-kotlin-for-testing`. Pe l�
 
 Alege o aplicație pe care o testezi (sau o folosești zilnic). Deschide DevTools → Network și fă o acțiune simplă (un login, un „like”). Câte cereri API vezi? Ce coduri de stare? Care dintre ele ai putea testa direct, fără să mai deschizi browserul?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 1: Metode HTTP Idempotente (isIdempotentMethod)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch1"
+  :title="jvm_s6_ch1_title"
+  :description="jvm_s6_ch1_description"
+  :initial-java="jvm_s6_ch1_initialJava"
+  :initial-kotlin="jvm_s6_ch1_initialKotlin"
+  :java-solution="jvm_s6_ch1_javaSolution"
+  :kotlin-solution="jvm_s6_ch1_kotlinSolution"
+  :hint="jvm_s6_ch1_hint"
+  :test-cases="jvm_s6_ch1_tests"
+/>
+
+---
+
 ## **Capitolul 2: Primul test – given / when / then 🧭**
 
 **🧠 Perspectivă**
@@ -653,6 +968,25 @@ Căile din `body(...)` folosesc sintaxa **GPath** (moștenită din Groovy): punc
 #### 🧪 Exercițiu de reflexie
 
 Testul nostru verifică `data.database` = `"connected"`, dar nu verifică `data.latency_ms`. Ar avea sens o aserțiune pe acest câmp? Ce prag ai alege și ce risc ar aduce un prag prea strict?
+
+
+---
+
+### ⚡ Mini-Lab Cap. 2: Verificare Healthcheck API (isHealthOk)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch2"
+  :title="jvm_s6_ch2_title"
+  :description="jvm_s6_ch2_description"
+  :initial-java="jvm_s6_ch2_initialJava"
+  :initial-kotlin="jvm_s6_ch2_initialKotlin"
+  :java-solution="jvm_s6_ch2_javaSolution"
+  :kotlin-solution="jvm_s6_ch2_kotlinSolution"
+  :hint="jvm_s6_ch2_hint"
+  :test-cases="jvm_s6_ch2_tests"
+/>
+
+---
 
 ## **Capitolul 3: Autentificare – token-uri, header-e și teste negative 🔐**
 
@@ -960,6 +1294,25 @@ Cele două coduri se confundă des, inclusiv de programatori. **401 Unauthorized
 
 Lista noastră de header-e greșite are patru cazuri. Ce alte variante ar trebui să încerce un tester? Gândește-te la un token expirat, la un token valid cu un caracter schimbat în semnătură, la două header-e `Authorization` în aceeași cerere și la un token foarte lung.
 
+
+---
+
+### ⚡ Mini-Lab Cap. 3: Constructor Header Bearer JWT (buildBearerHeader)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch3"
+  :title="jvm_s6_ch3_title"
+  :description="jvm_s6_ch3_description"
+  :initial-java="jvm_s6_ch3_initialJava"
+  :initial-kotlin="jvm_s6_ch3_initialKotlin"
+  :java-solution="jvm_s6_ch3_javaSolution"
+  :kotlin-solution="jvm_s6_ch3_kotlinSolution"
+  :hint="jvm_s6_ch3_hint"
+  :test-cases="jvm_s6_ch3_tests"
+/>
+
+---
+
 ## **Capitolul 4: Specificații reutilizabile – scrii o dată, folosești peste tot ♻️**
 
 **🧠 Perspectivă**
@@ -1177,6 +1530,25 @@ Specificația `okJson(201)` verifică și `success: true`, și timpul sub 2 secu
 #### 🧪 Exercițiu de reflexie
 
 Ce s-ar întâmpla dacă `HapifySpecs.authenticated(token)` ar fi construită o singură dată, ca o constantă statică, cu token-ul primului utilizator? Gândește-te la teste rulate în paralel și la un test care închide contul.
+
+
+---
+
+### ⚡ Mini-Lab Cap. 4: Rută API Versiune (buildApiRoute)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch4"
+  :title="jvm_s6_ch4_title"
+  :description="jvm_s6_ch4_description"
+  :initial-java="jvm_s6_ch4_initialJava"
+  :initial-kotlin="jvm_s6_ch4_initialKotlin"
+  :java-solution="jvm_s6_ch4_javaSolution"
+  :kotlin-solution="jvm_s6_ch4_kotlinSolution"
+  :hint="jvm_s6_ch4_hint"
+  :test-cases="jvm_s6_ch4_tests"
+/>
+
+---
 
 ## **Capitolul 5: Din JSON în obiecte – serializare cu Jackson, Gson și kotlinx.serialization 🔄**
 
@@ -1498,6 +1870,25 @@ Un JSON e ca o scrisoare scrisă liber: o poți citi, dar trebuie să cauți sin
 #### 🧪 Exercițiu de reflexie
 
 Câmpul `image_url` e `null` în postările fără imagine. Cum l-ai declara în record și în data class, ca testul să nu pice pentru postările cu imagine și nici pentru cele fără? Ce test ai scrie ca să verifici că, după încărcarea unei imagini, câmpul nu mai e `null`?
+
+
+---
+
+### ⚡ Mini-Lab Cap. 5: Contract Câmpuri JSON (hasRequiredJsonFields)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch5"
+  :title="jvm_s6_ch5_title"
+  :description="jvm_s6_ch5_description"
+  :initial-java="jvm_s6_ch5_initialJava"
+  :initial-kotlin="jvm_s6_ch5_initialKotlin"
+  :java-solution="jvm_s6_ch5_javaSolution"
+  :kotlin-solution="jvm_s6_ch5_kotlinSolution"
+  :hint="jvm_s6_ch5_hint"
+  :test-cases="jvm_s6_ch5_tests"
+/>
+
+---
 
 ## **Capitolul 6: Validarea completă a răspunsului – coduri, schemă, timp și ciclul CRUD ✅**
 
@@ -2269,6 +2660,25 @@ Asistenții AI scriu foarte repede teste REST Assured. Le scriu și foarte des g
 #### 🧪 Exercițiu de reflexie
 
 Ia matricea din Fig. 13 și completeaz-o pentru `PUT /posts/{id}`. Ce teste ai adăuga față de `POST /posts`? (Indiciu: am observat live `403` la editarea postării altcuiva, `404` pentru un id inexistent și `422` pentru un text gol.)
+
+
+---
+
+### ⚡ Mini-Lab Cap. 6: Evaluare SLA API (evaluateSla)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s6-ch6"
+  :title="jvm_s6_ch6_title"
+  :description="jvm_s6_ch6_description"
+  :initial-java="jvm_s6_ch6_initialJava"
+  :initial-kotlin="jvm_s6_ch6_initialKotlin"
+  :java-solution="jvm_s6_ch6_javaSolution"
+  :kotlin-solution="jvm_s6_ch6_kotlinSolution"
+  :hint="jvm_s6_ch6_hint"
+  :test-cases="jvm_s6_ch6_tests"
+/>
+
+---
 
 ## **Capitolul 7: Laborator practic – provocări în Java și Kotlin 💻**
 

@@ -317,6 +317,404 @@ const jvm_s4_c4_tests = [
     "expected": []
   }
 ]
+
+// jvm-s4-ch1
+const jvm_s4_ch1_title = "Mini-Lab Ch. 1: Test Case ID Builder (formatTestCaseId)"
+const jvm_s4_ch1_description = "Format the ID \"<MODULE>-<num>\" with 3-digit zero padding (e.g. (\"auth\", 7) -> \"AUTH-007\", (\"cart\", 42) -> \"CART-042\")."
+const jvm_s4_ch1_hint = "Uppercase module; prepend \"00\" if number < 10, \"0\" if number < 100."
+const jvm_s4_ch1_initialJava = `public class TestIdGen {
+    public static String formatTestCaseId(String module, int number) {
+        // TODO: ex ("auth", 7) -> "AUTH-007"
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(formatTestCaseId("auth", 7));
+    }
+}`
+const jvm_s4_ch1_initialKotlin = `fun formatTestCaseId(module: String, number: Int): String {
+    // TODO: ex ("auth", 7) -> "AUTH-007"
+    return ""
+}
+
+fun main() {
+    println(formatTestCaseId("auth", 7))
+}`
+const jvm_s4_ch1_javaSolution = `public class TestIdGen {
+    public static String formatTestCaseId(String module, int number) {
+        String pad = number < 10 ? "00" : (number < 100 ? "0" : "");
+        return module.toUpperCase() + "-" + pad + number;
+    }
+}`
+const jvm_s4_ch1_kotlinSolution = `fun formatTestCaseId(module: String, number: Int): String {
+    var pad = ""
+    if (number < 10) {
+        pad = "00"
+    } else if (number < 100) {
+        pad = "0"
+    }
+    val mod = module.uppercase()
+    return "$mod-$pad$number"
+}`
+const jvm_s4_ch1_tests = [
+  {
+    "name": "1 digit -> 007",
+    "call": "formatTestCaseId(\"auth\", 7)",
+    "expected": "AUTH-007"
+  },
+  {
+    "name": "2 digits -> 042",
+    "call": "formatTestCaseId(\"cart\", 42)",
+    "expected": "CART-042"
+  },
+  {
+    "name": "3 digits -> 125",
+    "call": "formatTestCaseId(\"api\", 125)",
+    "expected": "API-125"
+  }
+]
+
+// jvm-s4-ch2
+const jvm_s4_ch2_title = "Mini-Lab Ch. 2: Encapsulation & Password Masking (maskPassword)"
+const jvm_s4_ch2_description = "Return \"***\" if the password is not null and not blank, otherwise \"EMPTY\". Never expose raw passwords in logs!"
+const jvm_s4_ch2_hint = "Check raw == null || raw.trim().equals(\"\")."
+const jvm_s4_ch2_initialJava = `public class SecretMask {
+    public static String maskPassword(String raw) {
+        // TODO: returneaza "***" sau "EMPTY"
+        return "EMPTY";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(maskPassword("SuperSecret123"));
+    }
+}`
+const jvm_s4_ch2_initialKotlin = `fun maskPassword(raw: String?): String {
+    // TODO: returneaza "***" sau "EMPTY"
+    return "EMPTY"
+}
+
+fun main() {
+    println(maskPassword("SuperSecret123"))
+}`
+const jvm_s4_ch2_javaSolution = `public class SecretMask {
+    public static String maskPassword(String raw) {
+        if (raw == null || raw.trim().equals("")) return "EMPTY";
+        return "***";
+    }
+}`
+const jvm_s4_ch2_kotlinSolution = `fun maskPassword(raw: String?): String {
+    if (raw == null || raw.trim().equals("")) return "EMPTY"
+    return "***"
+}`
+const jvm_s4_ch2_tests = [
+  {
+    "name": "Real password masked",
+    "call": "maskPassword(\"Secret123\")",
+    "expected": "***"
+  },
+  {
+    "name": "Null -> EMPTY",
+    "call": "maskPassword(null)",
+    "expected": "EMPTY"
+  },
+  {
+    "name": "Whitespace only -> EMPTY",
+    "call": "maskPassword(\"   \")",
+    "expected": "EMPTY"
+  }
+]
+
+// jvm-s4-ch3
+const jvm_s4_ch3_title = "Mini-Lab Ch. 3: Semantic Email Equality (sameEmailIgnoreCase)"
+const jvm_s4_ch3_description = "Return true if two email addresses match ignoring case and surrounding whitespace (null-safe)."
+const jvm_s4_ch3_hint = "If either is null, return false; otherwise compare .trim().toLowerCase() / .trim().lowercase()."
+const jvm_s4_ch3_initialJava = `public class EmailEquality {
+    public static boolean sameEmailIgnoreCase(String a, String b) {
+        // TODO: comparare null-safe, case-insensitive
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sameEmailIgnoreCase("QA@Test.RO ", "qa@test.ro"));
+    }
+}`
+const jvm_s4_ch3_initialKotlin = `fun sameEmailIgnoreCase(a: String?, b: String?): Boolean {
+    // TODO: comparare null-safe, case-insensitive
+    return false
+}
+
+fun main() {
+    println(sameEmailIgnoreCase("QA@Test.RO ", "qa@test.ro"))
+}`
+const jvm_s4_ch3_javaSolution = `public class EmailEquality {
+    public static boolean sameEmailIgnoreCase(String a, String b) {
+        if (a == null || b == null) return false;
+        return a.trim().toLowerCase().equals(b.trim().toLowerCase());
+    }
+}`
+const jvm_s4_ch3_kotlinSolution = `fun sameEmailIgnoreCase(a: String?, b: String?): Boolean {
+    if (a == null || b == null) return false
+    return a.trim().lowercase() == b.trim().lowercase()
+}`
+const jvm_s4_ch3_tests = [
+  {
+    "name": "Same address different case",
+    "call": "sameEmailIgnoreCase(\"QA@Test.RO \", \"qa@test.ro\")",
+    "expected": true
+  },
+  {
+    "name": "One null -> false",
+    "call": "sameEmailIgnoreCase(null, \"a@b.ro\")",
+    "expected": false
+  },
+  {
+    "name": "Different emails -> false",
+    "call": "sameEmailIgnoreCase(\"a@b.ro\", \"c@b.ro\")",
+    "expected": false
+  }
+]
+
+// jvm-s4-ch4
+const jvm_s4_ch4_title = "Mini-Lab Ch. 4: Record / Data Class Formatting (formatUserRecord)"
+const jvm_s4_ch4_description = "Return the canonical representation \"User[name=<name>, role=<role>]\" for a test user."
+const jvm_s4_ch4_hint = "Build the exact string \"User[name=\" + name + \", role=\" + role + \"]\"."
+const jvm_s4_ch4_initialJava = `public class UserRecordFmt {
+    public static String formatUserRecord(String name, String role) {
+        // TODO: returneaza "User[name=<name>, role=<role>]"
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(formatUserRecord("Ana", "ADMIN"));
+    }
+}`
+const jvm_s4_ch4_initialKotlin = `fun formatUserRecord(name: String, role: String): String {
+    // TODO: returneaza "User[name=$name, role=$role]"
+    return ""
+}
+
+fun main() {
+    println(formatUserRecord("Ana", "ADMIN"))
+}`
+const jvm_s4_ch4_javaSolution = `public class UserRecordFmt {
+    public static String formatUserRecord(String name, String role) {
+        return "User[name=" + name + ", role=" + role + "]";
+    }
+}`
+const jvm_s4_ch4_kotlinSolution = `fun formatUserRecord(name: String, role: String): String = "User[name=$name, role=$role]" `
+const jvm_s4_ch4_tests = [
+  {
+    "name": "ADMIN user",
+    "call": "formatUserRecord(\"Ana\", \"ADMIN\")",
+    "expected": "User[name=Ana, role=ADMIN]"
+  },
+  {
+    "name": "QA user",
+    "call": "formatUserRecord(\"Dan\", \"QA\")",
+    "expected": "User[name=Dan, role=QA]"
+  }
+]
+
+// jvm-s4-ch5
+const jvm_s4_ch5_title = "Mini-Lab Ch. 5: Multi-Browser Contract (resolveDriverName)"
+const jvm_s4_ch5_description = "Map browser names: \"chrome\" -> \"ChromeDriver\", \"firefox\" -> \"GeckoDriver\", \"webkit\" -> \"WebKitDriver\", else \"UnknownDriver\"."
+const jvm_s4_ch5_hint = "Lowercase the input and check each branch with if / else if."
+const jvm_s4_ch5_initialJava = `public class DriverFactory {
+    public static String resolveDriverName(String browser) {
+        // TODO: chrome -> ChromeDriver, firefox -> GeckoDriver, webkit -> WebKitDriver
+        return "UnknownDriver";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(resolveDriverName("Chrome"));
+    }
+}`
+const jvm_s4_ch5_initialKotlin = `fun resolveDriverName(browser: String): String {
+    // TODO: chrome -> ChromeDriver, firefox -> GeckoDriver, webkit -> WebKitDriver
+    return "UnknownDriver"
+}
+
+fun main() {
+    println(resolveDriverName("Chrome"))
+}`
+const jvm_s4_ch5_javaSolution = `public class DriverFactory {
+    public static String resolveDriverName(String browser) {
+        String b = browser.toLowerCase();
+        if (b.equals("chrome")) return "ChromeDriver";
+        if (b.equals("firefox")) return "GeckoDriver";
+        if (b.equals("webkit")) return "WebKitDriver";
+        return "UnknownDriver";
+    }
+}`
+const jvm_s4_ch5_kotlinSolution = `fun resolveDriverName(browser: String): String {
+    val b = browser.lowercase()
+    if (b == "chrome") return "ChromeDriver"
+    if (b == "firefox") return "GeckoDriver"
+    if (b == "webkit") return "WebKitDriver"
+    return "UnknownDriver"
+}`
+const jvm_s4_ch5_tests = [
+  {
+    "name": "Chrome (case-insensitive)",
+    "call": "resolveDriverName(\"Chrome\")",
+    "expected": "ChromeDriver"
+  },
+  {
+    "name": "Firefox",
+    "call": "resolveDriverName(\"firefox\")",
+    "expected": "GeckoDriver"
+  },
+  {
+    "name": "Other browser",
+    "call": "resolveDriverName(\"opera\")",
+    "expected": "UnknownDriver"
+  }
+]
+
+// jvm-s4-ch6
+const jvm_s4_ch6_title = "Mini-Lab Ch. 6: CI Exit Code by Verdict (statusExitCode)"
+const jvm_s4_ch6_description = "Map verdict to exit code: \"PASSED\" or \"FLAKY\" -> 0, \"FAILED\" -> 1, \"BROKEN\" -> 2, else 3."
+const jvm_s4_ch6_hint = "Use if / else if on verdict."
+const jvm_s4_ch6_initialJava = `public class ExitMapper {
+    public static int statusExitCode(String verdict) {
+        // TODO: PASSED/FLAKY -> 0, FAILED -> 1, BROKEN -> 2, altfel 3
+        return 3;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(statusExitCode("FAILED"));
+    }
+}`
+const jvm_s4_ch6_initialKotlin = `fun statusExitCode(verdict: String): Int {
+    // TODO: PASSED/FLAKY -> 0, FAILED -> 1, BROKEN -> 2, altfel 3
+    return 3
+}
+
+fun main() {
+    println(statusExitCode("FAILED"))
+}`
+const jvm_s4_ch6_javaSolution = `public class ExitMapper {
+    public static int statusExitCode(String verdict) {
+        if (verdict.equals("PASSED") || verdict.equals("FLAKY")) return 0;
+        if (verdict.equals("FAILED")) return 1;
+        if (verdict.equals("BROKEN")) return 2;
+        return 3;
+    }
+}`
+const jvm_s4_ch6_kotlinSolution = `fun statusExitCode(verdict: String): Int {
+    if (verdict == "PASSED" || verdict == "FLAKY") return 0
+    if (verdict == "FAILED") return 1
+    if (verdict == "BROKEN") return 2
+    return 3
+}`
+const jvm_s4_ch6_tests = [
+  {
+    "name": "PASSED -> 0",
+    "call": "statusExitCode(\"PASSED\")",
+    "expected": 0
+  },
+  {
+    "name": "FAILED -> 1",
+    "call": "statusExitCode(\"FAILED\")",
+    "expected": 1
+  },
+  {
+    "name": "BROKEN -> 2",
+    "call": "statusExitCode(\"BROKEN\")",
+    "expected": 2
+  }
+]
+
+// jvm-s4-ch7
+const jvm_s4_ch7_title = "Mini-Lab Ch. 7: Money Value Object Validation (isPositiveMoney)"
+const jvm_s4_ch7_description = "Return true if the amount in cents is strictly positive (> 0), false for 0 or negative values."
+const jvm_s4_ch7_hint = "A single expression: cents > 0."
+const jvm_s4_ch7_initialJava = `public class MoneyGuard {
+    public static boolean isPositiveMoney(int cents) {
+        // TODO: returneaza true doar daca cents > 0
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPositiveMoney(250));
+    }
+}`
+const jvm_s4_ch7_initialKotlin = `fun isPositiveMoney(cents: Int): Boolean {
+    // TODO: returneaza true doar daca cents > 0
+    return false
+}
+
+fun main() {
+    println(isPositiveMoney(250))
+}`
+const jvm_s4_ch7_javaSolution = `public class MoneyGuard {
+    public static boolean isPositiveMoney(int cents) {
+        return cents > 0;
+    }
+}`
+const jvm_s4_ch7_kotlinSolution = `fun isPositiveMoney(cents: Int): Boolean = cents > 0`
+const jvm_s4_ch7_tests = [
+  {
+    "name": "250 cents -> true",
+    "call": "isPositiveMoney(250)",
+    "expected": true
+  },
+  {
+    "name": "0 cents -> false",
+    "call": "isPositiveMoney(0)",
+    "expected": false
+  },
+  {
+    "name": "-10 cents -> false",
+    "call": "isPositiveMoney(-10)",
+    "expected": false
+  }
+]
+
+// jvm-s4-ch8
+const jvm_s4_ch8_title = "Mini-Lab Ch. 8: Immutability Rule (mutationAdvice)"
+const jvm_s4_ch8_description = "Return \"COPY_FIRST\" if a test model is shared across tests (isShared == true), otherwise \"DIRECT_OK\"."
+const jvm_s4_ch8_hint = "Use if (isShared) return \"COPY_FIRST\"."
+const jvm_s4_ch8_initialJava = `public class StateSafety {
+    public static String mutationAdvice(boolean isShared) {
+        // TODO: COPY_FIRST daca isShared e true, altfel DIRECT_OK
+        return "DIRECT_OK";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(mutationAdvice(true));
+    }
+}`
+const jvm_s4_ch8_initialKotlin = `fun mutationAdvice(isShared: Boolean): String {
+    // TODO: COPY_FIRST daca isShared e true, altfel DIRECT_OK
+    return "DIRECT_OK"
+}
+
+fun main() {
+    println(mutationAdvice(true))
+}`
+const jvm_s4_ch8_javaSolution = `public class StateSafety {
+    public static String mutationAdvice(boolean isShared) {
+        if (isShared) return "COPY_FIRST";
+        return "DIRECT_OK";
+    }
+}`
+const jvm_s4_ch8_kotlinSolution = `fun mutationAdvice(isShared: Boolean): String {
+    if (isShared) return "COPY_FIRST"
+    return "DIRECT_OK"
+}`
+const jvm_s4_ch8_tests = [
+  {
+    "name": "Shared -> COPY_FIRST",
+    "call": "mutationAdvice(true)",
+    "expected": "COPY_FIRST"
+  },
+  {
+    "name": "Isolated -> DIRECT_OK",
+    "call": "mutationAdvice(false)",
+    "expected": "DIRECT_OK"
+  }
+]
 </script>
 
 # **Session 4: OOP & Data Classes — Classes, Interfaces, Records and Data Classes for Test Frameworks**
@@ -463,6 +861,25 @@ Imagine a counter where every customer writes their details on a blank sheet, in
 #### 🧪 Reflection Exercise
 
 Think of a test framework you have used (in Python, Java or any other language). Which concepts of the application under test appeared only as a `String` or an `int` (an order ID, an amount, a country code)? Which mistakes would the compiler have caught if they had been separate models?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 1: Test Case ID Builder (formatTestCaseId)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch1"
+  :title="jvm_s4_ch1_title"
+  :description="jvm_s4_ch1_description"
+  :initial-java="jvm_s4_ch1_initialJava"
+  :initial-kotlin="jvm_s4_ch1_initialKotlin"
+  :java-solution="jvm_s4_ch1_javaSolution"
+  :kotlin-solution="jvm_s4_ch1_kotlinSolution"
+  :hint="jvm_s4_ch1_hint"
+  :test-cases="jvm_s4_ch1_tests"
+/>
 
 ---
 
@@ -738,6 +1155,25 @@ For a test framework, Kotlin's `internal` is very useful: the framework's intern
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 2: Encapsulation & Password Masking (maskPassword)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch2"
+  :title="jvm_s4_ch2_title"
+  :description="jvm_s4_ch2_description"
+  :initial-java="jvm_s4_ch2_initialJava"
+  :initial-kotlin="jvm_s4_ch2_initialKotlin"
+  :java-solution="jvm_s4_ch2_javaSolution"
+  :kotlin-solution="jvm_s4_ch2_kotlinSolution"
+  :hint="jvm_s4_ch2_hint"
+  :test-cases="jvm_s4_ch2_tests"
+/>
+
+---
+
 ## **Chapter 3: Equality, identity and `toString` ⚖️**
 
 **🧠 Perspective**
@@ -897,6 +1333,25 @@ When a test compares objects with `assertEquals`, check their class **first**. D
 In Python, `==` calls `__eq__`, and an object without `__eq__` is also compared by identity. What happens in Python if you define `__eq__` but not `__hash__`? (Hint: try to put the object into a `set`.) Compare the behaviour with Java and Kotlin. Which language protects you best?
 
 > 💡 Did you know? The `equals`/`hashCode` contract has been described in the documentation of the `java.lang.Object` class since the first versions of Java, and Joshua Bloch's book *Effective Java* devotes two separate items to it: "Obey the general contract when overriding equals" and "Always override hashCode when you override equals".
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 3: Semantic Email Equality (sameEmailIgnoreCase)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch3"
+  :title="jvm_s4_ch3_title"
+  :description="jvm_s4_ch3_description"
+  :initial-java="jvm_s4_ch3_initialJava"
+  :initial-kotlin="jvm_s4_ch3_initialKotlin"
+  :java-solution="jvm_s4_ch3_javaSolution"
+  :kotlin-solution="jvm_s4_ch3_kotlinSolution"
+  :hint="jvm_s4_ch3_hint"
+  :test-cases="jvm_s4_ch3_tests"
+/>
 
 ---
 
@@ -1123,6 +1578,25 @@ fun main() {
 | Destructuring | record patterns in `instanceof`/`switch` | `val (a, b) = obj` |
 | Inheritance | `final`, can implement interfaces | cannot be `open`, can implement interfaces |
 | For tests | safe value models, more code for variations | data variations are very easy with `copy` |
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 4: Record / Data Class Formatting (formatUserRecord)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch4"
+  :title="jvm_s4_ch4_title"
+  :description="jvm_s4_ch4_description"
+  :initial-java="jvm_s4_ch4_initialJava"
+  :initial-kotlin="jvm_s4_ch4_initialKotlin"
+  :java-solution="jvm_s4_ch4_javaSolution"
+  :kotlin-solution="jvm_s4_ch4_kotlinSolution"
+  :hint="jvm_s4_ch4_hint"
+  :test-cases="jvm_s4_ch4_tests"
+/>
 
 ---
 
@@ -1371,6 +1845,25 @@ A standard power socket is an interface: it promises a certain voltage and a cer
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Ch. 5: Multi-Browser Contract (resolveDriverName)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch5"
+  :title="jvm_s4_ch5_title"
+  :description="jvm_s4_ch5_description"
+  :initial-java="jvm_s4_ch5_initialJava"
+  :initial-kotlin="jvm_s4_ch5_initialKotlin"
+  :java-solution="jvm_s4_ch5_javaSolution"
+  :kotlin-solution="jvm_s4_ch5_kotlinSolution"
+  :hint="jvm_s4_ch5_hint"
+  :test-cases="jvm_s4_ch5_tests"
+/>
+
+---
+
 ## **Chapter 6: Polymorphism, `enum` and `sealed` hierarchies 🎭**
 
 **🧠 Perspective**
@@ -1541,6 +2034,25 @@ When you handle a `sealed` hierarchy or an `enum`, resist the temptation to add 
 | For tests | reports and states modelled exhaustively | the same guarantees, less code |
 
 > 💡 Did you know? The first object-oriented language, **Simula 67**, was created in Norway by Ole-Johan Dahl and Kristen Nygaard, for simulations. The term "object-oriented programming" was later popularised by Alan Kay, with Smalltalk. Dahl and Nygaard received the Turing Award in 2001 for the ideas behind the classes, objects and inheritance you used in this chapter.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 6: CI Exit Code by Verdict (statusExitCode)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch6"
+  :title="jvm_s4_ch6_title"
+  :description="jvm_s4_ch6_description"
+  :initial-java="jvm_s4_ch6_initialJava"
+  :initial-kotlin="jvm_s4_ch6_initialKotlin"
+  :java-solution="jvm_s4_ch6_javaSolution"
+  :kotlin-solution="jvm_s4_ch6_kotlinSolution"
+  :hint="jvm_s4_ch6_hint"
+  :test-cases="jvm_s4_ch6_tests"
+/>
 
 ---
 
@@ -1717,6 +2229,25 @@ Whenever a test works with physical or financial values (the weight of a parcel,
 | Value object | `record Kilograms(double value)` | `@JvmInline value class Cents(val value: Long)` |
 | Runtime cost | one object on the heap | usually the raw value |
 | For tests | static factories, configuration | factories in the companion, `object` for config and Object Mother |
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 7: Money Value Object Validation (isPositiveMoney)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch7"
+  :title="jvm_s4_ch7_title"
+  :description="jvm_s4_ch7_description"
+  :initial-java="jvm_s4_ch7_initialJava"
+  :initial-kotlin="jvm_s4_ch7_initialKotlin"
+  :java-solution="jvm_s4_ch7_javaSolution"
+  :kotlin-solution="jvm_s4_ch7_kotlinSolution"
+  :hint="jvm_s4_ch7_hint"
+  :test-cases="jvm_s4_ch7_tests"
+/>
 
 ---
 
@@ -1901,6 +2432,25 @@ Pick a model from your test framework (or from the Session 2 project): `User`, `
 | Uninitialised field | `null` → helpful NPE | `lateinit` → `UninitializedPropertyAccessException` | initialise in the constructor or `@BeforeEach` |
 | Asymmetric `equals` | inheritance + `equals` in the subclass | the same problem with `open` classes | records/data classes + `sealed` |
 | Secrets in `toString` | records print everything | data classes print everything | overridden `toString` |
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Ch. 8: Immutability Rule (mutationAdvice)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s4-ch8"
+  :title="jvm_s4_ch8_title"
+  :description="jvm_s4_ch8_description"
+  :initial-java="jvm_s4_ch8_initialJava"
+  :initial-kotlin="jvm_s4_ch8_initialKotlin"
+  :java-solution="jvm_s4_ch8_javaSolution"
+  :kotlin-solution="jvm_s4_ch8_kotlinSolution"
+  :hint="jvm_s4_ch8_hint"
+  :test-cases="jvm_s4_ch8_tests"
+/>
 
 ---
 

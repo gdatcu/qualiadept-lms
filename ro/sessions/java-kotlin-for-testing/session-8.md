@@ -346,6 +346,350 @@ const jvm_s8_c4_tests = [
     "expected": false
   }
 ]
+
+// jvm-s8-ch1
+const jvm_s8_ch1_title = "Mini-Lab Cap. 1: Clasificare Strat Test Hibrid (classifyTestLayer)"
+const jvm_s8_ch1_description = "Returnează \"API\" dacă testName conține \"Api\", \"UI\" dacă conține \"Ui\", altfel \"UNIT\"."
+const jvm_s8_ch1_hint = "Verifică .contains(\"Api\"), apoi .contains(\"Ui\")."
+const jvm_s8_ch1_initialJava = `public class LayerClassifier {
+    public static String classifyTestLayer(String testName) {
+        // TODO: Api -> API, Ui -> UI, altfel UNIT
+        return "UNIT";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(classifyTestLayer("LoginApiTest"));
+    }
+}`
+const jvm_s8_ch1_initialKotlin = `fun classifyTestLayer(testName: String): String {
+    // TODO: Api -> API, Ui -> UI, altfel UNIT
+    return "UNIT"
+}
+
+fun main() {
+    println(classifyTestLayer("LoginApiTest"))
+}`
+const jvm_s8_ch1_javaSolution = `public class LayerClassifier {
+    public static String classifyTestLayer(String testName) {
+        if (testName.contains("Api")) return "API";
+        if (testName.contains("Ui")) return "UI";
+        return "UNIT";
+    }
+}`
+const jvm_s8_ch1_kotlinSolution = `fun classifyTestLayer(testName: String): String {
+    if (testName.contains("Api")) return "API"
+    if (testName.contains("Ui")) return "UI"
+    return "UNIT"
+}`
+const jvm_s8_ch1_tests = [
+  {
+    "name": "LoginApiTest -> API",
+    "call": "classifyTestLayer(\"LoginApiTest\")",
+    "expected": "API"
+  },
+  {
+    "name": "CheckoutUiTest -> UI",
+    "call": "classifyTestLayer(\"CheckoutUiTest\")",
+    "expected": "UI"
+  },
+  {
+    "name": "PriceCalcTest -> UNIT",
+    "call": "classifyTestLayer(\"PriceCalcTest\")",
+    "expected": "UNIT"
+  }
+]
+
+// jvm-s8-ch2
+const jvm_s8_ch2_title = "Mini-Lab Cap. 2: Ordinea de Precedență Config (resolveConfigValue)"
+const jvm_s8_ch2_description = "Returnează prima valoare ne-null și ne-goală în ordinea: cliVal > envVal > defaultVal."
+const jvm_s8_ch2_hint = "Verifică pe rând cliVal, apoi envVal, altfel returnează defaultVal."
+const jvm_s8_ch2_initialJava = `public class ConfigPrecedence {
+    public static String resolveConfigValue(String cliVal, String envVal, String defaultVal) {
+        // TODO: CLI > ENV > default
+        return defaultVal;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(resolveConfigValue(null, "staging", "local"));
+    }
+}`
+const jvm_s8_ch2_initialKotlin = `fun resolveConfigValue(cliVal: String?, envVal: String?, defaultVal: String): String {
+    // TODO: CLI > ENV > default
+    return defaultVal
+}
+
+fun main() {
+    println(resolveConfigValue(null, "staging", "local"))
+}`
+const jvm_s8_ch2_javaSolution = `public class ConfigPrecedence {
+    public static String resolveConfigValue(String cliVal, String envVal, String defaultVal) {
+        if (cliVal != null && !cliVal.equals("")) return cliVal;
+        if (envVal != null && !envVal.equals("")) return envVal;
+        return defaultVal;
+    }
+}`
+const jvm_s8_ch2_kotlinSolution = `fun resolveConfigValue(cliVal: String?, envVal: String?, defaultVal: String): String {
+    if (cliVal != null && !cliVal.equals("")) return cliVal
+    if (envVal != null && !envVal.equals("")) return envVal
+    return defaultVal
+}`
+const jvm_s8_ch2_tests = [
+  {
+    "name": "CLI câștigă",
+    "call": "resolveConfigValue(\"prod\", \"staging\", \"local\")",
+    "expected": "prod"
+  },
+  {
+    "name": "ENV câștigă când CLI e null",
+    "call": "resolveConfigValue(null, \"staging\", \"local\")",
+    "expected": "staging"
+  },
+  {
+    "name": "Default fallback",
+    "call": "resolveConfigValue(\"\", null, \"local\")",
+    "expected": "local"
+  }
+]
+
+// jvm-s8-ch3
+const jvm_s8_ch3_title = "Mini-Lab Cap. 3: Regula Cleanup Hibrid (shouldCleanupResource)"
+const jvm_s8_ch3_description = "Returnează true dacă createdId nu este null și nu este gol — cleanup-ul trebuie să ruleze indiferent dacă testPassed este true sau false!"
+const jvm_s8_ch3_hint = "Ignoră testPassed și verifică doar createdId != null && !createdId.equals(\"\")."
+const jvm_s8_ch3_initialJava = `public class CleanupRule {
+    public static boolean shouldCleanupResource(String createdId, boolean testPassed) {
+        // TODO: cleanup ruleaza mereu cand exista createdId
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(shouldCleanupResource("usr_99", false));
+    }
+}`
+const jvm_s8_ch3_initialKotlin = `fun shouldCleanupResource(createdId: String?, testPassed: Boolean): Boolean {
+    // TODO: cleanup ruleaza mereu cand exista createdId
+    return false
+}
+
+fun main() {
+    println(shouldCleanupResource("usr_99", false))
+}`
+const jvm_s8_ch3_javaSolution = `public class CleanupRule {
+    public static boolean shouldCleanupResource(String createdId, boolean testPassed) {
+        return createdId != null && !createdId.equals("");
+    }
+}`
+const jvm_s8_ch3_kotlinSolution = `fun shouldCleanupResource(createdId: String?, testPassed: Boolean): Boolean {
+    return createdId != null && !createdId.equals("")
+}`
+const jvm_s8_ch3_tests = [
+  {
+    "name": "Cleanup chiar dacă testul pică",
+    "call": "shouldCleanupResource(\"usr_99\", false)",
+    "expected": true
+  },
+  {
+    "name": "Fără ID -> nu e nimic de șters",
+    "call": "shouldCleanupResource(null, true)",
+    "expected": false
+  }
+]
+
+// jvm-s8-ch4
+const jvm_s8_ch4_title = "Mini-Lab Cap. 4: Status Allure failed vs. broken (classifyAllureStatus)"
+const jvm_s8_ch4_description = "În Allure, \"AssertionError\" produce statusul \"failed\", iar orice altă excepție produce \"broken\"."
+const jvm_s8_ch4_hint = "Verifică exceptionName.equals(\"AssertionError\")."
+const jvm_s8_ch4_initialJava = `public class AllureMapper {
+    public static String classifyAllureStatus(String exceptionName) {
+        // TODO: AssertionError -> "failed", altfel "broken"
+        return "broken";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(classifyAllureStatus("AssertionError"));
+    }
+}`
+const jvm_s8_ch4_initialKotlin = `fun classifyAllureStatus(exceptionName: String): String {
+    // TODO: AssertionError -> "failed", altfel "broken"
+    return "broken"
+}
+
+fun main() {
+    println(classifyAllureStatus("AssertionError"))
+}`
+const jvm_s8_ch4_javaSolution = `public class AllureMapper {
+    public static String classifyAllureStatus(String exceptionName) {
+        if (exceptionName.equals("AssertionError")) return "failed";
+        return "broken";
+    }
+}`
+const jvm_s8_ch4_kotlinSolution = `fun classifyAllureStatus(exceptionName: String): String {
+    if (exceptionName == "AssertionError") return "failed"
+    return "broken"
+}`
+const jvm_s8_ch4_tests = [
+  {
+    "name": "AssertionError -> failed",
+    "call": "classifyAllureStatus(\"AssertionError\")",
+    "expected": "failed"
+  },
+  {
+    "name": "WebDriverException -> broken",
+    "call": "classifyAllureStatus(\"WebDriverException\")",
+    "expected": "broken"
+  }
+]
+
+// jvm-s8-ch5
+const jvm_s8_ch5_title = "Mini-Lab Cap. 5: Validare Matrice GitHub Actions (isMatrixJobValid)"
+const jvm_s8_ch5_description = "Returnează true dacă jdkVersion >= 21 ȘI os este \"ubuntu-latest\", \"macos-latest\" sau \"windows-latest\"."
+const jvm_s8_ch5_hint = "Verifică jdkVersion >= 21 && List.of(...).contains(os)."
+const jvm_s8_ch5_initialJava = `import java.util.List;
+
+public class MatrixGuard {
+    public static boolean isMatrixJobValid(String os, int jdkVersion) {
+        // TODO: jdk >= 21 si runner GitHub Actions valid
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isMatrixJobValid("ubuntu-latest", 21));
+    }
+}`
+const jvm_s8_ch5_initialKotlin = `fun isMatrixJobValid(os: String, jdkVersion: Int): Boolean {
+    // TODO: jdk >= 21 si runner GitHub Actions valid
+    return false
+}
+
+fun main() {
+    println(isMatrixJobValid("ubuntu-latest", 21))
+}`
+const jvm_s8_ch5_javaSolution = `import java.util.List;
+
+public class MatrixGuard {
+    public static boolean isMatrixJobValid(String os, int jdkVersion) {
+        return jdkVersion >= 21 && List.of("ubuntu-latest", "macos-latest", "windows-latest").contains(os);
+    }
+}`
+const jvm_s8_ch5_kotlinSolution = `fun isMatrixJobValid(os: String, jdkVersion: Int): Boolean {
+    return jdkVersion >= 21 && listOf("ubuntu-latest", "macos-latest", "windows-latest").contains(os)
+}`
+const jvm_s8_ch5_tests = [
+  {
+    "name": "ubuntu-latest + JDK 21 -> true",
+    "call": "isMatrixJobValid(\"ubuntu-latest\", 21)",
+    "expected": true
+  },
+  {
+    "name": "JDK 11 -> false",
+    "call": "isMatrixJobValid(\"ubuntu-latest\", 11)",
+    "expected": false
+  },
+  {
+    "name": "OS necunoscut -> false",
+    "call": "isMatrixJobValid(\"centos-7\", 21)",
+    "expected": false
+  }
+]
+
+// jvm-s8-ch6
+const jvm_s8_ch6_title = "Mini-Lab Cap. 6: Procent Rată de Succes (passRatePercent)"
+const jvm_s8_ch6_description = "Calculează procentajul întreg al testelor trecute: (passed * 100) / total. Dacă total <= 0, returnează 0."
+const jvm_s8_ch6_hint = "Înmulțește cu 100 ÎNAINTE de împărțire (altfel passed / total dă 0 în aritmetica întreagă!)."
+const jvm_s8_ch6_initialJava = `public class PassRate {
+    public static int passRatePercent(int passed, int total) {
+        // TODO: (passed * 100) / total, sau 0 daca total <= 0
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(passRatePercent(19, 20));
+    }
+}`
+const jvm_s8_ch6_initialKotlin = `fun passRatePercent(passed: Int, total: Int): Int {
+    // TODO: (passed * 100) / total, sau 0 daca total <= 0
+    return 0
+}
+
+fun main() {
+    println(passRatePercent(19, 20))
+}`
+const jvm_s8_ch6_javaSolution = `public class PassRate {
+    public static int passRatePercent(int passed, int total) {
+        if (total <= 0) return 0;
+        return (passed * 100) / total;
+    }
+}`
+const jvm_s8_ch6_kotlinSolution = `fun passRatePercent(passed: Int, total: Int): Int {
+    if (total <= 0) return 0
+    return (passed * 100) / total
+}`
+const jvm_s8_ch6_tests = [
+  {
+    "name": "19/20 -> 95%",
+    "call": "passRatePercent(19, 20)",
+    "expected": 95
+  },
+  {
+    "name": "0/0 -> 0%",
+    "call": "passRatePercent(0, 0)",
+    "expected": 0
+  },
+  {
+    "name": "10/10 -> 100%",
+    "call": "passRatePercent(10, 10)",
+    "expected": 100
+  }
+]
+
+// jvm-s8-ch7
+const jvm_s8_ch7_title = "Mini-Lab Cap. 7: Audit Secrete în YAML CI (hasHardcodedSecret)"
+const jvm_s8_ch7_description = "Returnează true dacă linia YAML conține \"password:\" sau \"api_key:\" și NU folosește referința sigură \"secrets.\"."
+const jvm_s8_ch7_hint = "Verifică (line.contains(\"password:\") || line.contains(\"api_key:\")) && !line.contains(\"secrets.\")."
+const jvm_s8_ch7_initialJava = `public class CiSecretScan {
+    public static boolean hasHardcodedSecret(String yamlLine) {
+        // TODO: detecteaza password: sau api_key: fara secrets.
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(hasHardcodedSecret("password: admin123"));
+    }
+}`
+const jvm_s8_ch7_initialKotlin = `fun hasHardcodedSecret(yamlLine: String): Boolean {
+    // TODO: detecteaza password: sau api_key: fara secrets.
+    return false
+}
+
+fun main() {
+    println(hasHardcodedSecret("password: admin123"))
+}`
+const jvm_s8_ch7_javaSolution = `public class CiSecretScan {
+    public static boolean hasHardcodedSecret(String yamlLine) {
+        boolean mentionsSecret = yamlLine.contains("password:") || yamlLine.contains("api_key:");
+        return mentionsSecret && !yamlLine.contains("secrets.");
+    }
+}`
+const jvm_s8_ch7_kotlinSolution = `fun hasHardcodedSecret(yamlLine: String): Boolean {
+    val mentionsSecret = yamlLine.contains("password:") || yamlLine.contains("api_key:")
+    return mentionsSecret && !yamlLine.contains("secrets.")
+}`
+const jvm_s8_ch7_tests = [
+  {
+    "name": "Parolă hardcodată -> true",
+    "call": "hasHardcodedSecret(\"password: admin123\")",
+    "expected": true
+  },
+  {
+    "name": "Referință GitHub Secrets -> false",
+    "call": "hasHardcodedSecret(\"password: secrets.QA_PASS\")",
+    "expected": false
+  },
+  {
+    "name": "Linie obișnuită -> false",
+    "call": "hasHardcodedSecret(\"runs-on: ubuntu-latest\")",
+    "expected": false
+  }
+]
 </script>
 
 # **Sesiunea 8: Proiect Final Capstone & Integrare CI/CD – Java vs. Kotlin**
@@ -476,6 +820,25 @@ Cel mai bun test al unei arhitecturi de framework nu e o diagramă, ci primul pu
 #### 🧪 Exercițiu de reflexie
 
 Gândește-te la proiectul de automatizare pe care îl cunoști cel mai bine (de la job sau din cursurile anterioare). Desenează pe o foaie straturile lui, ca în Fig. 1. Există un strat care „știe prea mult” (de exemplu, teste care construiesc singure cereri HTTP sau caută elemente în pagină)? Ce ai muta prima dată?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 1: Clasificare Strat Test Hibrid (classifyTestLayer)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch1"
+  :title="jvm_s8_ch1_title"
+  :description="jvm_s8_ch1_description"
+  :initial-java="jvm_s8_ch1_initialJava"
+  :initial-kotlin="jvm_s8_ch1_initialKotlin"
+  :java-solution="jvm_s8_ch1_javaSolution"
+  :kotlin-solution="jvm_s8_ch1_kotlinSolution"
+  :hint="jvm_s8_ch1_hint"
+  :test-cases="jvm_s8_ch1_tests"
+/>
 
 ---
 
@@ -632,6 +995,25 @@ Allure afișează parametrii testelor parametrizate și argumentele pașilor (`@
 #### 🧪 Exercițiu de reflexie
 
 Fă lista tuturor valorilor care se schimbă între laptopul tău și mediul de CI pentru un proiect de testare pe care îl cunoști: URL-uri, utilizatori, browser, timp de așteptare, rezoluție, limbă. Care dintre ele sunt secrete? Pentru fiecare, decide dacă are voie să aibă o valoare implicită în cod.
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 2: Ordinea de Precedență Config (resolveConfigValue)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch2"
+  :title="jvm_s8_ch2_title"
+  :description="jvm_s8_ch2_description"
+  :initial-java="jvm_s8_ch2_initialJava"
+  :initial-kotlin="jvm_s8_ch2_initialKotlin"
+  :java-solution="jvm_s8_ch2_javaSolution"
+  :kotlin-solution="jvm_s8_ch2_kotlinSolution"
+  :hint="jvm_s8_ch2_hint"
+  :test-cases="jvm_s8_ch2_tests"
+/>
 
 ---
 
@@ -853,6 +1235,25 @@ Dacă un test se bazează pe datele lăsate de alt test, suita trece doar în or
 #### 🧪 Exercițiu de reflexie
 
 Alege un flux din OrangeHRM (de exemplu, aprobarea unei cereri de concediu). Ce date trebuie să existe înainte de test? Care pot fi create prin API și care doar prin interfață? Ce se întâmplă dacă ștergerea de la final eșuează, cum afli și cine face curățenie?
+
+---
+
+
+---
+
+### ⚡ Mini-Lab Cap. 3: Regula Cleanup Hibrid (shouldCleanupResource)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch3"
+  :title="jvm_s8_ch3_title"
+  :description="jvm_s8_ch3_description"
+  :initial-java="jvm_s8_ch3_initialJava"
+  :initial-kotlin="jvm_s8_ch3_initialKotlin"
+  :java-solution="jvm_s8_ch3_javaSolution"
+  :kotlin-solution="jvm_s8_ch3_kotlinSolution"
+  :hint="jvm_s8_ch3_hint"
+  :test-cases="jvm_s8_ch3_tests"
+/>
 
 ---
 
@@ -1247,6 +1648,25 @@ Uită-te la ultimul raport de test pe care l-ai citit (Allure, Surefire, Postman
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Cap. 4: Status Allure failed vs. broken (classifyAllureStatus)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch4"
+  :title="jvm_s8_ch4_title"
+  :description="jvm_s8_ch4_description"
+  :initial-java="jvm_s8_ch4_initialJava"
+  :initial-kotlin="jvm_s8_ch4_initialKotlin"
+  :java-solution="jvm_s8_ch4_javaSolution"
+  :kotlin-solution="jvm_s8_ch4_kotlinSolution"
+  :hint="jvm_s8_ch4_hint"
+  :test-cases="jvm_s8_ch4_tests"
+/>
+
+---
+
 ## **Capitolul 5: GitHub Actions – pipeline-ul care rulează framework-ul 🚀**
 
 **🧠 Perspectivă**
@@ -1483,6 +1903,25 @@ Dacă echipa ta ar avea un buget de 500 de minute de runner pe lună, cum ai îm
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Cap. 5: Validare Matrice GitHub Actions (isMatrixJobValid)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch5"
+  :title="jvm_s8_ch5_title"
+  :description="jvm_s8_ch5_description"
+  :initial-java="jvm_s8_ch5_initialJava"
+  :initial-kotlin="jvm_s8_ch5_initialKotlin"
+  :java-solution="jvm_s8_ch5_javaSolution"
+  :kotlin-solution="jvm_s8_ch5_kotlinSolution"
+  :hint="jvm_s8_ch5_hint"
+  :test-cases="jvm_s8_ch5_tests"
+/>
+
+---
+
 ## **Capitolul 6: Un pipeline robust – teste instabile, re-rulări și quality gate 🚦**
 
 **🧠 Perspectivă**
@@ -1690,6 +2129,25 @@ Gândește-te la ultimul test „instabil” pe care l-ai întâlnit. În care d
 
 ---
 
+
+---
+
+### ⚡ Mini-Lab Cap. 6: Procent Rată de Succes (passRatePercent)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch6"
+  :title="jvm_s8_ch6_title"
+  :description="jvm_s8_ch6_description"
+  :initial-java="jvm_s8_ch6_initialJava"
+  :initial-kotlin="jvm_s8_ch6_initialKotlin"
+  :java-solution="jvm_s8_ch6_javaSolution"
+  :kotlin-solution="jvm_s8_ch6_kotlinSolution"
+  :hint="jvm_s8_ch6_hint"
+  :test-cases="jvm_s8_ch6_tests"
+/>
+
+---
+
 ## **Capitolul 7: Anti-pattern-uri CI, Matricea de Decizie și AI Guardrails 🧭**
 
 **🧠 Perspectivă**
@@ -1754,6 +2212,25 @@ Un asistent AI care îți scrie un workflow e ca un prieten care îți deseneaz�
 #### 🧪 Exercițiu de reflexie
 
 Cere unui asistent AI un workflow GitHub Actions pentru proiectul tău final. Verifică fiecare `uses:` pe README-ul acțiunii și fiecare dependență pe Maven Central. Câte versiuni erau depășite? A propus vreun declanșator sau vreo comandă care expune secrete? Păstrează lista: e un exemplu excelent pentru prezentarea proiectului final.
+
+
+---
+
+### ⚡ Mini-Lab Cap. 7: Audit Secrete în YAML CI (hasHardcodedSecret)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s8-ch7"
+  :title="jvm_s8_ch7_title"
+  :description="jvm_s8_ch7_description"
+  :initial-java="jvm_s8_ch7_initialJava"
+  :initial-kotlin="jvm_s8_ch7_initialKotlin"
+  :java-solution="jvm_s8_ch7_javaSolution"
+  :kotlin-solution="jvm_s8_ch7_kotlinSolution"
+  :hint="jvm_s8_ch7_hint"
+  :test-cases="jvm_s8_ch7_tests"
+/>
+
+---
 
 ## **Capitolul 8: Provocări interactive – Java și Kotlin 💻**
 

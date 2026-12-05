@@ -498,6 +498,303 @@ const jvm_s5_c6_tests = [
     "expected": ""
   }
 ]
+
+// jvm-s5-ch1
+const jvm_s5_ch1_title = "Mini-Lab Cap. 1: Structura Arrange-Act-Assert (aaaSummary)"
+const jvm_s5_ch1_description = "Returnează \"PASS\" dacă toate cele 3 faze sunt true; altfel returnează prima fază eșuată: \"FAIL_ARRANGE\", \"FAIL_ACT\" sau \"FAIL_ASSERT\"."
+const jvm_s5_ch1_hint = "Verifică pe rând !arrangeOk, !actOk, !assertOk."
+const jvm_s5_ch1_initialJava = `public class AaaChecker {
+    public static String aaaSummary(boolean arrangeOk, boolean actOk, boolean assertOk) {
+        // TODO: verifica fazele AAA in ordine
+        return "PASS";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(aaaSummary(true, true, false));
+    }
+}`
+const jvm_s5_ch1_initialKotlin = `fun aaaSummary(arrangeOk: Boolean, actOk: Boolean, assertOk: Boolean): String {
+    // TODO: verifica fazele AAA in ordine
+    return "PASS"
+}
+
+fun main() {
+    println(aaaSummary(true, true, false))
+}`
+const jvm_s5_ch1_javaSolution = `public class AaaChecker {
+    public static String aaaSummary(boolean arrangeOk, boolean actOk, boolean assertOk) {
+        if (!arrangeOk) return "FAIL_ARRANGE";
+        if (!actOk) return "FAIL_ACT";
+        if (!assertOk) return "FAIL_ASSERT";
+        return "PASS";
+    }
+}`
+const jvm_s5_ch1_kotlinSolution = `fun aaaSummary(arrangeOk: Boolean, actOk: Boolean, assertOk: Boolean): String {
+    if (!arrangeOk) return "FAIL_ARRANGE"
+    if (!actOk) return "FAIL_ACT"
+    if (!assertOk) return "FAIL_ASSERT"
+    return "PASS"
+}`
+const jvm_s5_ch1_tests = [
+  {
+    "name": "Toate OK -> PASS",
+    "call": "aaaSummary(true, true, true)",
+    "expected": "PASS"
+  },
+  {
+    "name": "Assert picat",
+    "call": "aaaSummary(true, true, false)",
+    "expected": "FAIL_ASSERT"
+  },
+  {
+    "name": "Arrange picat",
+    "call": "aaaSummary(false, true, true)",
+    "expected": "FAIL_ARRANGE"
+  }
+]
+
+// jvm-s5-ch2
+const jvm_s5_ch2_title = "Mini-Lab Cap. 2: Numărul de Hook-uri JUnit 5 (lifecycleCallCount)"
+const jvm_s5_ch2_description = "O clasă cu testCount teste are @BeforeAll (1), @AfterAll (1), plus @BeforeEach și @AfterEach pentru fiecare test. Returnează totalul apelurilor de hook (0 dacă testCount <= 0)."
+const jvm_s5_ch2_hint = "Dacă testCount <= 0 returnează 0; altfel 2 + 2 * testCount."
+const jvm_s5_ch2_initialJava = `public class LifecycleMath {
+    public static int lifecycleCallCount(int testCount) {
+        // TODO: 2 + 2 * testCount (sau 0 daca testCount <= 0)
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(lifecycleCallCount(5));
+    }
+}`
+const jvm_s5_ch2_initialKotlin = `fun lifecycleCallCount(testCount: Int): Int {
+    // TODO: 2 + 2 * testCount (sau 0 daca testCount <= 0)
+    return 0
+}
+
+fun main() {
+    println(lifecycleCallCount(5))
+}`
+const jvm_s5_ch2_javaSolution = `public class LifecycleMath {
+    public static int lifecycleCallCount(int testCount) {
+        if (testCount <= 0) return 0;
+        return 2 + 2 * testCount;
+    }
+}`
+const jvm_s5_ch2_kotlinSolution = `fun lifecycleCallCount(testCount: Int): Int {
+    if (testCount <= 0) return 0
+    return 2 + 2 * testCount
+}`
+const jvm_s5_ch2_tests = [
+  {
+    "name": "5 teste -> 12 hook-uri",
+    "call": "lifecycleCallCount(5)",
+    "expected": 12
+  },
+  {
+    "name": "1 test -> 4 hook-uri",
+    "call": "lifecycleCallCount(1)",
+    "expected": 4
+  },
+  {
+    "name": "0 teste -> 0",
+    "call": "lifecycleCallCount(0)",
+    "expected": 0
+  }
+]
+
+// jvm-s5-ch3
+const jvm_s5_ch3_title = "Mini-Lab Cap. 3: Aserțiune Fluentă Null-Safe (checkContains)"
+const jvm_s5_ch3_description = "Returnează true dacă actual nu este null și conține subșirul expectedSubstr, false altfel."
+const jvm_s5_ch3_hint = "Verifică actual != null && actual.contains(expectedSubstr)."
+const jvm_s5_ch3_initialJava = `public class SoftAssert {
+    public static boolean checkContains(String actual, String expectedSubstr) {
+        // TODO: verificare null-safe contains
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(checkContains("Order #42 confirmed", "#42"));
+    }
+}`
+const jvm_s5_ch3_initialKotlin = `fun checkContains(actual: String?, expectedSubstr: String): Boolean {
+    // TODO: verificare null-safe contains
+    return false
+}
+
+fun main() {
+    println(checkContains("Order #42 confirmed", "#42"))
+}`
+const jvm_s5_ch3_javaSolution = `public class SoftAssert {
+    public static boolean checkContains(String actual, String expectedSubstr) {
+        return actual != null && actual.contains(expectedSubstr);
+    }
+}`
+const jvm_s5_ch3_kotlinSolution = `fun checkContains(actual: String?, expectedSubstr: String): Boolean {
+    if (actual == null) return false
+    return actual.contains(expectedSubstr)
+}`
+const jvm_s5_ch3_tests = [
+  {
+    "name": "Subșir prezent",
+    "call": "checkContains(\"Order #42 confirmed\", \"#42\")",
+    "expected": true
+  },
+  {
+    "name": "Actual null -> false",
+    "call": "checkContains(null, \"#42\")",
+    "expected": false
+  },
+  {
+    "name": "Subșir absent -> false",
+    "call": "checkContains(\"Order failed\", \"#42\")",
+    "expected": false
+  }
+]
+
+// jvm-s5-ch4
+const jvm_s5_ch4_title = "Mini-Lab Cap. 4: Valori-Limită BVA (isValidBoundaryAge)"
+const jvm_s5_ch4_description = "Returnează true dacă age se află în intervalul valid [18, 65] inclusiv, false altfel."
+const jvm_s5_ch4_hint = "Java: age >= 18 && age <= 65. Kotlin: age in 18..65."
+const jvm_s5_ch4_initialJava = `public class AgeValidator {
+    public static boolean isValidBoundaryAge(int age) {
+        // TODO: interval valid 18..65 inclusiv
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isValidBoundaryAge(18));
+    }
+}`
+const jvm_s5_ch4_initialKotlin = `fun isValidBoundaryAge(age: Int): Boolean {
+    // TODO: interval valid 18..65 inclusiv
+    return false
+}
+
+fun main() {
+    println(isValidBoundaryAge(18))
+}`
+const jvm_s5_ch4_javaSolution = `public class AgeValidator {
+    public static boolean isValidBoundaryAge(int age) {
+        return age >= 18 && age <= 65;
+    }
+}`
+const jvm_s5_ch4_kotlinSolution = `fun isValidBoundaryAge(age: Int): Boolean = age in 18..65`
+const jvm_s5_ch4_tests = [
+  {
+    "name": "Limita inferioară 18 -> true",
+    "call": "isValidBoundaryAge(18)",
+    "expected": true
+  },
+  {
+    "name": "Sub limită 17 -> false",
+    "call": "isValidBoundaryAge(17)",
+    "expected": false
+  },
+  {
+    "name": "Limita superioară 65 -> true",
+    "call": "isValidBoundaryAge(65)",
+    "expected": true
+  },
+  {
+    "name": "Peste limită 66 -> false",
+    "call": "isValidBoundaryAge(66)",
+    "expected": false
+  }
+]
+
+// jvm-s5-ch5
+const jvm_s5_ch5_title = "Mini-Lab Cap. 5: Filtrare Tag-uri Excluse Surefire (shouldRunTest)"
+const jvm_s5_ch5_description = "Returnează true dacă lista de tag-uri ale testului NU conține tag-ul exclus (excludedTag)."
+const jvm_s5_ch5_hint = "Returnează !tags.contains(excludedTag)."
+const jvm_s5_ch5_initialJava = `import java.util.List;
+
+public class SurefireFilter {
+    public static boolean shouldRunTest(List<String> tags, String excludedTag) {
+        // TODO: ruleaza doar daca nu contine excludedTag
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(shouldRunTest(List.of("smoke", "api"), "slow"));
+    }
+}`
+const jvm_s5_ch5_initialKotlin = `fun shouldRunTest(tags: List<String>, excludedTag: String): Boolean {
+    // TODO: ruleaza doar daca nu contine excludedTag
+    return false
+}
+
+fun main() {
+    println(shouldRunTest(listOf("smoke", "api"), "slow"))
+}`
+const jvm_s5_ch5_javaSolution = `import java.util.List;
+
+public class SurefireFilter {
+    public static boolean shouldRunTest(List<String> tags, String excludedTag) {
+        return !tags.contains(excludedTag);
+    }
+}`
+const jvm_s5_ch5_kotlinSolution = `fun shouldRunTest(tags: List<String>, excludedTag: String): Boolean = !tags.contains(excludedTag)`
+const jvm_s5_ch5_tests = [
+  {
+    "name": "Nu are tag-ul exclus -> true",
+    "call": "shouldRunTest([\"smoke\", \"api\"], \"slow\")",
+    "expected": true
+  },
+  {
+    "name": "Are tag-ul exclus -> false",
+    "call": "shouldRunTest([\"ui\", \"slow\"], \"slow\")",
+    "expected": false
+  }
+]
+
+// jvm-s5-ch6
+const jvm_s5_ch6_title = "Mini-Lab Cap. 6: Detector de Tautologii AI (detectTautology)"
+const jvm_s5_ch6_description = "Returnează true dacă linia de cod conține o comparație tautologică care nu poate pica: \"true == true\" sau \"1 == 1\"."
+const jvm_s5_ch6_hint = "Folosește .contains(...) pentru ambele variante."
+const jvm_s5_ch6_initialJava = `public class TautologyCheck {
+    public static boolean detectTautology(String assertionCode) {
+        // TODO: detecteaza "true == true" sau "1 == 1"
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(detectTautology("check(true == true);"));
+    }
+}`
+const jvm_s5_ch6_initialKotlin = `fun detectTautology(assertionCode: String): Boolean {
+    // TODO: detecteaza "true == true" sau "1 == 1"
+    return false
+}
+
+fun main() {
+    println(detectTautology("check(true == true)"))
+}`
+const jvm_s5_ch6_javaSolution = `public class TautologyCheck {
+    public static boolean detectTautology(String assertionCode) {
+        return assertionCode.contains("true == true") || assertionCode.contains("1 == 1");
+    }
+}`
+const jvm_s5_ch6_kotlinSolution = `fun detectTautology(assertionCode: String): Boolean {
+    return assertionCode.contains("true == true") || assertionCode.contains("1 == 1")
+}`
+const jvm_s5_ch6_tests = [
+  {
+    "name": "true == true detectat",
+    "call": "detectTautology(\"check(true == true);\")",
+    "expected": true
+  },
+  {
+    "name": "1 == 1 detectat",
+    "call": "detectTautology(\"expect(1 == 1);\")",
+    "expected": true
+  },
+  {
+    "name": "Aserțiune reală -> false",
+    "call": "detectTautology(\"expect(status == 200);\")",
+    "expected": false
+  }
+]
 </script>
 
 # **Sesiunea 5: Unit Testing & Aserțiuni cu JUnit 5 & Kotest**
@@ -845,6 +1142,25 @@ Peste trei luni, în pipeline-ul de CI, vei vedea doar numele testului care a pi
 
 Gândește-te la ultimul tău proiect de automatizare. Care helper (parser, generator de date, calcul de totaluri) ar fi meritat un test unitar? Ce s-ar fi întâmplat dacă helper-ul ar fi avut un bug?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 1: Structura Arrange-Act-Assert (aaaSummary)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s5-ch1"
+  :title="jvm_s5_ch1_title"
+  :description="jvm_s5_ch1_description"
+  :initial-java="jvm_s5_ch1_initialJava"
+  :initial-kotlin="jvm_s5_ch1_initialKotlin"
+  :java-solution="jvm_s5_ch1_javaSolution"
+  :kotlin-solution="jvm_s5_ch1_kotlinSolution"
+  :hint="jvm_s5_ch1_hint"
+  :test-cases="jvm_s5_ch1_tests"
+/>
+
+---
+
 ## **Capitolul 2: Ciclul de viață al unui test ♻️**
 
 **🧠 Perspectivă**
@@ -1145,6 +1461,25 @@ Folosește asta în favoarea ta: în `@AfterEach` poți salva o captură de ecra
 
 Ai o suită de 200 de teste API care, fiecare, creează un utilizator nou prin `POST /users`. Unde ai pune crearea utilizatorului și unde ștergerea lui? Ce s-ar întâmpla dacă ai folosi `@BeforeAll` pentru crearea unui singur utilizator, partajat de toate testele?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 2: Numărul de Hook-uri JUnit 5 (lifecycleCallCount)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s5-ch2"
+  :title="jvm_s5_ch2_title"
+  :description="jvm_s5_ch2_description"
+  :initial-java="jvm_s5_ch2_initialJava"
+  :initial-kotlin="jvm_s5_ch2_initialKotlin"
+  :java-solution="jvm_s5_ch2_javaSolution"
+  :kotlin-solution="jvm_s5_ch2_kotlinSolution"
+  :hint="jvm_s5_ch2_hint"
+  :test-cases="jvm_s5_ch2_tests"
+/>
+
+---
+
 ## **Capitolul 3: Aserțiunile – inima oricărui test ✅**
 
 **🧠 Perspectivă**
@@ -1431,6 +1766,25 @@ class KotlinTestStyleTest {
 
 Ia un răspuns JSON de la un API pe care îl testezi des: un utilizator, o comandă. Scrie pe hârtie 5 verificări pe care le-ai pune într-un `assertAll`. Care dintre ele ar trebui să oprească testul imediat, înaintea celorlalte (de exemplu, codul de status sau un body gol)?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 3: Aserțiune Fluentă Null-Safe (checkContains)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s5-ch3"
+  :title="jvm_s5_ch3_title"
+  :description="jvm_s5_ch3_description"
+  :initial-java="jvm_s5_ch3_initialJava"
+  :initial-kotlin="jvm_s5_ch3_initialKotlin"
+  :java-solution="jvm_s5_ch3_javaSolution"
+  :kotlin-solution="jvm_s5_ch3_kotlinSolution"
+  :hint="jvm_s5_ch3_hint"
+  :test-cases="jvm_s5_ch3_tests"
+/>
+
+---
+
 ## **Capitolul 4: Teste parametrizate – un test, multe date 🔁**
 
 **🧠 Perspectivă**
@@ -1652,6 +2006,25 @@ Un `@CsvSource` cu 40 de rânduri, fără nicio explicație, e greu de întreți
 
 Regula de validare a parolei din hapifyMe cere minimum 8 caractere, o cifră și o majusculă. Construiește un tabel `@CsvSource` cu cel mult 6 rânduri care acoperă toate clasele de echivalență și marginea de 8 caractere. Ce rând ți-ar lipsi dacă ai testa doar parole valide?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 4: Valori-Limită BVA (isValidBoundaryAge)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s5-ch4"
+  :title="jvm_s5_ch4_title"
+  :description="jvm_s5_ch4_description"
+  :initial-java="jvm_s5_ch4_initialJava"
+  :initial-kotlin="jvm_s5_ch4_initialKotlin"
+  :java-solution="jvm_s5_ch4_javaSolution"
+  :kotlin-solution="jvm_s5_ch4_kotlinSolution"
+  :hint="jvm_s5_ch4_hint"
+  :test-cases="jvm_s5_ch4_tests"
+/>
+
+---
+
 ## **Capitolul 5: Tag-uri, teste dezactivate și rularea cu Maven Surefire 🏷️**
 
 **🧠 Perspectivă**
@@ -1832,6 +2205,25 @@ Fiecare `@Disabled` ascunde o întrebare fără răspuns: e bug în aplicație s
 
 Ai 1.200 de teste. 40 sunt `smoke`, 300 sunt `slow` (peste 10 secunde fiecare), iar 25 au nevoie de un serviciu extern care nu e mereu pornit. Ce rulezi la fiecare pull request, ce rulezi noaptea și cum marchezi cele 25 de teste ca să nu blocheze pipeline-ul?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 5: Filtrare Tag-uri Excluse Surefire (shouldRunTest)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s5-ch5"
+  :title="jvm_s5_ch5_title"
+  :description="jvm_s5_ch5_description"
+  :initial-java="jvm_s5_ch5_initialJava"
+  :initial-kotlin="jvm_s5_ch5_initialKotlin"
+  :java-solution="jvm_s5_ch5_javaSolution"
+  :kotlin-solution="jvm_s5_ch5_kotlinSolution"
+  :hint="jvm_s5_ch5_hint"
+  :test-cases="jvm_s5_ch5_tests"
+/>
+
+---
+
 ## **Capitolul 6: Matricea de Decizie QualiAdept, Ochiul de Tester & AI Guardrails 🧭**
 
 **🧠 Perspectivă**
@@ -1987,6 +2379,25 @@ Un detector de fum care nu are baterie nu sună niciodată. Arată perfect pe ta
 #### 🧪 Exercițiu de reflexie
 
 Cere unui asistent AI să genereze teste JUnit 5 pentru `PriceCalculator.withDiscount`. Aplică lista de 7 reguli de mai sus: câte teste trec de toate regulile? Ce mutant ar supraviețui suitei generate?
+
+
+---
+
+### ⚡ Mini-Lab Cap. 6: Detector de Tautologii AI (detectTautology)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s5-ch6"
+  :title="jvm_s5_ch6_title"
+  :description="jvm_s5_ch6_description"
+  :initial-java="jvm_s5_ch6_initialJava"
+  :initial-kotlin="jvm_s5_ch6_initialKotlin"
+  :java-solution="jvm_s5_ch6_javaSolution"
+  :kotlin-solution="jvm_s5_ch6_kotlinSolution"
+  :hint="jvm_s5_ch6_hint"
+  :test-cases="jvm_s5_ch6_tests"
+/>
+
+---
 
 ## **Capitolul 7: Laborator practic – provocări în Java și Kotlin 💻**
 

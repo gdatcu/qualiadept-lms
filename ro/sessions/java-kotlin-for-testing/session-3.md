@@ -338,6 +338,367 @@ const jvm_s3_c4_tests = [
     "expected": "INVALID"
   }
 ]
+
+// jvm-s3-ch1
+const jvm_s3_ch1_title = "Mini-Lab Cap. 1: Clauză de Gardă pentru Pas de Test (buildStepLabel)"
+const jvm_s3_ch1_description = "Returnează \"[STEP] <stepName> (<timeoutSec>s)\". Dacă timeoutSec <= 0, returnează \"INVALID\"."
+const jvm_s3_ch1_hint = "Pune verificarea if (timeoutSec <= 0) return \"INVALID\" chiar pe prima linie (guard clause)."
+const jvm_s3_ch1_initialJava = `public class StepFormatter {
+    public static String buildStepLabel(String stepName, int timeoutSec) {
+        // TODO: guard clause pentru timeoutSec <= 0
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(buildStepLabel("Click Login", 10));
+    }
+}`
+const jvm_s3_ch1_initialKotlin = `fun buildStepLabel(stepName: String, timeoutSec: Int = 10): String {
+    // TODO: guard clause pentru timeoutSec <= 0
+    return ""
+}
+
+fun main() {
+    println(buildStepLabel("Click Login", 10))
+}`
+const jvm_s3_ch1_javaSolution = `public class StepFormatter {
+    public static String buildStepLabel(String stepName, int timeoutSec) {
+        if (timeoutSec <= 0) return "INVALID";
+        return "[STEP] " + stepName + " (" + timeoutSec + "s)";
+    }
+}`
+const jvm_s3_ch1_kotlinSolution = `fun buildStepLabel(stepName: String, timeoutSec: Int = 10): String {
+    if (timeoutSec <= 0) return "INVALID"
+    return "[STEP] $stepName (\${timeoutSec}s)"
+}`
+const jvm_s3_ch1_tests = [
+  {
+    "name": "Pas valid",
+    "call": "buildStepLabel(\"Click Login\", 10)",
+    "expected": "[STEP] Click Login (10s)"
+  },
+  {
+    "name": "Timeout 0 -> INVALID",
+    "call": "buildStepLabel(\"Wait\", 0)",
+    "expected": "INVALID"
+  },
+  {
+    "name": "Timeout negativ -> INVALID",
+    "call": "buildStepLabel(\"Wait\", -5)",
+    "expected": "INVALID"
+  }
+]
+
+// jvm-s3-ch2
+const jvm_s3_ch2_title = "Mini-Lab Cap. 2: Filtrare cu Lambda (filterByPrefix)"
+const jvm_s3_ch2_description = "Returnează doar elementele din items care încep cu prefix, folosind lambda (.stream().filter(...) în Java / .filter { ... } în Kotlin)."
+const jvm_s3_ch2_hint = "Folosește s.startsWith(prefix)."
+const jvm_s3_ch2_initialJava = `import java.util.List;
+
+public class PrefixFilter {
+    public static List<String> filterByPrefix(List<String> items, String prefix) {
+        // TODO: filtreaza cu lambda elementele care incep cu prefix
+        return List.of();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(filterByPrefix(List.of("api_login", "ui_home", "api_cart"), "api_"));
+    }
+}`
+const jvm_s3_ch2_initialKotlin = `fun filterByPrefix(items: List<String>, prefix: String): List<String> {
+    // TODO: filtreaza cu lambda elementele care incep cu prefix
+    return listOf()
+}
+
+fun main() {
+    println(filterByPrefix(listOf("api_login", "ui_home", "api_cart"), "api_"))
+}`
+const jvm_s3_ch2_javaSolution = `import java.util.List;
+
+public class PrefixFilter {
+    public static List<String> filterByPrefix(List<String> items, String prefix) {
+        return items.stream()
+            .filter(s -> s.startsWith(prefix))
+            .toList();
+    }
+}`
+const jvm_s3_ch2_kotlinSolution = `fun filterByPrefix(items: List<String>, prefix: String): List<String> {
+    return items.filter { it.startsWith(prefix) }
+}`
+const jvm_s3_ch2_tests = [
+  {
+    "name": "Filtrează api_",
+    "call": "filterByPrefix([\"api_login\", \"ui_home\", \"api_cart\"], \"api_\")",
+    "expected": [
+      "api_login",
+      "api_cart"
+    ]
+  },
+  {
+    "name": "Niciun rezultat",
+    "call": "filterByPrefix([\"ui_home\"], \"db_\")",
+    "expected": []
+  }
+]
+
+// jvm-s3-ch3
+const jvm_s3_ch3_title = "Mini-Lab Cap. 3: Clasificare Excepții JVM (classifyErrorType)"
+const jvm_s3_ch3_description = "Returnează \"TEST_FAILURE\" pentru \"AssertionError\", \"FLAKY_INFRA\" pentru \"TimeoutException\" sau \"ConnectException\", altfel \"UNEXPECTED\"."
+const jvm_s3_ch3_hint = "Compară errorClass cu .equals(...) în Java sau == în Kotlin."
+const jvm_s3_ch3_initialJava = `public class ErrorClassifier {
+    public static String classifyErrorType(String errorClass) {
+        // TODO: clasifica eroarea de test
+        return "UNEXPECTED";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(classifyErrorType("AssertionError"));
+    }
+}`
+const jvm_s3_ch3_initialKotlin = `fun classifyErrorType(errorClass: String): String {
+    // TODO: clasifica eroarea de test
+    return "UNEXPECTED"
+}
+
+fun main() {
+    println(classifyErrorType("AssertionError"))
+}`
+const jvm_s3_ch3_javaSolution = `public class ErrorClassifier {
+    public static String classifyErrorType(String errorClass) {
+        if (errorClass.equals("AssertionError")) return "TEST_FAILURE";
+        if (errorClass.equals("TimeoutException") || errorClass.equals("ConnectException")) return "FLAKY_INFRA";
+        return "UNEXPECTED";
+    }
+}`
+const jvm_s3_ch3_kotlinSolution = `fun classifyErrorType(errorClass: String): String {
+    if (errorClass == "AssertionError") return "TEST_FAILURE"
+    if (errorClass == "TimeoutException" || errorClass == "ConnectException") return "FLAKY_INFRA"
+    return "UNEXPECTED"
+}`
+const jvm_s3_ch3_tests = [
+  {
+    "name": "AssertionError -> TEST_FAILURE",
+    "call": "classifyErrorType(\"AssertionError\")",
+    "expected": "TEST_FAILURE"
+  },
+  {
+    "name": "TimeoutException -> FLAKY_INFRA",
+    "call": "classifyErrorType(\"TimeoutException\")",
+    "expected": "FLAKY_INFRA"
+  },
+  {
+    "name": "NullPointerException -> UNEXPECTED",
+    "call": "classifyErrorType(\"NullPointerException\")",
+    "expected": "UNEXPECTED"
+  }
+]
+
+// jvm-s3-ch4
+const jvm_s3_ch4_title = "Mini-Lab Cap. 4: Backoff Exponențial Plafonat (computeBackoffMs)"
+const jvm_s3_ch4_description = "Calculează pauza de retry: pentru attempt=1 -> baseMs, attempt=2 -> baseMs*2, attempt=3 -> baseMs*4 etc., fără a depăși capMs."
+const jvm_s3_ch4_hint = "Pornește cu delay = baseMs, dublează de (attempt - 1) ori într-o buclă, apoi returnează delay > capMs ? capMs : delay."
+const jvm_s3_ch4_initialJava = `public class BackoffCalc {
+    public static int computeBackoffMs(int baseMs, int attempt, int capMs) {
+        // TODO: dubleaza baseMs la fiecare incercare si plafoneaza la capMs
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(computeBackoffMs(100, 3, 500));
+    }
+}`
+const jvm_s3_ch4_initialKotlin = `fun computeBackoffMs(baseMs: Int, attempt: Int, capMs: Int): Int {
+    // TODO: dubleaza baseMs la fiecare incercare si plafoneaza la capMs
+    return 0
+}
+
+fun main() {
+    println(computeBackoffMs(100, 3, 500))
+}`
+const jvm_s3_ch4_javaSolution = `public class BackoffCalc {
+    public static int computeBackoffMs(int baseMs, int attempt, int capMs) {
+        int delay = baseMs;
+        for (int i = 1; i < attempt; i++) {
+            delay = delay * 2;
+        }
+        if (delay > capMs) return capMs;
+        return delay;
+    }
+}`
+const jvm_s3_ch4_kotlinSolution = `fun computeBackoffMs(baseMs: Int, attempt: Int, capMs: Int): Int {
+    var delay = baseMs
+    for (i in 1 until attempt) {
+        delay = delay * 2
+    }
+    if (delay > capMs) return capMs
+    return delay
+}`
+const jvm_s3_ch4_tests = [
+  {
+    "name": "Încercarea 1 -> 100ms",
+    "call": "computeBackoffMs(100, 1, 500)",
+    "expected": 100
+  },
+  {
+    "name": "Încercarea 3 -> 400ms",
+    "call": "computeBackoffMs(100, 3, 500)",
+    "expected": 400
+  },
+  {
+    "name": "Încercarea 4 plafonată -> 500ms",
+    "call": "computeBackoffMs(100, 4, 500)",
+    "expected": 500
+  }
+]
+
+// jvm-s3-ch5
+const jvm_s3_ch5_title = "Mini-Lab Cap. 5: Helper Fluent de Normalizare (normalizeSelector)"
+const jvm_s3_ch5_description = "Elimină spațiile de la capete (.trim()) și convertește selectorul la litere mici. Dacă raw este null, returnează \"\"."
+const jvm_s3_ch5_hint = "Verifică null întâi, apoi aplică .trim().toLowerCase() în Java sau .trim().lowercase() în Kotlin."
+const jvm_s3_ch5_initialJava = `public class SelectorHelper {
+    public static String normalizeSelector(String raw) {
+        // TODO: null -> "", altfel trim + lowercase
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(normalizeSelector("  #Login-Btn  "));
+    }
+}`
+const jvm_s3_ch5_initialKotlin = `fun normalizeSelector(raw: String?): String {
+    // TODO: null -> "", altfel trim + lowercase
+    return ""
+}
+
+fun main() {
+    println(normalizeSelector("  #Login-Btn  "))
+}`
+const jvm_s3_ch5_javaSolution = `public class SelectorHelper {
+    public static String normalizeSelector(String raw) {
+        if (raw == null) return "";
+        return raw.trim().toLowerCase();
+    }
+}`
+const jvm_s3_ch5_kotlinSolution = `fun normalizeSelector(raw: String?): String {
+    if (raw == null) return ""
+    return raw.trim().lowercase()
+}`
+const jvm_s3_ch5_tests = [
+  {
+    "name": "Trim și lowercase",
+    "call": "normalizeSelector(\"  #Login-Btn  \")",
+    "expected": "#login-btn"
+  },
+  {
+    "name": "Null -> string gol",
+    "call": "normalizeSelector(null)",
+    "expected": ""
+  }
+]
+
+// jvm-s3-ch6
+const jvm_s3_ch6_title = "Mini-Lab Cap. 6: Matricea de Decizie Retry (pickRetryPolicy)"
+const jvm_s3_ch6_description = "Returnează \"RETRY\" doar dacă operația este idempotentă (isIdempotent) ȘI eroarea este 5xx (is5xx). Altfel returnează \"FAIL_FAST\"."
+const jvm_s3_ch6_hint = "Folosește if (isIdempotent && is5xx) return \"RETRY\"."
+const jvm_s3_ch6_initialJava = `public class RetryPolicy {
+    public static String pickRetryPolicy(boolean isIdempotent, boolean is5xx) {
+        // TODO: RETRY doar pentru operatii idempotente cu 5xx
+        return "FAIL_FAST";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(pickRetryPolicy(true, true));
+    }
+}`
+const jvm_s3_ch6_initialKotlin = `fun pickRetryPolicy(isIdempotent: Boolean, is5xx: Boolean): String {
+    // TODO: RETRY doar pentru operatii idempotente cu 5xx
+    return "FAIL_FAST"
+}
+
+fun main() {
+    println(pickRetryPolicy(true, true))
+}`
+const jvm_s3_ch6_javaSolution = `public class RetryPolicy {
+    public static String pickRetryPolicy(boolean isIdempotent, boolean is5xx) {
+        if (isIdempotent && is5xx) return "RETRY";
+        return "FAIL_FAST";
+    }
+}`
+const jvm_s3_ch6_kotlinSolution = `fun pickRetryPolicy(isIdempotent: Boolean, is5xx: Boolean): String {
+    if (isIdempotent && is5xx) return "RETRY"
+    return "FAIL_FAST"
+}`
+const jvm_s3_ch6_tests = [
+  {
+    "name": "GET + 503 -> RETRY",
+    "call": "pickRetryPolicy(true, true)",
+    "expected": "RETRY"
+  },
+  {
+    "name": "POST plată + 503 -> FAIL_FAST",
+    "call": "pickRetryPolicy(false, true)",
+    "expected": "FAIL_FAST"
+  },
+  {
+    "name": "GET + 400 -> FAIL_FAST",
+    "call": "pickRetryPolicy(true, false)",
+    "expected": "FAIL_FAST"
+  }
+]
+
+// jvm-s3-ch7
+const jvm_s3_ch7_title = "Mini-Lab Cap. 7: AI Guardrails Code Audit (auditCatchBlock)"
+const jvm_s3_ch7_description = "Returnează \"UNSAFE\" dacă snippet-ul conține \"catch (Throwable\" sau \"Thread.sleep\", altfel returnează \"OK\"."
+const jvm_s3_ch7_hint = "Folosește .contains(...) pentru ambele semnături periculoase."
+const jvm_s3_ch7_initialJava = `public class AiCodeAudit {
+    public static String auditCatchBlock(String codeSnippet) {
+        // TODO: detecteaza catch (Throwable si Thread.sleep
+        return "OK";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(auditCatchBlock("Thread.sleep(3000);"));
+    }
+}`
+const jvm_s3_ch7_initialKotlin = `fun auditCatchBlock(codeSnippet: String): String {
+    // TODO: detecteaza catch (Throwable si Thread.sleep
+    return "OK"
+}
+
+fun main() {
+    println(auditCatchBlock("Thread.sleep(3000)"))
+}`
+const jvm_s3_ch7_javaSolution = `public class AiCodeAudit {
+    public static String auditCatchBlock(String codeSnippet) {
+        if (codeSnippet.contains("catch (Throwable") || codeSnippet.contains("Thread.sleep")) {
+            return "UNSAFE";
+        }
+        return "OK";
+    }
+}`
+const jvm_s3_ch7_kotlinSolution = `fun auditCatchBlock(codeSnippet: String): String {
+    if (codeSnippet.contains("catch (Throwable") || codeSnippet.contains("Thread.sleep")) {
+        return "UNSAFE"
+    }
+    return "OK"
+}`
+const jvm_s3_ch7_tests = [
+  {
+    "name": "Thread.sleep -> UNSAFE",
+    "call": "auditCatchBlock(\"Thread.sleep(2000);\")",
+    "expected": "UNSAFE"
+  },
+  {
+    "name": "catch (Throwable -> UNSAFE",
+    "call": "auditCatchBlock(\"catch (Throwable t) {}\")",
+    "expected": "UNSAFE"
+  },
+  {
+    "name": "Cod curat -> OK",
+    "call": "auditCatchBlock(\"catch (IOException e) { throw e; }\")",
+    "expected": "OK"
+  }
+]
 </script>
 
 # **Sesiunea 3: Funcții, Metode & Gestiunea Erorilor în QA (Java vs. Kotlin)**
@@ -656,6 +1017,25 @@ Testul care verifică `nextOrderIdImpure() == "ORD-1"` trece doar dacă rulează
 
 Gândește-te la ultimul tău framework de test (sau la cel din curs). Identifică o funcție helper care primește mai mult de patru parametri. Cum ar arăta apelul ei în Kotlin, cu parametri numiți? Și ce ai face în Java ca să-l faci la fel de lizibil? Notează și o funcție care citește o variabilă globală: cum ai transforma-o într-o funcție pură?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 1: Clauză de Gardă pentru Pas de Test (buildStepLabel)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch1"
+  :title="jvm_s3_ch1_title"
+  :description="jvm_s3_ch1_description"
+  :initial-java="jvm_s3_ch1_initialJava"
+  :initial-kotlin="jvm_s3_ch1_initialKotlin"
+  :java-solution="jvm_s3_ch1_javaSolution"
+  :kotlin-solution="jvm_s3_ch1_kotlinSolution"
+  :hint="jvm_s3_ch1_hint"
+  :test-cases="jvm_s3_ch1_tests"
+/>
+
+---
+
 ## **Capitolul 2: Lambda-uri și Funcții de Ordin Superior λ**
 
 **🧠 Perspectivă**
@@ -888,6 +1268,25 @@ Un test de 60 de linii care pică la linia 47 cu `expected true but was false` t
 #### 🧪 Exercițiu de reflexie
 
 Scrie (pe hârtie sau în compilator) o funcție `measure` care primește o acțiune și întoarce cât a durat, în milisecunde. Ce tip are parametrul în Java (`Runnable`? `Supplier<T>`?) și ce tip are în Kotlin? Ce se întâmplă dacă acțiunea aruncă o excepție: mai afișezi durata? (Răspunsul complet vine în Capitolul 3, la `finally`.)
+
+
+---
+
+### ⚡ Mini-Lab Cap. 2: Filtrare cu Lambda (filterByPrefix)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch2"
+  :title="jvm_s3_ch2_title"
+  :description="jvm_s3_ch2_description"
+  :initial-java="jvm_s3_ch2_initialJava"
+  :initial-kotlin="jvm_s3_ch2_initialKotlin"
+  :java-solution="jvm_s3_ch2_javaSolution"
+  :kotlin-solution="jvm_s3_ch2_kotlinSolution"
+  :hint="jvm_s3_ch2_hint"
+  :test-cases="jvm_s3_ch2_tests"
+/>
+
+---
 
 ## **Capitolul 3: Excepțiile pe JVM: Checked vs. Unchecked 🛡️**
 
@@ -1508,6 +1907,25 @@ Cel mai periculos bloc de cod dintr-un framework de testare are trei linii: `try
 
 Ia un helper din framework-ul tău care deschide o conexiune (la DB, la browser, la un fișier). Ce se întâmplă cu conexiunea dacă testul pică la mijloc? Rescrie-l, în minte, cu try-with-resources în Java și cu `use {}` în Kotlin. Apoi gândește-te: ce excepții ar trebui să fie *checked* în API-ul tău, dacă ai scrie doar în Java?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 3: Clasificare Excepții JVM (classifyErrorType)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch3"
+  :title="jvm_s3_ch3_title"
+  :description="jvm_s3_ch3_description"
+  :initial-java="jvm_s3_ch3_initialJava"
+  :initial-kotlin="jvm_s3_ch3_initialKotlin"
+  :java-solution="jvm_s3_ch3_javaSolution"
+  :kotlin-solution="jvm_s3_ch3_kotlinSolution"
+  :hint="jvm_s3_ch3_hint"
+  :test-cases="jvm_s3_ch3_tests"
+/>
+
+---
+
 ## **Capitolul 4: Reziliență în Teste: Retry, Backoff și Timeout 🔁**
 
 **🧠 Perspectivă**
@@ -1834,6 +2252,25 @@ Orice reîncercare trebuie să lase urme: în log, în raportul Allure, într-o 
 
 Uită-te la configurația de retry din proiectul tău (de exemplu `retries` în Playwright, `rerunFailingTestsCount` în Maven Surefire sau un `RetryAnalyzer` în TestNG). Câte reîncercări sunt permise? Se raportează undeva testele care au trecut doar după un retry? Ce ai schimba după ce ai citit acest capitol?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 4: Backoff Exponențial Plafonat (computeBackoffMs)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch4"
+  :title="jvm_s3_ch4_title"
+  :description="jvm_s3_ch4_description"
+  :initial-java="jvm_s3_ch4_initialJava"
+  :initial-kotlin="jvm_s3_ch4_initialKotlin"
+  :java-solution="jvm_s3_ch4_javaSolution"
+  :kotlin-solution="jvm_s3_ch4_kotlinSolution"
+  :hint="jvm_s3_ch4_hint"
+  :test-cases="jvm_s3_ch4_tests"
+/>
+
+---
+
 ## **Capitolul 5: Funcțiile de Extensie din Kotlin (și Echivalentul din Java) 🧩**
 
 **🧠 Perspectivă**
@@ -2026,6 +2463,25 @@ O funcție de extensie seamănă cu o husă de telefon care are un buzunar pentr
 
 Alege trei verificări pe care le scrii des în teste (de exemplu „statusul e 2xx”, „lista nu e goală”, „textul conține ...”). Cum ar arăta ca extensii Kotlin (`response.shouldBeSuccess()`)? Și cum le-ai oferi colegilor care scriu în Java: ca metode statice sau ca wrapper fluent? Ce variantă se citește mai bine într-un raport de cod (code review)?
 
+
+---
+
+### ⚡ Mini-Lab Cap. 5: Helper Fluent de Normalizare (normalizeSelector)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch5"
+  :title="jvm_s3_ch5_title"
+  :description="jvm_s3_ch5_description"
+  :initial-java="jvm_s3_ch5_initialJava"
+  :initial-kotlin="jvm_s3_ch5_initialKotlin"
+  :java-solution="jvm_s3_ch5_javaSolution"
+  :kotlin-solution="jvm_s3_ch5_kotlinSolution"
+  :hint="jvm_s3_ch5_hint"
+  :test-cases="jvm_s3_ch5_tests"
+/>
+
+---
+
 ## **Capitolul 6: Matricea de Decizie QualiAdept 🧭**
 
 **🧠 Perspectivă**
@@ -2063,6 +2519,25 @@ Am parcurs multe unelte într-o singură sesiune. Matricea de mai jos le pune fa
 #### 💡 Analogia QualiAdept: „Trusa medicului de gardă”
 
 Medicul de la urgențe nu tratează toți pacienții la fel: întâi îi triază. O fractură (defect) merge la chirurgie, o pană de curent în spital (mediu) se rezolvă de tehnicieni, iar o fișă completată greșit (date) se întoarce la recepție. Un framework de test bun face același triaj automat: fiecare eroare ajunge, prin tipul ei, la oamenii care o pot rezolva.
+
+
+---
+
+### ⚡ Mini-Lab Cap. 6: Matricea de Decizie Retry (pickRetryPolicy)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch6"
+  :title="jvm_s3_ch6_title"
+  :description="jvm_s3_ch6_description"
+  :initial-java="jvm_s3_ch6_initialJava"
+  :initial-kotlin="jvm_s3_ch6_initialKotlin"
+  :java-solution="jvm_s3_ch6_javaSolution"
+  :kotlin-solution="jvm_s3_ch6_kotlinSolution"
+  :hint="jvm_s3_ch6_hint"
+  :test-cases="jvm_s3_ch6_tests"
+/>
+
+---
 
 ## **Capitolul 7: 🛡️ The Tester's Eye & AI Guardrails**
 
@@ -2183,6 +2658,25 @@ Cel mai simplu mod de a verifica un helper generat de AI: îl strici intenționa
 #### 🧪 Exercițiu de reflexie
 
 Cere unui asistent AI să-ți scrie „o metodă Java care face retry de 3 ori la un request HTTP”. Trece rezultatul prin lista de la 7.6. Câte dintre cele opt verificări sunt îndeplinite? Ce instrucțiuni ai adăuga în prompt ca să obții de la început varianta bună?
+
+
+---
+
+### ⚡ Mini-Lab Cap. 7: AI Guardrails Code Audit (auditCatchBlock)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s3-ch7"
+  :title="jvm_s3_ch7_title"
+  :description="jvm_s3_ch7_description"
+  :initial-java="jvm_s3_ch7_initialJava"
+  :initial-kotlin="jvm_s3_ch7_initialKotlin"
+  :java-solution="jvm_s3_ch7_javaSolution"
+  :kotlin-solution="jvm_s3_ch7_kotlinSolution"
+  :hint="jvm_s3_ch7_hint"
+  :test-cases="jvm_s3_ch7_tests"
+/>
+
+---
 
 ## **Capitolul 8: 💻 Laborator Practic: Provocări în Java și Kotlin**
 
