@@ -1,3 +1,5 @@
+import { applyLinuxSimFixes, checkChallenge } from './linuxSimFixes.mjs'
+
 /**
  * QualiAdept LMS - In-Browser Linux & Bash Shell Emulator
  * Provides a virtual POSIX-like in-memory filesystem and command interpreter
@@ -707,76 +709,12 @@ export class LinuxSession {
   }
 }
 
+applyLinuxSimFixes(LinuxSession)
+
 /**
- * Challenge verifier for Linux shell tasks
+ * Challenge verifier for Linux shell tasks (extended with stderr_contains, file_not_exists, file_mode, file_regex)
  */
 export function verifyLinuxChallenge(userScript, testCases = []) {
-  const session = new LinuxSession()
-  const execResult = session.execute(userScript)
-
-  const tests = []
-  let passedCount = 0
-
-  for (let i = 0; i < testCases.length; i++) {
-    const tc = testCases[i]
-    let passed = true
-    let actualValue = null
-    let error = null
-
-    try {
-      if (tc.type === 'stdout_contains') {
-        actualValue = execResult.stdout
-        passed = execResult.stdout.includes(tc.expected)
-      } else if (tc.type === 'stdout_regex') {
-        actualValue = execResult.stdout
-        passed = new RegExp(tc.expected).test(execResult.stdout)
-      } else if (tc.type === 'stdout_exact') {
-        actualValue = execResult.stdout.trim()
-        passed = actualValue === String(tc.expected).trim()
-      } else if (tc.type === 'file_exists') {
-        const targetPath = session.resolvePath(tc.expectedPath)
-        const fileNode = session.fs[targetPath]
-        passed = Boolean(fileNode)
-        actualValue = passed ? 'Exists' : 'Missing'
-      } else if (tc.type === 'file_contains') {
-        const targetPath = session.resolvePath(tc.expectedPath)
-        const fileNode = session.getFile(targetPath)
-        if (!fileNode) {
-          passed = false
-          actualValue = 'File missing'
-        } else {
-          actualValue = fileNode.content
-          passed = fileNode.content.includes(tc.expected)
-        }
-      } else if (tc.type === 'exit_code') {
-        actualValue = execResult.exitCode
-        passed = execResult.exitCode === tc.expected
-      }
-    } catch (err) {
-      passed = false
-      error = err.message
-    }
-
-    if (passed) passedCount++
-
-    tests.push({
-      id: i + 1,
-      name: tc.name,
-      passed,
-      expected: tc.expected !== undefined ? tc.expected : tc.expectedPath,
-      actual: actualValue,
-      error
-    })
-  }
-
-  return {
-    success: tests.length > 0 && passedCount === tests.length,
-    passed_count: passedCount,
-    total_count: tests.length,
-    stdout: execResult.stdout,
-    stderr: execResult.stderr,
-    exitCode: execResult.exitCode,
-    tests
-  }
+  return checkChallenge(LinuxSession, userScript, testCases)
 }
 
