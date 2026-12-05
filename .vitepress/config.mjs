@@ -434,7 +434,18 @@ export default defineConfig({
               text: 'Modulul 1: Fundamentele Limbajelor & Sintaxă Comparată',
               items: [
                 { text: 'Sesiunea 1: Primii Pași în JVM — Sintaxă & Variabile', link: '/ro/sessions/java-kotlin-for-testing/session-1' },
-                { text: 'Sesiunea 2: Structuri de Date & Colecții în Testare', link: '/ro/sessions/java-kotlin-for-testing/session-2' }
+                { text: 'Sesiunea 2: Structuri de Date & Colecții în Testare', link: '/ro/sessions/java-kotlin-for-testing/session-2' },
+                { text: 'Sesiunea 3: Funcții, Metode & Gestiunea Erorilor', link: '/ro/sessions/java-kotlin-for-testing/session-3' },
+                { text: 'Sesiunea 4: OOP & Data Classes în Testare', link: '/ro/sessions/java-kotlin-for-testing/session-4' }
+              ]
+            },
+            {
+              text: 'Modulul 2: Arhitectură de Testare & Framework-uri Moderne',
+              items: [
+                { text: 'Sesiunea 5: Unit Testing & Aserțiuni (JUnit 5 & Kotest)', link: '/ro/sessions/java-kotlin-for-testing/session-5' },
+                { text: 'Sesiunea 6: Testarea API-urilor REST cu RestAssured', link: '/ro/sessions/java-kotlin-for-testing/session-6' },
+                { text: 'Sesiunea 7: Page Object Model (Selenium & Playwright)', link: '/ro/sessions/java-kotlin-for-testing/session-7' },
+                { text: 'Sesiunea 8: Proiect Final Capstone & Integrare CI/CD', link: '/ro/sessions/java-kotlin-for-testing/session-8' }
               ]
             }
           ],
@@ -686,7 +697,18 @@ export default defineConfig({
               text: 'Module 1: Language Foundations & Syntax Comparison',
               items: [
                 { text: 'Session 1: First Steps in the JVM — Syntax & Variables', link: '/en/sessions/java-kotlin-for-testing/session-1' },
-                { text: 'Session 2: Data Structures & Collections in Testing', link: '/en/sessions/java-kotlin-for-testing/session-2' }
+                { text: 'Session 2: Data Structures & Collections in Testing', link: '/en/sessions/java-kotlin-for-testing/session-2' },
+                { text: 'Session 3: Functions, Methods & Error Handling', link: '/en/sessions/java-kotlin-for-testing/session-3' },
+                { text: 'Session 4: OOP & Data Classes in Testing', link: '/en/sessions/java-kotlin-for-testing/session-4' }
+              ]
+            },
+            {
+              text: 'Module 2: Test Architecture & Modern Frameworks',
+              items: [
+                { text: 'Session 5: Unit Testing & Assertions (JUnit 5 & Kotest)', link: '/en/sessions/java-kotlin-for-testing/session-5' },
+                { text: 'Session 6: REST API Testing with RestAssured', link: '/en/sessions/java-kotlin-for-testing/session-6' },
+                { text: 'Session 7: Page Object Model (Selenium & Playwright)', link: '/en/sessions/java-kotlin-for-testing/session-7' },
+                { text: 'Session 8: Final Capstone Project & CI/CD Integration', link: '/en/sessions/java-kotlin-for-testing/session-8' }
               ]
             }
           ],

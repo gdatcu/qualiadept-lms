@@ -10,9 +10,10 @@
  * Strips comments from code
  */
 function stripComments(code = '') {
-  return code
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\/\/.*$/gm, '')
+  return code.replace(
+    /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,
+    (m, str) => (str !== undefined ? str : '')
+  )
 }
 
 /**
@@ -349,6 +350,7 @@ function ensureJvmPrototypes() {
         filter: (pred) => { list = list.filter(pred); return streamObj },
         map: (fn) => { list = list.map(fn); return streamObj },
         distinct: () => { list = [...new Set(list)]; return streamObj },
+        sorted: () => { list = [...list].sort(); return streamObj },
         toList: () => list,
         collect: () => list,
         count: () => list.length,
@@ -383,6 +385,12 @@ function ensureJvmPrototypes() {
   }
   if (!String.prototype.isEmpty) {
     String.prototype.isEmpty = function () { return this.length === 0 }
+  }
+  if (!String.prototype.uppercase) {
+    String.prototype.uppercase = function () { return this.toUpperCase() }
+  }
+  if (!String.prototype.lowercase) {
+    String.prototype.lowercase = function () { return this.toLowerCase() }
   }
 }
 

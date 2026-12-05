@@ -23,6 +23,8 @@ jobs:
       run: npm install
 
     - name: 🏗️ Generează site-ul (Build)
+      env:
+        NODE_OPTIONS: "--max-old-space-size=4096"
       run: npm run docs:build
 
     - name: 🚀 Încarcă fișierele pe Hostico (FTP)

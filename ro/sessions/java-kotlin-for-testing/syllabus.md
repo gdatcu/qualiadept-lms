@@ -28,7 +28,7 @@ Acest curs te învață să gândești ca un adevărat inginer JVM: vei înțele
 
 *4 Sesiuni | De la Hello World la OOP & Null Safety*
 
-> * **[Sesiunea 1: Primii Pași în JVM — Sintaxă, Variabile, Tipuri de Date și Structuri de Control în Java vs. Kotlin](/ro/sessions/java-kotlin-for-testing/session-1.html)** <SessionBadge :challenges="['jvm-s1-c1', 'jvm-s1-c2']" lang="ro" />  
+> * **[Sesiunea 1: Primii Pași în JVM — Sintaxă, Variabile, Tipuri de Date și Structuri de Control în Java vs. Kotlin](/ro/sessions/java-kotlin-for-testing/session-1.html)** <SessionBadge :challenges="['jvm-s1-q1', 'jvm-s1-q2', 'jvm-s1-c1', 'jvm-s1-c2', 'jvm-s1-c3', 'jvm-s1-c4', 'jvm-s1-c5']" lang="ro" />  
 >   * Arhitectura JVM pentru QA: Bytecode, JDK vs. JRE, rolul mașinii virtuale.  
 >   * Structura programului & Entrypoint: `public static void main` vs. `fun main()`.  
 >   * Variabile & Imutabilitate: `final` în Java vs. `val` și `var` în Kotlin.  
@@ -36,25 +36,25 @@ Acest curs te învață să gândești ca un adevărat inginer JVM: vei înțele
 >   * String-uri & Rapoarte: Concatenare și `String.format` vs. String Templates native `$var` și `${expr}`.  
 >   * Structuri de control: `if-else` ca instrucțiune vs. `if` ca expresie și structura `when` versus `switch-case`.  
 >   * Bucle și iterații: for clasic vs. for-each și range-uri Kotlin (`0..10`, `until`, `step`).  
->   * *Provocări în IDE:* Validarea codurilor HTTP de răspuns și formatarea rapoartelor de execuție cu Null Safety.
+>   * *Provocări în IDE:* 7 laboratoare interactive (validare coduri HTTP, Null Safety, clasificări, SLA și etichete API).
 >
-> * **[Sesiunea 2: Structuri de Date & Colecții în Testare (Java vs. Kotlin)](/ro/sessions/java-kotlin-for-testing/session-2.html)** <SessionBadge :challenges="['jvm-s2-c1', 'jvm-s2-c2']" lang="ro" />  
+> * **[Sesiunea 2: Structuri de Date & Colecții în Testare (Java vs. Kotlin)](/ro/sessions/java-kotlin-for-testing/session-2.html)** <SessionBadge :challenges="['jvm-s2-q1', 'jvm-s2-q2', 'jvm-s2-c1', 'jvm-s2-c2', 'jvm-s2-c3', 'jvm-s2-c4', 'jvm-s2-c5']" lang="ro" />  
 >   * Colecții imutabile vs. mutabile: `List.of` / `ArrayList` vs. `listOf` / `mutableListOf`.  
 >   * Seturi (`Set`) și Dicționare (`Map` / `HashMap`): Organizarea datelor de test, header-e HTTP și payload-uri JSON.  
 >   * Operații funcționale de filtrare și transformare: `Stream API` (`.filter()`, `.map()`, `.collect()`) în Java vs. funcții de extensie native în Kotlin (`.filter`, `.map`, `.associateBy`).  
->   * *Provocări în IDE:* Filtrarea testelor eșuate dintr-un set de rezultate de testare și căutarea rapidă după tag-uri.
+>   * *Provocări în IDE:* 7 laboratoare interactive (filtrare teste flaky, deduplicare tag-uri, diferențe de seturi și rată de succes).
 >
-> * **Sesiunea 3: Funcții, Metode & Gestiunea Erorilor în QA**  
+> * **[Sesiunea 3: Funcții, Metode & Gestiunea Erorilor în QA (Java vs. Kotlin)](/ro/sessions/java-kotlin-for-testing/session-3.html)** <SessionBadge :challenges="['jvm-s3-c1', 'jvm-s3-c2', 'jvm-s3-c3', 'jvm-s3-c4']" lang="ro" />  
 >   * Definirea metodelor: Signaturi explicite în Java vs. parametri default și parametri numiți în Kotlin (`retry(count = 3, timeoutMs = 1000)`).  
 >   * Gestiunea excepțiilor: Checked Exceptions în Java vs. Unchecked Exceptions în Kotlin; blocurile `try-catch-finally`.  
 >   * Noțiuni de Extension Functions în Kotlin: Cum adaugi metode noi claselor existente fără moștenire (ex: `WebElement.shouldBeVisible()`).  
->   * *Provocări în IDE:* Un mecanism de retry rezilient pentru acțiuni flaky de UI și validarea aserțiunilor.
+>   * *Provocări în IDE:* 4 provocări interactive (mecanism de retry, logare per încercare, rezolvare host fără NPE și clasificare stabil/flaky/picat).
 >
-> * **Sesiunea 4: Programare Orientată pe Obiecte (OOP) & Data Classes**  
->   * Clase, constructori și încapsulare: Boilerplate-ul clasic Java (getters, setters, `equals`, `hashCode`, `toString`) vs. **Kotlin Data Classes** (`data class User(val email: String, val role: String)`).  
+> * **[Sesiunea 4: Programare Orientată pe Obiecte (OOP) & Data Classes](/ro/sessions/java-kotlin-for-testing/session-4.html)** <SessionBadge :challenges="['jvm-s4-c1', 'jvm-s4-c2', 'jvm-s4-c3', 'jvm-s4-c4']" lang="ro" />  
+>   * Clase, constructori și încapsulare: Boilerplate-ul clasic Java (getters, setters, `equals`, `hashCode`, `toString`) vs. **Java Records** & **Kotlin Data Classes** (`data class User(val email: String, val role: String)`).  
 >   * Moștenire și Polimorfism: Clasa `BaseTest` și `BasePage` în arhitecturile de testare.  
 >   * Interfețe și clase abstracte: Definirea contractelor de testare pentru drivere multiple (Chrome, Firefox, Mobile).  
->   * *Provocări în IDE:* Modelarea unui payload complet de utilizator și cont de client pentru teste de API.
+>   * *Provocări în IDE:* 4 provocări interactive (payload JSON, reguli de validare, sold fără erori de rotunjire și argumente de browser).
 
 ---
 
@@ -62,23 +62,36 @@ Acest curs te învață să gândești ca un adevărat inginer JVM: vei înțele
 
 *4 Sesiuni | JUnit 5, Mocking, RestAssured & POM*
 
-> * **Sesiunea 5: Unit Testing & Aserțiuni cu JUnit 5 & Kotest**  
+> * **[Sesiunea 5: Unit Testing & Aserțiuni cu JUnit 5 & Kotest](/ro/sessions/java-kotlin-for-testing/session-5.html)** <SessionBadge :challenges="['jvm-s5-c1', 'jvm-s5-c2', 'jvm-s5-c3', 'jvm-s5-c4', 'jvm-s5-c5', 'jvm-s5-c6']" lang="ro" />  
 >   * Adnotările de ciclu de viață: `@Test`, `@BeforeEach`, `@AfterEach`, `@BeforeAll`, `@AfterAll`.  
 >   * Tehnici avansate de aserțiuni: `Assertions.assertEquals` vs. Fluent Matchers (`assertThat` și Kotest assertions `shouldBe`).  
->   * Teste parametrizate: `@ParameterizedTest`, `@ValueSource`, `@CsvSource` pentru Data-Driven Testing.
+>   * Teste parametrizate: `@ParameterizedTest`, `@ValueSource`, `@CsvSource` pentru Data-Driven Testing.  
+>   * *Provocări în IDE:* 6 provocări interactive (mesaj `assertEquals`, sumar Maven Surefire, toleranță `double`, filtru `-Dgroups`, valori-limită și detector flaky).
 >
-> * **Sesiunea 6: Testarea API-urilor REST cu RestAssured în Java & Kotlin**  
+> * **[Sesiunea 6: Testarea API-urilor REST cu RestAssured în Java & Kotlin](/ro/sessions/java-kotlin-for-testing/session-6.html)** <SessionBadge :challenges="['jvm-s6-c1', 'jvm-s6-c2', 'jvm-s6-c3', 'jvm-s6-c4']" lang="ro" />  
 >   * Structura Given / When / Then în RestAssured.  
 >   * Serializarea și deserializarea automată cu Jackson / Gson / Kotlinx Serialization.  
->   * Validarea codurilor de stare, a schemelor JSON și a timpilor de răspuns (SLA).
+>   * Validarea codurilor de stare, a schemelor JSON și a timpilor de răspuns (SLA).  
+>   * *Provocări în IDE:* 4 provocări interactive (header `Authorization`, extragere câmp JSON, validare SLA și potrivire status HTTP).
 >
-> * **Sesiunea 7: Arhitectura Page Object Model (POM) în Selenium & Playwright**  
+> * **[Sesiunea 7: Arhitectura Page Object Model (POM) în Selenium & Playwright](/ro/sessions/java-kotlin-for-testing/session-7.html)** <SessionBadge :challenges="['jvm-s7-c1', 'jvm-s7-c2', 'jvm-s7-c3', 'jvm-s7-c4']" lang="ro" />  
 >   * De ce POM rămâne standardul de aur în automatizarea Web UI.  
 >   * Implementarea POM în Java: `FindBy`, inițializarea elementelor, sincronizări explicite.  
->   * Implementarea POM în Kotlin: Lazy loading (`by lazy`), proprietăți concise și DSL-uri lizibile.
+>   * Implementarea POM în Kotlin: Lazy loading (`by lazy`), proprietăți concise și DSL-uri lizibile.  
+>   * *Provocări în IDE:* 4 provocări interactive (locator CSS după atribut, mapare Page Object după URL, simulare wait explicit și code review locatori fragili).
 >
-> * **Sesiunea 8: Proiect Final Capstone & Integrare CI/CD**  
+> * **[Sesiunea 8: Proiect Final Capstone & Integrare CI/CD](/ro/sessions/java-kotlin-for-testing/session-8.html)** <SessionBadge :challenges="['jvm-s8-c1', 'jvm-s8-c2', 'jvm-s8-c3', 'jvm-s8-c4']" lang="ro" />  
 >   * Construirea unui framework hibrid complet (API + UI).  
 >   * Generarea rapoartelor vizuale cu Allure Report.  
->   * Rularea testelor în GitHub Actions și bune practici pentru pipeline-uri robuste.
+>   * Rularea testelor în GitHub Actions și bune practici pentru pipeline-uri robuste.  
+>   * *Provocări în IDE:* 4 provocări interactive (comandă Maven pipeline, mapare Jira → Allure, Quality Gate și trigger Pull Request).
+
+---
+
+## **📦 Resursă Portofoliu: Framework-ul Final (Java 21 + Kotlin 2.0)**
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
+  <a href="/downloads/java-kotlin-for-testing/QA_JK_Framework_Final.zip" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Framework-ul Final Maven (ZIP)</a>
+</div>
+
 
