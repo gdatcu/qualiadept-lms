@@ -3,7 +3,11 @@ import {
   transpileJavaToJs,
   transpileKotlinToJs,
   executeJvmCode,
-  verifyJvmChallenge
+  verifyJvmChallenge,
+  executeJvmCodeReal,
+  verifyJvmChallengeReal,
+  executeJvmCodeHybrid,
+  verifyJvmChallengeHybrid
 } from '../../.vitepress/theme/jvmRunner.mjs'
 
 describe('jvmRunner - In-Browser Java & Kotlin Execution Engine', () => {
@@ -278,5 +282,96 @@ describe('jvmRunner - In-Browser Java & Kotlin Execution Engine', () => {
     }
     expect(totalVerified).toBe(80)
   })
+
+  it('executes Java 21 via Godbolt and Kotlin 2.0.21 via Kotlin Playground (mocked fetch)', async () => {
+    const mockJavaFetch = async (url, opts) => {
+      const body = JSON.parse(opts.body)
+      expect(url).toContain('godbolt.org')
+      expect(body.source).not.toContain('public class')
+      return {
+        ok: true,
+        json: async () => ({ code: 0, stdout: [{ text: 'Hello from JDK 21' }], stderr: [] })
+      }
+    }
+    const jRes = await executeJvmCodeReal('public class Main { public static void main(String[] args) { System.out.println("Hello from JDK 21"); } }', 'java', { fetchImpl: mockJavaFetch })
+    expect(jRes.error).toBeNull()
+    expect(jRes.stdout).toBe('Hello from JDK 21')
+    expect(jRes.engine).toBe('real-jvm')
+
+    const mockKotlinFetch = async (url) => {
+      expect(url).toContain('api.kotlinlang.org')
+      return {
+        ok: true,
+        json: async () => ({ text: '<outStream>Hello &lt;Kotlin&gt;\n</outStream>', errors: { 'File.kt': [] }, exception: null })
+      }
+    }
+    const kRes = await executeJvmCodeReal('fun main() { println("Hello <Kotlin>") }', 'kotlin', { fetchImpl: mockKotlinFetch })
+    expect(kRes.error).toBeNull()
+    expect(kRes.stdout).toBe('Hello <Kotlin>')
+    expect(kRes.engine).toBe('real-jvm')
+  })
+
+  it('uses Hybrid Smart auto mode: fast simulator first, auto-escalates to Real JVM on unsupported syntax, and falls back offline', async () => {
+    let realCalled = false
+    const mockFetch = async () => {
+      realCalled = true
+      return {
+        ok: true,
+        json: async () => ({ text: '<outStream>OK_FROM_REAL_KOTLIN\n</outStream>', errors: { 'File.kt': [] }, exception: null })
+      }
+    }
+
+    // 1. Simple code stays on fast local simulator (no network call)
+    const fast = await executeJvmCodeHybrid('fun main() { println("fast") }', 'kotlin', { mode: 'auto', fetchImpl: mockFetch })
+    expect(fast.engine).toBe('simulator')
+    expect(fast.stdout).toBe('fast')
+    expect(realCalled).toBe(false)
+
+    // 2. Advanced Kotlin 'when' expression fails simulator -> auto-escalates to Real JVM
+    const escalated = await executeJvmCodeHybrid('fun main() { val x = when (200) { in 200..299 -> "OK" else -> "ERR" }; println(x) }', 'kotlin', { mode: 'auto', fetchImpl: mockFetch })
+    expect(realCalled).toBe(true)
+    expect(escalated.engine).toBe('real-jvm')
+    expect(escalated.stdout).toBe('OK_FROM_REAL_KOTLIN')
+
+    // 3. Real mode falls back to simulator when offline
+    const offlineFetch = async () => { throw new Error('Network offline') }
+    const fb = await executeJvmCodeHybrid('fun main() { println("offline-ok") }', 'kotlin', { mode: 'real', fetchImpl: offlineFetch })
+    expect(fb.engine).toBe('simulator-fallback')
+    expect(fb.stdout).toBe('offline-ok')
+  })
+
+  it('verifies challenges on Real JVM harness and parses JSON test case outputs', async () => {
+    const mockFetch = async (url, opts) => {
+      const body = JSON.parse(opts.body)
+      expect(body.source).toContain('import java.util.List;')
+      return {
+        ok: true,
+        json: async () => ({
+          code: 0,
+          stdout: [
+            { text: '__QA_TC__0__OK__["SMOKE","UI"]' },
+            { text: '__QA_TC__1__OK__[]' }
+          ],
+          stderr: []
+        })
+      }
+    }
+
+    const report = await verifyJvmChallengeHybrid({
+      code: 'import java.util.List;\npublic class T { public static List<String> norm(List<String> xs) { return xs; } }',
+      language: 'java',
+      mode: 'real',
+      fetchImpl: mockFetch,
+      testCases: [
+        { name: 'Case 1', call: 'norm(["smoke", "ui"])', expected: ['SMOKE', 'UI'] },
+        { name: 'Case 2', call: 'norm([])', expected: [] }
+      ]
+    })
+
+    expect(report.engine).toBe('real-jvm')
+    expect(report.allPassed).toBe(true)
+    expect(report.passedCount).toBe(2)
+  })
 })
+
 

@@ -36,6 +36,20 @@
 
       <!-- Action Toolbar -->
       <div class="jvm-actions">
+        <!-- Execution Engine Mode Toggle (Hybrid Smart vs Real JVM) -->
+        <button
+          type="button"
+          class="jvm-btn jvm-btn-engine"
+          :class="{ 'is-real': executionMode === 'real' }"
+          @click="toggleExecutionMode"
+          :disabled="isRunning || isTesting"
+          :title="executionMode === 'real'
+            ? (isEn ? 'Real JVM (JDK 21 / Kotlin 2.0.21 cloud compiler, with offline fallback). Click for Hybrid Auto mode.' : 'JVM Real (compilator cloud JDK 21 / Kotlin 2.0.21, cu fallback offline). Apasă pentru modul Auto Hibrid.')
+            : (isEn ? 'Hybrid Auto: instant local simulator + automatic Real JVM on advanced syntax. Click to force Real JVM.' : 'Auto Hibrid: simulator local instant + JVM Real automat pentru sintaxă avansată. Apasă pentru a forța JVM Real.')"
+        >
+          <span>{{ executionMode === 'real' ? '☁️ Real JVM' : '⚡ Auto' }}</span>
+        </button>
+
         <!-- Compare Both Languages Button -->
         <button
           type="button"
@@ -196,7 +210,7 @@
         </div>
 
         <div v-if="executionMetrics" class="jvm-metrics">
-          <span>⚡ {{ executionMetrics.executionTimeMs }}ms</span>
+          <span>{{ executionMetrics.engine === 'real-jvm' ? '☁️ Real JVM' : '⚡ Simulator' }} • {{ executionMetrics.executionTimeMs }}ms</span>
           <span class="metrics-lang">{{ executionMetrics.language.toUpperCase() }}</span>
         </div>
       </div>
@@ -223,7 +237,7 @@
             <span class="summary-title">
               {{ testReport.allPassed ? (isEn ? '🎉 All Tests Passed!' : '🎉 Toate Testele au Trecut!') : (isEn ? '⚠️ Some Tests Failed' : '⚠️ Unele Teste au Eșuat') }}
             </span>
-            <span class="summary-score">{{ testReport.passedCount }} / {{ testReport.totalCount }} {{ isEn ? 'passed' : 'trecute' }} ({{ testReport.durationMs }}ms)</span>
+            <span class="summary-score">{{ testReport.passedCount }} / {{ testReport.totalCount }} {{ isEn ? 'passed' : 'trecute' }} ({{ testReport.engine === 'real-jvm' ? '☁️ Real JVM' : '⚡ Simulator' }} • {{ testReport.durationMs }}ms)</span>
           </div>
 
           <div class="jvm-test-cards">
@@ -301,7 +315,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vitepress'
-import { executeJvmCode, verifyJvmChallenge } from '../jvmRunner.mjs'
+import { executeJvmCodeHybrid, verifyJvmChallengeHybrid } from '../jvmRunner.mjs'
 import { highlightJvmCode } from '../jvmHighlighter.mjs'
 import {
   resolveChallengeId,
@@ -335,10 +349,15 @@ const isEn = computed(() => route.path.startsWith('/en/'))
 
 const activeLang = ref('java')
 const activeTab = ref('console')
+const executionMode = ref('auto')
 const isFullscreen = ref(false)
 const isRunning = ref(false)
 const isTesting = ref(false)
 const showGhModal = ref(false)
+
+function toggleExecutionMode() {
+  executionMode.value = executionMode.value === 'auto' ? 'real' : 'auto'
+}
 
 const ghUser = ref(null)
 const isSyncingGh = ref(false)
@@ -574,64 +593,72 @@ function loadCurrentLanguageSolution() {
   activeTab.value = 'console'
 }
 
-function runActiveCode() {
+async function runActiveCode() {
   isRunning.value = true
   activeTab.value = 'console'
   consoleOutput.value = ''
   consoleError.value = ''
 
-  setTimeout(() => {
+  try {
     const code = activeLang.value === 'java' ? javaCode.value : kotlinCode.value
-    const res = executeJvmCode(code, activeLang.value)
-    isRunning.value = false
+    const res = await executeJvmCodeHybrid(code, activeLang.value, { mode: executionMode.value })
     consoleOutput.value = res.stdout
     consoleError.value = res.error
     executionMetrics.value = {
       executionTimeMs: res.executionTimeMs,
-      language: res.language
+      language: res.language,
+      engine: res.engine
     }
-  }, 40)
+  } finally {
+    isRunning.value = false
+  }
 }
 
-function compareBothLanguages() {
+async function compareBothLanguages() {
   isRunning.value = true
   activeTab.value = 'console'
   consoleOutput.value = ''
   consoleError.value = ''
 
-  setTimeout(() => {
-    const javaRes = executeJvmCode(javaCode.value, 'java')
-    const kotlinRes = executeJvmCode(kotlinCode.value, 'kotlin')
-    isRunning.value = false
+  try {
+    const [javaRes, kotlinRes] = await Promise.all([
+      executeJvmCodeHybrid(javaCode.value, 'java', { mode: executionMode.value }),
+      executeJvmCodeHybrid(kotlinCode.value, 'kotlin', { mode: executionMode.value })
+    ])
 
     const divider = '─'.repeat(48)
-    const headerJava = `☕ [JAVA 21 OUTPUT] (${javaRes.executionTimeMs}ms)\n${divider}\n`
+    const jTag = javaRes.engine === 'real-jvm' ? 'Real JDK 21' : 'Simulator'
+    const kTag = kotlinRes.engine === 'real-jvm' ? 'Real Kotlin 2.0' : 'Simulator'
+    const headerJava = `☕ [JAVA 21 OUTPUT • ${jTag}] (${javaRes.executionTimeMs}ms)\n${divider}\n`
     const bodyJava = javaRes.error ? `💥 Error: ${javaRes.error}` : (javaRes.stdout || '(no stdout)')
-    const headerKotlin = `\n\n🟣 [KOTLIN 2.0 OUTPUT] (${kotlinRes.executionTimeMs}ms)\n${divider}\n`
+    const headerKotlin = `\n\n🟣 [KOTLIN 2.0 OUTPUT • ${kTag}] (${kotlinRes.executionTimeMs}ms)\n${divider}\n`
     const bodyKotlin = kotlinRes.error ? `💥 Error: ${kotlinRes.error}` : (kotlinRes.stdout || '(no stdout)')
 
     consoleOutput.value = headerJava + bodyJava + headerKotlin + bodyKotlin
     executionMetrics.value = {
-      executionTimeMs: javaRes.executionTimeMs + kotlinRes.executionTimeMs,
-      language: 'JAVA & KOTLIN'
+      executionTimeMs: Math.max(javaRes.executionTimeMs, kotlinRes.executionTimeMs),
+      language: 'JAVA & KOTLIN',
+      engine: (javaRes.engine === 'real-jvm' || kotlinRes.engine === 'real-jvm') ? 'real-jvm' : 'simulator'
     }
-  }, 60)
+  } finally {
+    isRunning.value = false
+  }
 }
 
-function testActiveSolution() {
+async function testActiveSolution() {
   if (!hasTests.value) return
   isTesting.value = true
   activeTab.value = 'tests'
 
-  setTimeout(() => {
+  try {
     const code = activeLang.value === 'java' ? javaCode.value : kotlinCode.value
-    const report = verifyJvmChallenge({
+    const report = await verifyJvmChallengeHybrid({
       code,
       language: activeLang.value,
-      testCases: props.testCases
+      testCases: props.testCases,
+      mode: executionMode.value
     })
 
-    isTesting.value = false
     testReport.value = report
 
     if (report.allPassed && props.challengeId) {
@@ -660,7 +687,9 @@ function testActiveSolution() {
         })
       }
     }
-  }, 50)
+  } finally {
+    isTesting.value = false
+  }
 }
 
 onMounted(() => {
@@ -1456,6 +1485,25 @@ onUnmounted(() => {
   border-top-color: #fff;
   border-radius: 50%;
   animation: jvm-spin 0.6s linear infinite;
+}
+
+.jvm-btn-engine {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.jvm-btn-engine:hover:not(:disabled) {
+  background: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+.jvm-btn-engine.is-real {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.5);
 }
 
 @keyframes jvm-spin {

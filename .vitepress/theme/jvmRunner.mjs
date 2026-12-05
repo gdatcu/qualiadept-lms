@@ -498,6 +498,405 @@ export function verifyJvmChallenge({ code = '', language = 'java', testCases = [
     totalCount: testCases.length,
     tests: results,
     durationMs,
-    error: null
+    error: null,
+    engine: 'simulator'
   }
+}
+
+// ============================================================================
+// Phase 2: Real JVM Execution (Godbolt Java 21 + Kotlin Playground 2.0.21)
+// with Hybrid Smart Escalation & Automatic Offline Simulator Fallback
+// ============================================================================
+
+const GODBOLT_JAVA_URL = 'https://godbolt.org/api/compiler/java2100/compile'
+const KOTLIN_PLAYGROUND_URL = 'https://api.kotlinlang.org/api/2.0.21/compiler/run'
+
+function decodeXmlEntities(str = '') {
+  return String(str)
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+}
+
+async function fetchWithTimeout(url, options, timeoutMs, fetchImpl) {
+  const fn = fetchImpl || (typeof globalThis !== 'undefined' ? globalThis.fetch : null)
+  if (typeof fn !== 'function') {
+    throw new Error('Fetch API is not available in this environment')
+  }
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null
+  try {
+    const res = await fn(url, controller ? { ...options, signal: controller.signal } : options)
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} ${res.statusText || ''}`.trim())
+    }
+    return await res.json()
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
+
+function normalizeJavaForGodbolt(javaCode = '') {
+  return javaCode.replace(/\bpublic\s+(class|interface|record|enum)\s+/g, '$1 ')
+}
+
+function stripTopLevelKotlinMain(kotlinCode = '') {
+  const match = kotlinCode.match(/\bfun\s+main\s*\([^)]*\)\s*\{/)
+  if (!match) return kotlinCode
+  const start = match.index
+  let depth = 0
+  let i = start + match[0].length - 1
+  for (; i < kotlinCode.length; i++) {
+    if (kotlinCode[i] === '{') depth++
+    else if (kotlinCode[i] === '}') {
+      depth--
+      if (depth === 0) {
+        return kotlinCode.slice(0, start) + kotlinCode.slice(i + 1)
+      }
+    }
+  }
+  return kotlinCode
+}
+
+function convertJsCallToJvmCall(call = '', isKotlin = false, javaClassName = '') {
+  // Replace JS array literals [...] with Java List.of(...) or Kotlin listOf(...) / emptyList()
+  let converted = String(call).replace(/\[([^\[\]]*)\]/g, (m, inner) => {
+    const trimmed = inner.trim()
+    if (!trimmed) {
+      return isKotlin ? 'emptyList()' : 'java.util.List.of()'
+    }
+    return isKotlin ? `listOf(${trimmed})` : `java.util.List.of(${trimmed})`
+  })
+
+  if (!isKotlin && javaClassName) {
+    const fnMatch = converted.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/)
+    if (fnMatch) {
+      converted = `${javaClassName}.${converted}`
+    }
+  }
+  return converted
+}
+
+/**
+ * Executes Java 21 (Godbolt) or Kotlin 2.0.21 (Kotlin Playground) on a real JVM
+ */
+export async function executeJvmCodeReal(code = '', language = 'java', { timeoutMs = 15000, fetchImpl } = {}) {
+  const isKotlin = String(language).toLowerCase() === 'kotlin'
+  const startTime = performance.now()
+
+  try {
+    if (!isKotlin) {
+      const source = normalizeJavaForGodbolt(code)
+      const data = await fetchWithTimeout(
+        GODBOLT_JAVA_URL,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            source,
+            options: {
+              userArguments: '',
+              executeParameters: { args: [], stdin: '' },
+              compilerOptions: { executorRequest: true },
+              filters: { execute: true },
+              tools: [],
+              libraries: []
+            },
+            lang: 'java',
+            allowStoreCodeDebug: false
+          })
+        },
+        timeoutMs,
+        fetchImpl
+      )
+
+      const stdout = (data.stdout || []).map((l) => l.text).join('\n')
+      const runErr = (data.stderr || []).map((l) => l.text).join('\n')
+      const buildErr = (data.buildResult?.stderr || []).map((l) => l.text).join('\n')
+      const error = (data.code !== 0 || buildErr || runErr) ? (buildErr || runErr || `Exit code ${data.code}`).trim() : null
+
+      return {
+        language: 'java',
+        stdout,
+        error,
+        returnValue: undefined,
+        executionTimeMs: Math.round(performance.now() - startTime),
+        engine: 'real-jvm',
+        networkError: false
+      }
+    } else {
+      const data = await fetchWithTimeout(
+        KOTLIN_PLAYGROUND_URL,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            args: '',
+            files: [{ name: 'File.kt', text: code, publicId: '' }],
+            confType: 'java'
+          })
+        },
+        timeoutMs,
+        fetchImpl
+      )
+
+      const outMatches = [...String(data.text || '').matchAll(/<outStream>([\s\S]*?)<\/outStream>/g)]
+      const stdout = outMatches.map((m) => decodeXmlEntities(m[1])).join('').replace(/\r?\n$/, '')
+      const fileErrors = (data.errors?.['File.kt'] || [])
+        .filter((e) => e.severity === 'ERROR')
+        .map((e) => e.message)
+      const excMsg = data.exception ? `${data.exception.fullName || 'Exception'}: ${data.exception.message || ''}` : ''
+      const errText = [...fileErrors, excMsg].filter(Boolean).join('\n')
+
+      return {
+        language: 'kotlin',
+        stdout,
+        error: errText || null,
+        returnValue: undefined,
+        executionTimeMs: Math.round(performance.now() - startTime),
+        engine: 'real-jvm',
+        networkError: false
+      }
+    }
+  } catch (err) {
+    return {
+      language: isKotlin ? 'kotlin' : 'java',
+      stdout: '',
+      error: err.name === 'AbortError' ? `Real JVM timeout (${timeoutMs}ms)` : (err.message || String(err)),
+      returnValue: undefined,
+      executionTimeMs: Math.round(performance.now() - startTime),
+      engine: 'real-jvm',
+      networkError: true
+    }
+  }
+}
+
+function buildRealJvmVerificationSource(code = '', language = 'java', testCases = []) {
+  const isKotlin = String(language).toLowerCase() === 'kotlin'
+  if (!isKotlin) {
+    const classMatch = code.match(/\b(?:public\s+)?class\s+([a-zA-Z0-9_]+)\b/)
+    const studentClass = classMatch ? classMatch[1] : 'Solution'
+    const studentImports = [...code.matchAll(/^\s*import\s+[^;]+;/gm)].map((m) => m[0].trim())
+    const studentWithoutImports = code
+      .replace(/^\s*package\s+[^;]+;/gm, '')
+      .replace(/^\s*import\s+[^;]+;/gm, '')
+      .trim()
+    const normalizedStudent = normalizeJavaForGodbolt(studentWithoutImports).replace(
+      new RegExp(`\\bclass\\s+Main\\b`),
+      'class __QaStudentMain'
+    )
+    const targetClass = studentClass === 'Main' ? '__QaStudentMain' : studentClass
+    const calls = testCases.map((tc, idx) => {
+      const expr = convertJsCallToJvmCall(tc.call || '', false, targetClass)
+      return `        try { Object __r = ${expr}; System.out.println("__QA_TC__${idx}__OK__" + __qaJson(__r)); } catch (Throwable __e) { System.out.println("__QA_TC__${idx}__ERR__" + __e.getMessage()); }`
+    }).join('\n')
+
+    const allImports = [...new Set(['import java.util.*;', ...studentImports])].join('\n')
+    return `${allImports}
+class Main {
+    static String __qaJson(Object o) {
+        if (o == null) return "null";
+        if (o instanceof String s) return "\\"" + s.replace("\\\\", "\\\\\\\\").replace("\\"", "\\\\\\"").replace("\\n", "\\\\n") + "\\"";
+        if (o instanceof Boolean || o instanceof Number) return String.valueOf(o);
+        if (o instanceof Iterable<?> it) {
+            StringBuilder sb = new StringBuilder("[");
+            boolean first = true;
+            for (Object x : it) {
+                if (!first) sb.append(",");
+                sb.append(__qaJson(x));
+                first = false;
+            }
+            return sb.append("]").toString();
+        }
+        return "\\"" + String.valueOf(o).replace("\\\\", "\\\\\\\\").replace("\\"", "\\\\\\"") + "\\"";
+    }
+    public static void main(String[] args) {
+${calls}
+    }
+}
+${normalizedStudent}`
+  }
+
+  const stripped = stripTopLevelKotlinMain(code)
+  const calls = testCases.map((tc, idx) => {
+    const expr = convertJsCallToJvmCall(tc.call || '', true, '')
+    return `    try { val __r: Any? = ${expr}; println("__QA_TC__${idx}__OK__" + __qaJson(__r)) } catch (__e: Throwable) { println("__QA_TC__${idx}__ERR__" + (__e.message ?: __e.toString())) }`
+  }).join('\n')
+
+  return `${stripped}
+
+fun __qaJson(o: Any?): String = when (o) {
+    null -> "null"
+    is String -> "\\"" + o.replace("\\\\", "\\\\\\\\").replace("\\"", "\\\\\\"").replace("\\n", "\\\\n") + "\\""
+    is Boolean, is Number -> o.toString()
+    is Iterable<*> -> o.joinToString(",", "[", "]") { __qaJson(it) }
+    else -> "\\"" + o.toString().replace("\\\\", "\\\\\\\\").replace("\\"", "\\\\\\"") + "\\""
+}
+
+fun main() {
+${calls}
+}`
+}
+
+/**
+ * Verifies a challenge on a real JVM (Godbolt Java 21 / Kotlin Playground 2.0.21) in a single request
+ */
+export async function verifyJvmChallengeReal({ code = '', language = 'java', testCases = [], timeoutMs = 15000, fetchImpl }) {
+  const isKotlin = String(language).toLowerCase() === 'kotlin'
+  const harness = buildRealJvmVerificationSource(code, language, testCases)
+  const execRes = await executeJvmCodeReal(harness, language, { timeoutMs, fetchImpl })
+
+  if (execRes.networkError) {
+    return {
+      language: isKotlin ? 'kotlin' : 'java',
+      allPassed: false,
+      passedCount: 0,
+      totalCount: testCases.length,
+      tests: [],
+      durationMs: execRes.executionTimeMs,
+      error: execRes.error,
+      engine: 'real-jvm',
+      networkError: true
+    }
+  }
+
+  if (execRes.error && !execRes.stdout.includes('__QA_TC__')) {
+    return {
+      language: isKotlin ? 'kotlin' : 'java',
+      allPassed: false,
+      passedCount: 0,
+      totalCount: testCases.length,
+      tests: testCases.map((tc, idx) => ({
+        id: idx + 1,
+        name: tc.name || `Case #${idx + 1}`,
+        call: tc.call || '',
+        expected: tc.expected,
+        actual: undefined,
+        passed: false,
+        error: execRes.error
+      })),
+      durationMs: execRes.executionTimeMs,
+      error: execRes.error,
+      engine: 'real-jvm',
+      networkError: false
+    }
+  }
+
+  const parsedByIdx = new Map()
+  for (const line of execRes.stdout.split(/\r?\n/)) {
+    const okM = line.match(/^__QA_TC__(\d+)__OK__(.*)$/)
+    if (okM) {
+      let val = okM[2]
+      try { val = JSON.parse(val) } catch (_) {}
+      parsedByIdx.set(Number(okM[1]), { actual: val, error: null })
+      continue
+    }
+    const errM = line.match(/^__QA_TC__(\d+)__ERR__(.*)$/)
+    if (errM) {
+      parsedByIdx.set(Number(errM[1]), { actual: undefined, error: errM[2] })
+    }
+  }
+
+  const results = testCases.map((tc, idx) => {
+    const entry = parsedByIdx.get(idx) || { actual: undefined, error: 'No output captured for test case' }
+    let passed = false
+    if (!entry.error) {
+      if (tc.expected !== undefined) {
+        if (typeof tc.expected === 'object') {
+          passed = JSON.stringify(entry.actual) === JSON.stringify(tc.expected)
+        } else {
+          passed = String(entry.actual).trim() === String(tc.expected).trim()
+        }
+      } else {
+        passed = true
+      }
+    }
+    return {
+      id: idx + 1,
+      name: tc.name || `Case #${idx + 1}`,
+      call: tc.call || '',
+      expected: tc.expected,
+      actual: entry.actual,
+      passed,
+      error: entry.error
+    }
+  })
+
+  const passedCount = results.filter((r) => r.passed).length
+  return {
+    language: isKotlin ? 'kotlin' : 'java',
+    allPassed: passedCount === testCases.length && testCases.length > 0,
+    passedCount,
+    totalCount: testCases.length,
+    tests: results,
+    durationMs: execRes.executionTimeMs,
+    error: null,
+    engine: 'real-jvm',
+    networkError: false
+  }
+}
+
+/**
+ * Hybrid Smart execution:
+ * - mode === 'local': simulator only
+ * - mode === 'real': real JVM with automatic offline/timeout fallback to simulator
+ * - mode === 'auto': instant local simulator first; escalates to real JVM only if simulator hits an error
+ */
+export async function executeJvmCodeHybrid(code = '', language = 'java', { mode = 'auto', timeoutMs = 15000, fetchImpl } = {}) {
+  if (mode === 'local') {
+    return { ...executeJvmCode(code, language), engine: 'simulator' }
+  }
+
+  if (mode === 'real') {
+    const realRes = await executeJvmCodeReal(code, language, { timeoutMs, fetchImpl })
+    if (!realRes.networkError) return realRes
+    const fallback = executeJvmCode(code, language)
+    return { ...fallback, engine: 'simulator-fallback', fallbackReason: realRes.error }
+  }
+
+  // Hybrid Smart ('auto'): fast local first (~10ms), escalate to Real JVM on syntax/runtime error
+  const localRes = executeJvmCode(code, language)
+  if (!localRes.error) {
+    return { ...localRes, engine: 'simulator' }
+  }
+
+  const realRes = await executeJvmCodeReal(code, language, { timeoutMs, fetchImpl })
+  if (!realRes.networkError) {
+    return realRes
+  }
+  return { ...localRes, engine: 'simulator-fallback', fallbackReason: realRes.error }
+}
+
+/**
+ * Hybrid Smart challenge verification:
+ * - mode === 'local': simulator only
+ * - mode === 'real': real JVM with automatic offline/timeout fallback to simulator
+ * - mode === 'auto': instant local simulator first; escalates to real JVM if any test hits a compile/runtime error
+ */
+export async function verifyJvmChallengeHybrid({ code = '', language = 'java', testCases = [], mode = 'auto', timeoutMs = 15000, fetchImpl }) {
+  if (mode === 'local') {
+    return verifyJvmChallenge({ code, language, testCases })
+  }
+
+  if (mode === 'real') {
+    const realReport = await verifyJvmChallengeReal({ code, language, testCases, timeoutMs, fetchImpl })
+    if (!realReport.networkError) return realReport
+    const fallback = verifyJvmChallenge({ code, language, testCases })
+    return { ...fallback, engine: 'simulator-fallback', fallbackReason: realReport.error }
+  }
+
+  // Hybrid Smart ('auto')
+  const localReport = verifyJvmChallenge({ code, language, testCases })
+  const hasRuntimeOrCompileError = Boolean(localReport.error) || localReport.tests.some((t) => Boolean(t.error))
+  if (!hasRuntimeOrCompileError) {
+    return localReport
+  }
+
+  const realReport = await verifyJvmChallengeReal({ code, language, testCases, timeoutMs, fetchImpl })
+  if (!realReport.networkError) {
+    return realReport
+  }
+  return { ...localReport, engine: 'simulator-fallback', fallbackReason: realReport.error }
 }
