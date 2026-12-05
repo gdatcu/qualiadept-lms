@@ -14,6 +14,9 @@
           </nav>
 
           <div class="banner-badges">
+            <span class="b-pill" :class="course.isPro ? 'b-pill-premium' : 'b-pill-free'">
+              {{ course.isPro ? 'PREMIUM' : (isEn ? 'FREE' : 'GRATUIT') }}
+            </span>
             <span class="b-pill b-pill-solid">{{ isEn ? course.badgeEn : course.badgeRo }}</span>
             <span class="b-pill b-pill-ghost">{{ isEn ? course.formatEn : course.formatRo }}</span>
             <span class="b-pill b-pill-ghost">{{ isEn ? course.levelEn : course.levelRo }}</span>
@@ -332,6 +335,16 @@ watch(() => route.path, () => {
   letter-spacing: 0.04em;
   padding: 4px 9px;
   border-radius: 6px;
+}
+
+.b-pill-free {
+  background: rgba(16, 185, 129, 0.92);
+  color: #042f24;
+}
+
+.b-pill-premium {
+  background: #f59e0b;
+  color: #1c1917;
 }
 
 .b-pill-solid {

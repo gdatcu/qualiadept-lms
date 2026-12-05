@@ -230,14 +230,14 @@ export default defineConfig({
           {
             text: 'Cursuri',
             items: [
-              { text: 'Masterclass QA Manual', link: '/ro/sessions/masterclass-qa-manual/syllabus' },
-              { text: 'IT-ul pe Înțelesul Tuturor', link: '/ro/sessions/it-made-easy/syllabus' },
-              { text: 'TypeScript & Playwright (PRO)', link: '/ro/sessions/premium/typescript-playwright/syllabus' },
-              { text: 'Python for Testing', link: '/ro/sessions/python-for-testing/syllabus' },
-              { text: 'Linux pentru Testare', link: '/ro/sessions/linux-for-testing/syllabus' },
-              { text: 'Java vs. Kotlin pentru Testare', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
-              { text: 'AI Automation (n8n & RAG)', link: '/ro/sessions/n8n-openai-rag/syllabus' },
-              { text: 'Seminar Selenide vs. Selenium', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              { text: 'Masterclass QA Manual <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/masterclass-qa-manual/syllabus' },
+              { text: 'IT-ul pe Înțelesul Tuturor <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/it-made-easy/syllabus' },
+              { text: 'TypeScript & Playwright <span class="nav-tier-badge nav-tier-premium">Premium</span>', link: '/ro/sessions/premium/typescript-playwright/syllabus' },
+              { text: 'Python for Testing <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/python-for-testing/syllabus' },
+              { text: 'Linux pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/linux-for-testing/syllabus' },
+              { text: 'Java vs. Kotlin pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
+              { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/n8n-openai-rag/syllabus' },
+              { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
           { text: 'Simulator ISTQB', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' },
@@ -493,14 +493,14 @@ export default defineConfig({
           {
             text: 'Courses',
             items: [
-              { text: 'Masterclass QA Manual', link: '/en/sessions/masterclass-qa-manual/syllabus' },
-              { text: 'IT Made Easy for Everyone', link: '/en/sessions/it-made-easy/syllabus' },
-              { text: 'TypeScript & Playwright (PRO)', link: '/en/sessions/premium/typescript-playwright/syllabus' },
-              { text: 'Python for Testing', link: '/en/sessions/python-for-testing/syllabus' },
-              { text: 'Linux for Testing', link: '/en/sessions/linux-for-testing/syllabus' },
-              { text: 'Java vs. Kotlin for Testing', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
-              { text: 'AI Automation (n8n & RAG)', link: '/en/sessions/n8n-openai-rag/syllabus' },
-              { text: 'Seminar Selenide vs. Selenium', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              { text: 'Masterclass QA Manual <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/masterclass-qa-manual/syllabus' },
+              { text: 'IT Made Easy for Everyone <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/it-made-easy/syllabus' },
+              { text: 'TypeScript & Playwright <span class="nav-tier-badge nav-tier-premium">Premium</span>', link: '/en/sessions/premium/typescript-playwright/syllabus' },
+              { text: 'Python for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/python-for-testing/syllabus' },
+              { text: 'Linux for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/linux-for-testing/syllabus' },
+              { text: 'Java vs. Kotlin for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
+              { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/n8n-openai-rag/syllabus' },
+              { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
           { text: 'ISTQB Simulator', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' },

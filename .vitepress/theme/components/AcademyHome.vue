@@ -295,7 +295,7 @@
               <CourseCoverArt :art="course.art" />
               <div class="cover-overlay-badges">
                 <span class="cover-badge" :class="course.isPro ? 'badge-pro' : 'badge-free'">
-                  {{ course.isPro ? 'PRO' : (isEn ? 'FREE' : 'GRATUIT') }}
+                  {{ course.isPro ? 'PREMIUM' : (isEn ? 'FREE' : 'GRATUIT') }}
                 </span>
                 <span class="cover-badge badge-format">
                   {{ isEn ? course.formatEn : course.formatRo }}

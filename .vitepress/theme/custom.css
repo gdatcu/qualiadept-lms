@@ -266,6 +266,62 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
   color: var(--qa-cobalt) !important;
 }
 
+/* Course Tier Labels (Gratuit / Free vs Premium) in Desktop & Mobile Nav Menus */
+.VPMenuLink .link:has(.nav-tier-badge) > span,
+.VPNavScreenMenuGroupLink:has(.nav-tier-badge) > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
+.VPMenuLink .link[href*="/premium/"],
+.VPNavScreenMenuGroupLink[href*="/premium/"] {
+  opacity: 1 !important;
+}
+
+.nav-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-tier-free {
+  background: rgba(14, 159, 110, 0.12);
+  color: #047857;
+  border: 1px solid rgba(14, 159, 110, 0.28);
+}
+
+.dark .nav-tier-free {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.32);
+}
+
+.nav-tier-premium {
+  background: rgba(217, 119, 6, 0.13);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.34);
+}
+
+.dark .nav-tier-premium {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+
 /* Authenticated User Badge Pill in Navbar */
 #user-badge {
   height: 30px !important;
