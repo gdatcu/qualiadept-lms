@@ -583,6 +583,10 @@ onUnmounted(() => {
   background: transparent !important;
   padding: 0 !important;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  flex: 1;
 }
 
 /* INPUT MODE */
@@ -594,8 +598,9 @@ onUnmounted(() => {
 
 .ic-text-input {
   flex: 1;
-  min-width: 220px;
-  height: 40px;
+  min-width: 0;
+  width: 100%;
+  height: 42px;
   padding: 0 13px;
   border-radius: 10px;
   border: 1px solid var(--qa-border-strong, var(--vp-c-divider));
@@ -604,6 +609,7 @@ onUnmounted(() => {
   font-family: 'JetBrains Mono', monospace;
   font-size: 13.5px;
   outline: none;
+  box-sizing: border-box;
 }
 
 .ic-text-input:focus {
@@ -644,13 +650,18 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 11px;
+  max-width: 100%;
+  padding: 8px 11px;
   border-radius: 9px;
   border: 1px solid var(--qa-border-strong, var(--vp-c-divider));
   background: var(--qa-surface-card, var(--vp-c-bg-soft));
   color: var(--vp-c-text-1);
   font-size: 12.8px;
   font-weight: 600;
+  line-height: 1.38;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: all 0.14s ease;
 }
@@ -691,11 +702,13 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .chip-x {
   font-size: 14px;
   opacity: 0.65;
+  flex-shrink: 0;
 }
 
 /* CHOICE / MULTI MODE */
@@ -734,6 +747,11 @@ onUnmounted(() => {
 .ic-choice-btn.is-correct { border-color: #10B981; background: rgba(16, 185, 129, 0.15); }
 .ic-choice-btn.is-wrong { border-color: #EF4444; background: rgba(239, 68, 68, 0.13); }
 
+.choice-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 .choice-key {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
@@ -752,13 +770,14 @@ onUnmounted(() => {
 /* ACTIONS & FEEDBACK */
 .ic-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 14px;
 }
 
 .ic-verify-btn {
-  height: 38px;
+  height: 40px;
   padding: 0 16px;
   border-radius: 9px;
   border: none;
@@ -774,7 +793,7 @@ onUnmounted(() => {
 .ic-verify-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .ic-reset-btn {
-  height: 36px;
+  height: 38px;
   padding: 0 12px;
   border-radius: 9px;
   border: 1px solid var(--qa-border-strong, var(--vp-c-divider));
@@ -808,5 +827,69 @@ onUnmounted(() => {
 .fb-text {
   margin: 5px 0 0 !important;
   color: var(--vp-c-text-2) !important;
+}
+
+/* ============================================================
+   RESPONSIVE: MOBILE (<= 640px) & TABLET (641px - 1024px)
+   ============================================================ */
+@media (max-width: 640px) {
+  .qa-ic-card {
+    margin: 18px 0;
+    border-radius: 13px;
+  }
+  .ic-head {
+    padding: 9px 12px;
+  }
+  .ic-body {
+    padding: 13px 12px 14px;
+  }
+  .ic-title {
+    font-size: 15px !important;
+  }
+  .ic-prompt {
+    font-size: 13.4px !important;
+  }
+  .ic-spot-line {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .line-code {
+    font-size: 11.8px;
+  }
+  .ic-input-row {
+    flex-direction: column;
+  }
+  .ic-text-input {
+    height: 44px;
+    font-size: 14px;
+  }
+  .ic-verify-btn {
+    width: 100%;
+    height: 44px;
+    font-size: 13.5px;
+  }
+  .ic-reset-btn {
+    width: 100%;
+    height: 40px;
+  }
+  .ic-order-chip {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 9px 11px;
+    font-size: 12.6px;
+  }
+  .ic-choice-btn {
+    padding: 11px 11px;
+    font-size: 13.2px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ic-body {
+    padding: 16px;
+  }
+  .ic-text-input {
+    min-width: 240px;
+  }
 }
 </style>
