@@ -25,7 +25,7 @@ Diferența dintre ei aproape niciodată nu e inteligența. Cei care trec din pri
 2. Exersează **problemele de aplicare (K3)** cu creionul în mână, nu doar le citesc.
 3. Își măsoară progresul cu **simulări cronometrate** și își tratează greșelile ca pe niște bug-uri, cu o cauză-rădăcină.
 
-Articolul ăsta transformă cele trei idei într-un plan de 30 de zile pe care îl poți începe de mâine.
+Articolul ăsta transformă cele trei idei într-un plan de 30 de zile pe care îl poți începe de mâine. Tot ce ai nevoie pentru pregătire pe **platforma QualiAdept LMS** — inclusiv cursul [Masterclass QA Manual](/ro/sessions/masterclass-qa-manual/syllabus) și [simulatorul ISTQB](/ro/sessions/masterclass-qa-manual/istqb-simulator) — este **100% gratuit**.
 
 ---
 
@@ -259,13 +259,13 @@ Ai, în medie, 90 de secunde pe întrebare. Dar întrebările nu durează la fel
 
 ## ❓ Întrebări frecvente
 
-**Îmi ajung 30 de zile?** Dacă ai lucrat deja puțin în testare sau ai terminat un curs de bază, da, cu 60–90 de minute pe zi. Dacă pornești de la zero, alocă 6–8 săptămâni și ia în calcul un curs structurat înainte, cum e [Masterclass-ul QA Manual](/ro/sessions/masterclass-qa-manual/syllabus).
+**Îmi ajung 30 de zile?** Dacă ai lucrat deja puțin în testare sau ai terminat un curs de bază, da, cu 60–90 de minute pe zi. Dacă pornești de la zero, alocă 6–8 săptămâni și parcurge mai întâi [Masterclass-ul QA Manual](/ro/sessions/masterclass-qa-manual/syllabus) — este **complet gratuit** pe platforma QualiAdept LMS și acoperă toate cele 15 sesiuni plus proiectul final.
 
 **Trebuie să urmez un curs acreditat ca să mă pot înscrie?** Nu. Examenul nu are condiții de înscriere.
 
 **În ce limbă dau examenul?** Limbile disponibile diferă de la un furnizor la altul. Verifică la înscriere și, dacă nu dai examenul în limba maternă, cere timpul suplimentar de 25%.
 
-**Cât costă?** Taxa depinde de furnizor și de țară. Verifică prețul actual pe site-ul furnizorului acreditat, pe care îl găsești pe istqb.org.
+**Cât costă?** Plătești doar taxa oficială de examen (care depinde de furnizorul acreditat și de țară — verifică prețul actual prin istqb.org). Pregătirea pe **platforma QualiAdept LMS** (cursul Masterclass QA Manual, Sesiunea 15 și simulatorul ISTQB) este **gratuită**.
 
 **Ce fac dacă pic?** Te poți reînscrie. Cere raportul pe capitole, dacă furnizorul îl oferă, și reia planul de la săptămâna 4, concentrat pe capitolele slabe.
 
@@ -283,16 +283,20 @@ Ai, în medie, 90 de secunde pe întrebare. Dar întrebările nu durează la fel
 
 ## 🚀 Începe azi: ziua 1
 
-Planul începe cu o singură acțiune: **o simulare completă, la rece**, ca să afli de unde pornești.
+Planul începe cu o singură acțiune: **o simulare completă, la rece**, ca să afli de unde pornești. Toate resursele de mai jos sunt **100% gratuite** pe platforma QualiAdept LMS (iar cu un cont gratuit îți salvezi automat progresul și istoricul simulărilor):
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0;">
   <a href="/ro/sessions/masterclass-qa-manual/istqb-simulator" style="display: block; text-decoration: none; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 18px;">
     <div style="font-weight: 800; font-size: 1.05rem; color: #38bdf8;">🧪 Simulatorul ISTQB CTFL v4.0 →</div>
     <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">Gratuit, cu peste 3.880 de întrebări, ponderile oficiale pe capitole, probleme K3 generate dinamic și analiză pe capitole.</div>
   </a>
   <a href="/ro/sessions/masterclass-qa-manual/session-15" style="display: block; text-decoration: none; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 18px;">
     <div style="font-weight: 800; font-size: 1.05rem; color: #c084fc;">📘 Sesiunea 15: Pregătire ISTQB →</div>
-    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">Harta programei, cele 10 capcane clasice, o simulare comentată de 40 de întrebări și lista de verificare pentru ziua examenului.</div>
+    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">Acces gratuit: harta programei, cele 10 capcane clasice, o simulare comentată de 40 de întrebări și lista de verificare pentru ziua examenului.</div>
+  </a>
+  <a href="/ro/sessions/masterclass-qa-manual/syllabus" style="display: block; text-decoration: none; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 14px; padding: 18px;">
+    <div style="font-weight: 800; font-size: 1.05rem; color: #34d399;">🎓 Masterclass QA Manual (Gratuit) →</div>
+    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">Curs complet gratuit în 15 sesiuni + Proiect Final: fundamente, Test Design, Jira, Postman API, SQL și pregătire ISTQB.</div>
   </a>
 </div>
 
