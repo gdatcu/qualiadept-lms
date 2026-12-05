@@ -247,6 +247,20 @@ User `bogdan` became an administrator without anyone granting him that right. Im
 
 Think of the last testing project you saw (or of OrangeHRM). Which **three** entities would you model as classes? For each one, write down two attributes and two methods. For example: `LeaveRequest` with the attributes `employee` and `days`, and the methods `submit()` and `cancel()`. Which of your attributes would naturally be class attributes?
 
+### ⚡ Hands-On Mini-Lab: Modeling a `TestCase` with State (`__init__` & `self`)
+
+<PythonCompiler
+  challenge-id="py-s4-q1"
+  title="Mini-Lab: TestCase Class with State Transitions"
+  description="Implement TestCase(name) with initial status &quot;PENDING&quot;, mark_passed() (-> &quot;PASSED&quot;), and mark_failed(reason) (-> &quot;FAILED&quot; and stores self.reason)."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="In __init__ set self.name, self.status = &quot;PENDING&quot;, self.reason = &quot;&quot;."
+/>
+
+---
+
 ## Chapter 2: The Anatomy of a Class: Methods, Decorators and Special Methods 🎛️
 
 ::: info 🧠 Perspective
@@ -570,6 +584,20 @@ print(actual == expected)   # → True
 
 A colleague gave you the class below. What kind of method should each of these three be, and why? `def slugify(text)` (turns "Linda Anderson" into "linda-anderson"), `def from_csv_row(row)` (builds an employee from a CSV row) and `def is_active(self)` (checks whether the employee has an active contract). Bonus: what would pytest show on a failure if the class had no `__repr__`?
 
+### ⚡ Hands-On Mini-Lab: Computed Pass Rate with `@property`
+
+<PythonCompiler
+  challenge-id="py-s4-q2"
+  title="Mini-Lab: @property pass_rate Getter"
+  description="Implement @property pass_rate on TestSuiteStats(passed, failed) returning the percentage rounded to 1 decimal place (or 0.0 if total is 0)."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="total = self.passed + self.failed; return 0.0 if total == 0 else round((self.passed / total) * 100, 1)"
+/>
+
+---
+
 ## Chapter 3: The 4 Pillars of OOP Applied to QA Automation 🏛️
 
 ::: info 🧠 Perspective
@@ -825,6 +853,20 @@ Abstraction is the standard for the socket in the wall. It does not care which a
 #### 🧪 Reflection exercise
 
 Think of three OrangeHRM pages: Login, PIM (the employee list) and Leave (leave requests). Which methods should go in `BasePage`, because all of them use them? Which method would deserve to be **abstract**, so that every page is forced to implement it? And which method has no place in `BasePage`, even though two of the pages would use it?
+
+### ⚡ Hands-On Mini-Lab: Clean Object Assertions with `__eq__`
+
+<PythonCompiler
+  challenge-id="py-s4-q3"
+  title="Mini-Lab: Comparing API Entities with __eq__"
+  description="Implement __eq__ on ApiUser(user_id, email) so two instances are equal if and only if their user_id and email match."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="Check isinstance(other, ApiUser) and self.user_id == other.user_id and self.email == other.email."
+/>
+
+---
 
 ## Chapter 4: Composition vs. Inheritance and the Page Object Model Architecture 🧩
 
@@ -1891,6 +1933,136 @@ def check_catalog_stock(items: list) -> list:
     for pid, name, in_stock in items:
         page.add_product(pid, name, in_stock)
     return page.get_in_stock_products()
+`
+
+const quick1Initial = `class TestCase:
+    def __init__(self, name: str):
+        # TODO: Initialize self.name, self.status = "PENDING", self.reason = ""
+        pass
+
+    def mark_passed(self):
+        # TODO: Set status to "PASSED"
+        pass
+
+    def mark_failed(self, reason: str):
+        # TODO: Set status to "FAILED" and store reason
+        pass
+
+tc = TestCase("TC_Login")
+tc.mark_passed()
+print(tc.name, tc.status)
+`
+const quick1TestCases = [
+  {
+    "name": "Initial status is PENDING",
+    "call": "TestCase('TC_1').status",
+    "expected": "PENDING"
+  },
+  {
+    "name": "Transitions to PASSED",
+    "call": "(lambda t: (t.mark_passed(), t.status)[1])(TestCase('TC_2'))",
+    "expected": "PASSED"
+  },
+  {
+    "name": "Transitions to FAILED with reason",
+    "call": "(lambda t: (t.mark_failed('Timeout'), (t.status, t.reason))[1])(TestCase('TC_3'))",
+    "expected": [
+      "FAILED",
+      "Timeout"
+    ]
+  }
+]
+const quick1Solution = `class TestCase:
+    def __init__(self, name: str):
+        self.name = name
+        self.status = "PENDING"
+        self.reason = ""
+
+    def mark_passed(self):
+        self.status = "PASSED"
+
+    def mark_failed(self, reason: str):
+        self.status = "FAILED"
+        self.reason = reason
+`
+
+const quick2Initial = `class TestSuiteStats:
+    def __init__(self, passed: int, failed: int):
+        self.passed = passed
+        self.failed = failed
+
+    @property
+    def pass_rate(self) -> float:
+        # TODO: Return pass percentage rounded to 1 decimal place (0.0 if total == 0)
+        pass
+
+print(TestSuiteStats(8, 2).pass_rate)
+`
+const quick2TestCases = [
+  {
+    "name": "8 passed of 10 -> 80.0%",
+    "call": "TestSuiteStats(8, 2).pass_rate",
+    "expected": 80
+  },
+  {
+    "name": "2 passed of 3 -> 66.7%",
+    "call": "TestSuiteStats(2, 1).pass_rate",
+    "expected": 66.7
+  },
+  {
+    "name": "Empty suite (0/0) -> 0.0%",
+    "call": "TestSuiteStats(0, 0).pass_rate",
+    "expected": 0
+  }
+]
+const quick2Solution = `class TestSuiteStats:
+    def __init__(self, passed: int, failed: int):
+        self.passed = passed
+        self.failed = failed
+
+    @property
+    def pass_rate(self) -> float:
+        total = self.passed + self.failed
+        return 0.0 if total == 0 else round((self.passed / total) * 100, 1)
+`
+
+const quick3Initial = `class ApiUser:
+    def __init__(self, user_id: int, email: str):
+        self.user_id = user_id
+        self.email = email
+
+    def __eq__(self, other) -> bool:
+        # TODO: Compare user_id and email only if other is an ApiUser
+        pass
+
+print(ApiUser(1, "qa@test.com") == ApiUser(1, "qa@test.com"))
+`
+const quick3TestCases = [
+  {
+    "name": "Two instances with identical data are equal",
+    "call": "ApiUser(1, 'qa@test.com') == ApiUser(1, 'qa@test.com')",
+    "expected": true
+  },
+  {
+    "name": "Different email -> False",
+    "call": "ApiUser(1, 'qa@test.com') == ApiUser(1, 'dev@test.com')",
+    "expected": false
+  },
+  {
+    "name": "Comparison with another type -> False",
+    "call": "ApiUser(1, 'qa@test.com') == 'not-a-user'",
+    "expected": false
+  }
+]
+const quick3Solution = `class ApiUser:
+    def __init__(self, user_id: int, email: str):
+        self.user_id = user_id
+        self.email = email
+
+    def __eq__(self, other) -> bool:
+        if not isinstance(other, ApiUser):
+            return False
+        return self.user_id == other.user_id and self.email == other.email
 `
 </script>
 

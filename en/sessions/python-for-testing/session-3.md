@@ -305,6 +305,20 @@ print(get_type_hints(parse_http_codes)["return"])   # → dict[str, int]
 
 Choose three steps you often repeat in manual testing (for example: logging in, creating an employee in OrangeHRM, searching for an order). For each one, write **only the signature** of a Python function: the name, the parameters with types and default values, and the return type. Which parameters did you make mandatory, and why? Which parameters did you put after `*`, so that they can only be used by name?
 
+### ⚡ Hands-On Mini-Lab: API URL Builder with `**kwargs`
+
+<PythonCompiler
+  challenge-id="py-s3-q1"
+  title="Mini-Lab: API URL Builder with **kwargs"
+  description="Write build_api_url(base_url, **params) that appends query parameters sorted alphabetically by key. If no params are passed, return base_url unchanged."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="If params is empty return base_url; otherwise &quot;&&quot;.join(f&quot;{k}={params[k]}&quot; for k in sorted(params))."
+/>
+
+---
+
 ## Chapter 2: Robustness & Defensive Error Handling 🛡️
 
 ::: info 🧠 Perspective
@@ -581,6 +595,20 @@ A pipeline fails at night, and the colleague on call sees only the last line of 
 
 Think about the last three tests that failed in your project (or in the QA Manual exercises). For each one, decide: was it an application **defect**, an **environment problem** or **wrong test data**? Which custom exception would you have used for each case, so that the report shows the difference without any manual investigation?
 
+### ⚡ Hands-On Mini-Lab: Defensive HTTP Status Parsing (`try / except`)
+
+<PythonCompiler
+  challenge-id="py-s3-q2"
+  title="Mini-Lab: Defensive HTTP Status Parsing"
+  description="Convert raw_status to int. If the value is malformed (e.g., &quot;TIMEOUT&quot; or None), catch ValueError/TypeError and return -1."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="Use try: return int(raw_status) / except (ValueError, TypeError): return -1."
+/>
+
+---
+
 ## Chapter 3: Working with Files & External Data (File I/O) 📂
 
 ::: info 🧠 Perspective
@@ -840,6 +868,20 @@ print(report.exists())                                                   # → F
 ```
 
 In Session 6 we will see that pytest offers exactly this mechanism, ready-made, through the `tmp_path` fixture.
+
+### ⚡ Hands-On Mini-Lab: JSON Contract Validation (`json.loads`)
+
+<PythonCompiler
+  challenge-id="py-s3-q3"
+  title="Mini-Lab: Validating Required JSON Fields"
+  description="Parse json_str with json.loads() and return a sorted list of keys from required_keys that are missing from the JSON object."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="data = json.loads(json_str); return sorted([k for k in required_keys if k not in data])"
+/>
+
+---
 
 ## Chapter 4: The QualiAdept Decision Matrix 🧭
 
@@ -1580,6 +1622,91 @@ const challenge2Solution = `def build_execution_metrics(*test_results: dict) -> 
         "failed_tests": failed,
         "average_duration_ms": avg_duration
     }
+`
+
+const quick1Initial = `def build_api_url(base_url: str, **params) -> str:
+    # TODO: Build URL with query params sorted alphabetically by key
+    pass
+
+print(build_api_url("https://api.test/orders", status="paid", limit=10))
+`
+const quick1TestCases = [
+  {
+    "name": "URL with 2 sorted params",
+    "call": "build_api_url('https://api.test/orders', status='paid', limit=10)",
+    "expected": "https://api.test/orders?limit=10&status=paid"
+  },
+  {
+    "name": "URL without params",
+    "call": "build_api_url('https://api.test/health')",
+    "expected": "https://api.test/health"
+  }
+]
+const quick1Solution = `def build_api_url(base_url: str, **params) -> str:
+    if not params:
+        return base_url
+    query = "&".join(f"{k}={params[k]}" for k in sorted(params))
+    return f"{base_url}?{query}"
+`
+
+const quick2Initial = `def safe_parse_status(raw_status) -> int:
+    # TODO: Convert to int and return -1 on ValueError or TypeError
+    pass
+
+print(safe_parse_status("201"), safe_parse_status("TIMEOUT"))
+`
+const quick2TestCases = [
+  {
+    "name": "Valid numeric string",
+    "call": "safe_parse_status('201')",
+    "expected": 201
+  },
+  {
+    "name": "Corrupted text returns -1",
+    "call": "safe_parse_status('TIMEOUT')",
+    "expected": -1
+  },
+  {
+    "name": "None returns -1",
+    "call": "safe_parse_status(None)",
+    "expected": -1
+  }
+]
+const quick2Solution = `def safe_parse_status(raw_status) -> int:
+    try:
+        return int(raw_status)
+    except (ValueError, TypeError):
+        return -1
+`
+
+const quick3Initial = `import json
+
+def find_missing_keys(json_str: str, required_keys: list) -> list:
+    # TODO: Parse JSON and return missing required keys sorted alphabetically
+    pass
+
+print(find_missing_keys('{"id": 1}', ["id", "email", "token"]))
+`
+const quick3TestCases = [
+  {
+    "name": "2 missing fields",
+    "call": "find_missing_keys('{\"id\": 1}', ['id', 'email', 'token'])",
+    "expected": [
+      "email",
+      "token"
+    ]
+  },
+  {
+    "name": "Full contract satisfied",
+    "call": "find_missing_keys('{\"id\": 1, \"email\": \"a@b.com\"}', ['id', 'email'])",
+    "expected": []
+  }
+]
+const quick3Solution = `import json
+
+def find_missing_keys(json_str: str, required_keys: list) -> list:
+    data = json.loads(json_str)
+    return sorted([k for k in required_keys if k not in data])
 `
 </script>
 

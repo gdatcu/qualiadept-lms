@@ -388,6 +388,20 @@ At the entrance to a private event, the bouncer has a guest list. No name appear
 
 Think of the last table you tested manually (a list of orders, of employees in OrangeHRM or of books in a catalogue). Which data structure would you choose for: (1) the table rows, (2) a single row, (3) the expected column headers, (4) the set of allowed statuses? Justify each choice in one sentence, using the words "order", "modification", "uniqueness" or "lookup by key".
 
+### ⚡ Hands-On Mini-Lab: Safe JSON Extraction (`dict.get`)
+
+<PythonCompiler
+  challenge-id="py-s2-q1"
+  title="Mini-Lab: Safe JSON Payload Extraction"
+  description="Extract the user role from payload[&quot;user&quot;][&quot;role&quot;] without raising KeyError when keys are missing. Return &quot;guest&quot; as the default."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Use (payload.get(&quot;user&quot;) or {}).get(&quot;role&quot;, &quot;guest&quot;)."
+/>
+
+---
+
 ## Chapter 2: The QualiAdept Decision Matrix 🧭
 
 ::: info 🧠 Perspective
@@ -483,6 +497,20 @@ print(roles[frozenset({"write", "read"})])        # → editor
 #### 🕵️ The Tester's Eye: the compatibility matrix as a dictionary
 
 A browser × operating system compatibility matrix is really a dictionary with tuple keys. You can instantly find which combinations are missing from the run report by comparing the **set** of expected keys with the set of reported keys. That turns a 30-minute manual check in Excel into a one-line assertion.
+
+### ⚡ Hands-On Mini-Lab: Detecting Duplicate Test IDs (`set`)
+
+<PythonCompiler
+  challenge-id="py-s2-q2"
+  title="Mini-Lab: Detecting Duplicate Test IDs with Set"
+  description="Given a list of executed test IDs, return a sorted list of IDs that appear more than once."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="Track two sets: seen and duplicates, then return sorted(duplicates)."
+/>
+
+---
 
 ## Chapter 3: Control Flow & Logical Operators 🔀
 
@@ -943,6 +971,20 @@ print({ep: max(v) for ep, v in by_endpoint.items()})   # → {'/login': 120, '/o
 Picture a post office clerk who receives a bag of mixed letters. He does not read their contents: he only looks at the postcode on the envelope and puts the letter in the right pigeonhole. If there is no pigeonhole yet for a code, he opens one on the spot. That is what `defaultdict(list)` does. And at the end of the day, his colleague counts how many letters are in each pigeonhole: that is `Counter`.
 :::
 
+
+### ⚡ Hands-On Mini-Lab: Filtering Failed Endpoints with List Comprehension
+
+<PythonCompiler
+  challenge-id="py-s2-q3"
+  title="Mini-Lab: Filtering Failed Endpoints (List Comprehension)"
+  description="Given a list of dicts like {&quot;endpoint&quot;: &quot;/pay&quot;, &quot;status&quot;: 500}, return a list of endpoint names where status >= 400 using a list comprehension."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="Use [r[&quot;endpoint&quot;] for r in results if r[&quot;status&quot;] >= 400]."
+/>
+
+---
 
 ## Chapter 5: 🛡️ The Tester's Eye & AI Guardrails
 
@@ -1522,6 +1564,99 @@ const challenge2Solution = `def find_user_discrepancies(primary_users: list, sec
         "missing_in_secondary": missing,
         "duplicates_in_secondary": sorted(list(duplicates))
     }
+`
+
+const quick1Initial = `def get_user_role(payload: dict) -> str:
+    # TODO: Safely extract role from payload["user"]["role"], fallback "guest"
+    pass
+
+print(get_user_role({"user": {"role": "qa_lead"}}))
+`
+const quick1TestCases = [
+  {
+    "name": "Full payload with role",
+    "call": "get_user_role({'user': {'role': 'qa_lead'}})",
+    "expected": "qa_lead"
+  },
+  {
+    "name": "Missing role key",
+    "call": "get_user_role({'user': {'name': 'Ana'}})",
+    "expected": "guest"
+  },
+  {
+    "name": "Empty payload without KeyError",
+    "call": "get_user_role({})",
+    "expected": "guest"
+  }
+]
+const quick1Solution = `def get_user_role(payload: dict) -> str:
+    user = payload.get("user") or {}
+    return user.get("role", "guest")
+`
+
+const quick2Initial = `def find_duplicate_ids(test_ids: list) -> list:
+    # TODO: Find duplicate IDs and return them sorted
+    pass
+
+print(find_duplicate_ids(["TC-1", "TC-2", "TC-1", "TC-3", "TC-2"]))
+`
+const quick2TestCases = [
+  {
+    "name": "List with 2 duplicates",
+    "call": "find_duplicate_ids(['TC-1', 'TC-2', 'TC-1', 'TC-3', 'TC-2'])",
+    "expected": [
+      "TC-1",
+      "TC-2"
+    ]
+  },
+  {
+    "name": "No duplicates",
+    "call": "find_duplicate_ids(['TC-1', 'TC-2', 'TC-3'])",
+    "expected": []
+  },
+  {
+    "name": "Duplicate repeated 3 times",
+    "call": "find_duplicate_ids(['TC-9', 'TC-9', 'TC-9'])",
+    "expected": [
+      "TC-9"
+    ]
+  }
+]
+const quick2Solution = `def find_duplicate_ids(test_ids: list) -> list:
+    seen = set()
+    duplicates = set()
+    for tid in test_ids:
+        if tid in seen:
+            duplicates.add(tid)
+        else:
+            seen.add(tid)
+    return sorted(duplicates)
+`
+
+const quick3Initial = `def extract_failed_endpoints(results: list) -> list:
+    # TODO: Return list of endpoints with status >= 400
+    pass
+
+sample = [{"endpoint": "/login", "status": 200}, {"endpoint": "/pay", "status": 500}]
+print(extract_failed_endpoints(sample))
+`
+const quick3TestCases = [
+  {
+    "name": "Mix of 200, 404 and 500",
+    "call": "extract_failed_endpoints([{'endpoint': '/login', 'status': 200}, {'endpoint': '/cart', 'status': 404}, {'endpoint': '/pay', 'status': 500}])",
+    "expected": [
+      "/cart",
+      "/pay"
+    ]
+  },
+  {
+    "name": "All passed (200)",
+    "call": "extract_failed_endpoints([{'endpoint': '/health', 'status': 200}])",
+    "expected": []
+  }
+]
+const quick3Solution = `def extract_failed_endpoints(results: list) -> list:
+    return [r["endpoint"] for r in results if r["status"] >= 400]
 `
 </script>
 

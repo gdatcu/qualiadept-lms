@@ -5,7 +5,7 @@ description: "Comprehensive practical comparison between Java 21 and Kotlin 2.0 
 
 # Session 1: First Steps in the JVM — Syntax, Variables, Data Types & Control Structures in Java vs. Kotlin
 
-<CourseProgress />
+<CourseProgress :total="8" />
 
 Welcome to the **JVM (Java Virtual Machine)** universe for automated testing! If you have ever tested with Selenium, Playwright for Java, RestAssured, or Appium, you have already stepped into the most robust and widely adopted enterprise testing ecosystem in the world.
 
@@ -145,6 +145,22 @@ println("User session: $activeSession")
 
 ---
 
+### ⚡ Hands-On Mini-Lab: Null Safety & Default Environment (`resolveEnv`)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-q1"
+  title="Mini-Lab: Null Safety with resolveEnv (Java & Kotlin)"
+  description="Return env if it is neither null nor empty; otherwise return &quot;staging&quot;."
+  :initial-java="quick1Java"
+  :initial-kotlin="quick1Kotlin"
+  :java-solution="quick1JavaSolution"
+  :kotlin-solution="quick1KotlinSolution"
+  hint="In Java: (env != null && !env.isEmpty()) ? env : &quot;staging&quot;. In Kotlin: if (env == null || env.isEmpty()) &quot;staging&quot; else env."
+  :test-cases="quick1Tests"
+/>
+
+---
+
 ## 5. String Manipulation & String Templates
 
 In QA assertions and test logging, building detailed diagnostic messages is an everyday task.
@@ -215,6 +231,22 @@ val category = when (httpCode) {
     else -> "OTHER"
 }
 ```
+
+---
+
+### ⚡ Hands-On Mini-Lab: HTTP Severity Classifier (`classifySeverity`)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s1-q2"
+  title="Mini-Lab: Classify Severity by HTTP Status Code"
+  description="Return &quot;CRITICAL&quot; for 500..599, &quot;WARNING&quot; for 400..499, &quot;OK&quot; for 200..299, and &quot;UNKNOWN&quot; otherwise."
+  :initial-java="quick2Java"
+  :initial-kotlin="quick2Kotlin"
+  :java-solution="quick2JavaSolution"
+  :kotlin-solution="quick2KotlinSolution"
+  hint="Use if/else if in Java or when(code) in Kotlin."
+  :test-cases="quick2Tests"
+/>
 
 ---
 
@@ -357,6 +389,111 @@ const challenge2Tests = [
     name: 'Log for timeout test case', 
     call: 'formatTestLog("PAYMENT_GATEWAY", "TIMEOUT", 5000)', 
     expected: '[TEST: PAYMENT_GATEWAY] Status: TIMEOUT, Duration: 5000ms' 
+  }
+]
+
+const quick1Java = `public class EnvConfig {
+    public static String resolveEnv(String env) {
+        // TODO: Returneaza "staging" daca env este null sau gol, altfel env
+        return "";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(resolveEnv(null));
+    }
+}`
+const quick1Kotlin = `fun resolveEnv(env: String?): String {
+    // TODO: Returneaza "staging" daca env este null sau gol, altfel env
+    return ""
+}
+
+fun main() {
+    println(resolveEnv(null))
+}`
+const quick1JavaSolution = `public class EnvConfig {
+    public static String resolveEnv(String env) {
+        if (env == null || env.isEmpty()) {
+            return "staging";
+        }
+        return env;
+    }
+}`
+const quick1KotlinSolution = `fun resolveEnv(env: String?): String {
+    if (env == null || env.isEmpty()) {
+        return "staging"
+    }
+    return env
+}`
+const quick1Tests = [
+  {
+    "name": "Null falls back to staging",
+    "call": "resolveEnv(null)",
+    "expected": "staging"
+  },
+  {
+    "name": "Empty string falls back to staging",
+    "call": "resolveEnv(\"\")",
+    "expected": "staging"
+  },
+  {
+    "name": "Valid value is preserved",
+    "call": "resolveEnv(\"production\")",
+    "expected": "production"
+  }
+]
+
+const quick2Java = `public class SeverityClassifier {
+    public static String classifySeverity(int code) {
+        // TODO: 500-599 -> CRITICAL, 400-499 -> WARNING, 200-299 -> OK, altfel UNKNOWN
+        return "UNKNOWN";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(classifySeverity(503));
+    }
+}`
+const quick2Kotlin = `fun classifySeverity(code: Int): String {
+    // TODO: 500..599 -> CRITICAL, 400..499 -> WARNING, 200..299 -> OK, altfel UNKNOWN
+    return "UNKNOWN"
+}
+
+fun main() {
+    println(classifySeverity(503))
+}`
+const quick2JavaSolution = `public class SeverityClassifier {
+    public static String classifySeverity(int code) {
+        if (code >= 500 && code <= 599) return "CRITICAL";
+        if (code >= 400 && code <= 499) return "WARNING";
+        if (code >= 200 && code <= 299) return "OK";
+        return "UNKNOWN";
+    }
+}`
+const quick2KotlinSolution = `fun classifySeverity(code: Int): String {
+    if (code >= 500 && code <= 599) return "CRITICAL"
+    if (code >= 400 && code <= 499) return "WARNING"
+    if (code >= 200 && code <= 299) return "OK"
+    return "UNKNOWN"
+}`
+const quick2Tests = [
+  {
+    "name": "HTTP 503 -> CRITICAL",
+    "call": "classifySeverity(503)",
+    "expected": "CRITICAL"
+  },
+  {
+    "name": "HTTP 404 -> WARNING",
+    "call": "classifySeverity(404)",
+    "expected": "WARNING"
+  },
+  {
+    "name": "HTTP 201 -> OK",
+    "call": "classifySeverity(201)",
+    "expected": "OK"
+  },
+  {
+    "name": "HTTP 100 -> UNKNOWN",
+    "call": "classifySeverity(100)",
+    "expected": "UNKNOWN"
   }
 ]
 </script>

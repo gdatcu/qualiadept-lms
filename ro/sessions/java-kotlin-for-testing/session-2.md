@@ -5,7 +5,7 @@ description: "Ghid practic comparativ între Java 21 și Kotlin 2.0: imutabilita
 
 # Sesiunea 2: Structuri de Date & Colecții în Testare — Liste, Seturi, Map-uri și Operații Funcționale (Java Streams vs. Kotlin Collections)
 
-<CourseProgress />
+<CourseProgress :total="8" />
 
 În orice proiect serios de testare automată — fie că lucrezi cu Selenium, Playwright, RestAssured sau Appium — **datele nu vin niciodată izolate**. Testele manipulate într-un framework real implică grupuri de entități:
 - O listă cu rezultatele execuției a 50 de teste automate;
@@ -100,6 +100,22 @@ println("Useri unici colectați: ${collectedUsers.size}") // 2
 
 ---
 
+### ⚡ Mini-Lab Practic: Numărare Utilizatori Unici cu Set/Distinct (`countUnique`)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-q1"
+  title="Mini-Lab: Numărare Elemente Unice (countUnique)"
+  description="Implementează funcția countUnique(items) care returnează numărul de elemente distincte dintr-o listă de string-uri."
+  :initial-java="quick1Java"
+  :initial-kotlin="quick1Kotlin"
+  :java-solution="quick1JavaSolution"
+  :kotlin-solution="quick1KotlinSolution"
+  hint="Folosește items.stream().distinct().toList().size() în Java sau items.distinct().size în Kotlin."
+  :test-cases="quick1Tests"
+/>
+
+---
+
 ## 3. Dicționare (Map-uri): Headere HTTP & Configurație
 
 Un `Map` asociază chei unice cu valori (perechi `Key -> Value`). În QA, este structura ideală pentru payload-uri de request, parametri URL, cookie-uri și headere HTTP.
@@ -145,6 +161,22 @@ val testContext = mutableMapOf<String, Any>(
 testContext["browser"] = "firefox"
 val authToken = testContext.getOrDefault("token", "ANON_TOKEN")
 ```
+
+---
+
+### ⚡ Mini-Lab Practic: Validare Header Authorization (`hasBearerAuth`)
+
+<JavaKotlinCompiler
+  challenge-id="jvm-s2-q2"
+  title="Mini-Lab: Validare Header Bearer Token"
+  description="Verifică dacă authHeader nu este null, începe cu &quot;Bearer &quot; și are un token nevid după prefix (lungime > 7)."
+  :initial-java="quick2Java"
+  :initial-kotlin="quick2Kotlin"
+  :java-solution="quick2JavaSolution"
+  :kotlin-solution="quick2KotlinSolution"
+  hint="Verifică authHeader != null && authHeader.startsWith(&quot;Bearer &quot;) && authHeader.length() > 7 (în Kotlin .length)."
+  :test-cases="quick2Tests"
+/>
 
 ---
 
@@ -310,6 +342,99 @@ const challenge2Tests = [
     name: 'Returnează listă goală pentru input gol',
     call: 'getUniqueUpperTags([])',
     expected: []
+  }
+]
+
+const quick1Java = `public class UniqueCounter {
+    public static int countUnique(List<String> items) {
+        // TODO: Returneaza numarul de elemente unice din lista
+        return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(countUnique(List.of("ana", "dan", "ana")));
+    }
+}`
+const quick1Kotlin = `fun countUnique(items: List<String>): Int {
+    // TODO: Returneaza numarul de elemente unice din lista
+    return 0
+}
+
+fun main() {
+    println(countUnique(listOf("ana", "dan", "ana")))
+}`
+const quick1JavaSolution = `public class UniqueCounter {
+    public static int countUnique(List<String> items) {
+        return items.stream().distinct().toList().size();
+    }
+}`
+const quick1KotlinSolution = `fun countUnique(items: List<String>): Int {
+    return items.distinct().size
+}`
+const quick1Tests = [
+  {
+    "name": "Listă cu duplicate",
+    "call": "countUnique([\"ana\", \"dan\", \"ana\", \"ion\"])",
+    "expected": 3
+  },
+  {
+    "name": "Toate identice",
+    "call": "countUnique([\"bot\", \"bot\", \"bot\"])",
+    "expected": 1
+  },
+  {
+    "name": "Listă goală",
+    "call": "countUnique([])",
+    "expected": 0
+  }
+]
+
+const quick2Java = `public class AuthHeaderCheck {
+    public static boolean hasBearerAuth(String authHeader) {
+        // TODO: Returneaza true daca incepe cu "Bearer " si are token nevid
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(hasBearerAuth("Bearer eyJhbGci"));
+    }
+}`
+const quick2Kotlin = `fun hasBearerAuth(authHeader: String?): Boolean {
+    // TODO: Returneaza true daca incepe cu "Bearer " si are token nevid
+    return false
+}
+
+fun main() {
+    println(hasBearerAuth("Bearer eyJhbGci"))
+}`
+const quick2JavaSolution = `public class AuthHeaderCheck {
+    public static boolean hasBearerAuth(String authHeader) {
+        return authHeader != null && authHeader.startsWith("Bearer ") && authHeader.length() > 7;
+    }
+}`
+const quick2KotlinSolution = `fun hasBearerAuth(authHeader: String?): Boolean {
+    return authHeader != null && authHeader.startsWith("Bearer ") && authHeader.length > 7
+}`
+const quick2Tests = [
+  {
+    "name": "Bearer token valid",
+    "call": "hasBearerAuth(\"Bearer eyJhbGci\")",
+    "expected": true
+  },
+  {
+    "name": "Prefix Bearer fără token",
+    "call": "hasBearerAuth(\"Bearer \")",
+    "expected": false
+  },
+  {
+    "name": "Alt tip de auth (Basic)",
+    "call": "hasBearerAuth(\"Basic abc123\")",
+    "expected": false
+  },
+  {
+    "name": "Header lipsă (null)",
+    "call": "hasBearerAuth(null)",
+    "expected": false
   }
 ]
 </script>

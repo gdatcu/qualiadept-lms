@@ -407,6 +407,20 @@ print(is_discount)   # → False
 
 Why does every customer get the discount, even though the parameter was explicitly sent as `false`? Write at least **six** test cases for this parameter (think of `true`, `True`, `TRUE`, `1`, `0`, `false`, `""`, a missing parameter, `"da"`, extra spaces) and, for each one, the expected result according to the requirement.
 
+### ⚡ Hands-On Mini-Lab: Price Normalization & Budget Check (`float`)
+
+<PythonCompiler
+  challenge-id="py-s1-q1"
+  title="Mini-Lab: Price Normalization & Budget Check"
+  description="You receive a product price as text (e.g., &quot;199.90&quot;) and a max budget. Convert the price to float and check if it is within budget (<=)."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Use float(price_str.strip()) <= max_budget."
+/>
+
+---
+
 ## Chapter 3: Working with Text (Strings) in Real-World Testing 🔍
 
 ::: info 🧠 Perspective
@@ -619,6 +633,20 @@ Why does a test fail in CI/CD when everything looks perfect on screen?
 #### 🧪 Reflection Exercise: diacritics and encoding
 
 A reporting system extracts a user's name, "Ștefan Țăranu", and checks that it does not exceed a field limit of 15 characters. The Python 3 calculation gives 13 characters, so the test passes. The database, however, defines the column in **bytes**, not characters, and the text saved as UTF-8 takes 16 bytes. Which expected result should you write in the test case? Which question should you ask the development team before writing the test? (We come back to field limits in QA Manual, Session 12.)
+
+### ⚡ Hands-On Mini-Lab: Formatting Bug Tags with F-Strings
+
+<PythonCompiler
+  challenge-id="py-s1-q2"
+  title="Mini-Lab: Formatting Bug Tags with F-Strings"
+  description="Implement format_bug_tag(env, ticket_id) returning a standardized string: &quot;[STAGING] #QA-1042&quot; (uppercase environment, trimmed)."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="Use an f-string: f&quot;[{env.strip().upper()}] #QA-{ticket_id}&quot;"
+/>
+
+---
 
 ## Chapter 4: Regular Expressions (re) for Validating Responses 🧩
 
@@ -839,6 +867,20 @@ Regexes are powerful, but they have a performance trap called **catastrophic bac
 #### 🧪 Reflection Exercise
 
 You receive the requirement: "An order code has the format `ORD-` followed by a 4-digit year, a hyphen and a 6-digit number (for example `ORD-2026-004521`)." Write the pattern with `re.fullmatch()`. Then write **five** texts that should be rejected and check that your pattern really rejects them: a 3-digit year, a 7-digit number, lower-case letters (`ord-`), a trailing space, a missing hyphen. What do you do about the year `0000`? Is that a question for the tester or for the Product Owner?
+
+### ⚡ Hands-On Mini-Lab: Validating Test Emails with Regex (`re.match`)
+
+<PythonCompiler
+  challenge-id="py-s1-q3"
+  title="Mini-Lab: Validating Test Emails with Regex"
+  description="Check whether a test email address has a valid format (e.g., &quot;qa.user@qualiadept.eu&quot;) using the re module."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="Use bool(re.match(r'^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$', email.strip()))"
+/>
+
+---
 
 ## Chapter 5: 📖 The Applied Story: When a Type Conversion Costs Millions 💸
 
@@ -1415,6 +1457,86 @@ def extract_auth_token(email_body: str) -> str:
     if match:
         return match.group(1).strip()
     return ""
+`
+
+const quick1Initial = `def is_within_budget(price_str: str, max_budget: float) -> bool:
+    # TODO: Convert price_str to float and compare with max_budget (<=)
+    pass
+
+print(is_within_budget("199.90", 200.0))
+`
+const quick1TestCases = [
+  {
+    "name": "Price under budget",
+    "call": "is_within_budget('199.90', 200.0)",
+    "expected": true
+  },
+  {
+    "name": "Price equal to budget (BVA boundary)",
+    "call": "is_within_budget(' 200.00 ', 200.0)",
+    "expected": true
+  },
+  {
+    "name": "Price over budget",
+    "call": "is_within_budget('200.01', 200.0)",
+    "expected": false
+  }
+]
+const quick1Solution = `def is_within_budget(price_str: str, max_budget: float) -> bool:
+    return float(price_str.strip()) <= max_budget
+`
+
+const quick2Initial = `def format_bug_tag(env: str, ticket_id: int) -> str:
+    # TODO: Return "[ENV] #QA-ticket_id" with uppercase env
+    pass
+
+print(format_bug_tag("staging", 1042))
+`
+const quick2TestCases = [
+  {
+    "name": "Standard staging env",
+    "call": "format_bug_tag('staging', 1042)",
+    "expected": "[STAGING] #QA-1042"
+  },
+  {
+    "name": "Env with spaces & mixed case",
+    "call": "format_bug_tag('  Prod ', 7)",
+    "expected": "[PROD] #QA-7"
+  }
+]
+const quick2Solution = `def format_bug_tag(env: str, ticket_id: int) -> str:
+    return f"[{env.strip().upper()}] #QA-{ticket_id}"
+`
+
+const quick3Initial = `import re
+
+def is_valid_qa_email(email: str) -> bool:
+    # TODO: Validate the email format with re.match and return True/False
+    pass
+
+print(is_valid_qa_email("qa.tester@qualiadept.eu"))
+`
+const quick3TestCases = [
+  {
+    "name": "Valid dotted email",
+    "call": "is_valid_qa_email('qa.tester@qualiadept.eu')",
+    "expected": true
+  },
+  {
+    "name": "Invalid missing domain",
+    "call": "is_valid_qa_email('qa.tester@')",
+    "expected": false
+  },
+  {
+    "name": "Invalid missing @",
+    "call": "is_valid_qa_email('invalid.email.com')",
+    "expected": false
+  }
+]
+const quick3Solution = `import re
+
+def is_valid_qa_email(email: str) -> bool:
+    return bool(re.match(r'^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$', email.strip()))
 `
 </script>
 

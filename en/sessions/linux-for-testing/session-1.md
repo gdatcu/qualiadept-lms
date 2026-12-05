@@ -131,6 +131,20 @@ ls -la
 
 ---
 
+### ⚡ Hands-On Mini-Lab: Exploring the Server Logs Directory (`/var/log`)
+
+<LinuxTerminal
+  challenge-id="linux-s1-q1"
+  title="Mini-Lab: Navigating to /var/log & Detailed Listing"
+  description="Navigate to /var/log, print your current working directory with pwd, and list all files with ls -la."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Run: cd /var/log, then pwd, then ls -la."
+/>
+
+---
+
 ## Chapter 4: File Manipulation & Cleanup (`mkdir`, `touch`, `cp`, `mv`, `rm`) 📁
 
 In automated testing, test suites constantly generate reports, screenshots, and logs. Managing these artifacts cleanly is a daily responsibility:
@@ -156,6 +170,20 @@ The `touch` command creates a blank file immediately if it does not exist, or re
 touch /home/qa-tester/execution.log
 touch smoke_test.py regression_test.py
 ```
+
+---
+
+### ⚡ Hands-On Mini-Lab: Initializing a QA Workspace (`mkdir -p` & `touch`)
+
+<LinuxTerminal
+  challenge-id="linux-s1-q2"
+  title="Mini-Lab: Create Workspace /tmp/qa_run/screenshots"
+  description="Create the nested directory /tmp/qa_run/screenshots with mkdir -p and create an empty /tmp/qa_run/summary.txt file with touch."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="mkdir -p /tmp/qa_run/screenshots followed by touch /tmp/qa_run/summary.txt"
+/>
 
 ---
 
@@ -198,6 +226,20 @@ rm /tmp/old_report.txt
 # Recursively and forcefully cleaning an entire directory of temporary artifacts:
 rm -rf /home/qa-tester/test-suites
 ```
+
+---
+
+### ⚡ Hands-On Mini-Lab: Copying & Renaming Test Data (`cp` + `mv`)
+
+<LinuxTerminal
+  challenge-id="linux-s1-q3"
+  title="Mini-Lab: Copy & Rename CSV in /tmp"
+  description="Copy /app/users.csv to /tmp/users_raw.csv, then rename it to /tmp/users_staging.csv using mv."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="cp /app/users.csv /tmp/users_raw.csv then mv /tmp/users_raw.csv /tmp/users_staging.csv"
+/>
 
 ---
 
@@ -274,6 +316,67 @@ const challenge2TestCases = [
 
 const challenge2Solution = `cp /app/config.json /home/qa-tester/config_backup.json
 touch /home/qa-tester/test_execution.log
+`
+
+const quick1Initial = `# TODO: Navigate to /var/log, run pwd, and list contents with ls -la
+`
+const quick1TestCases = [
+  {
+    "name": "Current directory printed is /var/log",
+    "type": "stdout_contains",
+    "expected": "/var/log"
+  },
+  {
+    "name": "app.log appears in listing",
+    "type": "stdout_contains",
+    "expected": "app.log"
+  },
+  {
+    "name": "nginx_access.log appears in listing",
+    "type": "stdout_contains",
+    "expected": "nginx_access.log"
+  }
+]
+const quick1Solution = `cd /var/log
+pwd
+ls -la
+`
+
+const quick2Initial = `# TODO: Create /tmp/qa_run/screenshots and /tmp/qa_run/summary.txt
+`
+const quick2TestCases = [
+  {
+    "name": "Directory /tmp/qa_run/screenshots exists",
+    "type": "file_exists",
+    "expectedPath": "/tmp/qa_run/screenshots"
+  },
+  {
+    "name": "File /tmp/qa_run/summary.txt exists",
+    "type": "file_exists",
+    "expectedPath": "/tmp/qa_run/summary.txt"
+  }
+]
+const quick2Solution = `mkdir -p /tmp/qa_run/screenshots
+touch /tmp/qa_run/summary.txt
+`
+
+const quick3Initial = `# TODO: Copy /app/users.csv to /tmp/users_raw.csv and rename it to /tmp/users_staging.csv
+`
+const quick3TestCases = [
+  {
+    "name": "Final file /tmp/users_staging.csv exists",
+    "type": "file_exists",
+    "expectedPath": "/tmp/users_staging.csv"
+  },
+  {
+    "name": "CSV content is preserved intact",
+    "type": "file_contains",
+    "expectedPath": "/tmp/users_staging.csv",
+    "expected": "elena_tester"
+  }
+]
+const quick3Solution = `cp /app/users.csv /tmp/users_raw.csv
+mv /tmp/users_raw.csv /tmp/users_staging.csv
 `
 </script>
 

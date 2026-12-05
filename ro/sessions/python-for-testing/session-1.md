@@ -407,6 +407,20 @@ print(is_discount)   # → False
 
 De ce primesc toți clienții reducerea, chiar dacă parametrul a fost trimis explicit cu valoarea `false`? Scrie cel puțin **șase** cazuri de test pentru acest parametru (gândește-te la `true`, `True`, `TRUE`, `1`, `0`, `false`, `""`, parametru lipsă, `"da"`, spații în plus) și, pentru fiecare, rezultatul așteptat conform cerinței.
 
+### ⚡ Mini-Lab Practic: Normalizare Preț & Verificare Buget (`float`)
+
+<PythonCompiler
+  challenge-id="py-s1-q1"
+  title="Mini-Lab: Normalizare Preț & Verificare Buget"
+  description="Primești prețul unui produs ca text (ex: &quot;199.90&quot;) și un buget maxim. Convertește prețul la float și verifică dacă se încadrează în buget (<=)."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Folosește float(price_str.strip()) <= max_budget."
+/>
+
+---
+
 ## Capitolul 3: Manipularea Textului (Strings) în Testarea Reală 🔍
 
 ::: info 🧠 Perspectivă
@@ -617,6 +631,20 @@ De ce pică un test în CI/CD când, pe ecran, totul pare perfect?
 #### 🧪 Exercițiu de reflexie: diacritice și encoding
 
 Un sistem de raportare extrage numele unui utilizator, „Ștefan Țăranu”, și verifică faptul că nu depășește limita de 15 caractere a unui câmp. Calculul în Python 3 dă 13 caractere, deci testul trece. Baza de date are însă o coloană definită în **octeți**, nu în caractere, iar textul salvat în UTF-8 are 16 octeți. Ce rezultat așteptat ar trebui să scrii în cazul de test? Ce întrebare ar trebui să pui echipei de dezvoltare înainte să scrii testul? (Revenim la limitele câmpurilor în QA Manual, Sesiunea 12.)
+
+### ⚡ Mini-Lab Practic: Formatare Tag de Bug cu F-Strings
+
+<PythonCompiler
+  challenge-id="py-s1-q2"
+  title="Mini-Lab: Formatare Tag de Bug cu F-Strings"
+  description="Construiește funcția format_bug_tag(env, ticket_id) care returnează un string standardizat: &quot;[STAGING] #QA-1042&quot; (mediul în majuscule, fără spații)."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="Folosește un f-string: f&quot;[{env.strip().upper()}] #QA-{ticket_id}&quot;"
+/>
+
+---
 
 ## Capitolul 4: Expresii Regulate (re) pentru Validarea Răspunsurilor 🧩
 
@@ -837,6 +865,20 @@ Regex-urile sunt puternice, dar au o capcană de performanță numită **catastr
 #### 🧪 Exercițiu de reflexie
 
 Ai primit cerința: „Codul unei comenzi are formatul `ORD-` urmat de anul cu 4 cifre, o cratimă și un număr de 6 cifre (de exemplu `ORD-2026-004521`).” Scrie tiparul cu `re.fullmatch()`. Apoi scrie **cinci** texte care ar trebui respinse și verifică că tiparul tău chiar le respinge: un an cu 3 cifre, un număr cu 7 cifre, litere mici (`ord-`), un spațiu la final, o cratimă lipsă. Ce faci cu anul `0000`? Este o întrebare pentru tester sau pentru Product Owner?
+
+### ⚡ Mini-Lab Practic: Validare Email de Test cu Regex (`re.match`)
+
+<PythonCompiler
+  challenge-id="py-s1-q3"
+  title="Mini-Lab: Validare Email de Test cu Regex"
+  description="Verifică dacă un email generat pentru testare are format valid (ex: &quot;qa.user@qualiadept.eu&quot;) folosind modulul re."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="Folosește bool(re.match(r'^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$', email.strip()))"
+/>
+
+---
 
 ## Capitolul 5: 📖 Povestea Aplicată: Când o Conversie de Tip Costă Milioane 💸
 
@@ -1415,6 +1457,86 @@ def extract_auth_token(email_body: str) -> str:
     if match:
         return match.group(1).strip()
     return ""
+`
+
+const quick1Initial = `def is_within_budget(price_str: str, max_budget: float) -> bool:
+    # TODO: Convertește price_str la float și compară cu max_budget (<=)
+    pass
+
+print(is_within_budget("199.90", 200.0))
+`
+const quick1TestCases = [
+  {
+    "name": "Preț sub buget",
+    "call": "is_within_budget('199.90', 200.0)",
+    "expected": true
+  },
+  {
+    "name": "Preț egal cu bugetul (valoare limită BVA)",
+    "call": "is_within_budget(' 200.00 ', 200.0)",
+    "expected": true
+  },
+  {
+    "name": "Preț peste buget",
+    "call": "is_within_budget('200.01', 200.0)",
+    "expected": false
+  }
+]
+const quick1Solution = `def is_within_budget(price_str: str, max_budget: float) -> bool:
+    return float(price_str.strip()) <= max_budget
+`
+
+const quick2Initial = `def format_bug_tag(env: str, ticket_id: int) -> str:
+    # TODO: Returnează formatul "[ENV] #QA-ticket_id" cu env în MAJUSCULE
+    pass
+
+print(format_bug_tag("staging", 1042))
+`
+const quick2TestCases = [
+  {
+    "name": "Mediu staging standard",
+    "call": "format_bug_tag('staging', 1042)",
+    "expected": "[STAGING] #QA-1042"
+  },
+  {
+    "name": "Mediu cu spații și litere mixte",
+    "call": "format_bug_tag('  Prod ', 7)",
+    "expected": "[PROD] #QA-7"
+  }
+]
+const quick2Solution = `def format_bug_tag(env: str, ticket_id: int) -> str:
+    return f"[{env.strip().upper()}] #QA-{ticket_id}"
+`
+
+const quick3Initial = `import re
+
+def is_valid_qa_email(email: str) -> bool:
+    # TODO: Validează formatul de email cu re.match și returnează True/False
+    pass
+
+print(is_valid_qa_email("qa.tester@qualiadept.eu"))
+`
+const quick3TestCases = [
+  {
+    "name": "Email valid cu punct",
+    "call": "is_valid_qa_email('qa.tester@qualiadept.eu')",
+    "expected": true
+  },
+  {
+    "name": "Email invalid fără domeniu",
+    "call": "is_valid_qa_email('qa.tester@')",
+    "expected": false
+  },
+  {
+    "name": "Email invalid fără @",
+    "call": "is_valid_qa_email('invalid.email.ro')",
+    "expected": false
+  }
+]
+const quick3Solution = `import re
+
+def is_valid_qa_email(email: str) -> bool:
+    return bool(re.match(r'^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$', email.strip()))
 `
 </script>
 

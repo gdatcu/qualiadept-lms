@@ -305,6 +305,20 @@ print(get_type_hints(parse_http_codes)["return"])   # → dict[str, int]
 
 Alege trei pași pe care îi repeți des în testarea manuală (de exemplu: autentificarea, crearea unui angajat în OrangeHRM, căutarea unei comenzi). Scrie pentru fiecare **doar semnătura** unei funcții Python: numele, parametrii cu tipuri și valori implicite și tipul returnat. Ce parametri ai făcut obligatorii și de ce? Ce parametri ai pus după `*`, ca să fie folosiți doar prin nume?
 
+### ⚡ Mini-Lab Practic: Constructor URL de Test cu `**kwargs`
+
+<PythonCompiler
+  challenge-id="py-s3-q1"
+  title="Mini-Lab: Constructor URL API cu **kwargs"
+  description="Scrie funcția build_api_url(base_url, **params) care adaugă parametrii query (sortați alfabetic după cheie). Dacă nu există parametri, returnează base_url nemodificat."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Dacă params e gol returnează base_url; altfel &quot;&&quot;.join(f&quot;{k}={params[k]}&quot; for k in sorted(params))."
+/>
+
+---
+
 ## Capitolul 2: Robustețe & Gestionarea Defensivă a Erorilor 🛡️
 
 ::: info 🧠 Perspectivă
@@ -581,6 +595,20 @@ Un pipeline pică noaptea, iar colegul de gardă vede doar ultimul rând din log
 
 Gândește-te la ultimele trei teste care au picat în proiectul tău (sau în exercițiile din QA Manual). Pentru fiecare, decide: era un **defect** al aplicației, o **problemă de mediu** sau **date de test greșite**? Ce excepție personalizată ai fi folosit pentru fiecare caz, ca raportul să arate diferența fără să mai investighezi manual?
 
+### ⚡ Mini-Lab Practic: Parsare Defensivă Status HTTP (`try / except`)
+
+<PythonCompiler
+  challenge-id="py-s3-q2"
+  title="Mini-Lab: Parsare Defensivă Status HTTP"
+  description="Convertește raw_status la int. Dacă valoarea este coruptă (ex: &quot;ERR&quot; sau None), prinde ValueError/TypeError și returnează -1."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="Folosește un bloc try: return int(raw_status) / except (ValueError, TypeError): return -1."
+/>
+
+---
+
 ## Capitolul 3: Lucrul cu Fișiere & Date Externe (File I/O) 📂
 
 ::: info 🧠 Perspectivă
@@ -840,6 +868,20 @@ print(raport.exists())                                                   # → F
 ```
 
 În Sesiunea 6 vom vedea că pytest oferă exact acest mecanism, gata făcut, prin *fixture*-ul `tmp_path`.
+
+### ⚡ Mini-Lab Practic: Validare Contract JSON (`json.loads`)
+
+<PythonCompiler
+  challenge-id="py-s3-q3"
+  title="Mini-Lab: Validare Câmpuri Obligatorii în JSON"
+  description="Parsează json_str cu json.loads() și returnează lista sortată a cheilor din required_keys care lipsesc din obiectul JSON."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="data = json.loads(json_str); return sorted([k for k in required_keys if k not in data])"
+/>
+
+---
 
 ## Capitolul 4: Matricea de Decizie QualiAdept 🧭
 
@@ -1580,6 +1622,91 @@ const challenge2Solution = `def build_execution_metrics(*test_results: dict) -> 
         "failed_tests": failed,
         "average_duration_ms": avg_duration
     }
+`
+
+const quick1Initial = `def build_api_url(base_url: str, **params) -> str:
+    # TODO: Construiește URL-ul cu query params sortați alfabetic după cheie
+    pass
+
+print(build_api_url("https://api.test/orders", status="paid", limit=10))
+`
+const quick1TestCases = [
+  {
+    "name": "URL cu 2 parametri sortați",
+    "call": "build_api_url('https://api.test/orders', status='paid', limit=10)",
+    "expected": "https://api.test/orders?limit=10&status=paid"
+  },
+  {
+    "name": "URL fără parametri",
+    "call": "build_api_url('https://api.test/health')",
+    "expected": "https://api.test/health"
+  }
+]
+const quick1Solution = `def build_api_url(base_url: str, **params) -> str:
+    if not params:
+        return base_url
+    query = "&".join(f"{k}={params[k]}" for k in sorted(params))
+    return f"{base_url}?{query}"
+`
+
+const quick2Initial = `def safe_parse_status(raw_status) -> int:
+    # TODO: Convertește la int și returnează -1 în caz de ValueError sau TypeError
+    pass
+
+print(safe_parse_status("201"), safe_parse_status("TIMEOUT"))
+`
+const quick2TestCases = [
+  {
+    "name": "Cod numeric string valid",
+    "call": "safe_parse_status('201')",
+    "expected": 201
+  },
+  {
+    "name": "Text corupt returnează -1",
+    "call": "safe_parse_status('TIMEOUT')",
+    "expected": -1
+  },
+  {
+    "name": "None returnează -1",
+    "call": "safe_parse_status(None)",
+    "expected": -1
+  }
+]
+const quick2Solution = `def safe_parse_status(raw_status) -> int:
+    try:
+        return int(raw_status)
+    except (ValueError, TypeError):
+        return -1
+`
+
+const quick3Initial = `import json
+
+def find_missing_keys(json_str: str, required_keys: list) -> list:
+    # TODO: Parsează JSON-ul și returnează cheile lipsă, sortate alfabetic
+    pass
+
+print(find_missing_keys('{"id": 1}', ["id", "email", "token"]))
+`
+const quick3TestCases = [
+  {
+    "name": "2 câmpuri lipsă",
+    "call": "find_missing_keys('{\"id\": 1}', ['id', 'email', 'token'])",
+    "expected": [
+      "email",
+      "token"
+    ]
+  },
+  {
+    "name": "Contract complet respectat",
+    "call": "find_missing_keys('{\"id\": 1, \"email\": \"a@b.ro\"}', ['id', 'email'])",
+    "expected": []
+  }
+]
+const quick3Solution = `import json
+
+def find_missing_keys(json_str: str, required_keys: list) -> list:
+    data = json.loads(json_str)
+    return sorted([k for k in required_keys if k not in data])
 `
 </script>
 

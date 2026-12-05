@@ -131,6 +131,20 @@ ls -la
 
 ---
 
+### ⚡ Mini-Lab Practic: Explorarea Directorului de Log-uri (`/var/log`)
+
+<LinuxTerminal
+  challenge-id="linux-s1-q1"
+  title="Mini-Lab: Navigare în /var/log și Listare Detaliată"
+  description="Navighează în /var/log, confirmă locația cu pwd și listează fișierele cu ls -la."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Rulează: cd /var/log, apoi pwd, apoi ls -la."
+/>
+
+---
+
 ## Capitolul 4: Crearea, Copierea și Curățarea Fișierelor 📁
 
 În testarea automată, fiecare execuție generează rapoarte, capturi de ecran și fișiere de log. Gestionarea acestora este o sarcină zilnică:
@@ -156,6 +170,20 @@ Comanda `touch` creează instantaneu un fișier gol dacă acesta nu există, sau
 touch /home/qa-tester/execution.log
 touch smoke_test.py regression_test.py
 ```
+
+---
+
+### ⚡ Mini-Lab Practic: Inițializare Workspace de Testare (`mkdir -p` & `touch`)
+
+<LinuxTerminal
+  challenge-id="linux-s1-q2"
+  title="Mini-Lab: Creare Workspace /tmp/qa_run/screenshots"
+  description="Creează ierarhia /tmp/qa_run/screenshots cu mkdir -p și inițializează fișierul gol /tmp/qa_run/summary.txt cu touch."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="mkdir -p /tmp/qa_run/screenshots urmat de touch /tmp/qa_run/summary.txt"
+/>
 
 ---
 
@@ -198,6 +226,20 @@ rm /tmp/old_report.txt
 # Ștergerea recursivă și forțată a unui director de artifacte temporare:
 rm -rf /home/qa-tester/test-suites
 ```
+
+---
+
+### ⚡ Mini-Lab Practic: Copiere și Redenumire Date de Test (`cp` + `mv`)
+
+<LinuxTerminal
+  challenge-id="linux-s1-q3"
+  title="Mini-Lab: Copiere și Redenumire CSV în /tmp"
+  description="Copiază /app/users.csv în /tmp/users_raw.csv, apoi redenumește-l în /tmp/users_staging.csv cu mv."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="cp /app/users.csv /tmp/users_raw.csv apoi mv /tmp/users_raw.csv /tmp/users_staging.csv"
+/>
 
 ---
 
@@ -274,6 +316,67 @@ const challenge2TestCases = [
 
 const challenge2Solution = `cp /app/config.json /home/qa-tester/config_backup.json
 touch /home/qa-tester/test_execution.log
+`
+
+const quick1Initial = `# TODO: Navighează în /var/log, afișează pwd și listează conținutul cu ls -la
+`
+const quick1TestCases = [
+  {
+    "name": "Directorul curent afișat este /var/log",
+    "type": "stdout_contains",
+    "expected": "/var/log"
+  },
+  {
+    "name": "Fișierul app.log apare în listare",
+    "type": "stdout_contains",
+    "expected": "app.log"
+  },
+  {
+    "name": "Fișierul nginx_access.log apare în listare",
+    "type": "stdout_contains",
+    "expected": "nginx_access.log"
+  }
+]
+const quick1Solution = `cd /var/log
+pwd
+ls -la
+`
+
+const quick2Initial = `# TODO: Creează /tmp/qa_run/screenshots și fișierul /tmp/qa_run/summary.txt
+`
+const quick2TestCases = [
+  {
+    "name": "Directorul /tmp/qa_run/screenshots există",
+    "type": "file_exists",
+    "expectedPath": "/tmp/qa_run/screenshots"
+  },
+  {
+    "name": "Fișierul /tmp/qa_run/summary.txt există",
+    "type": "file_exists",
+    "expectedPath": "/tmp/qa_run/summary.txt"
+  }
+]
+const quick2Solution = `mkdir -p /tmp/qa_run/screenshots
+touch /tmp/qa_run/summary.txt
+`
+
+const quick3Initial = `# TODO: Copiază /app/users.csv în /tmp/users_raw.csv și redenumește-l în /tmp/users_staging.csv
+`
+const quick3TestCases = [
+  {
+    "name": "Fișierul final /tmp/users_staging.csv există",
+    "type": "file_exists",
+    "expectedPath": "/tmp/users_staging.csv"
+  },
+  {
+    "name": "Conținutul CSV a fost păstrat intact",
+    "type": "file_contains",
+    "expectedPath": "/tmp/users_staging.csv",
+    "expected": "elena_tester"
+  }
+]
+const quick3Solution = `cp /app/users.csv /tmp/users_raw.csv
+mv /tmp/users_raw.csv /tmp/users_staging.csv
 `
 </script>
 

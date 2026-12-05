@@ -247,6 +247,20 @@ Utilizatorul `bogdan` a devenit administrator fără ca cineva să-i dea acest d
 
 Gândește-te la ultimul proiect de testare pe care l-ai văzut (sau la OrangeHRM). Ce **trei** entități ai modela ca clase? Pentru fiecare, notează două atribute și două metode. De exemplu: `LeaveRequest` cu atributele `employee` și `days`, și metodele `submit()` și `cancel()`. Care dintre atributele tale ar fi, în mod natural, atribute de clasă?
 
+### ⚡ Mini-Lab Practic: Modelarea unui `TestCase` cu Stare (`__init__` & `self`)
+
+<PythonCompiler
+  challenge-id="py-s4-q1"
+  title="Mini-Lab: Clasa TestCase cu Tranziții de Stare"
+  description="Implementează clasa TestCase(name) cu status inițial &quot;PENDING&quot;, metodă mark_passed() (-> &quot;PASSED&quot;) și mark_failed(reason) (-> &quot;FAILED&quot; + salvează self.reason)."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="În __init__ setează self.name, self.status = &quot;PENDING&quot;, self.reason = &quot;&quot;."
+/>
+
+---
+
 ## Capitolul 2: Anatomia unei Clase: Metode, Decoratori și Metode Speciale 🎛️
 
 ::: info 🧠 Perspectivă
@@ -570,6 +584,20 @@ print(actual == expected)   # → True
 
 Ai primit de la un coleg clasa de mai jos. Ce tip de metodă ar trebui să fie fiecare dintre cele trei, și de ce? `def slugify(text)` (transformă „Linda Anderson” în „linda-anderson”), `def from_csv_row(row)` (construiește un angajat dintr-un rând CSV) și `def is_active(self)` (verifică dacă angajatul are contract activ). Bonus: ce ar afișa pytest la un eșec dacă clasa nu are `__repr__`?
 
+### ⚡ Mini-Lab Practic: Rată de Succes Calculată cu `@property`
+
+<PythonCompiler
+  challenge-id="py-s4-q2"
+  title="Mini-Lab: Proprietatea @property pass_rate"
+  description="Adaugă proprietatea @property pass_rate pe clasa TestSuiteStats(passed, failed) care returnează procentul rotunjit la 1 zecimală (sau 0.0 dacă totalul e 0)."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="total = self.passed + self.failed; return 0.0 if total == 0 else round((self.passed / total) * 100, 1)"
+/>
+
+---
+
 ## Capitolul 3: Cei 4 Piloni OOP Aplicați în QA Automation 🏛️
 
 ::: info 🧠 Perspectivă
@@ -825,6 +853,20 @@ Abstracția este standardul prizei din perete. Nu-i pasă ce aparat bagi în ea:
 #### 🧪 Exercițiu de reflexie
 
 Gândește-te la trei pagini din OrangeHRM: Login, PIM (lista de angajați) și Leave (cererile de concediu). Ce metode ar trebui să fie în `BasePage`, pentru că le folosesc toate? Ce metodă ar merita să fie **abstractă**, ca fiecare pagină să fie obligată s-o implementeze? Și ce metodă nu are ce căuta în `BasePage`, deși două dintre pagini ar folosi-o?
+
+### ⚡ Mini-Lab Practic: Aserțiuni Curate pe Obiecte cu `__eq__`
+
+<PythonCompiler
+  challenge-id="py-s4-q3"
+  title="Mini-Lab: Comparare Entități API cu __eq__"
+  description="Implementează metoda __eq__ pe clasa ApiUser(user_id, email) astfel încât două instanțe să fie egale dacă au același user_id și același email."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="Verifică isinstance(other, ApiUser) and self.user_id == other.user_id and self.email == other.email."
+/>
+
+---
 
 ## Capitolul 4: Compoziție vs. Moștenire și Arhitectura Page Object Model 🧩
 
@@ -1891,6 +1933,136 @@ def check_catalog_stock(items: list) -> list:
     for pid, name, in_stock in items:
         page.add_product(pid, name, in_stock)
     return page.get_in_stock_products()
+`
+
+const quick1Initial = `class TestCase:
+    def __init__(self, name: str):
+        # TODO: Inițializează self.name, self.status = "PENDING", self.reason = ""
+        pass
+
+    def mark_passed(self):
+        # TODO: Setează status la "PASSED"
+        pass
+
+    def mark_failed(self, reason: str):
+        # TODO: Setează status la "FAILED" și salvează reason
+        pass
+
+tc = TestCase("TC_Login")
+tc.mark_passed()
+print(tc.name, tc.status)
+`
+const quick1TestCases = [
+  {
+    "name": "Status inițial PENDING",
+    "call": "TestCase('TC_1').status",
+    "expected": "PENDING"
+  },
+  {
+    "name": "Tranziție la PASSED",
+    "call": "(lambda t: (t.mark_passed(), t.status)[1])(TestCase('TC_2'))",
+    "expected": "PASSED"
+  },
+  {
+    "name": "Tranziție la FAILED cu motiv",
+    "call": "(lambda t: (t.mark_failed('Timeout'), (t.status, t.reason))[1])(TestCase('TC_3'))",
+    "expected": [
+      "FAILED",
+      "Timeout"
+    ]
+  }
+]
+const quick1Solution = `class TestCase:
+    def __init__(self, name: str):
+        self.name = name
+        self.status = "PENDING"
+        self.reason = ""
+
+    def mark_passed(self):
+        self.status = "PASSED"
+
+    def mark_failed(self, reason: str):
+        self.status = "FAILED"
+        self.reason = reason
+`
+
+const quick2Initial = `class TestSuiteStats:
+    def __init__(self, passed: int, failed: int):
+        self.passed = passed
+        self.failed = failed
+
+    @property
+    def pass_rate(self) -> float:
+        # TODO: Returnează procentul de reușită rotunjit la 1 zecimală (0.0 dacă total == 0)
+        pass
+
+print(TestSuiteStats(8, 2).pass_rate)
+`
+const quick2TestCases = [
+  {
+    "name": "8 trecute din 10 -> 80.0%",
+    "call": "TestSuiteStats(8, 2).pass_rate",
+    "expected": 80
+  },
+  {
+    "name": "2 trecute din 3 -> 66.7%",
+    "call": "TestSuiteStats(2, 1).pass_rate",
+    "expected": 66.7
+  },
+  {
+    "name": "Suită goală (0/0) -> 0.0%",
+    "call": "TestSuiteStats(0, 0).pass_rate",
+    "expected": 0
+  }
+]
+const quick2Solution = `class TestSuiteStats:
+    def __init__(self, passed: int, failed: int):
+        self.passed = passed
+        self.failed = failed
+
+    @property
+    def pass_rate(self) -> float:
+        total = self.passed + self.failed
+        return 0.0 if total == 0 else round((self.passed / total) * 100, 1)
+`
+
+const quick3Initial = `class ApiUser:
+    def __init__(self, user_id: int, email: str):
+        self.user_id = user_id
+        self.email = email
+
+    def __eq__(self, other) -> bool:
+        # TODO: Compară user_id și email doar dacă other este ApiUser
+        pass
+
+print(ApiUser(1, "qa@test.ro") == ApiUser(1, "qa@test.ro"))
+`
+const quick3TestCases = [
+  {
+    "name": "Două instanțe cu date identice sunt egale",
+    "call": "ApiUser(1, 'qa@test.ro') == ApiUser(1, 'qa@test.ro')",
+    "expected": true
+  },
+  {
+    "name": "Email diferit -> False",
+    "call": "ApiUser(1, 'qa@test.ro') == ApiUser(1, 'dev@test.ro')",
+    "expected": false
+  },
+  {
+    "name": "Comparare cu alt tip -> False",
+    "call": "ApiUser(1, 'qa@test.ro') == 'not-a-user'",
+    "expected": false
+  }
+]
+const quick3Solution = `class ApiUser:
+    def __init__(self, user_id: int, email: str):
+        self.user_id = user_id
+        self.email = email
+
+    def __eq__(self, other) -> bool:
+        if not isinstance(other, ApiUser):
+            return False
+        return self.user_id == other.user_id and self.email == other.email
 `
 </script>
 

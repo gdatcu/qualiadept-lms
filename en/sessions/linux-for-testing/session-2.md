@@ -90,6 +90,20 @@ tail -n 5 /var/log/app.log
 
 ---
 
+### ⚡ Hands-On Mini-Lab: CSV Header & Latest Log Event (`head` + `tail`)
+
+<LinuxTerminal
+  challenge-id="linux-s2-q1"
+  title="Mini-Lab: Quick Inspection with head & tail"
+  description="Print the first line (header) of /app/users.csv using head -n 1 and the last line of /var/log/app.log using tail -n 1."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="head -n 1 /app/users.csv followed by tail -n 1 /var/log/app.log"
+/>
+
+---
+
 ### 2.4 ⚡ QA Superpower: Real-Time Tailoring with `tail -f`
 
 The `-f` (follow) flag keeps the file open and streams newly appended lines to your screen dynamically as the server processes requests!
@@ -159,6 +173,20 @@ grep -in 'payment' /var/log/app.log
 
 ---
 
+### ⚡ Hands-On Mini-Lab: Case-Insensitive Payment Filtering (`grep -i`)
+
+<LinuxTerminal
+  challenge-id="linux-s2-q2"
+  title="Mini-Lab: Case-Insensitive Search in app.log"
+  description="Find all lines in /var/log/app.log mentioning &quot;paymentgateway&quot; regardless of letter casing (-i)."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="grep -i &quot;paymentgateway&quot; /var/log/app.log"
+/>
+
+---
+
 ## Chapter 4: Exporting Defect Evidence with Redirection (`>`) 💾
 
 When reporting bugs, do not manually copy messy text snippets with your mouse. Redirect grep outputs directly into dedicated report files:
@@ -170,6 +198,20 @@ grep 'PaymentGateway' /var/log/app.log > /tmp/payment_failures.txt
 # Inspect the saved evidence:
 cat /tmp/payment_failures.txt
 ```
+
+---
+
+### ⚡ Hands-On Mini-Lab: Exporting Active Users with Redirection (`grep` + `>`)
+
+<LinuxTerminal
+  challenge-id="linux-s2-q3"
+  title="Mini-Lab: Export Active Users to /tmp/active_users.csv"
+  description="Extract only lines containing &quot;active&quot; from /app/users.csv and redirect the output to /tmp/active_users.csv."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="grep &quot;active&quot; /app/users.csv > /tmp/active_users.csv"
+/>
 
 ---
 
@@ -236,6 +278,65 @@ const challenge2TestCases = [
 ]
 
 const challenge2Solution = `grep -c "500" /var/log/nginx_access.log
+`
+
+const quick1Initial = `# TODO: Print the header of /app/users.csv and the last line of /var/log/app.log
+`
+const quick1TestCases = [
+  {
+    "name": "CSV header was printed",
+    "type": "stdout_contains",
+    "expected": "id,username,email,role,status"
+  },
+  {
+    "name": "Latest HealthCheck log line was printed",
+    "type": "stdout_contains",
+    "expected": "HealthCheck"
+  }
+]
+const quick1Solution = `head -n 1 /app/users.csv
+tail -n 1 /var/log/app.log
+`
+
+const quick2Initial = `# TODO: Filter /var/log/app.log for "paymentgateway" (case-insensitive)
+`
+const quick2TestCases = [
+  {
+    "name": "Found Connection timeout error",
+    "type": "stdout_contains",
+    "expected": "Connection timeout"
+  },
+  {
+    "name": "Found INSUFFICIENT_FUNDS error",
+    "type": "stdout_contains",
+    "expected": "INSUFFICIENT_FUNDS"
+  }
+]
+const quick2Solution = `grep -i "paymentgateway" /var/log/app.log
+`
+
+const quick3Initial = `# TODO: Save active users from /app/users.csv into /tmp/active_users.csv
+`
+const quick3TestCases = [
+  {
+    "name": "File /tmp/active_users.csv was created",
+    "type": "file_exists",
+    "expectedPath": "/tmp/active_users.csv"
+  },
+  {
+    "name": "Contains elena_tester",
+    "type": "file_contains",
+    "expectedPath": "/tmp/active_users.csv",
+    "expected": "elena_tester"
+  },
+  {
+    "name": "Contains admin_master",
+    "type": "file_contains",
+    "expectedPath": "/tmp/active_users.csv",
+    "expected": "admin_master"
+  }
+]
+const quick3Solution = `grep "active" /app/users.csv > /tmp/active_users.csv
 `
 </script>
 

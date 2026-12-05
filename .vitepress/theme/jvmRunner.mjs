@@ -149,6 +149,13 @@ export function transpileJavaToJs(javaCode = '') {
   // Standard for loop: for (int i = 0; ...) -> for (let i = 0; ...)
   clean = clean.replace(/for\s*\(\s*int\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*=/g, 'for (let $1 =')
 
+  // Replace String.length() -> .length (Java Strings)
+  clean = clean.replace(/\.length\s*\(\s*\)/g, '.length')
+
+  // Replace String::toUpperCase / String::toLowerCase method references
+  clean = clean.replace(/String::toUpperCase/g, '(s => s.toUpperCase())')
+  clean = clean.replace(/String::toLowerCase/g, '(s => s.toLowerCase())')
+
   // Replace public class / class declarations:
   clean = clean.replace(/\bpublic\s+class\s+([a-zA-Z0-9_]+)/g, 'class $1')
 
@@ -255,38 +262,7 @@ export function executeJvmCode(code = '', language = 'java') {
     return m
   }
 
-  if (!Array.prototype.stream) {
-    Array.prototype.stream = function () {
-      let list = [...this]
-      const streamObj = {
-        filter: (pred) => { list = list.filter(pred); return streamObj },
-        map: (fn) => { list = list.map(fn); return streamObj },
-        toList: () => list,
-        collect: () => list,
-        count: () => list.length,
-        findFirst: () => ({
-          orElse: (fb) => (list[0] !== undefined ? list[0] : fb),
-          get: () => list[0]
-        })
-      }
-      return streamObj
-    }
-  }
-  if (!Array.prototype.size) {
-    Array.prototype.size = function () { return this.length }
-  }
-  if (!Array.prototype.contains) {
-    Array.prototype.contains = function (x) { return this.includes(x) }
-  }
-  if (!Set.prototype.contains) {
-    Set.prototype.contains = function (x) { return this.has(x) }
-  }
-  if (!String.prototype.contains) {
-    String.prototype.contains = function (x) { return this.includes(x) }
-  }
-  if (!String.prototype.equals) {
-    String.prototype.equals = function (x) { return this === x }
-  }
+  ensureJvmPrototypes()
 
   const startTime = performance.now()
   let returnValue = undefined
@@ -365,10 +341,56 @@ export function executeJvmCode(code = '', language = 'java') {
   }
 }
 
+function ensureJvmPrototypes() {
+  if (!Array.prototype.stream) {
+    Array.prototype.stream = function () {
+      let list = [...this]
+      const streamObj = {
+        filter: (pred) => { list = list.filter(pred); return streamObj },
+        map: (fn) => { list = list.map(fn); return streamObj },
+        distinct: () => { list = [...new Set(list)]; return streamObj },
+        toList: () => list,
+        collect: () => list,
+        count: () => list.length,
+        findFirst: () => ({
+          orElse: (fb) => (list[0] !== undefined ? list[0] : fb),
+          get: () => list[0]
+        })
+      }
+      return streamObj
+    }
+  }
+  if (!Array.prototype.distinct) {
+    Array.prototype.distinct = function () { return [...new Set(this)] }
+  }
+  if (!Array.prototype.isEmpty) {
+    Array.prototype.isEmpty = function () { return this.length === 0 }
+  }
+  if (!Array.prototype.size) {
+    Array.prototype.size = function () { return this.length }
+  }
+  if (!Array.prototype.contains) {
+    Array.prototype.contains = function (x) { return this.includes(x) }
+  }
+  if (!Set.prototype.contains) {
+    Set.prototype.contains = function (x) { return this.has(x) }
+  }
+  if (!String.prototype.contains) {
+    String.prototype.contains = function (x) { return this.includes(x) }
+  }
+  if (!String.prototype.equals) {
+    String.prototype.equals = function (x) { return this === x }
+  }
+  if (!String.prototype.isEmpty) {
+    String.prototype.isEmpty = function () { return this.length === 0 }
+  }
+}
+
 /**
  * Runs automated assertion tests against a student solution
  */
 export function verifyJvmChallenge({ code = '', language = 'java', testCases = [] }) {
+  ensureJvmPrototypes()
   const isKotlin = String(language).toLowerCase() === 'kotlin'
   const startTime = performance.now()
   const results = []

@@ -388,6 +388,20 @@ La intrarea într-un eveniment privat, paznicul are o listă de invitați. Niciu
 
 Gândește-te la ultimul tabel pe care l-ai testat manual (o listă de comenzi, de angajați din OrangeHRM sau de cărți dintr-un catalog). Ce structură de date ai alege pentru: (1) rândurile tabelului, (2) un singur rând, (3) antetele de coloană așteptate, (4) setul de statusuri permise? Justifică fiecare alegere într-o propoziție, folosind cuvintele „ordine”, „modificare”, „unicitate” sau „căutare după cheie”.
 
+### ⚡ Mini-Lab Practic: Extragere Sigură din JSON (`dict.get`)
+
+<PythonCompiler
+  challenge-id="py-s2-q1"
+  title="Mini-Lab: Extragere Sigură din Payload JSON"
+  description="Extrage rolul utilizatorului din payload[&quot;user&quot;][&quot;role&quot;] fără să arunci KeyError dacă lipsesc cheile. Returnează &quot;guest&quot; ca valoare implicită."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="Folosește payload.get(&quot;user&quot;, {}).get(&quot;role&quot;, &quot;guest&quot;) sau verifică dacă user este dict."
+/>
+
+---
+
 ## Capitolul 2: Matricea de Decizie QualiAdept 🧭
 
 ::: info 🧠 Perspectivă
@@ -483,6 +497,20 @@ print(roluri[frozenset({"write", "read"})])       # → editor
 #### 🕵️ Ochiul de Tester: matricea de compatibilitate ca dicționar
 
 O matrice de compatibilitate browser × sistem de operare este, de fapt, un dicționar cu chei-tuplu. Poți afla instantaneu ce combinații lipsesc din raportul de rulare comparând **setul** cheilor așteptate cu setul cheilor raportate. Așa transformi o verificare manuală de 30 de minute dintr-un Excel într-o aserțiune de un rând.
+
+### ⚡ Mini-Lab Practic: Detectare ID-uri Duplicate în Suita de Teste (`set`)
+
+<PythonCompiler
+  challenge-id="py-s2-q2"
+  title="Mini-Lab: Detectare ID-uri Duplicate cu Set"
+  description="Primești o listă de ID-uri de teste executate. Returnează lista sortată a ID-urilor care apar de cel puțin două ori."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="Păstrează două set-uri: seen și duplicates, apoi returnează sorted(duplicates)."
+/>
+
+---
 
 ## Capitolul 3: Controlul Fluxului & Operatori Logici 🔀
 
@@ -943,6 +971,20 @@ print({ep: max(v) for ep, v in pe_endpoint.items()})   # → {'/login': 120, '/o
 Imaginează-ți un angajat de la poștă care primește un sac cu scrisori amestecate. Nu le citește conținutul: se uită doar la codul poștal de pe plic și pune scrisoarea în căsuța potrivită. Dacă pentru un cod nu există încă o căsuță, o deschide pe loc. Asta face `defaultdict(list)`. Iar la sfârșitul zilei, colegul lui numără câte scrisori sunt în fiecare căsuță: acela este `Counter`.
 :::
 
+
+### ⚡ Mini-Lab Practic: Filtrare Endpoint-uri Picate cu List Comprehension
+
+<PythonCompiler
+  challenge-id="py-s2-q3"
+  title="Mini-Lab: Filtrare Endpoint-uri Picate (List Comprehension)"
+  description="Primești o listă de dicționare {&quot;endpoint&quot;: &quot;/pay&quot;, &quot;status&quot;: 500}. Returnează cu un list comprehension doar numele endpoint-urilor care au status >= 400."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="Folosește [r[&quot;endpoint&quot;] for r in results if r[&quot;status&quot;] >= 400]."
+/>
+
+---
 
 ## Capitolul 5: 🛡️ The Tester's Eye & AI Guardrails
 
@@ -1522,6 +1564,99 @@ const challenge2Solution = `def find_user_discrepancies(primary_users: list, sec
         "missing_in_secondary": missing,
         "duplicates_in_secondary": sorted(list(duplicates))
     }
+`
+
+const quick1Initial = `def get_user_role(payload: dict) -> str:
+    # TODO: Extrage sigur rolul din payload["user"]["role"], fallback "guest"
+    pass
+
+print(get_user_role({"user": {"role": "qa_lead"}}))
+`
+const quick1TestCases = [
+  {
+    "name": "Payload complet cu rol",
+    "call": "get_user_role({'user': {'role': 'qa_lead'}})",
+    "expected": "qa_lead"
+  },
+  {
+    "name": "Lipsește cheia role",
+    "call": "get_user_role({'user': {'name': 'Ana'}})",
+    "expected": "guest"
+  },
+  {
+    "name": "Payload gol fără KeyError",
+    "call": "get_user_role({})",
+    "expected": "guest"
+  }
+]
+const quick1Solution = `def get_user_role(payload: dict) -> str:
+    user = payload.get("user") or {}
+    return user.get("role", "guest")
+`
+
+const quick2Initial = `def find_duplicate_ids(test_ids: list) -> list:
+    # TODO: Găsește ID-urile duplicate și returnează-le sortate
+    pass
+
+print(find_duplicate_ids(["TC-1", "TC-2", "TC-1", "TC-3", "TC-2"]))
+`
+const quick2TestCases = [
+  {
+    "name": "Listă cu 2 duplicate",
+    "call": "find_duplicate_ids(['TC-1', 'TC-2', 'TC-1', 'TC-3', 'TC-2'])",
+    "expected": [
+      "TC-1",
+      "TC-2"
+    ]
+  },
+  {
+    "name": "Fără duplicate",
+    "call": "find_duplicate_ids(['TC-1', 'TC-2', 'TC-3'])",
+    "expected": []
+  },
+  {
+    "name": "Duplicat repetat de 3 ori",
+    "call": "find_duplicate_ids(['TC-9', 'TC-9', 'TC-9'])",
+    "expected": [
+      "TC-9"
+    ]
+  }
+]
+const quick2Solution = `def find_duplicate_ids(test_ids: list) -> list:
+    seen = set()
+    duplicates = set()
+    for tid in test_ids:
+        if tid in seen:
+            duplicates.add(tid)
+        else:
+            seen.add(tid)
+    return sorted(duplicates)
+`
+
+const quick3Initial = `def extract_failed_endpoints(results: list) -> list:
+    # TODO: Returnează lista endpoint-urilor cu status >= 400
+    pass
+
+sample = [{"endpoint": "/login", "status": 200}, {"endpoint": "/pay", "status": 500}]
+print(extract_failed_endpoints(sample))
+`
+const quick3TestCases = [
+  {
+    "name": "Mix de 200, 404 și 500",
+    "call": "extract_failed_endpoints([{'endpoint': '/login', 'status': 200}, {'endpoint': '/cart', 'status': 404}, {'endpoint': '/pay', 'status': 500}])",
+    "expected": [
+      "/cart",
+      "/pay"
+    ]
+  },
+  {
+    "name": "Toate trecute (200)",
+    "call": "extract_failed_endpoints([{'endpoint': '/health', 'status': 200}])",
+    "expected": []
+  }
+]
+const quick3Solution = `def extract_failed_endpoints(results: list) -> list:
+    return [r["endpoint"] for r in results if r["status"] >= 400]
 `
 </script>
 

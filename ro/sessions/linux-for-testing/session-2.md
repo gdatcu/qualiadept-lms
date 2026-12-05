@@ -90,6 +90,20 @@ tail -n 5 /var/log/app.log
 
 ---
 
+### ⚡ Mini-Lab Practic: Antetul CSV & Ultimul Eveniment din Log (`head` + `tail`)
+
+<LinuxTerminal
+  challenge-id="linux-s2-q1"
+  title="Mini-Lab: Inspectare Rapidă cu head & tail"
+  description="Afișează prima linie (antetul) din /app/users.csv cu head -n 1 și ultima linie din /var/log/app.log cu tail -n 1."
+  :initial-code="quick1Initial"
+  :test-cases="quick1TestCases"
+  :solution="quick1Solution"
+  hint="head -n 1 /app/users.csv urmat de tail -n 1 /var/log/app.log"
+/>
+
+---
+
 ### 2.4 ⚡ Superputerea QA: Monitorizarea în Timp Real cu `tail -f`
 
 Opțiunea `-f` (follow) instruiește comanda să mențină fișierul deschis și să afișeze instantaneu pe ecran orice linie nouă pe măsură ce este scrisă pe disk de server!
@@ -161,6 +175,20 @@ grep -in 'payment' /var/log/app.log
 
 ---
 
+### ⚡ Mini-Lab Practic: Filtrare Case-Insensitive a Plăților (`grep -i`)
+
+<LinuxTerminal
+  challenge-id="linux-s2-q2"
+  title="Mini-Lab: Căutare Case-Insensitive în app.log"
+  description="Caută toate liniile din /var/log/app.log care menționează &quot;paymentgateway&quot; ignorând diferența dintre litere mari și mici (-i)."
+  :initial-code="quick2Initial"
+  :test-cases="quick2TestCases"
+  :solution="quick2Solution"
+  hint="grep -i &quot;paymentgateway&quot; /var/log/app.log"
+/>
+
+---
+
 ## Capitolul 4: Salvarea Dovenzilor de Bug prin Redirecționare (`>`) 💾
 
 Când raportezi un defect, nu este profesionist să copiezi manual fragmente rupte cu mouse-ul. Poți redirecționa ieșirea comenzii `grep` direct într-un fișier nou de raport:
@@ -172,6 +200,20 @@ grep 'PaymentGateway' /var/log/app.log > /tmp/payment_failures.txt
 # Verifici conținutul fișierului salvat:
 cat /tmp/payment_failures.txt
 ```
+
+---
+
+### ⚡ Mini-Lab Practic: Export Utilizatori Activi cu Redirecționare (`grep` + `>`)
+
+<LinuxTerminal
+  challenge-id="linux-s2-q3"
+  title="Mini-Lab: Export Utilizatori Activi în /tmp/active_users.csv"
+  description="Extrage doar liniile care conțin &quot;active&quot; din /app/users.csv și salvează rezultatul în /tmp/active_users.csv."
+  :initial-code="quick3Initial"
+  :test-cases="quick3TestCases"
+  :solution="quick3Solution"
+  hint="grep &quot;active&quot; /app/users.csv > /tmp/active_users.csv"
+/>
 
 ---
 
@@ -238,6 +280,65 @@ const challenge2TestCases = [
 ]
 
 const challenge2Solution = `grep -c "500" /var/log/nginx_access.log
+`
+
+const quick1Initial = `# TODO: Afișează antetul din /app/users.csv și ultima linie din /var/log/app.log
+`
+const quick1TestCases = [
+  {
+    "name": "Antetul CSV a fost afișat",
+    "type": "stdout_contains",
+    "expected": "id,username,email,role,status"
+  },
+  {
+    "name": "Ultima linie HealthCheck a fost afișată",
+    "type": "stdout_contains",
+    "expected": "HealthCheck"
+  }
+]
+const quick1Solution = `head -n 1 /app/users.csv
+tail -n 1 /var/log/app.log
+`
+
+const quick2Initial = `# TODO: Filtrează /var/log/app.log după "paymentgateway" (case-insensitive)
+`
+const quick2TestCases = [
+  {
+    "name": "A găsit eroarea Connection timeout",
+    "type": "stdout_contains",
+    "expected": "Connection timeout"
+  },
+  {
+    "name": "A găsit eroarea INSUFFICIENT_FUNDS",
+    "type": "stdout_contains",
+    "expected": "INSUFFICIENT_FUNDS"
+  }
+]
+const quick2Solution = `grep -i "paymentgateway" /var/log/app.log
+`
+
+const quick3Initial = `# TODO: Salvează utilizatorii activi din /app/users.csv în /tmp/active_users.csv
+`
+const quick3TestCases = [
+  {
+    "name": "Fișierul /tmp/active_users.csv a fost creat",
+    "type": "file_exists",
+    "expectedPath": "/tmp/active_users.csv"
+  },
+  {
+    "name": "Conține utilizatorul elena_tester",
+    "type": "file_contains",
+    "expectedPath": "/tmp/active_users.csv",
+    "expected": "elena_tester"
+  },
+  {
+    "name": "Conține utilizatorul admin_master",
+    "type": "file_contains",
+    "expectedPath": "/tmp/active_users.csv",
+    "expected": "admin_master"
+  }
+]
+const quick3Solution = `grep "active" /app/users.csv > /tmp/active_users.csv
 `
 </script>
 
