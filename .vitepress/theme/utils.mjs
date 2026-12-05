@@ -102,6 +102,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
  */
 export const ARTICLE_LOCALE_MAP = {
     // Romanian -> English
+    '/ro/articles/plan-studiu-istqb-ctfl-30-zile': '/en/articles/istqb-ctfl-30-day-study-plan',
     '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare': '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger',
     '/ro/articles/interviu-qa-automation-era-agentilor-ai': '/en/articles/qa-automation-interview-ai-agents',
     '/ro/articles/qa-automation-2029-viitor': '/en/articles/qa-automation-in-2029',
@@ -110,6 +111,7 @@ export const ARTICLE_LOCALE_MAP = {
     '/ro/articles/ghid-selectoare-playwright': '/en/articles/playwright-selector-guide',
 
     // English -> Romanian
+    '/en/articles/istqb-ctfl-30-day-study-plan': '/ro/articles/plan-studiu-istqb-ctfl-30-zile',
     '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger': '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare',
     '/en/articles/qa-automation-interview-ai-agents': '/ro/articles/interviu-qa-automation-era-agentilor-ai',
     '/en/articles/qa-automation-in-2029': '/ro/articles/qa-automation-2029-viitor',
@@ -119,12 +121,14 @@ export const ARTICLE_LOCALE_MAP = {
 };
 
 export const NAIVE_SWITCH_MAP = {
+    '/en/articles/plan-studiu-istqb-ctfl-30-zile': '/en/articles/istqb-ctfl-30-day-study-plan',
     '/en/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare': '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger',
     '/en/articles/interviu-qa-automation-era-agentilor-ai': '/en/articles/qa-automation-interview-ai-agents',
     '/en/articles/qa-automation-2029-viitor': '/en/articles/qa-automation-in-2029',
     '/en/articles/ghid-testare-qa-llm-ai': '/en/articles/qa-testing-for-llms-and-ai',
     '/en/articles/cnp-din-perspectiva-qa': '/en/articles/romanian-cnp-qa-perspective',
     '/en/articles/ghid-selectoare-playwright': '/en/articles/playwright-selector-guide',
+    '/ro/articles/istqb-ctfl-30-day-study-plan': '/ro/articles/plan-studiu-istqb-ctfl-30-zile',
     '/ro/articles/ai-didnt-shrink-qa-it-made-it-bigger': '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare',
     '/ro/articles/qa-automation-interview-ai-agents': '/ro/articles/interviu-qa-automation-era-agentilor-ai',
     '/ro/articles/qa-automation-in-2029': '/ro/articles/qa-automation-2029-viitor',

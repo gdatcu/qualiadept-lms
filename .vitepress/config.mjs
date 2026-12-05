@@ -39,6 +39,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  'plan-studiu-istqb-ctfl-30-zile': {
+    title: 'Cum treci examenul ISTQB CTFL v4.0 din prima: plan de studiu pe 30 de zile',
+    description: 'Un plan concret, zi cu zi, pentru examenul ISTQB Foundation Level (CTFL v4.0): unde sunt cele 40 de puncte, cum lucrezi problemele K3, cum folosești simulările și ce scor trebuie să ai înainte de a te prezenta.',
+    image: `${SITE_URL}/images/articles/istqb-30-days-og-ro.jpg`
+  },
+  'istqb-ctfl-30-day-study-plan': {
+    title: 'How to Pass the ISTQB CTFL v4.0 Exam on Your First Try: A 30-Day Study Plan',
+    description: 'A concrete day-by-day study plan for the ISTQB Foundation Level (CTFL v4.0) exam: where the 40 points come from, how to drill K3 calculations, how to use mock exams, and the target score before booking.',
+    image: `${SITE_URL}/images/articles/istqb-30-days-og-en.jpg`
+  },
   'ai-nu-a-micsorat-qa-l-a-facut-mai-mare': {
     title: 'AI-ul nu a micșorat QA-ul. L-a făcut mai mare.',
     description: 'AI-ul scrie cod tot mai bun, dar mult mai mult decât putem verifica. Descoperă de ce a crescut munca de verificare, cum un test generat din cod poate fixa un bug și ce înseamnă asta pentru rolul de QA.',
@@ -441,6 +451,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: 'Plan de studiu ISTQB (30 zile)', link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile' },
                 { text: 'AI-ul nu a micșorat QA-ul', link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare' },
                 { text: 'Interviul QA în Era Agenților AI', link: '/ro/articles/interviu-qa-automation-era-agentilor-ai' },
                 { text: 'QA Automation în 2029', link: '/ro/articles/qa-automation-2029-viitor' },
@@ -692,6 +703,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: 'ISTQB 30-Day Study Plan', link: '/en/articles/istqb-ctfl-30-day-study-plan' },
                 { text: 'AI Didn\'t Shrink QA', link: '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger' },
                 { text: 'QA Interview in the Age of Agents', link: '/en/articles/qa-automation-interview-ai-agents' },
                 { text: 'QA Automation in 2029', link: '/en/articles/qa-automation-in-2029' },

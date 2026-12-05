@@ -886,6 +886,13 @@ const latestArticles = computed(() =>
   isEn.value
     ? [
         {
+          tag: 'ISTQB',
+          readTime: '10 min read',
+          title: 'How to Pass ISTQB CTFL v4.0 on Your First Try: 30-Day Plan',
+          excerpt: 'Where the 40 points come from, how to drill K3 calculations, and how to use timed mock exams to hit 32/40 consistently.',
+          link: '/en/articles/istqb-ctfl-30-day-study-plan'
+        },
+        {
           tag: 'QA Strategy',
           readTime: '8 min read',
           title: 'AI Didn’t Shrink QA. It Made It Bigger.',
@@ -898,16 +905,16 @@ const latestArticles = computed(() =>
           title: 'Knowing How to Write the Test No Longer Matters.',
           excerpt: 'When an AI agent writes a Playwright test in 30 seconds, QA technical interviews shift from syntax to spotting empty assertions.',
           link: '/en/articles/qa-automation-interview-ai-agents'
-        },
-        {
-          tag: 'QA Automation',
-          readTime: '7 min read',
-          title: 'QA Automation in 2029: What Disappears & What Grows',
-          excerpt: 'What gets automated by agents, which QA skills gain leverage, and three concrete steps to future-proof your career.',
-          link: '/en/articles/qa-automation-in-2029'
         }
       ]
     : [
+        {
+          tag: 'ISTQB',
+          readTime: '10 min lectură',
+          title: 'Cum treci ISTQB CTFL v4.0 din prima: plan pe 30 de zile',
+          excerpt: 'Unde sunt cele 40 de puncte, cum lucrezi problemele K3 și cum folosești simulările cronometrate ca să ajungi constant la 32/40.',
+          link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile'
+        },
         {
           tag: 'QA Strategy',
           readTime: '8 min lectură',
@@ -921,13 +928,6 @@ const latestArticles = computed(() =>
           title: 'Nu mai contează dacă știi să scrii testul. Contează ce verifică.',
           excerpt: 'Când un agent AI scrie un test Playwright în 30 de secunde, interviul tehnic QA nu mai măsoară sintaxa, ci gândirea critică.',
           link: '/ro/articles/interviu-qa-automation-era-agentilor-ai'
-        },
-        {
-          tag: 'QA Automation',
-          readTime: '7 min lectură',
-          title: 'QA Automation în 2029: ce dispare și ce devine mai valoros',
-          excerpt: 'Ce preiau agenții AI, ce competențe cresc în valoare pe piață și trei pași concreți pe care îi poți aplica imediat.',
-          link: '/ro/articles/qa-automation-2029-viitor'
         }
       ]
 )

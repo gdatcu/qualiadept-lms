@@ -11,6 +11,9 @@ describe('Article Route Mapping & Translation Switcher Utilities', () => {
     })
 
     it('returns proper mapped article routes in both directions via ARTICLE_LOCALE_MAP', () => {
+        expect(ARTICLE_LOCALE_MAP['/ro/articles/plan-studiu-istqb-ctfl-30-zile']).toBe('/en/articles/istqb-ctfl-30-day-study-plan')
+        expect(ARTICLE_LOCALE_MAP['/en/articles/istqb-ctfl-30-day-study-plan']).toBe('/ro/articles/plan-studiu-istqb-ctfl-30-zile')
+
         expect(ARTICLE_LOCALE_MAP['/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare']).toBe('/en/articles/ai-didnt-shrink-qa-it-made-it-bigger')
         expect(ARTICLE_LOCALE_MAP['/en/articles/ai-didnt-shrink-qa-it-made-it-bigger']).toBe('/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare')
 

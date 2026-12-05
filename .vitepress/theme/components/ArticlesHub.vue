@@ -150,6 +150,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: 'Cum treci examenul ISTQB CTFL v4.0 din prima: plan de studiu pe 30 de zile',
+          excerpt: 'Un plan concret, zi cu zi, pentru certificarea ISTQB Foundation Level (CTFL v4.0): unde sunt cele 40 de puncte, cum lucrezi problemele K3, cum folosești simulările și ce scor trebuie să ai înainte de examen.',
+          link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile',
+          tags: ['ISTQB', 'QA Fundamentals', 'Test Design'],
+          date: '2026-12-04',
+          displayDate: '4 Decembrie 2026',
+          readTime: '10 min lectură',
+          readMinutes: 10
+        },
+        {
           title: 'AI-ul nu a micșorat QA-ul. L-a făcut mai mare.',
           excerpt: 'AI-ul scrie cod tot mai bun, dar mult mai mult decât putem verifica. Descoperă de ce a crescut munca de verificare, cum un test generat din cod poate fixa un bug și ce înseamnă asta pentru rolul de QA.',
           link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare',
@@ -211,6 +221,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: 'How to Pass the ISTQB CTFL v4.0 Exam on Your First Try: A 30-Day Study Plan',
+          excerpt: 'A concrete day-by-day study plan for the ISTQB Foundation Level (CTFL v4.0) exam: where the 40 points come from, how to drill K3 calculations, how to use mock exams, and the target score before booking.',
+          link: '/en/articles/istqb-ctfl-30-day-study-plan',
+          tags: ['ISTQB', 'QA Fundamentals', 'Test Design'],
+          date: '2026-12-04',
+          displayDate: 'December 4, 2026',
+          readTime: '10 min read',
+          readMinutes: 10
+        },
         {
           title: 'AI Didn\'t Shrink QA. It Made It Bigger.',
           excerpt: 'AI writes better code every year, but far more of it than we can verify. Discover why verification work has grown, why a test generated from the code can lock a bug in instead of catching it, and what this means for QA roles.',
