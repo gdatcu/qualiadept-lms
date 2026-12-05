@@ -418,10 +418,24 @@ export default defineConfig({
               items: [{ text: 'Syllabus Curs', link: '/ro/sessions/linux-for-testing/syllabus' }]
             },
             {
-              text: 'Modulul 1: Fundamente Linux & Navigare',
+              text: 'Modulul 1: Fundamente & Inspectare Log-uri',
               items: [
                 { text: 'Sesiunea 1: Primii Pași & Navigarea în Fișiere', link: '/ro/sessions/linux-for-testing/session-1' },
                 { text: 'Sesiunea 2: Inspectarea & Filtrarea Log-urilor', link: '/ro/sessions/linux-for-testing/session-2' }
+              ]
+            },
+            {
+              text: 'Modulul 2: Pipeline-uri & Permisiuni',
+              items: [
+                { text: 'Sesiunea 3: Pipeline-uri, Redirecționări & awk/sed', link: '/ro/sessions/linux-for-testing/session-3' },
+                { text: 'Sesiunea 4: Permisiuni, Utilizatori & Securitate', link: '/ro/sessions/linux-for-testing/session-4' }
+              ]
+            },
+            {
+              text: 'Modulul 3: Procese, Rețea & Bash CI/CD',
+              items: [
+                { text: 'Sesiunea 5: Procese, Porturi & curl/jq', link: '/ro/sessions/linux-for-testing/session-5' },
+                { text: 'Sesiunea 6: Bash Scripting QA & CI/CD', link: '/ro/sessions/linux-for-testing/session-6' }
               ]
             }
           ],
@@ -681,10 +695,24 @@ export default defineConfig({
               items: [{ text: 'Syllabus', link: '/en/sessions/linux-for-testing/syllabus' }]
             },
             {
-              text: 'Module 1: Linux Foundations & Navigation',
+              text: 'Module 1: Foundations & Log Inspection',
               items: [
                 { text: 'Session 1: First Steps & Filesystem Navigation', link: '/en/sessions/linux-for-testing/session-1' },
                 { text: 'Session 2: Inspecting & Filtering Server Logs', link: '/en/sessions/linux-for-testing/session-2' }
+              ]
+            },
+            {
+              text: 'Module 2: Pipelines & Permissions',
+              items: [
+                { text: 'Session 3: Pipelines, Redirection & awk/sed', link: '/en/sessions/linux-for-testing/session-3' },
+                { text: 'Session 4: Permissions, Users & Security', link: '/en/sessions/linux-for-testing/session-4' }
+              ]
+            },
+            {
+              text: 'Module 3: Processes, Networking & Bash CI/CD',
+              items: [
+                { text: 'Session 5: Processes, Ports & curl/jq', link: '/en/sessions/linux-for-testing/session-5' },
+                { text: 'Session 6: Bash Scripting for QA & CI/CD', link: '/en/sessions/linux-for-testing/session-6' }
               ]
             }
           ],

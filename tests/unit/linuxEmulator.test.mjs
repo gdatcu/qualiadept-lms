@@ -60,5 +60,50 @@ describe('LinuxSession Emulator', () => {
     expect(result.success).toBe(true)
     expect(result.passed_count).toBe(2)
   })
+
+  it('verifies all 38 RO and 38 EN LinuxTerminal challenges across Sessions 1-6 (solutions pass, starters fail)', async () => {
+    const fs = await import('node:fs')
+    const path = await import('node:path')
+    const root = path.resolve(process.cwd())
+
+    let totalVerified = 0
+    for (const lang of ['ro', 'en']) {
+      for (let n = 1; n <= 6; n++) {
+        const mdPath = path.join(root, lang, 'sessions', 'linux-for-testing', `session-${n}.md`)
+        const md = fs.readFileSync(mdPath, 'utf-8')
+        const scriptMatch = md.match(/^<script\s+setup>\s*\n([\s\S]*?)\n<\/script>/m)
+        expect(scriptMatch, `Missing <script setup> in ${lang}/session-${n}.md`).not.toBeNull()
+
+        const constNames = [...scriptMatch[1].matchAll(/^const\s+([a-zA-Z0-9_]+)\s*=/gm)].map((m) => m[1])
+        const scope = new Function(`${scriptMatch[1]}\nreturn { ${constNames.join(', ')} };`)()
+
+        const tagRegex = /<LinuxTerminal\b([\s\S]*?)\/>/g
+        let m
+        while ((m = tagRegex.exec(md)) !== null) {
+          const attrs = m[1]
+          const id = attrs.match(/challenge-id="([^"]+)"/)?.[1]
+          const initCode = scope[attrs.match(/:initial-code="([^"]+)"/)?.[1]]
+          const solution = scope[attrs.match(/:solution="([^"]+)"/)?.[1]]
+          const testCases = scope[attrs.match(/:test-cases="([^"]+)"/)?.[1]]
+
+          expect(id).toBeTruthy()
+          expect(Array.isArray(testCases) && testCases.length > 0, `Empty tests for ${lang}/${id}`).toBe(true)
+
+          const solRes = verifyLinuxChallenge(solution, testCases)
+          expect(
+            solRes.success,
+            `Solution failed for ${lang}/${id}: ${JSON.stringify(solRes.tests.filter((t) => !t.passed))} | stderr=${solRes.stderr}`
+          ).toBe(true)
+
+          const initRes = verifyLinuxChallenge(initCode, testCases)
+          expect(initRes.success, `Starter code should NOT pass all tests for ${lang}/${id}`).toBe(false)
+
+          totalVerified++
+        }
+      }
+    }
+    expect(totalVerified).toBe(76)
+  })
 })
+
 
