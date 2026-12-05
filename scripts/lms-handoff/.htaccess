@@ -1,0 +1,29 @@
+# ==============================================================================
+# QualiAdept LMS — 30-Day Migration Handoff (.htaccess pentru lms.qualiadept.eu)
+# ==============================================================================
+# 1. Permite reînnoirea automată SSL (AutoSSL / Let's Encrypt) în /.well-known/
+# 2. Trimite 301 direct pentru crawlere (SEO / Google Search Console / Social)
+# 3. Servește /migrate.html pentru browsere, transferând automat localStorage
+#    către https://qualiadept.eu fără pierdere de progres pentru anonimi.
+#
+# După 30 de zile, înlocuiește acest fișier cu redirectul 301 pur și șterge
+# migrate.html.
+# ==============================================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Nu atinge verificările SSL (AutoSSL / Let's Encrypt)
+    RewriteCond %{REQUEST_URI} ^/\.well-known/
+    RewriteRule ^ - [L]
+
+    # 2. Crawlere & preview-uri social primesc 301 permanent direct (SEO-safe)
+    RewriteCond %{HTTP_USER_AGENT} (Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|facebookexternalhit|LinkedInBot|Twitterbot|WhatsApp|Slackbot|Discordbot|TelegramBot|curl|Wget) [NC]
+    RewriteRule ^(.*)$ https://qualiadept.eu/$1 [R=301,L,NE]
+
+    # 3. Browserele normale primesc pagina de handoff care transferă localStorage
+    RewriteCond %{REQUEST_URI} !^/migrate\.html$
+    RewriteRule ^ /migrate.html [L]
+</IfModule>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Redirecting to QualiAdept…</title>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=https://qualiadept.eu/" />
+  </noscript>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1220;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .box {
+      text-align: center;
+      padding: 24px;
+      max-width: 420px;
+    }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <p>Se redirecționează către <strong>qualiadept.eu</strong>…</p>
+    <p><a id="fallback-link" href="https://qualiadept.eu/">Continuă manual →</a></p>
+  </div>
+  <script>
+    (function () {
+      var TARGET_ORIGIN = 'https://qualiadept.eu';
+      var path = window.location.pathname || '/';
+      if (path === '/migrate.html') path = '/';
+      var search = window.location.search || '';
+      var origHash = window.location.hash || '';
+      var fallbackUrl = TARGET_ORIGIN + path + search + origHash;
+
+      var link = document.getElementById('fallback-link');
+      if (link) link.href = fallbackUrl;
+
+      function safeParse(raw, fallback) {
+        if (!raw) return fallback;
+        try { return JSON.parse(raw) || fallback; } catch (_) { return fallback; }
+      }
+
+      function encodeBase64Url(obj) {
+        var json = JSON.stringify(obj);
+        var bytes = new TextEncoder().encode(json);
+        var binary = '';
+        for (var i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      try {
+        var ls = window.localStorage;
+        if (!ls) {
+          window.location.replace(fallbackUrl);
+          return;
+        }
+
+        var completedLessons = safeParse(ls.getItem('qualiadept_completed_lessons_v1'), {});
+        var istqbRaw = safeParse(ls.getItem('qualiadept_istqb_simulator_v1'), {});
+        var istqbStats = {
+          history: Array.isArray(istqbRaw.history) ? istqbRaw.history.slice(0, 30) : [],
+          chapterLifetime: (istqbRaw.chapterLifetime && typeof istqbRaw.chapterLifetime === 'object') ? istqbRaw.chapterLifetime : {}
+        };
+        var hubBookmarks = safeParse(ls.getItem('qualiadept_hub_bookmarks_v1'), []);
+        if (!Array.isArray(hubBookmarks)) hubBookmarks = [];
+        hubBookmarks = hubBookmarks.slice(0, 100);
+
+        var central = safeParse(ls.getItem('qa_python_progress'), {});
+        var codeSnippets = {};
+        var totalSnippetChars = 0;
+        var MAX_SNIPPET_BUDGET = 40000;
+
+        for (var i = 0; i < ls.length; i++) {
+          var key = ls.key(i);
+          if (key && key.indexOf('qa_py_code_') === 0) {
+            var code = ls.getItem(key);
+            if (typeof code === 'string' && code.length > 0 && totalSnippetChars + code.length <= MAX_SNIPPET_BUDGET) {
+              codeSnippets[key.slice('qa_py_code_'.length)] = code;
+              totalSnippetChars += code.length;
+            }
+          }
+        }
+
+        var prefs = {};
+        var prefKeys = ['qualiadept_visitor_id', 'qualiadept_sidebar_collapsed', 'vitepress-theme-appearance'];
+        for (var j = 0; j < prefKeys.length; j++) {
+          var pv = ls.getItem(prefKeys[j]);
+          if (typeof pv === 'string' && pv.length > 0 && pv.length <= 256) {
+            prefs[prefKeys[j]] = pv;
+          }
+        }
+
+        var hasLearning =
+          Object.keys(completedLessons).length > 0 ||
+          istqbStats.history.length > 0 ||
+          Object.keys(istqbStats.chapterLifetime).length > 0 ||
+          hubBookmarks.length > 0 ||
+          Object.keys(central).length > 0 ||
+          Object.keys(codeSnippets).length > 0;
+
+        var hasPrefs = Object.keys(prefs).length > 0;
+
+        if (!hasLearning && !hasPrefs) {
+          window.location.replace(fallbackUrl);
+          return;
+        }
+
+        var payload = {
+          v: 1,
+          h: origHash,
+          learning: {
+            completed_lessons: completedLessons,
+            istqb_stats: istqbStats,
+            hub_bookmarks: hubBookmarks,
+            challenge_progress: {
+              central: central,
+              codeSnippets: codeSnippets
+            }
+          },
+          prefs: prefs
+        };
+
+        var encoded = encodeBase64Url(payload);
+        // Safety cap: if payload still exceeds ~90KB, drop codeSnippets and keep core progress
+        if (encoded.length > 90000) {
+          payload.learning.challenge_progress.codeSnippets = {};
+          encoded = encodeBase64Url(payload);
+        }
+
+        window.location.replace(TARGET_ORIGIN + path + search + '#qa_migrate=' + encoded);
+      } catch (_) {
+        window.location.replace(fallbackUrl);
+      }
+    })();
+  </script>
+</body>
+</html>

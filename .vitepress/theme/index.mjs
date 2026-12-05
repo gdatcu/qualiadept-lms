@@ -23,6 +23,7 @@ import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
 import InteractiveChallenge from './components/InteractiveChallenge.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
+import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import './custom.css'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
@@ -85,6 +86,21 @@ export default {
         app.component('InteractiveChallenge', InteractiveChallenge)
 
         if (inBrowser) {
+            // Seamlessly import anonymous localStorage progress handed off from lms.qualiadept.eu
+            const migrationResult = consumeMigratedLocalStorage()
+            if (migrationResult.hadLearningProgress) {
+                const isEn = window.location.pathname.startsWith('/en/')
+                setTimeout(() => {
+                    showToast(
+                        isEn
+                            ? 'Your local progress has been automatically transferred to qualiadept.eu!'
+                            : 'Progresul tău local a fost transferat automat pe qualiadept.eu!',
+                        'success',
+                        5000
+                    )
+                }, 400)
+            }
+
             // Intercept clicks on translation switcher in capture phase for instant, smooth mapping
             document.addEventListener('click', (e) => {
                 const link = e.target.closest('a')
