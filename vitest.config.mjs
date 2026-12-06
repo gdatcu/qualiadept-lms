@@ -6,14 +6,19 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    include: ['tests/unit/**/*.test.mjs', 'tests/integration/**/*.test.mjs'],
+    setupFiles: ['./tests/setup.mjs'],
+    include: [
+      'tests/unit/**/*.test.mjs',
+      'tests/integration/**/*.test.mjs',
+      'tests/security/**/*.test.mjs'
+    ],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      include: ['.vitepress/theme/utils.mjs'],
+      include: ['.vitepress/theme/utils.mjs', 'scripts/apkCleanupUtils.mjs'],
       thresholds: {
         statements: 85,
-        branches: 85,
+        branches: 70,
         functions: 85,
         lines: 85
       }

@@ -598,6 +598,15 @@
     </section>
 
     <!-- ================================================================
+         6.5 ANDROID MOBILE APP (APK) DOWNLOAD BAND
+         ================================================================ -->
+    <section id="android-app" class="acad-section android-app-section">
+      <div class="acad-container">
+        <AndroidAppDownloadCard :lang="props.lang" />
+      </div>
+    </section>
+
+    <!-- ================================================================
          7. COMMUNITY SUPPORT — BUY ME A COFFEE BANNER
          ================================================================ -->
     <section class="acad-section support-section">
@@ -615,6 +624,7 @@ import { COURSES_CATALOG } from '../coursesCatalog.mjs'
 import HeroInteractiveStage from './HeroInteractiveStage.vue'
 import CourseCoverArt from './CourseCoverArt.vue'
 import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
+import AndroidAppDownloadCard from './AndroidAppDownloadCard.vue'
 import { getSyncState } from '../cloudProgressSync.mjs'
 
 const props = defineProps({

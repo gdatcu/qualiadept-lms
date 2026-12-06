@@ -15,7 +15,7 @@
   --qa-cobalt: #0B6BB8;
   --qa-cobalt-hover: #085594;
   --qa-cobalt-soft: rgba(11, 107, 184, 0.09);
-  --qa-emerald: #0E9F6E;
+  --qa-emerald: #047857;
   --qa-emerald-soft: rgba(14, 159, 110, 0.10);
   --qa-amber: #D97706;
   --qa-amber-soft: rgba(217, 119, 6, 0.10);
@@ -44,7 +44,7 @@
 
   --vp-c-text-1: #0D1520;
   --vp-c-text-2: #3E4C5E;
-  --vp-c-text-3: #64748B;
+  --vp-c-text-3: #475569;
   --vp-c-divider: rgba(15, 23, 42, 0.09);
   --vp-c-gutter: rgba(15, 23, 42, 0.09);
 
@@ -63,7 +63,7 @@
   --vp-code-copy-code-active-text: #0D1520;
   --vp-code-bg: rgba(11, 107, 184, 0.08);
   --vp-code-color: #085594;
-  --vp-c-tip-1: #0E9F6E;
+  --vp-c-tip-1: #047857;
   --vp-c-tip-soft: rgba(14, 159, 110, 0.09);
   --vp-c-warning-1: #D97706;
   --vp-c-warning-soft: rgba(217, 119, 6, 0.09);

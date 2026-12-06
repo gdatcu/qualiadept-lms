@@ -179,7 +179,7 @@ function resolvePageSeo(pageData) {
 export default defineConfig({
   appearance: 'dark',
   ignoreDeadLinks: true,
-  srcExclude: ['**/playwright-report/**', '**/test-results/**', '**/coverage/**', '**/backups/**'],
+  srcExclude: ['**/playwright-report/**', '**/test-results/**', '**/coverage/**', '**/backups/**', '**/android/**', '**/artifacts/**', '**/.vitepress/mobile-dist/**'],
   markdown: {
     config(md) {
       const defaultCodeInline = md.renderer.rules.code_inline
@@ -191,6 +191,7 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0B6BB8' }],
     ['meta', { property: 'og:site_name', content: 'QualiAdept LMS' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
@@ -223,6 +224,8 @@ export default defineConfig({
       title: "QualiAdept LMS",
       description: "Platforma oficială de cursuri QA",
       themeConfig: {
+        darkModeSwitchTitle: 'Comută pe tema întunecată',
+        lightModeSwitchTitle: 'Comută pe tema luminoasă',
         outline: { level: [2, 3], label: 'În această sesiune' },
         docFooter: { prev: 'Înapoi', next: 'Înainte' },
         nav: [
@@ -500,6 +503,8 @@ export default defineConfig({
       title: "QualiAdept LMS",
       description: "Official QA training platform",
       themeConfig: {
+        darkModeSwitchTitle: 'Switch to dark theme',
+        lightModeSwitchTitle: 'Switch to light theme',
         outline: { level: [2, 3], label: 'In this session' },
         docFooter: { prev: 'Previous', next: 'Next' },
         nav: [

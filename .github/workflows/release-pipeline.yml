@@ -1,0 +1,275 @@
+name: 5-Layer Test, Security & Gated Release Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: release-pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # LAYERS 1, 2 & 4 (Static + Audit) + PRODUCTION BUILD
+  # ============================================================================
+  unit-integration-security:
+    name: Layers 1, 2 & 4 Static + Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Layer 1 & 2 — Unit, Data Integrity & Component Integration Tests + Coverage
+        run: npm run test:coverage
+
+      - name: Layer 4 — Static Security & .htaccess Header Audit
+        run: npm run test:security
+
+      - name: Layer 4 — Production Dependency Security Audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build production VitePress site
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: npm run docs:build
+
+      - name: Prepare lean Capacitor mobile web bundle
+        run: npm run mobile:prepare
+
+      - name: Upload production web dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: .vitepress/dist
+          include-hidden-files: true
+          retention-days: 3
+
+      - name: Upload lean mobile dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-dist
+          path: .vitepress/mobile-dist
+          retention-days: 3
+
+  # ============================================================================
+  # LAYERS 3 & 4 (Runtime): PLAYWRIGHT E2E, OFFLINE, WCAG 2.1 AA & SECURITY
+  # ============================================================================
+  playwright-e2e-offline-a11y-security:
+    name: Layers 3 & 4 — Playwright E2E, Offline, A11y & Security
+    needs: unit-integration-security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download production web dist
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: .vitepress/dist
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E, Offline, Accessibility & Security Suites (Desktop + Mobile)
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  # ============================================================================
+  # LAYER 5: CAPACITOR ANDROID BUILD (DEBUG + SIGNED RELEASE) & APPIUM E2E
+  # ============================================================================
+  android-apk-and-appium-e2e:
+    name: Layer 5 — Android APK Build & Appium E2E
+    needs: unit-integration-security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download lean mobile dist
+        uses: actions/download-artifact@v4
+        with:
+          name: mobile-dist
+          path: .vitepress/mobile-dist
+
+      - name: Sync Capacitor Android project
+        run: npx cap sync android
+
+      - name: Build Debug APK (for Appium WebView E2E)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Build Signed Release APK (for Hostico distribution)
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="$(pwd)/app/release.keystore"
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_FILE}"
+            STORE_PASS="${ANDROID_KEYSTORE_PASSWORD}"
+            KEY_ALIAS="${ANDROID_KEY_ALIAS}"
+            KEY_PASS="${ANDROID_KEY_PASSWORD}"
+          else
+            STORE_PASS="qualiadept-release-pass"
+            KEY_ALIAS="qualiadept"
+            KEY_PASS="qualiadept-release-pass"
+            keytool -genkeypair -v \
+              -keystore "${KEYSTORE_FILE}" \
+              -alias "${KEY_ALIAS}" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "${STORE_PASS}" \
+              -keypass "${KEY_PASS}" \
+              -dname "CN=QualiAdept LMS, OU=Engineering, O=QualiAdept, C=RO"
+          fi
+
+          ./gradlew assembleRelease --no-daemon \
+            -PappVersionCode="${GITHUB_RUN_NUMBER:-1}" \
+            -Pandroid.injected.signing.store.file="${KEYSTORE_FILE}" \
+            -Pandroid.injected.signing.store.password="${STORE_PASS}" \
+            -Pandroid.injected.signing.key.alias="${KEY_ALIAS}" \
+            -Pandroid.injected.signing.key.password="${KEY_PASS}"
+
+      - name: Install Appium & UiAutomator2 driver
+        run: |
+          npm install -g appium
+          appium driver install uiautomator2
+
+      - name: Enable KVM permissions for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm || true
+          sudo chmod 666 /dev/kvm || true
+
+      - name: Run Layer 5 Native Android Appium E2E on Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash scripts/run-appium-ci.sh
+
+      - name: Stage verified Release APK and generate apk-info.json
+        run: |
+          mkdir -p artifacts/apk
+          cp android/app/build/outputs/apk/release/app-release.apk artifacts/apk/qualiadept-lms-latest.apk
+          node scripts/generate-apk-metadata.mjs
+
+      - name: Upload verified Android Release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-apk
+          path: artifacts/apk
+          retention-days: 14
+
+  # ============================================================================
+  # STRICTLY-GATED PRODUCTION DEPLOYMENT TO HOSTICO (WEB/PWA + LATEST APK ONLY)
+  # ============================================================================
+  deploy:
+    name: Deploy Web/PWA & Latest APK to Hostico
+    needs:
+      - playwright-e2e-offline-a11y-security
+      - android-apk-and-appium-e2e
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies (for Hostico APK FTP cleanup & upload)
+        run: npm ci
+
+      - name: Download verified production web dist
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: .vitepress/dist
+
+      - name: Download verified latest Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release-apk
+          path: artifacts/apk
+
+      - name: Deploy Web/PWA files to Hostico (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: .vitepress/dist/
+          server-dir: /
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+
+      - name: Upload latest APK & remove all old APKs on Hostico
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: node scripts/deploy-apk-hostico.mjs

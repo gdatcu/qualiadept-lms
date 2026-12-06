@@ -40,10 +40,21 @@ Options -Indexes
     RewriteRule ^en/sessions/?$ /en/ [R=301,L]
 </IfModule>
 
-# 4. Security Headers
+# 4. Android APK MIME Type & Download Header
+AddType application/vnd.android.package-archive .apk
+<FilesMatch "\.apk$">
+    <IfModule mod_headers.c>
+        Header set Content-Disposition "attachment"
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </IfModule>
+</FilesMatch>
+
+# 5. Strict Security Headers
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Frame-Options "DENY"
     Header always set X-XSS-Protection "1; mode=block"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://qualiadept.eu https://img.shields.io https://*.googleusercontent.com; connect-src 'self' https://qualiadeptlms.kinde.com https://uibnmpubdszfpuydefkg.supabase.co wss://uibnmpubdszfpuydefkg.supabase.co https://cdn.jsdelivr.net https://api.github.com https://godbolt.org https://api.kotlinlang.org; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://docs.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://qualiadeptlms.kinde.com"
 </IfModule>

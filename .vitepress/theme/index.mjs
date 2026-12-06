@@ -22,6 +22,7 @@ import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
 import InteractiveChallenge from './components/InteractiveChallenge.vue'
+import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import './custom.css'
@@ -47,6 +48,21 @@ export default {
         const initZoom = () => {
             mediumZoom('.vp-doc img:not(.medium-zoom-image)', { background: 'var(--vp-c-bg)' })
         }
+        const ensureAccessibleThemeToggle = () => {
+            if (!inBrowser) return
+            const isEn = window.location.pathname.startsWith('/en/')
+            const label = isEn ? 'Toggle color theme' : 'Comută tema de culoare'
+            document.querySelectorAll('button.VPSwitchAppearance').forEach((btn) => {
+                if (!btn.getAttribute('aria-label')) {
+                    btn.setAttribute('aria-label', label)
+                }
+            })
+            document.querySelectorAll('.VPNavBarTitle a.title').forEach((link) => {
+                if (!link.getAttribute('aria-label')) {
+                    link.setAttribute('aria-label', 'QualiAdept LMS')
+                }
+            })
+        }
         onMounted(() => {
             initZoom()
             if (inBrowser) {
@@ -55,6 +71,7 @@ export default {
                     window.location.replace(mapped)
                 }
                 updateTranslationLinks({ pathname: window.location.pathname, doc: document })
+                ensureAccessibleThemeToggle()
             }
         })
         watch(
@@ -63,6 +80,7 @@ export default {
                 initZoom()
                 if (inBrowser) {
                     updateTranslationLinks({ pathname: window.location.pathname, doc: document })
+                    ensureAccessibleThemeToggle()
                 }
             })
         )
@@ -84,8 +102,16 @@ export default {
         app.component('IstqbExamSimulator', IstqbExamSimulator)
         app.component('BuyMeACoffeeCard', BuyMeACoffeeCard)
         app.component('InteractiveChallenge', InteractiveChallenge)
+        app.component('AndroidAppDownloadCard', AndroidAppDownloadCard)
 
         if (inBrowser) {
+            // Register PWA Service Worker for offline resilience (web/PWA only, skip inside native Capacitor WebView)
+            if ('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(() => {})
+                })
+            }
+
             // Seamlessly import anonymous localStorage progress handed off from lms.qualiadept.eu
             const migrationResult = consumeMigratedLocalStorage()
             if (migrationResult.hadLearningProgress) {

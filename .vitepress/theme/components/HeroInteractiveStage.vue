@@ -32,7 +32,7 @@
           {{ idx + 1 }}
         </span>
       </div>
-      <pre class="deck-code"><code v-for="(line, idx) in activeCodeLines" :key="idx" class="code-line" :class="{ 'is-bug-line': bugInjected && idx === currentLab.bugLineIndex }" v-html="line"></code></pre>
+      <pre class="deck-code" tabindex="0" aria-label="Interactive QA code snippet"><code v-for="(line, idx) in activeCodeLines" :key="idx" class="code-line" :class="{ 'is-bug-line': bugInjected && idx === currentLab.bugLineIndex }" v-html="line"></code></pre>
     </div>
 
     <!-- Interactive Runner Output Panel -->
@@ -404,7 +404,7 @@ onUnmounted(() => {
 .deck-filename {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 0.7rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 /* Code Surface */
@@ -631,7 +631,7 @@ onUnmounted(() => {
 }
 
 .assertion-ms {
-  color: #64748b;
+  color: #94a3b8;
   flex-shrink: 0;
 }
 

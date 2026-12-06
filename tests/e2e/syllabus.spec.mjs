@@ -1,5 +1,16 @@
 import { test, expect } from '@playwright/test'
 
+async function ensureSidebarVisible(page) {
+    const sidebar = page.locator('.VPSidebar')
+    if (!(await sidebar.isVisible())) {
+        const menuBtn = page.locator('.VPLocalNav button.menu').first()
+        if (await menuBtn.isVisible()) {
+            await menuBtn.click()
+        }
+    }
+    return sidebar
+}
+
 test.describe('Course Syllabus & PDF Link E2E Tests', () => {
     test.beforeEach(async ({ page }) => {
         await page.addInitScript(() => {
@@ -29,7 +40,7 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
     test('verifies sidebar module navigation for IT Masterclass', async ({ page }) => {
         await page.goto('/ro/sessions/it-made-easy/syllabus')
         
-        const sidebar = page.locator('.VPSidebar')
+        const sidebar = await ensureSidebarVisible(page)
         await expect(sidebar).toBeVisible()
         await expect(sidebar).toContainText('Modulul 1: Hardware')
         await expect(sidebar).toContainText('Modulul 2: Logică Digitală')
@@ -278,7 +289,7 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
         await expect(sqlBtn).toBeVisible()
         await expect(sqlBtn).toHaveAttribute('href', '/sql/masterclass-qa-manual/SAMPLE_DB.sql')
 
-        const sidebar = page.locator('.VPSidebar')
+        const sidebar = await ensureSidebarVisible(page)
         await expect(sidebar).toBeVisible()
         await expect(sidebar).toContainText('Modulul 1: Fundamentele')
         await expect(sidebar).toContainText('Modulul 2: Tehnici de Design')
@@ -300,7 +311,7 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
         await expect(sqlBtn).toBeVisible()
         await expect(sqlBtn).toHaveAttribute('href', '/sql/masterclass-qa-manual/SAMPLE_DB.sql')
 
-        const sidebar = page.locator('.VPSidebar')
+        const sidebar = await ensureSidebarVisible(page)
         await expect(sidebar).toBeVisible()
         await expect(sidebar).toContainText('Module 1: Fundamentals')
         await expect(sidebar).toContainText('Module 2: Test Design')
