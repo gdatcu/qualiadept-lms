@@ -11,6 +11,7 @@ export const config = {
   path: '/',
   specs: ['./app.e2e.mjs'],
   maxInstances: 1,
+  strictSelectors: false,
   capabilities: [
     {
       platformName: 'Android',
