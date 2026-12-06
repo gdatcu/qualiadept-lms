@@ -23,6 +23,7 @@ import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
 import InteractiveChallenge from './components/InteractiveChallenge.vue'
 import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
+import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import './custom.css'
@@ -39,7 +40,7 @@ export default {
             'doc-before': () => h(CoursePageHeader),
             'doc-after': () => h(BuyMeACoffeeCard, { variant: 'doc' }),
             'aside-top': () => h(BuyMeACoffeeCard, { variant: 'aside' }),
-            'layout-bottom': () => [h(CharacterCompanion), h(CloudAuthModal)]
+            'layout-bottom': () => [h(CharacterCompanion), h(CloudAuthModal), h(AndroidAutoUpdateBanner)]
         })
     },
 
