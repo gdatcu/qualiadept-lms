@@ -5,6 +5,15 @@ description: "Transformă-ți cariera în IT și Software Testing alături de Mr
 ---
 <script setup>
 if (typeof window !== 'undefined') {
-  window.location.href = '/ro/'
+  const params = new URLSearchParams(window.location.search)
+  if (params.has('code') || params.has('state')) {
+    setTimeout(() => {
+      if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+        window.location.replace('/ro/')
+      }
+    }, 1500)
+  } else {
+    window.location.href = '/ro/'
+  }
 }
 </script>

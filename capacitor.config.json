@@ -3,7 +3,11 @@
   "appName": "QualiAdept LMS",
   "webDir": ".vitepress/mobile-dist",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "allowNavigation": [
+      "qualiadeptlms.kinde.com",
+      "*.kinde.com"
+    ]
   },
   "android": {
     "allowMixedContent": false
