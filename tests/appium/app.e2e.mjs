@@ -55,11 +55,26 @@ describe('Layer 5 — Native Android App E2E (Capacitor + Appium)', () => {
     // Switch back to NATIVE_APP before terminating & relaunching
     await browser.switchContext('NATIVE_APP')
     await browser.terminateApp(APP_ID)
-    await browser.pause(500)
+    await browser.pause(1000)
     await browser.activateApp(APP_ID)
+
+    // Allow Android Activity & initial VitePress / -> /ro/ redirect to settle before attaching Chromedriver
+    await browser.pause(4000)
 
     // Switch back into WebView and verify UI & persisted state survived restart
     await switchToWebView()
+
+    await browser.waitUntil(
+      async () => {
+        try {
+          const url = await browser.getUrl()
+          return url.includes('/ro/')
+        } catch {
+          return false
+        }
+      },
+      { timeout: 25000, interval: 500, timeoutMsg: 'Expected WebView URL to reach /ro/ after relaunch' }
+    )
 
     const brandAfterRestart = await $('//*[contains(text(), "QualiAdept")]')
     await brandAfterRestart.waitForDisplayed({ timeout: 25000 })
