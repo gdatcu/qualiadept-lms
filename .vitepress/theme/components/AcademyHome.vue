@@ -47,6 +47,12 @@
             <a href="#catalog" class="btn-secondary">
               {{ isEn ? 'All 8 courses' : 'Cele 8 cursuri' }}
             </a>
+            <a :href="isEn ? '/en/android-app' : '/ro/android-app'" class="btn-android-hero">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+              </svg>
+              <span>{{ isEn ? 'Android App (APK)' : 'Aplicație Android (APK)' }}</span>
+            </a>
           </div>
 
           <!-- Free Account Cloud Sync Micro-Callout (Above the Fold) -->

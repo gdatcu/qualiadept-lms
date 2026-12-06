@@ -1,7 +1,9 @@
 import { defineConfig } from 'vitepress'
 
 const SITE_URL = 'https://qualiadept.eu'
-const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview.jpg`
+const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview-v2.jpg`
+const ANDROID_APP_OG_IMAGE = `${SITE_URL}/images/og-android-app.jpg`
+const ISTQB_SIM_OG_IMAGE = `${SITE_URL}/images/og-istqb-simulator.jpg`
 
 const COURSE_META = {
   'it-made-easy': {
@@ -156,6 +158,10 @@ function resolvePageSeo(pageData) {
     ogImage = pageData.frontmatter.ogImage.startsWith('http')
       ? pageData.frontmatter.ogImage
       : `${SITE_URL}${pageData.frontmatter.ogImage}`
+  } else if (rel.includes('android-app')) {
+    ogImage = ANDROID_APP_OG_IMAGE
+  } else if (rel.includes('istqb-simulator')) {
+    ogImage = ISTQB_SIM_OG_IMAGE
   } else if (articleMeta?.image) {
     ogImage = articleMeta.image
   }
@@ -244,6 +250,7 @@ export default defineConfig({
             ]
           },
           { text: 'Simulator ISTQB', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' },
+          { text: 'Aplicație Android', link: '/ro/android-app' },
           { text: 'Articole', link: '/ro/articles/' },
           {
             text: 'Susține',
@@ -523,6 +530,7 @@ export default defineConfig({
             ]
           },
           { text: 'ISTQB Simulator', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' },
+          { text: 'Android App', link: '/en/android-app' },
           { text: 'Articles', link: '/en/articles/' },
           {
             text: 'Support',

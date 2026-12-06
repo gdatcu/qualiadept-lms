@@ -38,7 +38,7 @@ export default {
             'nav-bar-content-before': () => h(SidebarToggle),
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
             'doc-before': () => h(CoursePageHeader),
-            'doc-after': () => h(BuyMeACoffeeCard, { variant: 'doc' }),
+            'doc-after': () => [h(AndroidAppDownloadCard, { variant: 'compact' }), h(BuyMeACoffeeCard, { variant: 'doc' })],
             'aside-top': () => h(BuyMeACoffeeCard, { variant: 'aside' }),
             'layout-bottom': () => [h(CharacterCompanion), h(CloudAuthModal), h(AndroidAutoUpdateBanner)]
         })
@@ -106,6 +106,10 @@ export default {
         app.component('AndroidAppDownloadCard', AndroidAppDownloadCard)
 
         if (inBrowser) {
+            if (window.Capacitor?.isNativePlatform?.()) {
+                document.documentElement.classList.add('is-native-app')
+            }
+
             // Register PWA Service Worker for offline resilience (web/PWA only, skip inside native Capacitor WebView)
             if ('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()) {
                 window.addEventListener('load', () => {
