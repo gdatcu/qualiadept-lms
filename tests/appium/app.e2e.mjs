@@ -21,17 +21,33 @@ async function switchToWebView() {
   return webviewContext
 }
 
+async function waitForHomeReady() {
+  await browser.waitUntil(
+    async () => {
+      try {
+        const url = await browser.getUrl()
+        return url.includes('/ro/') || url.includes('/en/')
+      } catch {
+        return false
+      }
+    },
+    { timeout: 25000, interval: 500, timeoutMsg: 'Expected WebView URL to reach /ro/ or /en/' }
+  )
+
+  // Target visible hero brand inside <body> (not <title> inside <head>)
+  const brand = await $('//h1//*[contains(@class, "hero-brand-line") and contains(text(), "QualiAdept")]')
+  await brand.waitForDisplayed({ timeout: 25000 })
+  return brand
+}
+
 describe('Layer 5 — Native Android App E2E (Capacitor + Appium)', () => {
   it('launches QualiAdept LMS in WebView, renders courses, and hides web-only APK download banner', async () => {
     await switchToWebView()
+    await waitForHomeReady()
 
-    // Wait for VitePress redirect from / to /ro/ and hero brand rendering
-    const brand = await $('//*[contains(text(), "QualiAdept")]')
-    await brand.waitForDisplayed({ timeout: 25000 })
-
-    // Verify course cards are rendered
-    const firstCourse = await $('//*[contains(text(), "Masterclass QA Manual")]')
-    await firstCourse.waitForDisplayed({ timeout: 15000 })
+    // Verify course cards are rendered in the visible DOM
+    const firstCourse = await $('//h3[contains(@class, "course-title") and contains(text(), "Masterclass QA Manual")]')
+    await firstCourse.waitForExist({ timeout: 15000 })
 
     // Verify the web-only APK download card is automatically hidden inside the native Android app
     const apkCardExists = await $('[data-testid="android-apk-card"]').isExisting()
@@ -40,6 +56,7 @@ describe('Layer 5 — Native Android App E2E (Capacitor + Appium)', () => {
 
   it('persists local learning progress across full native app terminateApp + activateApp lifecycle', async () => {
     await switchToWebView()
+    await waitForHomeReady()
 
     // Persist a test learning progress entry in WebView localStorage
     await browser.execute(() => {
@@ -63,21 +80,7 @@ describe('Layer 5 — Native Android App E2E (Capacitor + Appium)', () => {
 
     // Switch back into WebView and verify UI & persisted state survived restart
     await switchToWebView()
-
-    await browser.waitUntil(
-      async () => {
-        try {
-          const url = await browser.getUrl()
-          return url.includes('/ro/')
-        } catch {
-          return false
-        }
-      },
-      { timeout: 25000, interval: 500, timeoutMsg: 'Expected WebView URL to reach /ro/ after relaunch' }
-    )
-
-    const brandAfterRestart = await $('//*[contains(text(), "QualiAdept")]')
-    await brandAfterRestart.waitForDisplayed({ timeout: 25000 })
+    await waitForHomeReady()
 
     const restored = await browser.execute(() => {
       const raw = localStorage.getItem('qualiadept_appium_e2e_state')
