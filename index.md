@@ -11,7 +11,7 @@ if (typeof window !== 'undefined') {
       if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
         window.location.replace('/ro/')
       }
-    }, 1500)
+    }, 4000)
   } else {
     window.location.href = '/ro/'
   }

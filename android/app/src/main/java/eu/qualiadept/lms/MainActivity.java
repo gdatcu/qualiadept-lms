@@ -2,8 +2,10 @@ package eu.qualiadept.lms;
 
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.CookieManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 
@@ -13,7 +15,14 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
 
         if (this.bridge != null && this.bridge.getWebView() != null) {
-            this.bridge.getWebView().setWebViewClient(new BridgeWebViewClient(this.bridge) {
+            WebView webView = this.bridge.getWebView();
+
+            // Enable first- and third-party cookies so Kinde OAuth sessions persist cleanly in WebView
+            CookieManager cookieManager = CookieManager.getInstance();
+            cookieManager.setAcceptCookie(true);
+            cookieManager.setAcceptThirdPartyCookies(webView, true);
+
+            webView.setWebViewClient(new BridgeWebViewClient(this.bridge) {
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                     Uri url = request.getUrl();
@@ -35,5 +44,25 @@ public class MainActivity extends BridgeActivity {
                 }
             });
         }
+
+        // Navigate back inside the app instead of immediately exiting on Android Back press
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView webView = bridge != null ? bridge.getWebView() : null;
+                if (webView != null && webView.canGoBack()) {
+                    String currentUrl = webView.getUrl();
+                    boolean isHome = currentUrl != null
+                            && (currentUrl.equals("https://localhost/ro/")
+                                || currentUrl.equals("https://localhost/en/")
+                                || currentUrl.equals("https://localhost/"));
+                    if (!isHome) {
+                        webView.goBack();
+                        return;
+                    }
+                }
+                moveTaskToBack(true);
+            }
+        });
     }
 }

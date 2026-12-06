@@ -147,10 +147,13 @@ export default {
             }, true)
 
             try {
+                const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.())
                 const kinde = await createKindeClient({
                     client_id: 'c101f3ba9cc843a9b65b250e146b995e',
                     domain: 'https://qualiadeptlms.kinde.com',
-                    redirect_uri: window.location.origin
+                    redirect_uri: window.location.origin,
+                    logout_uri: window.location.origin,
+                    is_dangerously_use_local_storage: isNativeApp
                 })
 
                 let isAuth = await kinde.isAuthenticated()
@@ -213,6 +216,15 @@ export default {
                     window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
                 }
 
+                // After OAuth callback on root (/), transition smoothly to /ro/ via SPA router without full reload
+                if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+                    if (router?.go) {
+                        router.go('/ro/')
+                    } else {
+                        window.location.replace('/ro/')
+                    }
+                }
+
                 const applyUI = () => {
                     updateAuthUI({
                         isAuth,
@@ -230,6 +242,13 @@ export default {
 
                 setTimeout(applyUI, 100)
                 router.onAfterRouteChanged = () => setTimeout(applyUI, 100)
+
+                // Re-apply auth UI whenever the mobile hamburger menu is toggled open
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('.VPNavBarHamburger')) {
+                        setTimeout(applyUI, 80)
+                    }
+                })
 
                 router.onBeforeRouteChange = async (to) => {
                     return await handleRouteGuard({
