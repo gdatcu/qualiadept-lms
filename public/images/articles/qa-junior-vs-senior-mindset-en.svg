@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="100%" height="100%" role="img" aria-label="What the interviewer actually grades: textbook answer vs. senior diagnostic thinking">
+  <defs>
+    <linearGradient id="bgMindEn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070812"/>
+      <stop offset="50%" stop-color="#111633"/>
+      <stop offset="100%" stop-color="#0b0d1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1040" height="400" rx="20" fill="url(#bgMindEn)" stroke="#2e3668" stroke-width="1.5"/>
+  <text x="520.0" y="42" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">What the interviewer actually grades: textbook answer vs. senior diagnostic thinking</text>
+  <text x="208" y="84" fill="#fb7185" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">TEXTBOOK ANSWER (JUNIOR)</text>
+  <text x="540" y="84" fill="#34d399" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">DIAGNOSTIC THINKING (SENIOR)</text>
+  <rect x="28" y="102" width="164" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="44" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">Can't reproduce</text>
+  <rect x="204" y="102" width="320" height="48" rx="10" fill="#fb7185" fill-opacity="0.10" stroke="#fb7185" stroke-opacity="0.45"/>
+  <text x="218" y="131" fill="#fecdd3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">"Close the ticket as Cannot Reproduce."</text>
+  <rect x="536" y="102" width="476" height="48" rx="10" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="550" y="131" fill="#d1fae5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Diffs data, config, feature flags, prod logs, and real traffic.</text>
+  <rect x="28" y="164" width="164" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="44" y="193" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">API returns 200</text>
+  <rect x="204" y="164" width="320" height="48" rx="10" fill="#fb7185" fill-opacity="0.10" stroke="#fb7185" stroke-opacity="0.45"/>
+  <text x="218" y="193" fill="#fecdd3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">"Status is 200 OK, so the test passes."</text>
+  <rect x="536" y="164" width="476" height="48" rx="10" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="550" y="193" fill="#d1fae5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Asserts business payload, schema, and persisted DB state.</text>
+  <rect x="28" y="226" width="164" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="44" y="255" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">Flaky CI suite</text>
+  <rect x="204" y="226" width="320" height="48" rx="10" fill="#fb7185" fill-opacity="0.10" stroke="#fb7185" stroke-opacity="0.45"/>
+  <text x="218" y="255" fill="#fecdd3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">"Just rerun it until the pipeline is green."</text>
+  <rect x="536" y="226" width="476" height="48" rx="10" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="550" y="255" fill="#d1fae5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Quarantines, isolates root cause (timing, shared data, env).</text>
+  <rect x="28" y="288" width="164" height="48" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="44" y="317" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="700">Release pressure</text>
+  <rect x="204" y="288" width="320" height="48" rx="10" fill="#fb7185" fill-opacity="0.10" stroke="#fb7185" stroke-opacity="0.45"/>
+  <text x="218" y="317" fill="#fecdd3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">"QA blocks the release!"</text>
+  <rect x="536" y="288" width="476" height="48" rx="10" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="550" y="317" fill="#d1fae5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Frames business risk, blast radius, and mitigation options.</text>
+  <text x="520.0" y="378" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13.5">In a senior interview, you're not graded on definitions — you're graded on the questions you ask before calling a verdict.</text>
+</svg>

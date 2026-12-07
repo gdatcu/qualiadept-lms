@@ -902,6 +902,13 @@ const latestArticles = computed(() =>
   isEn.value
     ? [
         {
+          tag: 'Tech Interview',
+          readTime: '12 min read',
+          title: '10 Real-World QA Interview Scenarios (Senior vs. Textbook)',
+          excerpt: 'Prod-only bugs, double payments, lying HTTP 200 OKs, IDOR, SQL mismatches, and release decisions — how seniors actually answer.',
+          link: '/en/articles/10-real-world-qa-interview-scenarios'
+        },
+        {
           tag: 'ISTQB',
           readTime: '10 min read',
           title: 'How to Pass ISTQB CTFL v4.0 on Your First Try: 30-Day Plan',
@@ -914,16 +921,16 @@ const latestArticles = computed(() =>
           title: 'AI Didn’t Shrink QA. It Made It Bigger.',
           excerpt: 'Why verification work has expanded as AI writes more code, and why tests generated from code can lock bugs in instead of catching them.',
           link: '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger'
-        },
-        {
-          tag: 'Tech Interview',
-          readTime: '7 min read',
-          title: 'Knowing How to Write the Test No Longer Matters.',
-          excerpt: 'When an AI agent writes a Playwright test in 30 seconds, QA technical interviews shift from syntax to spotting empty assertions.',
-          link: '/en/articles/qa-automation-interview-ai-agents'
         }
       ]
     : [
+        {
+          tag: 'Tech Interview',
+          readTime: '12 min lectură',
+          title: '10 scenarii reale de interviu QA (Senior vs. Manual)',
+          excerpt: 'Bug-uri doar în producție, plăți duble, API 200 OK mincinos, IDOR, SQL și decizii de release — cum răspunde un senior.',
+          link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior'
+        },
         {
           tag: 'ISTQB',
           readTime: '10 min lectură',
@@ -937,13 +944,6 @@ const latestArticles = computed(() =>
           title: 'AI-ul nu a micșorat QA-ul. L-a făcut mai mare.',
           excerpt: 'De ce a crescut volumul muncii de verificare odată cu codul generat de AI și cum un test generat greșit poate bloca un bug în producție.',
           link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare'
-        },
-        {
-          tag: 'Tech Interview',
-          readTime: '7 min lectură',
-          title: 'Nu mai contează dacă știi să scrii testul. Contează ce verifică.',
-          excerpt: 'Când un agent AI scrie un test Playwright în 30 de secunde, interviul tehnic QA nu mai măsoară sintaxa, ci gândirea critică.',
-          link: '/ro/articles/interviu-qa-automation-era-agentilor-ai'
         }
       ]
 )

@@ -41,6 +41,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  '10-scenarii-interviu-qa-raspunsuri-senior': {
+    title: '10 scenarii reale de interviu QA (și cum răspunde un senior, nu un manual)',
+    description: 'Nu te întreabă nimeni definiția Smoke Testing. Iată 10 scenarii reale de interviu QA — de la bug-uri doar în producție și plăți duble, la IDOR, SQL și decizii de release — cu diferența dintre răspunsul de manual și gândirea de senior.',
+    image: `${SITE_URL}/images/articles/qa-interview-scenarios-og-ro.jpg`
+  },
+  '10-real-world-qa-interview-scenarios': {
+    title: '10 Real-World QA Interview Scenarios (And How a Senior Answers, Not a Textbook)',
+    description: 'Nobody gets hired for defining Smoke Testing anymore. Here are 10 real-world QA interview scenarios — from prod-only bugs and double payments to IDOR, SQL mismatches, and release decisions — with textbook vs. senior answers.',
+    image: `${SITE_URL}/images/articles/qa-interview-scenarios-og-en.jpg`
+  },
   'plan-studiu-istqb-ctfl-30-zile': {
     title: 'Cum treci examenul ISTQB CTFL v4.0 din prima: plan de studiu pe 30 de zile',
     description: 'Un plan concret, zi cu zi, pentru examenul ISTQB Foundation Level (CTFL v4.0): unde sunt cele 40 de puncte, cum lucrezi problemele K3, cum folosești simulările și ce scor trebuie să ai înainte de a te prezenta.',
@@ -486,6 +496,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: '10 scenarii de interviu QA', link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior' },
                 { text: 'Plan de studiu ISTQB (30 zile)', link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile' },
                 { text: 'AI-ul nu a micșorat QA-ul', link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare' },
                 { text: 'Interviul QA în Era Agenților AI', link: '/ro/articles/interviu-qa-automation-era-agentilor-ai' },
@@ -766,6 +777,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: '10 QA Interview Scenarios', link: '/en/articles/10-real-world-qa-interview-scenarios' },
                 { text: 'ISTQB 30-Day Study Plan', link: '/en/articles/istqb-ctfl-30-day-study-plan' },
                 { text: 'AI Didn\'t Shrink QA', link: '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger' },
                 { text: 'QA Interview in the Age of Agents', link: '/en/articles/qa-automation-interview-ai-agents' },

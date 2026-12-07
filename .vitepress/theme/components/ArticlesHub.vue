@@ -150,6 +150,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: '10 scenarii reale de interviu QA (și cum răspunde un senior, nu un manual)',
+          excerpt: 'De la bug-uri doar în producție și dublu-click pe Plătește, la API 200 OK mincinos, IDOR, SQL și decizii de release — diferența concretă dintre răspunsul de manual și gândirea de senior.',
+          link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior',
+          tags: ['Tech Interview', 'QA Fundamentals', 'QA Strategy'],
+          date: '2026-12-07',
+          displayDate: '7 Decembrie 2026',
+          readTime: '12 min lectură',
+          readMinutes: 12
+        },
+        {
           title: 'Cum treci examenul ISTQB CTFL v4.0 din prima: plan de studiu pe 30 de zile',
           excerpt: 'Un plan concret, zi cu zi, pentru certificarea ISTQB Foundation Level (CTFL v4.0): unde sunt cele 40 de puncte, cum lucrezi problemele K3, cum folosești simulările și ce scor trebuie să ai înainte de examen.',
           link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile',
@@ -221,6 +231,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: '10 Real-World QA Interview Scenarios (And How a Senior Answers, Not a Textbook)',
+          excerpt: 'From prod-only bugs and double-clicking Pay to lying HTTP 200 OKs, IDOR, SQL mismatches, and release decisions — textbook vs. senior diagnostic answers.',
+          link: '/en/articles/10-real-world-qa-interview-scenarios',
+          tags: ['Tech Interview', 'QA Fundamentals', 'QA Strategy'],
+          date: '2026-12-07',
+          displayDate: 'December 7, 2026',
+          readTime: '12 min read',
+          readMinutes: 12
+        },
         {
           title: 'How to Pass the ISTQB CTFL v4.0 Exam on Your First Try: A 30-Day Study Plan',
           excerpt: 'A concrete day-by-day study plan for the ISTQB Foundation Level (CTFL v4.0) exam: where the 40 points come from, how to drill K3 calculations, how to use mock exams, and the target score before booking.',
