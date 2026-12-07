@@ -229,11 +229,13 @@ Nu ai nevoie să plătești un curs ca să stăpânești fundamentele din spatel
     <div style="font-weight: 800; font-size: 1.05rem; color: #38bdf8;">🐧 Linux pentru Testare (Gratuit) →</div>
     <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">Terminal virtual în browser: analiză de log-uri cu grep, permisiuni, Bash și investigarea bug-urilor de producție.</div>
   </a>
-  <a href="/ro/sessions/premium/typescript-playwright/syllabus" style="display: block; text-decoration: none; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 18px;">
-    <div style="font-weight: 800; font-size: 1.05rem; color: #c084fc;">🎭 TypeScript & Playwright (PRO) →</div>
-    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">20 de sesiuni de automatizare E2E & API, interceptare rețea, Trace Viewer și eliminarea testelor flaky.</div>
+  <a href="/ro/sessions/masterclass-qa-manual/istqb-simulator" style="display: block; text-decoration: none; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 18px;">
+    <div style="font-weight: 800; font-size: 1.05rem; color: #c084fc;">🧪 Simulator ISTQB CTFL v4.0 (Gratuit) →</div>
+    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">Peste 3.880 de întrebări pe test design, risc, management și analiză de impact, cu simulări cronometrate.</div>
   </a>
 </div>
+
+Iar dacă vrei să treci la automatizare E2E & API la nivel avansat (interceptare de rețea, Trace Viewer și eliminarea testelor flaky), poți explora cursul **PRO (cu plată)** [TypeScript & Playwright Automation](/ro/sessions/premium/typescript-playwright/syllabus).
 
 Care dintre cele 10 scenarii ți s-a părut cel mai greu — sau pe care l-ai primit chiar tu la un interviu recent? Scrie-ne în comentarii. 👇
 

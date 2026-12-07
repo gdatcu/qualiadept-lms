@@ -229,11 +229,13 @@ You don't need a paid bootcamp to build the fundamentals behind these 10 questio
     <div style="font-weight: 800; font-size: 1.05rem; color: #38bdf8;">🐧 Linux for Testing (Free) →</div>
     <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">In-browser virtual terminal: log analysis with grep, permissions, Bash scripting, and production debugging.</div>
   </a>
-  <a href="/en/sessions/premium/typescript-playwright/syllabus" style="display: block; text-decoration: none; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 18px;">
-    <div style="font-weight: 800; font-size: 1.05rem; color: #c084fc;">🎭 TypeScript & Playwright (PRO) →</div>
-    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">20 sessions on modern E2E & API automation, network interception, Trace Viewer, and eliminating flaky tests.</div>
+  <a href="/en/sessions/masterclass-qa-manual/istqb-simulator" style="display: block; text-decoration: none; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 18px;">
+    <div style="font-weight: 800; font-size: 1.05rem; color: #c084fc;">🧪 ISTQB CTFL v4.0 Simulator (Free) →</div>
+    <div style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px; color: var(--vp-c-text-1);">3,880+ unique questions covering test design, risk, test management, and impact analysis with timed mocks.</div>
   </a>
 </div>
+
+And if you want to go deeper into E2E & API automation (network interception, Trace Viewer, and eliminating flaky tests), check out our **paid PRO** [TypeScript & Playwright Automation](/en/sessions/premium/typescript-playwright/syllabus) course.
 
 Which of these 10 scenarios is the trickiest — or have you faced one of them in a recent interview? Drop a comment below. 👇
 
