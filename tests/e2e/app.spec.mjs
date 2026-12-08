@@ -6,15 +6,19 @@ test.describe('Layer 3 — Core App Journeys & Persistence E2E', () => {
     await expect(page).toHaveTitle(/QualiAdept LMS/)
 
     await expect(page.locator('.hero-brand-line')).toContainText('QualiAdept')
-    await expect(page.locator('.course-card')).toHaveCount(8)
+    await expect(page.locator('.course-card')).toHaveCount(9)
 
     // Filter by AI & RAG category
     await page.locator('.filter-tab').filter({ hasText: 'AI & RAG' }).click()
     await expect(page.locator('.course-card')).toHaveCount(1)
 
+    // Filter by Securitate & OWASP category
+    await page.locator('.filter-tab').filter({ hasText: 'Securitate & OWASP' }).click()
+    await expect(page.locator('.course-card')).toHaveCount(1)
+
     // Reset to all courses
     await page.locator('.filter-tab').filter({ hasText: 'Toate' }).click()
-    await expect(page.locator('.course-card')).toHaveCount(8)
+    await expect(page.locator('.course-card')).toHaveCount(9)
 
     // Verify Android APK download section is visible and links to latest APK
     const apkBtn = page.getByTestId('android-apk-download-btn')

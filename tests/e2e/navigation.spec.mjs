@@ -9,7 +9,7 @@ test.describe('Navigation and UI E2E Tests', () => {
     await expect(heroName).toContainText('QualiAdept')
 
     const features = page.locator('.VPFeature')
-    await expect(features).toHaveCount(8)
+    await expect(features).toHaveCount(9)
   })
 
   test('loads English homepage correctly', async ({ page }) => {
