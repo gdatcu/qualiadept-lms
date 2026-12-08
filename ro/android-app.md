@@ -1,6 +1,6 @@
 ---
 title: "Aplicația Mobilă QualiAdept LMS pentru Android (APK)"
-description: "Descarcă gratuit aplicația oficială QualiAdept LMS pentru Android: toate cele 8 cursuri QA, Simulatorul ISTQB CTFL v4.0 (3.880+ întrebări), sincronizare în cloud și auto-update integrat."
+description: "Descarcă gratuit aplicația oficială QualiAdept LMS pentru Android: toate cele 9 cursuri QA, Simulatorul ISTQB CTFL v4.0 (3.880+ întrebări), sincronizare în cloud și auto-update integrat."
 ogImage: /images/og-android-app.jpg
 ---
 
@@ -12,7 +12,7 @@ Ia cu tine întreaga academie QualiAdept direct pe telefon — rapidă, 100% gra
 
 ## De ce merită să instalezi aplicația Android?
 
-- **Toate cele 8 cursuri într-un singur loc:** QA Manual (ISTQB CTFL v4.0), IT-ul pe Înțelesul Tuturor, Python for Test Automation, Linux pentru Testare, Java vs. Kotlin, TypeScript & Playwright, AI Automation (n8n & RAG) și Seminarul Selenide vs. Selenium.
+- **Toate cele 9 cursuri într-un singur loc:** QA Manual (ISTQB CTFL v4.0), Security Testing (OWASP Top 10), IT-ul pe Înțelesul Tuturor, Python for Test Automation, Linux pentru Testare, Java vs. Kotlin, TypeScript & Playwright, AI Automation (n8n & RAG) și Seminarul Selenide vs. Selenium.
 - **Simulator ISTQB (3.880+ întrebări):** Exersează oriunde — în metrou, în pauză sau înainte de examen — cu cronometru oficial, marcare întrebări și analiză pe capitole.
 - **Sincronizare automată în cloud:** Te conectezi cu contul tău gratuit și continui exact de unde ai rămas între telefon și laptop.
 - **Auto-Update cu 1 tap:** Aplicația verifică automat dacă a apărut o versiune nouă și o descarcă direct din interfață — nu trebuie să cauți manual fișiere noi.

@@ -1,6 +1,6 @@
 /**
  * Centralized Bilingual Catalog Metadata for QualiAdept LMS
- * Powers AcademyHome.vue and CoursePageHeader.vue across all 8 courses.
+ * Powers AcademyHome.vue and CoursePageHeader.vue across all 9 courses.
  */
 
 export const COURSES_CATALOG = [
@@ -268,6 +268,37 @@ export const COURSES_CATALOG = [
     syllabusEn: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar',
     firstLessonRo: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar',
     firstLessonEn: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar'
+  },
+  {
+    id: 'security-testing-owasp',
+    slug: 'security-testing-owasp',
+    art: 'security',
+    category: 'security',
+    track: 'wizard',
+    featured: false,
+    isPro: false,
+    accent: '#DC2626',
+    accentBg: 'linear-gradient(135deg, #1E0A14 0%, #6D1025 55%, #B91C1C 100%)',
+    sessionsCount: 8,
+    modulesCount: 4,
+    levelNum: 2,
+    levelRo: 'Esențial · Era AI',
+    levelEn: 'Essential · AI Era',
+    formatRo: '8 Sesiuni · 24 Provocări',
+    formatEn: '8 Sessions · 24 Challenges',
+    badgeRo: 'OWASP Top 10 · Nou',
+    badgeEn: 'OWASP Top 10 · New',
+    titleRo: 'Security Testing Aplicat pentru QA (OWASP Top 10)',
+    titleEn: 'Applied Security Testing for QA (OWASP Top 10)',
+    subtitleRo: 'De la Threat Modeling și Multi-Tenant RBAC la Security Gates în CI/CD',
+    subtitleEn: 'From Threat Modeling & Multi-Tenant RBAC to CI/CD Security Gates',
+    descRo: 'Program complet de securitate pentru QA în era AI: STRIDE-lite, HTTP forensics, autentificare & JWT, BOLA/BFLA multi-tenant, SQLi/NoSQLi, XSS/CSRF/File Uploads, race conditions, SSRF și automatizare în Playwright & CI/CD.',
+    descEn: 'Complete QA security curriculum for the AI era: STRIDE-lite, HTTP forensics, auth & JWT, multi-tenant BOLA/BFLA, SQLi/NoSQLi, XSS/CSRF/File Uploads, race conditions, SSRF, and Playwright/CI security gates.',
+    tags: ['OWASP Top 10', 'RBAC & BOLA', 'SQLi / XSS / CSRF', 'CI/CD & SCA'],
+    syllabusRo: '/ro/sessions/security-testing-owasp/syllabus',
+    syllabusEn: '/en/sessions/security-testing-owasp/syllabus',
+    firstLessonRo: '/ro/sessions/security-testing-owasp/session-1',
+    firstLessonEn: '/en/sessions/security-testing-owasp/session-1'
   }
 ]
 

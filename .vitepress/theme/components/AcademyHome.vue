@@ -11,8 +11,8 @@
             <span class="eyebrow-badge">{{ isEn ? 'ACADEMY' : 'ACADEMIE' }}</span>
             <span class="eyebrow-text">
               {{ isEn
-                ? '8 Courses · ISTQB Simulator (3,880+ Q) · 3 Browser IDEs · RO & EN'
-                : '8 Cursuri · Simulator ISTQB (3.880+ Q) · 3 IDE-uri în Browser · RO & EN'
+                ? '9 Courses · ISTQB Simulator (3,880+ Q) · 3 Browser IDEs · RO & EN'
+                : '9 Cursuri · Simulator ISTQB (3.880+ Q) · 3 IDE-uri în Browser · RO & EN'
               }}
             </span>
           </div>
@@ -29,8 +29,8 @@
 
           <p class="hero-lead">
             {{ isEn
-              ? 'From zero to ISTQB CTFL v4.0, API testing, SQL, Playwright, Python, Linux, and AI RAG agents — with interactive labs directly in your browser and zero fluff.'
-              : 'De la zero la certificare ISTQB CTFL v4.0, testare API, SQL, Playwright, Python, Linux și agenți AI RAG — cu laboratoare interactive direct în browser.'
+              ? 'From zero to ISTQB CTFL v4.0, OWASP security testing, API testing, SQL, Playwright, Python, Linux, and AI RAG agents — with interactive labs directly in your browser and zero fluff.'
+              : 'De la zero la certificare ISTQB CTFL v4.0, security testing OWASP, testare API, SQL, Playwright, Python, Linux și agenți AI RAG — cu laboratoare interactive direct în browser.'
             }}
           </p>
 
@@ -45,7 +45,7 @@
               <span class="btn-arrow">→</span>
             </a>
             <a href="#catalog" class="btn-secondary">
-              {{ isEn ? 'All 8 courses' : 'Cele 8 cursuri' }}
+              {{ isEn ? 'All 9 courses' : 'Cele 9 cursuri' }}
             </a>
             <a :href="isEn ? '/en/android-app' : '/ro/android-app'" class="btn-android-hero">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
@@ -265,7 +265,7 @@
           <div>
             <span class="section-kicker">{{ isEn ? 'COURSE CATALOG' : 'CATALOG DE CURSURI' }}</span>
             <h2 class="section-title">
-              {{ isEn ? 'All 8 hands-on QA & engineering courses' : 'Toate cele 8 cursuri practice de QA & inginerie' }}
+              {{ isEn ? 'All 9 hands-on QA & engineering courses' : 'Toate cele 9 cursuri practice de QA & inginerie' }}
             </h2>
           </div>
 
@@ -408,7 +408,7 @@
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
               <div>
-                <strong>{{ isEn ? 'Synced Lessons (8 Courses)' : 'Lecții sincronizate (8 Cursuri)' }}</strong>
+                <strong>{{ isEn ? 'Synced Lessons (9 Courses)' : 'Lecții sincronizate (9 Cursuri)' }}</strong>
                 <p>{{ isEn ? 'Resume right where you left off across phone and desktop.' : 'Continui exact de unde ai rămas, pe telefon sau laptop.' }}</p>
               </div>
             </div>
@@ -728,6 +728,12 @@ const filterTabs = computed(() => [
     labelRo: 'AI & RAG',
     labelEn: 'AI & RAG',
     count: COURSES_CATALOG.filter((c) => c.category === 'ai').length
+  },
+  {
+    id: 'security',
+    labelRo: 'Securitate & OWASP',
+    labelEn: 'Security & OWASP',
+    count: COURSES_CATALOG.filter((c) => c.category === 'security').length
   }
 ])
 

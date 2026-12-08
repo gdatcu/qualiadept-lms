@@ -1,5 +1,6 @@
 import { QA_MANUAL_CHALLENGES } from './challenges/qaManualChallenges.mjs'
 import { IT_MADE_EASY_CHALLENGES } from './challenges/itMadeEasyChallenges.mjs'
+import { SECURITY_TESTING_CHALLENGES } from './challenges/securityTestingChallenges.mjs'
 
 /**
  * Unified Bilingual Interactive Challenge Registry (RO & EN)
@@ -7,7 +8,8 @@ import { IT_MADE_EASY_CHALLENGES } from './challenges/itMadeEasyChallenges.mjs'
  */
 export const INTERACTIVE_CHALLENGES = {
   ...QA_MANUAL_CHALLENGES,
-  ...IT_MADE_EASY_CHALLENGES
+  ...IT_MADE_EASY_CHALLENGES,
+  ...SECURITY_TESTING_CHALLENGES
 }
 
 export function getInteractiveChallenge(id) {

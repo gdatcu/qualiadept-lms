@@ -50,7 +50,9 @@ describe('Interactive Challenges Registry (QA Manual & IT Made Easy)', () => {
       'ro/sessions/masterclass-qa-manual',
       'en/sessions/masterclass-qa-manual',
       'ro/sessions/it-made-easy',
-      'en/sessions/it-made-easy'
+      'en/sessions/it-made-easy',
+      'ro/sessions/security-testing-owasp',
+      'en/sessions/security-testing-owasp'
     ]
     let totalRefs = 0
     for (const dir of dirs) {
@@ -65,6 +67,6 @@ describe('Interactive Challenges Registry (QA Manual & IT Made Easy)', () => {
         }
       }
     }
-    expect(totalRefs).toBeGreaterThanOrEqual(150)
+    expect(totalRefs).toBeGreaterThanOrEqual(198)
   })
 })

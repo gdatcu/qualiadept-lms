@@ -37,6 +37,10 @@ const COURSE_META = {
   'seminar-selenium-webdriver-vs-selenide': {
     ro: 'Seminar Selenide vs. Selenium WebDriver — Așteptări inteligente, selectoare concise și arhitectură stabilă pentru teste automate UI în Java.',
     en: 'Seminar Selenide vs. Selenium WebDriver — Smart waits, concise selectors, and resilient architecture for automated UI tests in Java.'
+  },
+  'security-testing-owasp': {
+    ro: 'Security Testing Aplicat pentru QA (OWASP Top 10) 🛡️ — STRIDE-lite, HTTP forensics, autentificare & JWT, BOLA/BFLA multi-tenant, SQLi/NoSQLi, XSS/CSRF/File Uploads, race conditions, SSRF și Security Gates în CI/CD.',
+    en: 'Applied Security Testing for QA (OWASP Top 10) 🛡️ — STRIDE-lite, HTTP forensics, auth & JWT, multi-tenant BOLA/BFLA, SQLi/NoSQLi, XSS/CSRF/File Uploads, race conditions, SSRF, and CI/CD Security Gates.'
   }
 }
 
@@ -256,6 +260,7 @@ export default defineConfig({
               { text: 'Linux pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/linux-for-testing/syllabus' },
               { text: 'Java vs. Kotlin pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
               { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/n8n-openai-rag/syllabus' },
+              { text: 'Security Testing (OWASP Top 10) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/security-testing-owasp/syllabus' },
               { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
@@ -491,6 +496,40 @@ export default defineConfig({
               ]
             }
           ],
+          '/ro/sessions/security-testing-owasp/': [
+            {
+              text: 'Security Testing Aplicat (OWASP)',
+              items: [{ text: 'Syllabus Curs', link: '/ro/sessions/security-testing-owasp/syllabus' }]
+            },
+            {
+              text: 'Modulul 1: Threat Modeling & HTTP Forensics',
+              items: [
+                { text: 'Sesiunea 1: Threat Modeling & Suprafața de Atac', link: '/ro/sessions/security-testing-owasp/session-1' },
+                { text: 'Sesiunea 2: HTTP Forensics, Header-e & Hardening', link: '/ro/sessions/security-testing-owasp/session-2' }
+              ]
+            },
+            {
+              text: 'Modulul 2: Identitate, Sesiuni & Multi-Tenant RBAC',
+              items: [
+                { text: 'Sesiunea 3: Autentificare, Sesiuni & JWT', link: '/ro/sessions/security-testing-owasp/session-3' },
+                { text: 'Sesiunea 4: Multi-Tenant RBAC, BOLA & BFLA', link: '/ro/sessions/security-testing-owasp/session-4' }
+              ]
+            },
+            {
+              text: 'Modulul 3: Injecții & Securitate Client-Side',
+              items: [
+                { text: 'Sesiunea 5: Injecții Server-Side (SQLi, NoSQLi, OS)', link: '/ro/sessions/security-testing-owasp/session-5' },
+                { text: 'Sesiunea 6: XSS, CSRF, Clickjacking & File Uploads', link: '/ro/sessions/security-testing-owasp/session-6' }
+              ]
+            },
+            {
+              text: 'Modulul 4: Date, Business Logic & Security CI/CD',
+              items: [
+                { text: 'Sesiunea 7: Criptografie, PII, Race Conditions & SSRF', link: '/ro/sessions/security-testing-owasp/session-7' },
+                { text: 'Sesiunea 8: SCA, Playwright Security Gates & Playbook', link: '/ro/sessions/security-testing-owasp/session-8' }
+              ]
+            }
+          ],
           '/ro/articles/': [
             {
               text: 'Articole & Ghiduri',
@@ -537,6 +576,7 @@ export default defineConfig({
               { text: 'Linux for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/linux-for-testing/syllabus' },
               { text: 'Java vs. Kotlin for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
               { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/n8n-openai-rag/syllabus' },
+              { text: 'Security Testing (OWASP Top 10) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/security-testing-owasp/syllabus' },
               { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
@@ -769,6 +809,40 @@ export default defineConfig({
               text: 'Seminar Guide',
               items: [
                 { text: 'Selenide vs. Selenium WebDriver', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              ]
+            }
+          ],
+          '/en/sessions/security-testing-owasp/': [
+            {
+              text: 'Applied Security Testing (OWASP)',
+              items: [{ text: 'Syllabus', link: '/en/sessions/security-testing-owasp/syllabus' }]
+            },
+            {
+              text: 'Module 1: Threat Modeling & HTTP Forensics',
+              items: [
+                { text: 'Session 1: Threat Modeling & Attack Surface', link: '/en/sessions/security-testing-owasp/session-1' },
+                { text: 'Session 2: HTTP Forensics, Headers & Hardening', link: '/en/sessions/security-testing-owasp/session-2' }
+              ]
+            },
+            {
+              text: 'Module 2: Identity, Sessions & Multi-Tenant RBAC',
+              items: [
+                { text: 'Session 3: Auth Resilience, Sessions & JWT', link: '/en/sessions/security-testing-owasp/session-3' },
+                { text: 'Session 4: Multi-Tenant RBAC, BOLA & BFLA', link: '/en/sessions/security-testing-owasp/session-4' }
+              ]
+            },
+            {
+              text: 'Module 3: Injections & Client-Side Security',
+              items: [
+                { text: 'Session 5: Server-Side Injections (SQLi, NoSQLi, OS)', link: '/en/sessions/security-testing-owasp/session-5' },
+                { text: 'Session 6: XSS, CSRF, Clickjacking & File Uploads', link: '/en/sessions/security-testing-owasp/session-6' }
+              ]
+            },
+            {
+              text: 'Module 4: Data, Business Logic & Security CI/CD',
+              items: [
+                { text: 'Session 7: Crypto, PII, Race Conditions & SSRF', link: '/en/sessions/security-testing-owasp/session-7' },
+                { text: 'Session 8: SCA, Playwright Security Gates & Playbook', link: '/en/sessions/security-testing-owasp/session-8' }
               ]
             }
           ],

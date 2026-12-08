@@ -19,14 +19,14 @@ describe('Layer 2 — AcademyHome Component Integration', () => {
     })
   })
 
-  it('renders Romanian homepage with all 8 courses and filters by category', async () => {
+  it('renders Romanian homepage with all 9 courses and filters by category', async () => {
     const wrapper = mount(AcademyHome, {
       props: { lang: 'ro' }
     })
 
     expect(wrapper.find('.hero-brand-line').text()).toContain('QualiAdept')
     const allCards = wrapper.findAll('.course-card')
-    expect(allCards.length).toBe(8)
+    expect(allCards.length).toBe(9)
 
     // Click 'AI & RAG' filter tab
     const aiTab = wrapper.findAll('.filter-tab').find((b) => b.text().includes('AI & RAG'))
@@ -36,6 +36,15 @@ describe('Layer 2 — AcademyHome Component Integration', () => {
     const filtered = wrapper.findAll('.course-card')
     expect(filtered.length).toBe(1)
     expect(filtered[0].text()).toContain('n8n')
+
+    // Click 'Securitate & OWASP' filter tab
+    const secTab = wrapper.findAll('.filter-tab').find((b) => b.text().includes('Securitate & OWASP'))
+    expect(secTab).toBeTruthy()
+    await secTab.trigger('click')
+
+    const secFiltered = wrapper.findAll('.course-card')
+    expect(secFiltered.length).toBe(1)
+    expect(secFiltered[0].text()).toContain('OWASP Top 10')
   })
 
   it('renders English homepage and interactive 30-second QA skill check', async () => {

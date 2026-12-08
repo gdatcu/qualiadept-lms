@@ -159,6 +159,33 @@
         </div>
       </div>
     </div>
+
+    <!-- 9. Security Testing (OWASP Top 10): Intercepted HTTP + IDOR / SQLi Guard -->
+    <div v-else-if="art === 'security'" class="ui-scene scene-sec">
+      <div class="mini-win win-sec">
+        <div class="mini-bar">
+          <span class="mini-tag tag-red">OWASP TOP 10</span>
+          <span class="mini-pill pill-red">A01 · A03</span>
+        </div>
+        <div class="sec-rows">
+          <div class="sec-row sec-warn">
+            <span class="sec-code">IDOR</span>
+            <code>GET /orders/1043</code>
+            <span class="sec-status">403 ✓</span>
+          </div>
+          <div class="sec-row sec-ok">
+            <span class="sec-code">SQLi</span>
+            <code>WHERE id = ?</code>
+            <span class="sec-status">SAFE</span>
+          </div>
+        </div>
+        <div class="mini-meta-row">
+          <span class="mini-chip">XSS · CSP</span>
+          <span class="mini-chip">HttpOnly</span>
+          <span class="mini-chip">SCA Audit</span>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -202,6 +229,7 @@ defineProps({
 .art-ai-rag { background: linear-gradient(135deg, #3A1308 0%, #7C2D12 58%, #C2410C 100%); }
 .art-jvm { background: linear-gradient(135deg, #1C1917 0%, #431407 48%, #1E3A8A 100%); }
 .art-selenide { background: linear-gradient(135deg, #042F2E 0%, #0F5E59 58%, #0D9488 100%); }
+.art-security { background: linear-gradient(135deg, #1E0A14 0%, #6D1025 55%, #B91C1C 100%); }
 
 /* Crisp Swiss Drafting Grid inside Cover */
 .cover-grid-lines {
@@ -555,5 +583,63 @@ defineProps({
   font-weight: 800;
   font-size: 16px;
   color: #5eead4;
+}
+
+/* Security Testing OWASP Scene */
+.tag-red {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.pill-red {
+  background: rgba(220, 38, 38, 0.28);
+  color: #fecaca;
+}
+
+.sec-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sec-row code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.sec-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.sec-ok .sec-code {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.sec-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #34d399;
 }
 </style>

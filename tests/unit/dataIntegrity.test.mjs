@@ -13,7 +13,7 @@ import {
   buildApkMetadata
 } from '../../scripts/apkCleanupUtils.mjs'
 
-const VALID_CATEGORIES = new Set(['manual', 'automation', 'labs', 'ai'])
+const VALID_CATEGORIES = new Set(['manual', 'automation', 'labs', 'ai', 'security'])
 
 describe('Layer 1 — Data Integrity & Corrupted Storage Recovery', () => {
   beforeEach(() => {
@@ -21,9 +21,9 @@ describe('Layer 1 — Data Integrity & Corrupted Storage Recovery', () => {
   })
 
   describe('COURSES_CATALOG integrity', () => {
-    it('contains all 8 courses with required bilingual fields and valid categories', () => {
+    it('contains all 9 courses with required bilingual fields and valid categories', () => {
       expect(Array.isArray(COURSES_CATALOG)).toBe(true)
-      expect(COURSES_CATALOG.length).toBeGreaterThanOrEqual(8)
+      expect(COURSES_CATALOG.length).toBeGreaterThanOrEqual(9)
 
       const seenIds = new Set()
       for (const course of COURSES_CATALOG) {
