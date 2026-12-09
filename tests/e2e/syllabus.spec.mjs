@@ -357,6 +357,23 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
             await expect(page.locator('.vp-doc .custom-block').first()).toBeVisible()
         })
     }
+
+    test('verifies Security Testing OWASP syllabus, PDFs, images, and 15 interactive challenges (RO & EN)', async ({ page }) => {
+        await page.goto('/ro/sessions/security-testing-owasp/syllabus')
+        await expect(page.locator('h1')).toContainText('Security Testing')
+        await expect(page.locator('a[href="/pdfs/sessions/security-testing-owasp/syllabus.pdf"]').first()).toBeVisible()
+
+        await page.goto('/en/sessions/security-testing-owasp/syllabus')
+        await expect(page.locator('h1')).toContainText('Security Testing')
+        await expect(page.locator('a[href="/pdfs/sessions/security-testing-owasp/syllabus-en.pdf"]').first()).toBeVisible()
+
+        for (const [lang, suffix] of [['ro', ''], ['en', '-en']]) {
+            await page.goto(`/${lang}/sessions/security-testing-owasp/session-1`)
+            await expect(page.locator('.qa-ic-card')).toHaveCount(15)
+            await expect(page.locator('.vp-doc img').first()).toBeVisible()
+            await expect(page.locator(`a[href="/pdfs/sessions/security-testing-owasp/session-1${suffix}.pdf"]`).first()).toBeVisible()
+        }
+    })
 })
 
 
