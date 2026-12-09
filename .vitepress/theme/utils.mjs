@@ -53,6 +53,10 @@ export function showToast(message, type = 'success', timeout = 3000, targetDocum
     return toast;
 }
 
+export function isPublicPremiumSyllabus(url = '') {
+    return /\/premium\/[^/]+\/syllabus(?:\.html)?(?:[?#]|$)/.test(String(url || ''));
+}
+
 /**
  * Update UI Auth Elements, Navigation Badges, and Premium Link Styling
  */
@@ -84,13 +88,16 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
         desktopNav.insertBefore(badge, desktopNav.firstChild);
     }
 
-    // Premium Links Access Styling
+    // Premium Links Access Styling (syllabus pages remain publicly accessible and full opacity)
     const premiumLinks = doc.querySelectorAll('a[href*="/premium/"]');
     premiumLinks.forEach((link) => {
+        const href = link.getAttribute('href') || '';
         if (cursuriPermise.includes('ts')) {
             link.style.opacity = '1';
             link.style.color = 'var(--vp-c-brand-1)';
             link.style.fontWeight = 'bold';
+        } else if (isPublicPremiumSyllabus(href)) {
+            link.style.opacity = '1';
         } else {
             link.style.opacity = '0.5';
         }
@@ -245,7 +252,7 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
         return false;
     }
 
-    if (to.includes('/premium/')) {
+    if (to.includes('/premium/') && !isPublicPremiumSyllabus(to)) {
         if (!isAuth) {
             if (kindeClient?.login) await kindeClient.login();
             return false;

@@ -81,13 +81,13 @@ describe('updateAuthUI Integration Test', () => {
         expect(sessionLink.style.fontWeight).toBe('bold')
     })
 
-    it('dimmed opacity for users without premium course permissions', () => {
+    it('keeps public syllabus links full opacity and dims locked lesson links for users without premium permissions', () => {
         updateAuthUI({ isAuth: true, cursuriPermise: 'qa', doc: document })
         const premiumLink = document.querySelector('.premium-link')
         const syllabusLink = document.querySelector('.syllabus-link')
         const sessionLink = document.querySelector('.session-link')
-        expect(premiumLink.style.opacity).toBe('0.5')
-        expect(syllabusLink.style.opacity).toBe('0.5')
+        expect(premiumLink.style.opacity).toBe('1')
+        expect(syllabusLink.style.opacity).toBe('1')
         expect(sessionLink.style.opacity).toBe('0.5')
     })
 })

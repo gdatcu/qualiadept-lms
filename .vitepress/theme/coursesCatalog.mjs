@@ -112,7 +112,8 @@ export const COURSES_CATALOG = [
     syllabusRo: '/ro/sessions/premium/typescript-playwright/syllabus',
     syllabusEn: '/en/sessions/premium/typescript-playwright/syllabus',
     firstLessonRo: '/ro/sessions/premium/typescript-playwright/session-1',
-    firstLessonEn: '/en/sessions/premium/typescript-playwright/session-1'
+    firstLessonEn: '/en/sessions/premium/typescript-playwright/session-1',
+    shopUrl: 'https://buymeacoffee.com/qualiadept/e/605998'
   },
   {
     id: 'python-for-testing',

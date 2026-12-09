@@ -1,7 +1,15 @@
 # **QA Automation Bootcamp: De la Zero la CI/CD cu TypeScript & Playwright**
 
-| Format: Sesiuni Live / Mentorat tehnic  Durată totală: 50 de ore  Structură: 20 de sesiuni x 2.5 ore/sesiune  Nivel: Începător / Intermediar (QA Manual spre QA Automation) |
+| Format: Sesiuni Live / Mentorat tehnic · Durată totală: 50 de ore · Structură: 20 de sesiuni x 2.5 ore/sesiune · Nivel: Începător / Intermediar (QA Manual spre QA Automation) |
 | :---- |
+
+::: tip 🛒 Obține Acces PRO pe Viață (+ Bonus Starter Kit)
+Consultă programa completă de 20 de sesiuni mai jos pentru a decide dacă acest curs ți se potrivește. Când ești gata, poți achiziționa accesul PRO pe viață în LMS (inclusiv Starter Kit-ul TypeScript & Playwright) din magazinul nostru Buy Me a Coffee:
+
+👉 **[TypeScript & Playwright Automation PRO — Lifetime LMS Access (+ Starter Kit Bonus)](https://buymeacoffee.com/qualiadept/e/605998)**
+
+Ai deja acces achiziționat? Autentifică-te în contul tău QualiAdept și apasă **Începe Sesiunea 1** de mai sus.
+:::
 
 ## **🎯 Obiectivele Programului**
 
@@ -78,4 +86,10 @@ Acest program este conceput pentru a transforma inginerii de testare manuală î
 
 | 💰 La sfârșitul programului, cursanții vor avea un repository public pe GitHub cu greutate la angajare, conținând: Aplicația Web: Frontend funcțional creat cu HTML, CSS și TS. Framework-ul E2E: Suita de teste Playwright \+ TypeScript structurată folosind Page Object Model. Pipeline-ul CI/CD: Fișierul GitHub Actions care dovedește capacitatea de a integra testele în fluxul de dezvoltare continuă. |
 | :---- |
+
+---
+
+### 🚀 Pregătit să îți construiești portofoliul Playwright + TypeScript?
+
+👉 **[TypeScript & Playwright Automation PRO — Lifetime LMS Access (+ Starter Kit Bonus)](https://buymeacoffee.com/qualiadept/e/605998)**
 

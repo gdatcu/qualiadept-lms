@@ -1,7 +1,15 @@
-# **QA Automation Bootcamp: De la Zero la CI/CD cu TypeScript & Playwright**
+# **QA Automation Bootcamp: From Zero to CI/CD with TypeScript & Playwright**
 
-| Format: Live Sessions / Technical Mentoring Total duration: 50 hours Structure: 20 sessions x 2.5 hours/session Level: Beginner / Intermediate (Manual QA to QA Automation) |
+| Format: Live Sessions / Technical Mentoring · Total duration: 50 hours · Structure: 20 sessions x 2.5 hours/session · Level: Beginner / Intermediate (Manual QA to QA Automation) |
 | :---- |
+
+::: tip 🛒 Unlock Lifetime LMS Access (+ Starter Kit Bonus)
+Review the full 20-session curriculum below. Ready to enroll? Get instant lifetime access to all PRO sessions, downloadable materials, and the Playwright + TypeScript Starter Kit on our Buy Me a Coffee shop:
+
+👉 **[TypeScript & Playwright Automation PRO — Lifetime LMS Access (+ Starter Kit Bonus)](https://buymeacoffee.com/qualiadept/e/605998)**
+
+Already purchased access? Log in with your QualiAdept account and click **Start Session 1** above.
+:::
 
 ## **🎯 Program Objectives**
 
@@ -78,4 +86,10 @@ This program is designed to transform manual test engineers into full-fledged au
 
 | 💰 At the end of the program, learners will have a public repository on GitHub with a focus on employability, containing: Web application:Functional frontend created with HTML, CSS and TS. Framework-ul E2E:Playwright \+ TypeScript test suite structured using Page Object Model. Pipeline-ul CI/CD:GitHub Actions file that proves the ability to integrate tests into the continuous development flow. |
 | :---- |
+
+---
+
+### 🚀 Ready to Build Your Production Playwright + TypeScript Portfolio?
+
+👉 **[Get TypeScript & Playwright Automation PRO — Lifetime LMS Access (+ Starter Kit Bonus)](https://buymeacoffee.com/qualiadept/e/605998)**
 

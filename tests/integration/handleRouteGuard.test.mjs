@@ -52,10 +52,27 @@ describe('handleRouteGuard Integration Test', () => {
         expect(mockToast).toHaveBeenCalledWith(expect.stringContaining('autentificat'), 'success')
     })
 
-    it('redirects unauthenticated user trying to access premium routes', async () => {
+    it('allows unauthenticated users to preview premium syllabus in RO and EN without redirecting to login', async () => {
+        const mockKinde = { login: vi.fn() }
+        const resRo = await handleRouteGuard({
+            to: '/ro/sessions/premium/typescript-playwright/syllabus',
+            isAuth: false,
+            kindeClient: mockKinde
+        })
+        const resEn = await handleRouteGuard({
+            to: '/en/sessions/premium/typescript-playwright/syllabus',
+            isAuth: false,
+            kindeClient: mockKinde
+        })
+        expect(resRo).toBe(true)
+        expect(resEn).toBe(true)
+        expect(mockKinde.login).not.toHaveBeenCalled()
+    })
+
+    it('redirects unauthenticated user trying to access premium lesson routes', async () => {
         const mockKinde = { login: vi.fn() }
         const result = await handleRouteGuard({
-            to: '/ro/sessions/premium/typescript-playwright/syllabus',
+            to: '/ro/sessions/premium/typescript-playwright/session-1',
             isAuth: false,
             kindeClient: mockKinde
         })
@@ -63,17 +80,25 @@ describe('handleRouteGuard Integration Test', () => {
         expect(mockKinde.login).toHaveBeenCalled()
     })
 
-    it('blocks access and displays error toast if user has no course permission for typescript-playwright', async () => {
+    it('allows authenticated users without ts permission to view premium syllabus in RO and EN', async () => {
         const mockToast = vi.fn()
-        const result = await handleRouteGuard({
+        const resRo = await handleRouteGuard({
             to: '/ro/sessions/premium/typescript-playwright/syllabus',
             isAuth: true,
             cursuriPermise: 'qa_manual',
             pathname: '/ro/',
             showToastFn: mockToast
         })
-        expect(result).toBe(false)
-        expect(mockToast).toHaveBeenCalledWith('Acces Interzis! Nu ai achiziționat acest modul.', 'error')
+        const resEn = await handleRouteGuard({
+            to: '/en/sessions/premium/typescript-playwright/syllabus',
+            isAuth: true,
+            cursuriPermise: 'qa_manual',
+            pathname: '/en/',
+            showToastFn: mockToast
+        })
+        expect(resRo).toBe(true)
+        expect(resEn).toBe(true)
+        expect(mockToast).not.toHaveBeenCalled()
     })
 
     it('blocks access to other premium files like session-1 if user has no permission', async () => {
@@ -89,10 +114,10 @@ describe('handleRouteGuard Integration Test', () => {
         expect(mockToast).toHaveBeenCalledWith('Acces Interzis! Nu ai achiziționat acest modul.', 'error')
     })
 
-    it('blocks access and displays English error toast when under /en/ route', async () => {
+    it('blocks access and displays English error toast when accessing paid lesson under /en/ route', async () => {
         const mockToast = vi.fn()
         const result = await handleRouteGuard({
-            to: '/en/sessions/premium/typescript-playwright/syllabus',
+            to: '/en/sessions/premium/typescript-playwright/session-2',
             isAuth: true,
             cursuriPermise: 'qa_manual',
             pathname: '/en/',

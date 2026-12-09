@@ -53,7 +53,16 @@
           </div>
 
           <div class="banner-actions">
-            <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="b-cta-primary">
+            <a
+              v-if="course.isPro && course.shopUrl"
+              :href="course.shopUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="b-cta-primary"
+            >
+              🛒 {{ isEn ? 'Get Lifetime PRO Access (+ Starter Kit) →' : 'Obține Acces PRO pe Viață (+ Starter Kit) →' }}
+            </a>
+            <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" :class="course.isPro && course.shopUrl ? 'b-cta-sim' : 'b-cta-primary'">
               {{ completedCount > 0
                 ? (isEn ? 'Continue Learning →' : 'Continuă cursul →')
                 : (isEn ? 'Start Session 1 →' : 'Începe Sesiunea 1 →')
