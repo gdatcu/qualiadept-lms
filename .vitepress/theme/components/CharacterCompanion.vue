@@ -420,7 +420,6 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vitepress'
 import { MENTOR_TIPS_VAULT } from '../mentorTipsVault.mjs'
-import { data as extractedLmsTips } from '../lmsContentTips.data.mjs'
 import {
   isHomePageRoute,
   normalizeRouteUrl,
@@ -445,7 +444,23 @@ const searchQuery = ref('')
 const notesView = ref('auto') // 'auto' | 'page' | 'course' | 'all' | 'saved'
 const notesLimit = ref(10)
 const liveDomTips = ref([])
+const extractedLmsTips = ref([])
+let tipsLoadPromise = null
 const searchInputRef = ref(null)
+
+function ensureTipsLoaded() {
+  if (tipsLoadPromise) return tipsLoadPromise
+  tipsLoadPromise = import('../lmsContentTips.data.mjs')
+    .then((mod) => {
+      if (Array.isArray(mod?.data)) {
+        extractedLmsTips.value = mod.data
+      }
+    })
+    .catch(() => {
+      tipsLoadPromise = null
+    })
+  return tipsLoadPromise
+}
 const savedBookmarks = ref([])
 
 // Mini-Quiz State
@@ -494,7 +509,7 @@ const contextData = computed(() =>
   getContextualTipsForRoute({
     routePath: route.path,
     lang: currentLang.value,
-    extractedTips: Array.isArray(extractedLmsTips) ? extractedLmsTips : [],
+    extractedTips: Array.isArray(extractedLmsTips.value) ? extractedLmsTips.value : [],
     liveDomTips: liveDomTips.value,
     baseVaultTips: MENTOR_TIPS_VAULT,
     requestedScope: effectiveScope.value,
@@ -524,7 +539,7 @@ const searchResult = computed(() => {
     query: q,
     mentor: 'wizard',
     lang: currentLang.value,
-    extractedTips: Array.isArray(extractedLmsTips) ? extractedLmsTips : [],
+    extractedTips: Array.isArray(extractedLmsTips.value) ? extractedLmsTips.value : [],
     baseVaultTips: MENTOR_TIPS_VAULT,
     currentRoutePath: route.path
   })
@@ -646,6 +661,7 @@ function truncate(text = '', max = 140) {
 function toggleOpen() {
   isOpen.value = !isOpen.value
   if (isOpen.value) {
+    ensureTipsLoaded()
     if (activeTab.value === 'search') {
       nextTick(() => searchInputRef.value?.focus())
     } else if (activeTab.value === 'quiz' && !miniQuestion.value) {

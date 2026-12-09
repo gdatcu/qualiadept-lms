@@ -129,7 +129,6 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vitepress'
 import { MENTOR_TIPS_VAULT } from '../mentorTipsVault.mjs'
-import { data as lmsExtractedTips } from '../lmsContentTips.data.mjs'
 import { getContextualTipsForRoute } from '../lmsTipsExtractor.mjs'
 
 const route = useRoute()
@@ -137,12 +136,13 @@ const isEn = computed(() => route.path.startsWith('/en/'))
 
 const selectedPath = ref('all')
 const activeTipIdx = ref(0)
+const lmsExtractedTips = ref([])
 
 const allHomepageTips = computed(() => {
   const res = getContextualTipsForRoute({
     routePath: isEn.value ? '/en/' : '/ro/',
     lang: isEn.value ? 'en' : 'ro',
-    extractedTips: Array.isArray(lmsExtractedTips) ? lmsExtractedTips : [],
+    extractedTips: Array.isArray(lmsExtractedTips.value) ? lmsExtractedTips.value : [],
     baseVaultTips: MENTOR_TIPS_VAULT
   })
   return res.tips.length > 0 ? res.tips : MENTOR_TIPS_VAULT
