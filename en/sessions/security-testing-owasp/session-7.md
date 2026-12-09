@@ -1372,6 +1372,18 @@ Do not invent routes: use only the list below. Format: Markdown table.
 | Race conditions | atomic check + write; `Idempotency-Key` for retries | 5 simultaneous requests, at most one success, balance ≥ 0 |
 | SSRF | scheme allowlist, resolved IP checked, no redirects, protected metadata | loopback in 4 notations, metadata, redirect, `file://` |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Verify DTO sensitive-field masking, server-side transfer amount validation, and outbound webhook allowlist filtering directly in your browser across **Vulnerable (`:3000`)** and **Secure (`:3001`)** modes.
+:::
+
+<SecurityLab id="sec-lab-s7-pii" />
+
+<SecurityLab id="sec-lab-s7-logic" />
+
+<SecurityLab id="sec-lab-s7-ssrf" />
+
 ## Chapter 9: Interactive challenges and the practical mission 🎮
 
 ::: info 🧠 Perspective

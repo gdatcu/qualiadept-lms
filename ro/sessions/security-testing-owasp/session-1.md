@@ -1115,6 +1115,16 @@ Răspunde ca tabel Markdown.
 | Attack Surface Matrix | Toate punctele de intrare, cu canal, roluri, riscuri, WSTG, status | Planificarea testării |
 | Reguli de angajare | Perimetru, permisiuni, date, contacte, aprobare scrisă | Înainte de orice test |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Rulează laboratoarele HTTP și `curl` FinPulse direct în browser folosind comutatorul **Vulnerabil (`:3000`) ↔ Securizat (`:3001`)** de mai jos — sau comută pe **🐳 Localhost** dacă rulezi FinPulse local.
+:::
+
+<SecurityLab id="sec-lab-s1-recon" />
+
+<SecurityLab id="sec-lab-s1-boundary" />
+
 ## Capitolul 10: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

@@ -1568,6 +1568,16 @@ Sarcina:
 | Unelte | sqlmap `--technique=B --level=1 --risk=1`, ZAP Active Scan doar pe laborator; confirmare manuală | sqlmap, ZAP, Burp Intruder |
 | OWASP | A03:2021 → **A05:2025** Injection; CWE-89, CWE-943, CWE-78, CWE-88 | clasificare dublă în rapoarte |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Testează parametrizarea interogărilor și izolarea rândurilor pe tenant pe `/api/v1/transactions` direct în browser în modurile **Vulnerabil (`:3000`)** și **Securizat (`:3001`)**.
+:::
+
+<SecurityLab id="sec-lab-s5-sqli-error" />
+
+<SecurityLab id="sec-lab-s5-sqli-isolation" />
+
 ## Capitolul 9: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

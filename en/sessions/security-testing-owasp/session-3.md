@@ -1350,6 +1350,18 @@ Task:
 | MFA / OAuth | Step 2 cannot be skipped, limited single-use codes; exact `redirect_uri`, `state`, PKCE, validated `id_token` | the 5 questions in 7.2 |
 | OWASP | A07:2021 Identification and Authentication Failures = A07:2025 Authentication Failures | classification in reports |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Test FinPulse session cookie flags, login rate limiting (`429`), and JWT signature verification directly in your browser using the **Vulnerable (`:3000`) ↔ Secure (`:3001`)** toggle — or switch to **🐳 Localhost** for your local FinPulse instance.
+:::
+
+<SecurityLab id="sec-lab-s3-cookies" />
+
+<SecurityLab id="sec-lab-s3-ratelimit" />
+
+<SecurityLab id="sec-lab-s3-jwt" />
+
 ## Chapter 9: Interactive challenges and the practical mission 🎮
 
 ::: info 🧠 Perspective

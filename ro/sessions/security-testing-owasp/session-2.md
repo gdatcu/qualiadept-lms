@@ -1157,6 +1157,18 @@ Sarcina:
 | Medii | Producția fără debug, fără valori implicite, fără console publice; diferențele documentate | comparația inventarelor |
 | OWASP | A05:2021 → **A02:2025** Security Misconfiguration; erorile → și **A10:2025** | clasificare dublă în rapoarte |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Auditează antetele de securitate, fișierele de configurare expuse și politica CORS direct în browser în modurile **Vulnerabil (`:3000`)** și **Securizat (`:3001`)** — sau comută pe **🐳 Localhost** pentru instanța ta locală FinPulse.
+:::
+
+<SecurityLab id="sec-lab-s2-headers" />
+
+<SecurityLab id="sec-lab-s2-cors" />
+
+<SecurityLab id="sec-lab-s2-actuator" />
+
 ## Capitolul 9: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

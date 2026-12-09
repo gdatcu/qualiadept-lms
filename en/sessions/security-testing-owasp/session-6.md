@@ -1455,6 +1455,16 @@ Task:
 | Path traversal | the client's name never enters the path | `../`, `..\\`, `%2e%2e/` |
 | OWASP | XSS: A03:2021 → **A05:2025** (CWE-79); CSRF: A01 (CWE-352); clickjacking: A05:2021 → **A02:2025** (CWE-1021); upload: A04:2021 → **A06:2025** (CWE-434, CWE-22) | dual classification in reports |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Compare raw vs. HTML-escaped comment output in a strictly isolated `sandbox=""` preview and verify Clickjacking/CSP headers across **Vulnerable (`:3000`)** and **Secure (`:3001`)** modes.
+:::
+
+<SecurityLab id="sec-lab-s6-xss-encoding" />
+
+<SecurityLab id="sec-lab-s6-clickjacking" />
+
 ## Chapter 9: Interactive Challenges and the Practical Mission 🎮
 
 ::: info 🧠 Perspective

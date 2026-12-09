@@ -1508,6 +1508,16 @@ Constatări închise în acest ciclu (retest trecut, test de regresie verde în 
 Product Owner-ul îți cere să marchezi Sign-Off-ul ca „GO”, nu „GO cu condiții”, pentru că „condițiile se rezolvă oricum după lansare”. Ce răspunzi? Formulează în trei fraze diferența dintre un risc acceptat documentat și o condiție ascunsă, și ce se întâmplă cu fiecare dacă incidentul apare în prima săptămână după release.
 :::
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Verifică aplicarea RBAC pe fluxul de log-uri de audit și testează mascarea secretelor canar direct în browser în modurile **Vulnerabil (`:3000`)** și **Securizat (`:3001`)**.
+:::
+
+<SecurityLab id="sec-lab-s8-audit-rbac" />
+
+<SecurityLab id="sec-lab-s8-log-redaction" />
+
 ## Capitolul 10: Provocări interactive și misiunea finală 🎮
 
 ::: info 🧠 Perspectivă

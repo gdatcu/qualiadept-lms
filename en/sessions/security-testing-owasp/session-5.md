@@ -1568,6 +1568,16 @@ Task:
 | Tools | sqlmap `--technique=B --level=1 --risk=1`, ZAP Active Scan only on the lab; manual confirmation | sqlmap, ZAP, Burp Intruder |
 | OWASP | A03:2021 → **A05:2025** Injection; CWE-89, CWE-943, CWE-78, CWE-88 | dual classification in reports |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Test query parameterization and tenant row isolation on `/api/v1/transactions` directly in your browser across **Vulnerable (`:3000`)** and **Secure (`:3001`)** modes.
+:::
+
+<SecurityLab id="sec-lab-s5-sqli-error" />
+
+<SecurityLab id="sec-lab-s5-sqli-isolation" />
+
 ## Chapter 9: Interactive Challenges and the Practical Mission 🎮
 
 ::: info 🧠 Perspective

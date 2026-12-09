@@ -1121,6 +1121,16 @@ Answer as a Markdown table.
 | Attack Surface Matrix | All entry points, with channel, roles, risks, WSTG, status | Test planning |
 | Rules of engagement | Scope, permissions, data, contacts, written approval | Before any test |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Run the FinPulse HTTP & `curl` labs directly in your browser using the **Vulnerable (`:3000`) ↔ Secure (`:3001`)** toggle below — or switch to **🐳 Localhost** if you are running the FinPulse lab locally.
+:::
+
+<SecurityLab id="sec-lab-s1-recon" />
+
+<SecurityLab id="sec-lab-s1-boundary" />
+
 ## Chapter 10: Interactive Challenges and the Practical Mission 🎮
 
 ::: info 🧠 Perspective

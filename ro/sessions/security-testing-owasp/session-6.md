@@ -1442,6 +1442,16 @@ Sarcina:
 | Path traversal | numele clientului nu intră niciodată în cale | `../`, `..\\`, `%2e%2e/` |
 | OWASP | XSS: A03:2021 → **A05:2025** (CWE-79); CSRF: A01 (CWE-352); clickjacking: A05:2021 → **A02:2025** (CWE-1021); upload: A04:2021 → **A06:2025** (CWE-434, CWE-22) | clasificare dublă în rapoarte |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Compară randarea brută vs. escapată a comentariilor într-un `iframe sandbox=""` strict izolat și verifică antetele anti-Clickjacking și CSP în modurile **Vulnerabil (`:3000`)** și **Securizat (`:3001`)**.
+:::
+
+<SecurityLab id="sec-lab-s6-xss-encoding" />
+
+<SecurityLab id="sec-lab-s6-clickjacking" />
+
 ## Capitolul 9: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

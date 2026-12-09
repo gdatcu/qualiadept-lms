@@ -1350,6 +1350,18 @@ Sarcina:
 | MFA / OAuth | Pasul 2 nu se sare, coduri limitate și de unică folosință; `redirect_uri` exact, `state`, PKCE, `id_token` validat | 5 întrebări din 7.2 |
 | OWASP | A07:2021 Identification and Authentication Failures = A07:2025 Authentication Failures | clasificare în rapoarte |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Testează atributele cookie de sesiune, rate limiting-ul la autentificare (`429`) și verificarea semnăturii JWT direct în browser folosind comutatorul **Vulnerabil (`:3000`) ↔ Securizat (`:3001`)** — sau comută pe **🐳 Localhost** pentru instanța locală FinPulse.
+:::
+
+<SecurityLab id="sec-lab-s3-cookies" />
+
+<SecurityLab id="sec-lab-s3-ratelimit" />
+
+<SecurityLab id="sec-lab-s3-jwt" />
+
 ## Capitolul 9: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

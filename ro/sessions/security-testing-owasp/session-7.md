@@ -1372,6 +1372,18 @@ Nu inventa rute: folosește doar lista de mai jos. Format: tabel Markdown.
 | Condiții de cursă | verificare + scriere atomice; `Idempotency-Key` pentru retry | 5 cereri simultane, cel mult un succes, sold ≥ 0 |
 | SSRF | allowlist de scheme, IP rezolvat verificat, fără redirect-uri, metadata protejată | loopback în 4 scrieri, metadata, redirect, `file://` |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Verifică mascarea câmpurilor sensibile în DTO, validarea sumelor de transfer pe server și filtrarea allowlist a webhook-urilor direct în browser în modurile **Vulnerabil (`:3000`)** și **Securizat (`:3001`)**.
+:::
+
+<SecurityLab id="sec-lab-s7-pii" />
+
+<SecurityLab id="sec-lab-s7-logic" />
+
+<SecurityLab id="sec-lab-s7-ssrf" />
+
 ## Capitolul 9: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

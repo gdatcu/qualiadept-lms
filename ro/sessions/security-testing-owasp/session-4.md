@@ -1498,6 +1498,18 @@ Sarcina:
 | Automatizare | Matrice generată, `knownVulnerability`, `lab.reset()` per test, poartă CI cu 0 abateri | `authz_matrix.sh` |
 | OWASP | A01:2021 = A01:2025 Broken Access Control (în 2025 include SSRF) | clasificare în rapoarte |
 
+## Laboratoare Interactive FinPulse (în Browser) 🛡️
+
+::: tip ⚡ Practică Instant (fără Docker necesar)
+Comută între **Alice (Alpha)**, **Vera (Viewer)**, **Admin** și **Bob (Beta)** direct în browser pentru a testa BOLA cross-tenant, BFLA vertical și mass assignment în modurile **Vulnerabil (`:3000`)** și **Securizat (`:3001`)**.
+:::
+
+<SecurityLab id="sec-lab-s4-bola" />
+
+<SecurityLab id="sec-lab-s4-bfla" />
+
+<SecurityLab id="sec-lab-s4-mass-assign" />
+
 ## Capitolul 9: Provocări interactive și misiunea practică 🎮
 
 ::: info 🧠 Perspectivă

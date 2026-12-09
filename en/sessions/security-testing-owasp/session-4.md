@@ -1498,6 +1498,18 @@ Task:
 | Automation | Generated matrix, `knownVulnerability`, `lab.reset()` per test, CI gate with 0 deviations | `authz_matrix.sh` |
 | OWASP | A01:2021 = A01:2025 Broken Access Control (includes SSRF in 2025) | classification in reports |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Switch between **Alice (Alpha)**, **Vera (Viewer)**, **Admin**, and **Bob (Beta)** directly in your browser to test cross-tenant BOLA, vertical BFLA, and mass assignment across **Vulnerable (`:3000`)** and **Secure (`:3001`)** modes.
+:::
+
+<SecurityLab id="sec-lab-s4-bola" />
+
+<SecurityLab id="sec-lab-s4-bfla" />
+
+<SecurityLab id="sec-lab-s4-mass-assign" />
+
 ## Chapter 9: Interactive challenges and the practical mission 🎮
 
 ::: info 🧠 Perspective

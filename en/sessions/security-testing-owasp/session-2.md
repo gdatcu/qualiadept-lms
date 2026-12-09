@@ -1161,6 +1161,18 @@ Task:
 | Environments | Production without debug, without defaults, without public consoles; differences documented | comparing the inventories |
 | OWASP | A05:2021 → **A02:2025** Security Misconfiguration; errors → also **A10:2025** | dual classification in reports |
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Audit FinPulse security headers, exposed configuration files, and CORS policies directly in your browser in both **Vulnerable (`:3000`)** and **Secure (`:3001`)** modes — or switch to **🐳 Localhost** to test against your local FinPulse instance.
+:::
+
+<SecurityLab id="sec-lab-s2-headers" />
+
+<SecurityLab id="sec-lab-s2-cors" />
+
+<SecurityLab id="sec-lab-s2-actuator" />
+
 ## Chapter 9: Interactive Challenges and the Practical Mission 🎮
 
 ::: info 🧠 Perspective

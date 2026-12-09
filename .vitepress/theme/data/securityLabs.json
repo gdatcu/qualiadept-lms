@@ -1,0 +1,699 @@
+{
+  "sec-lab-s1-recon": {
+    "session": 1,
+    "owaspTag": "S1 · Attack Surface & Recon",
+    "defaultAccount": "anon",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/__lab/info",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "FinPulse Recon & Mode Fingerprinting",
+      "prompt": "Probe the FinPulse lab info endpoint in Vulnerable mode to map leaked debug routes, then switch to Secure mode and confirm the leak is removed.",
+      "hint": "Send GET /__lab/info in Vulnerable mode first, then toggle to Secure mode and send the exact same request.",
+      "objectives": [
+        { "id": "vuln-leak", "label": "Observe leaked debugEndpoints in Vulnerable mode (200 OK)" },
+        { "id": "secure-clean", "label": "Verify debugEndpoints are removed in Secure mode (200 OK)" }
+      ]
+    },
+    "ro": {
+      "title": "Recunoaștere FinPulse & Fingerprinting Mod",
+      "prompt": "Interoghează endpoint-ul de info FinPulse în modul Vulnerabil pentru a descoperi rutele de debug expuse, apoi comută în modul Securizat și confirmă eliminarea lor.",
+      "hint": "Trimite GET /__lab/info mai întâi în modul Vulnerabil, apoi comută pe Securizat și retrimite cererea.",
+      "objectives": [
+        { "id": "vuln-leak", "label": "Observă câmpul debugEndpoints expus în modul Vulnerabil (200 OK)" },
+        { "id": "secure-clean", "label": "Verifică eliminarea debugEndpoints în modul Securizat (200 OK)" }
+      ]
+    },
+    "assertions": [
+      { "id": "vuln-leak", "mode": "vulnerable", "pathContains": "/__lab/info", "statusEquals": 200, "bodyContains": "debugEndpoints" },
+      { "id": "secure-clean", "mode": "secure", "pathContains": "/__lab/info", "statusEquals": 200, "bodyNotContains": "debugEndpoints" }
+    ]
+  },
+  "sec-lab-s1-boundary": {
+    "session": 1,
+    "owaspTag": "S1 · Trust Boundaries",
+    "defaultAccount": "anon",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/reports",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Trust Boundary Verification: Anonymous vs. Authenticated",
+      "prompt": "Verify the authentication boundary on /api/v1/reports: send the request as Anonymous (expect 401), then switch Session Identity to Alice (Org Alpha) and confirm you receive Alpha's report list (200 OK).",
+      "hint": "Click Send as Anonymous first, then click the Alice (Alpha) identity pill above the request pane and click Send again.",
+      "objectives": [
+        { "id": "anon-401", "label": "Confirm Anonymous access to /api/v1/reports is rejected (401)" },
+        { "id": "alice-200", "label": "Authenticate as Alice and retrieve Org Alpha's reports (200 OK)" }
+      ]
+    },
+    "ro": {
+      "title": "Verificarea Graniței de Încredere: Anonim vs. Autentificat",
+      "prompt": "Verifică granița de autentificare pe /api/v1/reports: trimite cererea ca Anonim (așteaptă 401), apoi comută Identitatea pe Alice (Org Alpha) și confirmă primirea listei de rapoarte Alpha (200 OK).",
+      "hint": "Apasă Trimite ca Anonim mai întâi, apoi selectează identitatea Alice (Alpha) de deasupra panoului de cerere și apasă Trimite din nou.",
+      "objectives": [
+        { "id": "anon-401", "label": "Confirmă respingerea accesului Anonim pe /api/v1/reports (401)" },
+        { "id": "alice-200", "label": "Autentifică-te ca Alice și obține rapoartele Org Alpha (200 OK)" }
+      ]
+    },
+    "assertions": [
+      { "id": "anon-401", "pathContains": "/api/v1/reports", "statusEquals": 401 },
+      { "id": "alice-200", "pathContains": "/api/v1/reports", "statusEquals": 200, "bodyContains": "1043401" }
+    ]
+  },
+  "sec-lab-s2-headers": {
+    "session": 2,
+    "owaspTag": "A05:2021 · Security Misconfiguration",
+    "defaultAccount": "anon",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/.env",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Exposed .env Secrets & Security Headers Audit",
+      "prompt": "Reproduce the exposed /.env configuration leak in Vulnerable mode, then switch to Secure mode and verify that /.env returns 404 with strict security headers.",
+      "hint": "Send GET /.env in Vulnerable mode to inspect the leaked JWT_SECRET, then toggle Secure mode and retest.",
+      "objectives": [
+        { "id": "env-leak", "label": "Confirm /.env leaks JWT_SECRET in Vulnerable mode (200 OK)" },
+        { "id": "env-blocked", "label": "Confirm /.env returns 404 with Content-Security-Policy in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Audit Secrete .env Expuse & Antete de Securitate",
+      "prompt": "Reproduce expunerea fișierului /.env în modul Vulnerabil, apoi comută în modul Securizat și verifică răspunsul 404 cu antete stricte de securitate.",
+      "hint": "Trimite GET /.env în modul Vulnerabil pentru a vedea JWT_SECRET expus, apoi comută pe Securizat și retestează.",
+      "objectives": [
+        { "id": "env-leak", "label": "Confirmă că /.env expune JWT_SECRET în modul Vulnerabil (200 OK)" },
+        { "id": "env-blocked", "label": "Confirmă 404 și prezența Content-Security-Policy în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "env-leak", "mode": "vulnerable", "pathContains": "/.env", "statusEquals": 200, "bodyContains": "JWT_SECRET" },
+      { "id": "env-blocked", "mode": "secure", "pathContains": "/.env", "statusEquals": 404, "headerPresent": "content-security-policy" }
+    ]
+  },
+  "sec-lab-s2-cors": {
+    "session": 2,
+    "owaspTag": "A05:2021 · CORS Misconfiguration",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/reports",
+      "headers": {
+        "Origin": "https://untrusted.example"
+      },
+      "body": ""
+    },
+    "en": {
+      "title": "CORS Origin Reflection & Allow-Credentials Audit",
+      "prompt": "Send GET /api/v1/reports with an untrusted Origin header in Vulnerable mode and inspect the Headers tab to see the server reflect it with Access-Control-Allow-Credentials: true. Then switch to Secure mode and confirm the untrusted Origin is no longer reflected.",
+      "hint": "Send the pre-filled request in Vulnerable mode, check the Headers tab, then switch to Secure :3001 and re-send.",
+      "objectives": [
+        { "id": "cors-reflected", "label": "Observe untrusted Origin reflected in Vulnerable mode" },
+        { "id": "cors-blocked", "label": "Confirm Access-Control-Allow-Origin is absent for untrusted Origin in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Audit Reflectare Origin CORS & Allow-Credentials",
+      "prompt": "Trimite GET /api/v1/reports cu un header Origin extern în modul Vulnerabil și verifică tab-ul Antete pentru reflectarea cu Access-Control-Allow-Credentials: true. Apoi comută pe Securizat și confirmă că originea externă nu mai este reflectată.",
+      "hint": "Trimite cererea pre-completată în modul Vulnerabil, inspectează tab-ul Antete, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "cors-reflected", "label": "Observă reflectarea Origin-ului extern în modul Vulnerabil" },
+        { "id": "cors-blocked", "label": "Confirmă absența Access-Control-Allow-Origin pentru Origin extern în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "cors-reflected", "mode": "vulnerable", "pathContains": "/api/v1/reports", "headerContains": ["access-control-allow-origin", "untrusted.example"] },
+      { "id": "cors-blocked", "mode": "secure", "pathContains": "/api/v1/reports", "headerMissing": "access-control-allow-origin" }
+    ]
+  },
+  "sec-lab-s2-actuator": {
+    "session": 2,
+    "owaspTag": "A05:2021 · Operational Routes",
+    "defaultAccount": "anon",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/actuator/env",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Operational Route Inventory: /actuator/env Audit",
+      "prompt": "Check whether the diagnostic /actuator/env route exposes active profiles and secrets in Vulnerable mode, then verify Secure mode returns 404 Not Found with X-Frame-Options: DENY.",
+      "hint": "Run GET /actuator/env in Vulnerable mode, then switch to Secure mode and run it again.",
+      "objectives": [
+        { "id": "actuator-exposed", "label": "Confirm /actuator/env leaks activeProfiles in Vulnerable mode (200 OK)" },
+        { "id": "actuator-closed", "label": "Confirm /actuator/env returns 404 with X-Frame-Options in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Inventar Rute Operaționale: Audit /actuator/env",
+      "prompt": "Verifică dacă ruta de diagnostic /actuator/env expune profilurile active și secrete în modul Vulnerabil, apoi confirmă 404 Not Found și X-Frame-Options: DENY în modul Securizat.",
+      "hint": "Rulează GET /actuator/env în modul Vulnerabil, apoi comută pe Securizat și retestează.",
+      "objectives": [
+        { "id": "actuator-exposed", "label": "Confirmă expunerea activeProfiles pe /actuator/env în modul Vulnerabil (200 OK)" },
+        { "id": "actuator-closed", "label": "Confirmă 404 și prezența X-Frame-Options în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "actuator-exposed", "mode": "vulnerable", "pathContains": "/actuator/env", "statusEquals": 200, "bodyContains": "activeProfiles" },
+      { "id": "actuator-closed", "mode": "secure", "pathContains": "/actuator/env", "statusEquals": 404, "headerPresent": "x-frame-options" }
+    ]
+  },
+  "sec-lab-s3-jwt": {
+    "session": 3,
+    "owaspTag": "A07:2021 · Auth & JWT Tampering",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/profile",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "JWT alg:none Role Escalation & Signature Enforcement",
+      "prompt": "Start as Alice (analyst). Open the JWT Tamperer tab, set alg to \"none\" and role to \"admin\", apply the token, and send GET /api/v1/profile in Vulnerable mode. Then switch to Secure mode to confirm the forged token is rejected with 401.",
+      "hint": "Use the JWT Tamperer tab → click 'Set alg: none' → change \"role\": \"analyst\" to \"admin\" → Apply Tampered JWT → Send Request.",
+      "objectives": [
+        { "id": "jwt-forged", "label": "Escalate to role \"admin\" in Vulnerable mode (200 OK)" },
+        { "id": "jwt-rejected", "label": "Verify Secure mode rejects the forged JWT (401 Unauthorized)" }
+      ]
+    },
+    "ro": {
+      "title": "Escaladare Rol JWT (alg:none) & Verificare Semnătură",
+      "prompt": "Pornește ca Alice (analyst). Deschide tab-ul JWT Tamperer, setează alg la \"none\" și role la \"admin\", aplică token-ul și trimite GET /api/v1/profile în modul Vulnerabil. Apoi comută pe Securizat și confirmă respingerea cu 401.",
+      "hint": "Folosește tab-ul JWT Tamperer → apasă 'Set alg: none' → schimbă \"role\": \"analyst\" în \"admin\" → Aplică JWT → Trimite.",
+      "objectives": [
+        { "id": "jwt-forged", "label": "Escalează la rolul \"admin\" în modul Vulnerabil (200 OK)" },
+        { "id": "jwt-rejected", "label": "Verifică respingerea JWT-ului falsificat în modul Securizat (401)" }
+      ]
+    },
+    "assertions": [
+      { "id": "jwt-forged", "mode": "vulnerable", "pathContains": "/api/v1/profile", "statusEquals": 200, "bodyContains": "\"role\": \"admin\"" },
+      { "id": "jwt-rejected", "mode": "secure", "pathContains": "/api/v1/profile", "statusEquals": 401 }
+    ]
+  },
+  "sec-lab-s3-cookies": {
+    "session": 3,
+    "owaspTag": "A07:2021 · Session Cookie Flags",
+    "defaultAccount": "anon",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"email\":\"alice@alpha.finpulse.test\",\"password\":\"Alpha#2026\"}"
+    },
+    "en": {
+      "title": "Session Cookie Flags Audit (HttpOnly, Secure, SameSite)",
+      "prompt": "Sign in as Alice in Vulnerable mode and inspect the Set-Cookie header in the Headers tab (notice the missing security flags). Then switch to Secure mode, sign in again, and confirm HttpOnly, Secure, and SameSite=Strict are present.",
+      "hint": "Send the pre-filled POST /api/v1/auth/login in Vulnerable mode, then switch to Secure :3001 and send again.",
+      "objectives": [
+        { "id": "cookie-weak", "label": "Observe Set-Cookie without HttpOnly in Vulnerable mode (200 OK)" },
+        { "id": "cookie-hardened", "label": "Confirm HttpOnly and SameSite=Strict in Secure mode (200 OK)" }
+      ]
+    },
+    "ro": {
+      "title": "Audit Atribute Cookie de Sesiune (HttpOnly, Secure, SameSite)",
+      "prompt": "Autentifică-te ca Alice în modul Vulnerabil și inspectează header-ul Set-Cookie din tab-ul Antete (observă lipsa flag-urilor de securitate). Comută pe Securizat, autentifică-te din nou și confirmă prezența HttpOnly, Secure și SameSite=Strict.",
+      "hint": "Trimite cererea pre-completată POST /api/v1/auth/login în modul Vulnerabil, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "cookie-weak", "label": "Observă Set-Cookie fără HttpOnly în modul Vulnerabil (200 OK)" },
+        { "id": "cookie-hardened", "label": "Confirmă HttpOnly și SameSite=Strict în modul Securizat (200 OK)" }
+      ]
+    },
+    "assertions": [
+      { "id": "cookie-weak", "mode": "vulnerable", "pathContains": "/api/v1/auth/login", "statusEquals": 200, "headerContains": ["set-cookie", "fp_session=sess_alice_weak"] },
+      { "id": "cookie-hardened", "mode": "secure", "pathContains": "/api/v1/auth/login", "statusEquals": 200, "headerContains": ["set-cookie", "httponly"] }
+    ]
+  },
+  "sec-lab-s3-ratelimit": {
+    "session": 3,
+    "owaspTag": "A07:2021 · Login Rate Limiting",
+    "defaultAccount": "anon",
+    "defaultMode": "secure",
+    "initialRequest": {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"email\":\"alice@alpha.finpulse.test\",\"password\":\"WrongPass123\"}"
+    },
+    "en": {
+      "title": "Authentication Rate Limiting & 429 Enforcement",
+      "prompt": "Send repeated failed login attempts for Alice in Secure mode to verify that after 3 failures, the server responds with HTTP 429 Too Many Requests and a Retry-After header.",
+      "hint": "Click Send 4 times in Secure mode with the invalid password; the 4th attempt should return 429.",
+      "objectives": [
+        { "id": "first-401", "label": "Observe generic 401 Invalid credentials on failed login" },
+        { "id": "triggered-429", "label": "Trigger HTTP 429 with Retry-After header after repeated failures" }
+      ]
+    },
+    "ro": {
+      "title": "Rate Limiting la Autentificare & Verificare 429",
+      "prompt": "Trimite încercări repetate cu parolă greșită pentru Alice în modul Securizat pentru a verifica faptul că după 3 eșecuri serverul răspunde cu HTTP 429 Too Many Requests și header-ul Retry-After.",
+      "hint": "Apasă Trimite de 4 ori în modul Securizat cu parola invalidă; a 4-a încercare trebuie să returneze 429.",
+      "objectives": [
+        { "id": "first-401", "label": "Observă răspunsul generic 401 Invalid credentials la login eșuat" },
+        { "id": "triggered-429", "label": "Declanșează HTTP 429 cu header-ul Retry-After după încercări repetate" }
+      ]
+    },
+    "assertions": [
+      { "id": "first-401", "mode": "secure", "pathContains": "/api/v1/auth/login", "statusEquals": 401 },
+      { "id": "triggered-429", "mode": "secure", "pathContains": "/api/v1/auth/login", "statusEquals": 429, "headerPresent": "retry-after" }
+    ]
+  },
+  "sec-lab-s4-bola": {
+    "session": 4,
+    "owaspTag": "A01:2021 · Broken Access Control (BOLA)",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/reports/1043401",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Cross-Tenant BOLA (IDOR) on FinPulse Reports",
+      "prompt": "Authenticated as Alice (Org Alpha), change the report ID from 1043401 to Bob's Org Beta report (2088101) to reproduce BOLA in Vulnerable mode, then verify Secure mode blocks cross-tenant access with 403.",
+      "hint": "Change the path to /api/v1/reports/2088101 while logged in as Alice, send in Vulnerable mode, then switch to Secure mode and retest.",
+      "objectives": [
+        { "id": "bola-read", "label": "Read Org Beta's report 2088101 as Alice in Vulnerable mode (200 OK)" },
+        { "id": "bola-blocked", "label": "Confirm Secure mode blocks cross-tenant access (403 Forbidden)" }
+      ]
+    },
+    "ro": {
+      "title": "BOLA Cross-Tenant (IDOR) pe Rapoartele FinPulse",
+      "prompt": "Autentificat ca Alice (Org Alpha), schimbă ID-ul raportului din 1043401 în raportul lui Bob din Org Beta (2088101) pentru a reproduce BOLA în modul Vulnerabil, apoi verifică blocarea cu 403 în modul Securizat.",
+      "hint": "Schimbă calea în /api/v1/reports/2088101 ca Alice, trimite în modul Vulnerabil, apoi comută pe Securizat și retestează.",
+      "objectives": [
+        { "id": "bola-read", "label": "Citește raportul 2088101 (Org Beta) ca Alice în modul Vulnerabil (200 OK)" },
+        { "id": "bola-blocked", "label": "Confirmă blocarea accesului cross-tenant în modul Securizat (403)" }
+      ]
+    },
+    "assertions": [
+      { "id": "bola-read", "mode": "vulnerable", "pathContains": "/api/v1/reports/2088101", "statusEquals": 200, "bodyContains": "BETA-SECRET-FLAG" },
+      { "id": "bola-blocked", "mode": "secure", "pathContains": "/api/v1/reports/2088101", "statusEquals": 403 }
+    ]
+  },
+  "sec-lab-s4-bfla": {
+    "session": 4,
+    "owaspTag": "A01:2021 · Vertical Access Control (BFLA)",
+    "defaultAccount": "vera",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/admin/password-audit",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Vertical Access Control (BFLA): Viewer Calling Admin API",
+      "prompt": "Authenticated as Vera (role: viewer), call the privileged /api/v1/admin/password-audit endpoint in Vulnerable mode to confirm missing role enforcement, then switch to Secure mode and verify HTTP 403 Forbidden.",
+      "hint": "Send GET /api/v1/admin/password-audit as Vera in Vulnerable mode, then toggle to Secure :3001 and re-send.",
+      "objectives": [
+        { "id": "bfla-exposed", "label": "Observe Viewer accessing /api/v1/admin/password-audit in Vulnerable mode (200 OK)" },
+        { "id": "bfla-blocked", "label": "Confirm Secure mode enforces admin role check (403 Forbidden)" }
+      ]
+    },
+    "ro": {
+      "title": "Control Acces Vertical (BFLA): Viewer pe Endpoint Admin",
+      "prompt": "Autentificat ca Vera (rol: viewer), apelează endpoint-ul privilegiat /api/v1/admin/password-audit în modul Vulnerabil pentru a confirma lipsa verificării rolului, apoi comută pe Securizat și verifică HTTP 403 Forbidden.",
+      "hint": "Trimite GET /api/v1/admin/password-audit ca Vera în modul Vulnerabil, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "bfla-exposed", "label": "Observă accesul rolului Viewer la /api/v1/admin/password-audit în modul Vulnerabil (200 OK)" },
+        { "id": "bfla-blocked", "label": "Confirmă aplicarea verificării de rol admin în modul Securizat (403 Forbidden)" }
+      ]
+    },
+    "assertions": [
+      { "id": "bfla-exposed", "mode": "vulnerable", "pathContains": "/api/v1/admin/password-audit", "statusEquals": 200 },
+      { "id": "bfla-blocked", "mode": "secure", "pathContains": "/api/v1/admin/password-audit", "statusEquals": 403 }
+    ]
+  },
+  "sec-lab-s4-mass-assign": {
+    "session": 4,
+    "owaspTag": "API3:2023 · Mass Assignment",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "PATCH",
+      "path": "/api/v1/profile",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"displayName\":\"Alice A.\",\"role\":\"admin\"}"
+    },
+    "en": {
+      "title": "Mass Assignment Protection on Profile Updates",
+      "prompt": "Send PATCH /api/v1/profile with a restricted \"role\": \"admin\" field as Alice in Vulnerable mode to observe mass assignment, then switch to Secure mode and verify that restricted fields are ignored.",
+      "hint": "Send the pre-filled PATCH request in Vulnerable mode, then switch to Secure :3001 and verify ignoredRestrictedFields in the response.",
+      "objectives": [
+        { "id": "ma-accepted", "label": "Observe role accepted directly from request body in Vulnerable mode" },
+        { "id": "ma-ignored", "label": "Confirm restricted fields are ignored via allowlist in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Protecție Mass Assignment la Actualizarea Profilului",
+      "prompt": "Trimite PATCH /api/v1/profile cu câmpul restricționat \"role\": \"admin\" ca Alice în modul Vulnerabil pentru a observa mass assignment, apoi comută pe Securizat și verifică ignorarea câmpurilor restricționate.",
+      "hint": "Trimite cererea PATCH pre-completată în modul Vulnerabil, apoi comută pe Securizat :3001 și verifică ignoredRestrictedFields în răspuns.",
+      "objectives": [
+        { "id": "ma-accepted", "label": "Observă acceptarea directă a câmpului role în modul Vulnerabil" },
+        { "id": "ma-ignored", "label": "Confirmă ignorarea câmpurilor restricționate prin allowlist în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "ma-accepted", "mode": "vulnerable", "method": "PATCH", "pathContains": "/api/v1/profile", "statusEquals": 200, "bodyContains": "Mass assignment" },
+      { "id": "ma-ignored", "mode": "secure", "method": "PATCH", "pathContains": "/api/v1/profile", "statusEquals": 200, "bodyContains": "ignoredRestrictedFields" }
+    ]
+  },
+  "sec-lab-s7-pii": {
+    "session": 7,
+    "owaspTag": "A02:2021 · Data Protection & PII Masking",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/users/1001",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "DTO Allowlist & Sensitive Field Masking Audit",
+      "prompt": "Inspect GET /api/v1/users/1001 as Alice in Vulnerable mode to see unmasked personal identifiers and passwordHash returned by the API. Switch to Secure mode and verify that passwordHash is removed and sensitive fields are masked.",
+      "hint": "Send GET /api/v1/users/1001 in Vulnerable mode first, then switch to Secure :3001 and re-send.",
+      "objectives": [
+        { "id": "pii-exposed", "label": "Confirm passwordHash is over-fetched in Vulnerable mode (200 OK)" },
+        { "id": "pii-masked", "label": "Verify passwordHash is omitted and fields are masked in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Audit Allowlist DTO & Mascare Date Sensibile (PII)",
+      "prompt": "Inspectează GET /api/v1/users/1001 ca Alice în modul Vulnerabil pentru a observa datele nemascate și câmpul passwordHash returnate de API. Comută pe Securizat și verifică eliminarea passwordHash și mascarea câmpurilor sensibile.",
+      "hint": "Trimite GET /api/v1/users/1001 în modul Vulnerabil mai întâi, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "pii-exposed", "label": "Confirmă expunerea passwordHash în modul Vulnerabil (200 OK)" },
+        { "id": "pii-masked", "label": "Verifică omiterea passwordHash și mascarea câmpurilor în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "pii-exposed", "mode": "vulnerable", "pathContains": "/api/v1/users/1001", "statusEquals": 200, "bodyContains": "passwordHash" },
+      { "id": "pii-masked", "mode": "secure", "pathContains": "/api/v1/users/1001", "statusEquals": 200, "bodyNotContains": "passwordHash" }
+    ]
+  },
+  "sec-lab-s7-logic": {
+    "session": 7,
+    "owaspTag": "A04:2021 · Insecure Design (Business Logic)",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "POST",
+      "path": "/api/v1/transfers",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"amount\":-500}"
+    },
+    "en": {
+      "title": "Business Logic Boundary Validation: Negative Transfer Amount",
+      "prompt": "Test server-side amount validation on POST /api/v1/transfers with a negative amount (-500) in Vulnerable mode, then switch to Secure mode and verify the API rejects non-positive amounts with HTTP 400.",
+      "hint": "Send the pre-filled POST /api/v1/transfers in Vulnerable mode, observe the balance change, then switch to Secure :3001 and retest.",
+      "objectives": [
+        { "id": "logic-flaw", "label": "Observe negative transfer accepted in Vulnerable mode (200 OK)" },
+        { "id": "logic-validated", "label": "Confirm Secure mode rejects negative amount (400 Bad Request)" }
+      ]
+    },
+    "ro": {
+      "title": "Validare Logică de Business: Sumă Negativă la Transfer",
+      "prompt": "Testează validarea sumei pe server pe POST /api/v1/transfers cu o valoare negativă (-500) în modul Vulnerabil, apoi comută pe Securizat și verifică respingerea sumelor nepozitive cu HTTP 400.",
+      "hint": "Trimite POST /api/v1/transfers pre-completat în modul Vulnerabil, observă modificarea soldului, apoi comută pe Securizat :3001 și retestează.",
+      "objectives": [
+        { "id": "logic-flaw", "label": "Observă acceptarea transferului negativ în modul Vulnerabil (200 OK)" },
+        { "id": "logic-validated", "label": "Confirmă respingerea sumei negative în modul Securizat (400 Bad Request)" }
+      ]
+    },
+    "assertions": [
+      { "id": "logic-flaw", "mode": "vulnerable", "method": "POST", "pathContains": "/api/v1/transfers", "statusEquals": 200, "bodyContains": "newBalance" },
+      { "id": "logic-validated", "mode": "secure", "method": "POST", "pathContains": "/api/v1/transfers", "statusEquals": 400 }
+    ]
+  },
+  "sec-lab-s7-ssrf": {
+    "session": 7,
+    "owaspTag": "A10:2021 · Webhook URL Allowlist (SSRF)",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "POST",
+      "path": "/api/v1/webhooks/preview",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"url\":\"http://localhost:6379/\"}"
+    },
+    "en": {
+      "title": "Outbound Webhook Allowlist & Loopback Blocking (SSRF)",
+      "prompt": "Verify outbound URL filtering on POST /api/v1/webhooks/preview: send a simulated loopback URL in Vulnerable mode to observe missing destination checks, then switch to Secure mode and confirm HTTP 400 blocks non-allowlisted destinations.",
+      "hint": "Send the pre-filled POST /api/v1/webhooks/preview in Vulnerable mode, then switch to Secure :3001 and verify the 400 SSRF Blocked response.",
+      "objectives": [
+        { "id": "ssrf-unfiltered", "label": "Observe internal loopback destination allowed in Vulnerable mode (200 OK)" },
+        { "id": "ssrf-blocked", "label": "Confirm Secure mode blocks non-allowlisted destinations (400 Bad Request)" }
+      ]
+    },
+    "ro": {
+      "title": "Allowlist URL Webhook & Blocare Loopback (SSRF)",
+      "prompt": "Verifică filtrarea URL-urilor de ieșire pe POST /api/v1/webhooks/preview: trimite un URL loopback simulat în modul Vulnerabil pentru a observa lipsa validării destinației, apoi comută pe Securizat și confirmă blocarea cu HTTP 400.",
+      "hint": "Trimite cererea pre-completată în modul Vulnerabil, apoi comută pe Securizat :3001 și verifică răspunsul 400 SSRF Blocked.",
+      "objectives": [
+        { "id": "ssrf-unfiltered", "label": "Observă destinația internă permisă în modul Vulnerabil (200 OK)" },
+        { "id": "ssrf-blocked", "label": "Confirmă blocarea destinațiilor nepermise în modul Securizat (400 Bad Request)" }
+      ]
+    },
+    "assertions": [
+      { "id": "ssrf-unfiltered", "mode": "vulnerable", "method": "POST", "pathContains": "/api/v1/webhooks/preview", "statusEquals": 200, "bodyContains": "simulatedMetadata" },
+      { "id": "ssrf-blocked", "mode": "secure", "method": "POST", "pathContains": "/api/v1/webhooks/preview", "statusEquals": 400 }
+    ]
+  },
+  "sec-lab-s5-sqli-error": {
+    "session": 5,
+    "owaspTag": "A03:2021 · Query Parameterization Audit",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/transactions?search='",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Single-Quote Probe & Parameterized Query Verification",
+      "prompt": "Send GET /api/v1/transactions?search=' as Alice in Vulnerable mode to observe a raw SQLITE_ERROR 500 response caused by string concatenation. Then switch to Secure mode and verify parameterized queries handle the quote safely with HTTP 200.",
+      "hint": "Send the pre-filled request in Vulnerable mode first, then switch to Secure :3001 and send again.",
+      "objectives": [
+        { "id": "sqli-err-500", "label": "Observe raw SQLITE_ERROR in Vulnerable mode (500)" },
+        { "id": "sqli-param-200", "label": "Confirm parameterized query returns 200 safely in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Testare Ghilimea Simplă & Verificare Interogări Parametrizate",
+      "prompt": "Trimite GET /api/v1/transactions?search=' ca Alice în modul Vulnerabil pentru a observa eroarea brută SQLITE_ERROR (500) cauzată de concatenarea string-urilor. Apoi comută pe Securizat și confirmă tratarea sigură prin interogări parametrizate (200 OK).",
+      "hint": "Trimite cererea pre-completată în modul Vulnerabil mai întâi, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "sqli-err-500", "label": "Observă eroarea brută SQLITE_ERROR în modul Vulnerabil (500)" },
+        { "id": "sqli-param-200", "label": "Confirmă răspunsul 200 sigur prin parametrizare în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "sqli-err-500", "mode": "vulnerable", "pathContains": "/api/v1/transactions", "statusEquals": 500, "bodyContains": "SQLITE_ERROR" },
+      { "id": "sqli-param-200", "mode": "secure", "pathContains": "/api/v1/transactions", "statusEquals": 200, "bodyContains": "parameterized" }
+    ]
+  },
+  "sec-lab-s5-sqli-isolation": {
+    "session": 5,
+    "owaspTag": "A03:2021 · Injection Defense Verification",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/transactions?search=' OR '1'='1",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Tenant Row Isolation Under Boolean Filter Input",
+      "prompt": "Verify how boolean filter input affects /api/v1/transactions: in Vulnerable mode, cross-tenant rows from Org Beta appear; switch to Secure mode and verify that parameterized queries return zero Org Beta rows.",
+      "hint": "Send the pre-filled request in Vulnerable mode to confirm the cross-tenant leak, then toggle Secure :3001 and re-send.",
+      "objectives": [
+        { "id": "sqli-rows-leaked", "label": "Observe cross-tenant rows returned in Vulnerable mode (200 OK)" },
+        { "id": "sqli-rows-isolated", "label": "Confirm Org Beta rows are isolated in Secure mode (200 OK)" }
+      ]
+    },
+    "ro": {
+      "title": "Izolarea Rândurilor pe Tenant la Filtrare Booleană",
+      "prompt": "Verifică efectul unui input boolean pe /api/v1/transactions: în modul Vulnerabil apar rândurile altui tenant (Org Beta); comută pe Securizat și confirmă că interogarea parametrizată nu mai returnează datele Org Beta.",
+      "hint": "Trimite cererea pre-completată în modul Vulnerabil, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "sqli-rows-leaked", "label": "Observă scurgerea rândurilor cross-tenant în modul Vulnerabil (200 OK)" },
+        { "id": "sqli-rows-isolated", "label": "Confirmă izolarea rândurilor Org Beta în modul Securizat (200 OK)" }
+      ]
+    },
+    "assertions": [
+      { "id": "sqli-rows-leaked", "mode": "vulnerable", "pathContains": "/api/v1/transactions", "statusEquals": 200, "bodyContains": "SQLI-FLAG" },
+      { "id": "sqli-rows-isolated", "mode": "secure", "pathContains": "/api/v1/transactions", "statusEquals": 200, "bodyNotContains": "SQLI-FLAG" }
+    ]
+  },
+  "sec-lab-s6-xss-encoding": {
+    "session": 6,
+    "owaspTag": "A03:2021 · Output Encoding (XSS Defense)",
+    "defaultAccount": "alice",
+    "defaultMode": "vulnerable",
+    "enableSandboxPreview": true,
+    "initialRequest": {
+      "method": "POST",
+      "path": "/api/v1/reports/1043401/comments",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"text\":\"<b>Audit Marker</b>\"}"
+    },
+    "en": {
+      "title": "HTML Output Encoding & Sandboxed Render Verification",
+      "prompt": "Post a comment containing HTML markup to /api/v1/reports/1043401/comments in Vulnerable mode and inspect the Sandboxed Preview tab (notice it renders as bold HTML). Then switch to Secure mode, re-send, and verify HTML entity encoding (&lt;b&gt;).",
+      "hint": "Send the pre-filled POST request in Vulnerable mode, check the Sandboxed Preview tab, then toggle Secure :3001 and send again.",
+      "objectives": [
+        { "id": "xss-raw", "label": "Observe unescaped HTML stored in Vulnerable mode (201 Created)" },
+        { "id": "xss-escaped", "label": "Confirm HTML entities (&lt;b&gt;) and xssSanitized: true in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Verificare Escapare HTML & Previzualizare Sandbox",
+      "prompt": "Trimite un comentariu cu marcaj HTML pe /api/v1/reports/1043401/comments în modul Vulnerabil și verifică tab-ul Previzualizare Sandbox (observă randarea HTML). Comută pe Securizat, retrimite și confirmă escaparea entităților HTML (&lt;b&gt;).",
+      "hint": "Trimite cererea POST pre-completată în modul Vulnerabil, verifică tab-ul Previzualizare Sandbox, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "xss-raw", "label": "Observă stocarea HTML neescapat în modul Vulnerabil (201 Created)" },
+        { "id": "xss-escaped", "label": "Confirmă entitățile HTML (&lt;b&gt;) și xssSanitized: true în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "xss-raw", "mode": "vulnerable", "method": "POST", "pathContains": "/api/v1/reports/1043401/comments", "statusEquals": 201, "bodyContains": "<b>Audit Marker</b>" },
+      { "id": "xss-escaped", "mode": "secure", "method": "POST", "pathContains": "/api/v1/reports/1043401/comments", "statusEquals": 201, "bodyContains": "&lt;b&gt;" }
+    ]
+  },
+  "sec-lab-s6-clickjacking": {
+    "session": 6,
+    "owaspTag": "A05:2021 · Clickjacking & CSP Defense",
+    "defaultAccount": "anon",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Clickjacking & CSP Frame-Ancestors Header Verification",
+      "prompt": "Request GET / in Vulnerable mode and confirm X-Frame-Options and CSP are missing. Switch to Secure mode and verify both X-Frame-Options: DENY and CSP frame-ancestors 'none' are enforced.",
+      "hint": "Send GET / in Vulnerable mode, inspect the Headers tab, then switch to Secure :3001 and re-send.",
+      "objectives": [
+        { "id": "cj-missing", "label": "Confirm X-Frame-Options is missing in Vulnerable mode (200 OK)" },
+        { "id": "cj-enforced", "label": "Verify X-Frame-Options: DENY and CSP frame-ancestors 'none' in Secure mode" }
+      ]
+    },
+    "ro": {
+      "title": "Verificare Protecție Clickjacking & CSP Frame-Ancestors",
+      "prompt": "Trimite GET / în modul Vulnerabil și confirmă lipsa antetelor X-Frame-Options și CSP. Comută pe Securizat și verifică aplicarea X-Frame-Options: DENY și CSP frame-ancestors 'none'.",
+      "hint": "Trimite GET / în modul Vulnerabil, inspectează tab-ul Antete, apoi comută pe Securizat :3001 și retrimite.",
+      "objectives": [
+        { "id": "cj-missing", "label": "Confirmă absența X-Frame-Options în modul Vulnerabil (200 OK)" },
+        { "id": "cj-enforced", "label": "Verifică X-Frame-Options: DENY și CSP frame-ancestors 'none' în modul Securizat" }
+      ]
+    },
+    "assertions": [
+      { "id": "cj-missing", "mode": "vulnerable", "pathContains": "/", "statusEquals": 200, "headerMissing": "x-frame-options" },
+      { "id": "cj-enforced", "mode": "secure", "pathContains": "/", "statusEquals": 200, "headerContains": ["content-security-policy", "frame-ancestors 'none'"] }
+    ]
+  },
+  "sec-lab-s8-audit-rbac": {
+    "session": 8,
+    "owaspTag": "A09:2021 · Security Logging Access Control",
+    "defaultAccount": "vera",
+    "defaultMode": "secure",
+    "initialRequest": {
+      "method": "GET",
+      "path": "/api/v1/audit/logs",
+      "headers": {},
+      "body": ""
+    },
+    "en": {
+      "title": "Audit Log Stream RBAC Verification",
+      "prompt": "Verify that security audit logs at /api/v1/audit/logs cannot be read by a Viewer (Vera → 403 in Secure mode), then switch Session Identity to Admin (Alpha) and confirm authorized log access (200 OK).",
+      "hint": "Send GET /api/v1/audit/logs as Vera in Secure mode (403), then select Admin (Alpha) in the identity bar and send again.",
+      "objectives": [
+        { "id": "audit-denied", "label": "Confirm Viewer cannot access /api/v1/audit/logs in Secure mode (403)" },
+        { "id": "audit-admin-ok", "label": "Switch to Admin and retrieve the structured audit log stream (200 OK)" }
+      ]
+    },
+    "ro": {
+      "title": "Verificare Control Acces (RBAC) pe Jurnalul de Audit",
+      "prompt": "Verifică faptul că jurnalele de audit de la /api/v1/audit/logs nu pot fi citite de un Viewer (Vera → 403 în modul Securizat), apoi comută Identitatea pe Admin (Alpha) și confirmă accesul autorizat (200 OK).",
+      "hint": "Trimite GET /api/v1/audit/logs ca Vera în modul Securizat (403), apoi alege Admin (Alpha) din bara de identitate și retrimite.",
+      "objectives": [
+        { "id": "audit-denied", "label": "Confirmă respingerea rolului Viewer pe /api/v1/audit/logs în Securizat (403)" },
+        { "id": "audit-admin-ok", "label": "Comută pe Admin și citește fluxul structurat de log-uri (200 OK)" }
+      ]
+    },
+    "assertions": [
+      { "id": "audit-denied", "mode": "secure", "pathContains": "/api/v1/audit/logs", "statusEquals": 403 },
+      { "id": "audit-admin-ok", "mode": "secure", "pathContains": "/api/v1/audit/logs", "statusEquals": 200, "bodyContains": "LAB_BOOT" }
+    ]
+  },
+  "sec-lab-s8-log-redaction": {
+    "session": 8,
+    "owaspTag": "A09:2021 · Log Redaction & Alerting Gate",
+    "defaultAccount": "admin",
+    "defaultMode": "vulnerable",
+    "initialRequest": {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"email\":\"alice@alpha.finpulse.test\",\"password\":\"CanarySecret99\"}"
+    },
+    "en": {
+      "title": "Canary Secret Log Redaction Verification",
+      "prompt": "Trigger a failed login with the canary password \"CanarySecret99\" in Vulnerable mode, then inspect GET /api/v1/audit/logs as Admin to confirm the raw password leaked into the logs. Reset or switch to Secure mode and verify that new AUTH_FAIL events mask the actor and never log rawPassword.",
+      "hint": "1) Send POST /api/v1/auth/login in Vulnerable mode. 2) Change method to GET and path to /api/v1/audit/logs and click Send. 3) Switch to Secure mode and inspect GET /api/v1/audit/logs after a Secure failed login.",
+      "objectives": [
+        { "id": "canary-sent", "label": "Trigger a failed login event (401)" },
+        { "id": "canary-leaked", "label": "Verify rawPassword leak appears in Vulnerable audit logs (200 OK)" }
+      ]
+    },
+    "ro": {
+      "title": "Verificare Mascare Secrete (Canary) în Log-urile de Audit",
+      "prompt": "Declanșează un login eșuat cu parola canar \"CanarySecret99\" în modul Vulnerabil, apoi inspectează GET /api/v1/audit/logs ca Admin pentru a confirma scurgerea câmpului rawPassword în log-uri.",
+      "hint": "1) Trimite POST /api/v1/auth/login în modul Vulnerabil. 2) Schimbă metoda în GET și calea în /api/v1/audit/logs, apoi apasă Trimite.",
+      "objectives": [
+        { "id": "canary-sent", "label": "Declanșează un eveniment de login eșuat (401)" },
+        { "id": "canary-leaked", "label": "Verifică prezența câmpului rawPassword în log-urile Vulnerabile (200 OK)" }
+      ]
+    },
+    "assertions": [
+      { "id": "canary-sent", "method": "POST", "pathContains": "/api/v1/auth/login", "statusEquals": 401 },
+      { "id": "canary-leaked", "mode": "vulnerable", "method": "GET", "pathContains": "/api/v1/audit/logs", "statusEquals": 200, "bodyContains": "CanarySecret99" }
+    ]
+  }
+}

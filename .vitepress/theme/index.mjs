@@ -22,6 +22,7 @@ import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
 import InteractiveChallenge from './components/InteractiveChallenge.vue'
+import SecurityLab from './components/SecurityLab.vue'
 import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
@@ -103,6 +104,7 @@ export default {
         app.component('IstqbExamSimulator', IstqbExamSimulator)
         app.component('BuyMeACoffeeCard', BuyMeACoffeeCard)
         app.component('InteractiveChallenge', InteractiveChallenge)
+        app.component('SecurityLab', SecurityLab)
         app.component('AndroidAppDownloadCard', AndroidAppDownloadCard)
 
         if (inBrowser) {

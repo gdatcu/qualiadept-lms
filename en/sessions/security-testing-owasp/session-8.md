@@ -1507,6 +1507,16 @@ Findings closed in this cycle (retest passed, regression test green in the gate)
 The Product Owner asks you to mark the Sign-Off as "GO" rather than "GO with conditions", because "the conditions will be sorted out after launch anyway". What do you answer? In three sentences, explain the difference between a documented accepted risk and a hidden condition, and what happens with each if the incident occurs in the first week after the release.
 :::
 
+## Hands-On In-Browser FinPulse Labs 🛡️
+
+::: tip ⚡ Instant Practice (No Docker Required)
+Verify RBAC enforcement on the security audit log stream and test canary-secret log redaction directly in your browser across **Vulnerable (`:3000`)** and **Secure (`:3001`)** modes.
+:::
+
+<SecurityLab id="sec-lab-s8-audit-rbac" />
+
+<SecurityLab id="sec-lab-s8-log-redaction" />
+
 ## Chapter 10: Interactive challenges and the final mission 🎮
 
 ::: info 🧠 Perspective
