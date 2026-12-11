@@ -174,6 +174,10 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
   background-color: transparent !important;
 }
 
+.VPNavBarTitle {
+  flex-shrink: 0 !important;
+}
+
 .VPNavBarTitle .title {
   display: inline-flex !important;
   align-items: center !important;
@@ -182,6 +186,7 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
   color: var(--vp-c-text-1) !important;
+  white-space: nowrap !important;
 }
 
 .VPNavBarTitle .logo {
@@ -324,18 +329,24 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
 
 /* Authenticated User Badge Pill in Navbar */
 #user-badge {
+  display: inline-block !important;
   height: 30px !important;
   max-height: 30px !important;
+  max-width: 150px !important;
   align-self: center !important;
-  padding: 0 12px !important;
+  padding: 0 11px !important;
   border-radius: 999px !important;
   background: var(--qa-cobalt-soft) !important;
   border: 1px solid rgba(11, 107, 184, 0.25) !important;
   color: var(--qa-cobalt) !important;
+  font-size: 12.5px !important;
   font-weight: 600 !important;
-  line-height: 1 !important;
+  line-height: 28px !important;
   white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
   box-sizing: border-box !important;
+  flex-shrink: 1 !important;
 }
 
 .dark #user-badge {
@@ -1627,6 +1638,42 @@ html[lang="en"] .VPNavBarTranslations .button .text::after {
 .has-sidebar html[lang="ro"] .VPNavBarTranslations .button .text::after { content: "RO" !important; }
 .has-sidebar html[lang="en"] .VPNavBarTranslations .button .text::after { content: "EN" !important; }
 .has-sidebar .VPNavBarTranslations .button { padding: 0 8px !important; }
+
+@media (max-width: 1480px) {
+  .VPNavBarSearch {
+    padding-left: 14px !important;
+  }
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPNavBarMenuGroup .button {
+    padding: 0 8px !important;
+    font-size: 13px !important;
+  }
+  #user-badge {
+    max-width: 125px !important;
+    padding: 0 9px !important;
+    margin-right: 4px !important;
+  }
+  html[lang="ro"] .VPNavBarTranslations .button .text::after { content: "RO" !important; }
+  html[lang="en"] .VPNavBarTranslations .button .text::after { content: "EN" !important; }
+  .VPNavBarTranslations .button { padding: 0 8px !important; }
+}
+
+@media (max-width: 1360px) {
+  .VPNavBarSearch .DocSearch-Button-Keys {
+    display: none !important;
+  }
+  .VPNavBarSearch .DocSearch-Button {
+    padding: 0 10px !important;
+  }
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPNavBarMenuGroup .button {
+    padding: 0 6.5px !important;
+    font-size: 12.5px !important;
+  }
+  #user-badge {
+    max-width: 105px !important;
+  }
+}
 
 @media (max-width: 1280px) {
   html[lang="ro"] .VPNavBarTranslations .button .text::after { content: "RO" !important; }
