@@ -1,4 +1,16 @@
+import qrcode from 'qrcode-generator'
 import { buildVerifyUrl } from './certificationClient.mjs'
+
+function buildQrSvg(text) {
+  try {
+    const qr = qrcode(0, 'M')
+    qr.addData(String(text || ''))
+    qr.make()
+    return qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true })
+  } catch {
+    return ''
+  }
+}
 
 function escapeHtml(str) {
   return String(str || '')
@@ -19,6 +31,7 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
   const skills = isEn ? (cert.skills_en || []) : (cert.skills_ro || [])
   const disclaimer = isEn ? (cert.disclaimer_en || '') : (cert.disclaimer_ro || '')
   const verifyUrl = buildVerifyUrl(cert.certificate_code, lang)
+  const qrSvg = buildQrSvg(verifyUrl)
   const issuedDate = cert.issued_at
     ? new Date(cert.issued_at).toLocaleDateString(isEn ? 'en-US' : 'ro-RO', {
         year: 'numeric',
@@ -120,7 +133,17 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
       font-size: 11.5px;
       color: #475569;
     }
-    .verify-box { text-align: left; }
+    .verify-box { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .qr-frame {
+      width: 66px;
+      height: 66px;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .qr-frame svg { width: 100%; height: 100%; display: block; }
     .verify-code { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; color: #0f172a; }
     .verify-url { font-size: 10.5px; color: #0b6bb8; word-break: break-all; }
     .sig-box { text-align: right; }
@@ -161,8 +184,11 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
     <div>
       <div class="footer">
         <div class="verify-box">
-          <div>${isEn ? 'Certificate ID' : 'ID Certificat'}: <span class="verify-code">${escapeHtml(cert.certificate_code)}</span></div>
-          <div class="verify-url">${isEn ? 'Verify authenticity at:' : 'Verifică autenticitatea la:'} ${escapeHtml(verifyUrl)}</div>
+          ${qrSvg ? `<div class="qr-frame" aria-label="QR Verification Code">${qrSvg}</div>` : ''}
+          <div>
+            <div>${isEn ? 'Certificate ID' : 'ID Certificat'}: <span class="verify-code">${escapeHtml(cert.certificate_code)}</span></div>
+            <div class="verify-url">${isEn ? 'Verify authenticity at:' : 'Verifică autenticitatea la:'} ${escapeHtml(verifyUrl)}</div>
+          </div>
         </div>
         <div class="sig-box">
           <div class="sig-name">George Datcu</div>

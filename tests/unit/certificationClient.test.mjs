@@ -84,6 +84,8 @@ describe('Certification Client & Printable Certificate Generator', () => {
     expect(html).toContain('24h')
     expect(html).toContain('93%')
     expect(html).toContain('3/3')
+    expect(html).toContain('aria-label="QR Verification Code"')
+    expect(html).toContain('<svg')
     expect(html).toContain('https://qualiadept.eu/en/verify?id=QA-2026-SEC-7K3M9P')
     expect(html).toContain('Issued by QualiAdept Academy.')
   })

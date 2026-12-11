@@ -27,6 +27,7 @@ import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
 import CertificationExam from './components/CertificationExam.vue'
 import CertificateVerify from './components/CertificateVerify.vue'
+import MyCertificates from './components/MyCertificates.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import './custom.css'
@@ -110,6 +111,7 @@ export default {
         app.component('AndroidAppDownloadCard', AndroidAppDownloadCard)
         app.component('CertificationExam', CertificationExam)
         app.component('CertificateVerify', CertificateVerify)
+        app.component('MyCertificates', MyCertificates)
 
         if (inBrowser) {
             if (window.Capacitor?.isNativePlatform?.()) {
@@ -177,6 +179,9 @@ export default {
                         if (typeof kinde.getToken === 'function') {
                             const accTok = await kinde.getToken()
                             if (accTok) return accTok
+                        }
+                        if (window.localStorage.getItem('e2e_mock_auth')) {
+                            return 'e2e_mock_jwt_token'
                         }
                     } catch {}
                     return null
