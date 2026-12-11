@@ -38,6 +38,11 @@ Options -Indexes
     # Route /ro/sessions/ and /en/sessions/ to their respective home portals
     RewriteRule ^ro/sessions/?$ /ro/ [R=301,L]
     RewriteRule ^en/sessions/?$ /en/ [R=301,L]
+
+    # Extensionless certificate verification and My Certificates routes (preserve ?id= query string)
+    RewriteRule ^verify/?$ /ro/verify.html [R=301,L,QSA]
+    RewriteRule ^(ro|en)/verify/?$ /$1/verify.html [L,QSA]
+    RewriteRule ^(ro|en)/certificates/?$ /$1/certificates.html [L,QSA]
 </IfModule>
 
 # 4. Android APK MIME Type & Download Header

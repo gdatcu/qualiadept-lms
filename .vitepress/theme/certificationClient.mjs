@@ -37,7 +37,7 @@ export function validateHonorCodeInput({ fullName, agreedHonesty }) {
 export function buildVerifyUrl(certificateCode, lang = 'ro', origin = SITE_ORIGIN) {
   const locale = lang === 'en' ? 'en' : 'ro'
   const cleanCode = encodeURIComponent(String(certificateCode || '').trim().toUpperCase())
-  return `${origin.replace(/\/+$/, '')}/${locale}/verify?id=${cleanCode}`
+  return `${origin.replace(/\/+$/, '')}/${locale}/verify.html?id=${cleanCode}`
 }
 
 export function buildLinkedInCertUrl(cert, lang = 'ro') {

@@ -551,7 +551,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates">🎓 Certificatele Mele</a> · <a href="/ro/verify">🛡️ Verificare Certificat</a>',
+          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">🎓 Certificatele Mele</a> · <a href="/ro/verify.html">🛡️ Verificare Certificat</a>',
           copyright: '© 2026 QualiAdept. Toate drepturile rezervate.'
         }
       }
@@ -870,7 +870,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Education created with passion for excellence. · <a href="/en/certificates">🎓 My Certificates</a> · <a href="/en/verify">🛡️ Verify Certificate</a>',
+          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">🎓 My Certificates</a> · <a href="/en/verify.html">🛡️ Verify Certificate</a>',
           copyright: '© 2026 QualiAdept. All rights reserved.'
         }
       }

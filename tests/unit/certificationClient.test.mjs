@@ -33,10 +33,10 @@ describe('Certification Client & Printable Certificate Generator', () => {
 
   it('builds canonical bilingual verification URLs and LinkedIn credential URLs', () => {
     expect(buildVerifyUrl('qa-2026-sec-7k3m9p', 'ro')).toBe(
-      'https://qualiadept.eu/ro/verify?id=QA-2026-SEC-7K3M9P'
+      'https://qualiadept.eu/ro/verify.html?id=QA-2026-SEC-7K3M9P'
     )
     expect(buildVerifyUrl('QA-2026-SEC-7K3M9P', 'en')).toBe(
-      'https://qualiadept.eu/en/verify?id=QA-2026-SEC-7K3M9P'
+      'https://qualiadept.eu/en/verify.html?id=QA-2026-SEC-7K3M9P'
     )
 
     const linkedInUrl = buildLinkedInCertUrl(
@@ -86,7 +86,7 @@ describe('Certification Client & Printable Certificate Generator', () => {
     expect(html).toContain('3/3')
     expect(html).toContain('aria-label="QR Verification Code"')
     expect(html).toContain('<svg')
-    expect(html).toContain('https://qualiadept.eu/en/verify?id=QA-2026-SEC-7K3M9P')
+    expect(html).toContain('https://qualiadept.eu/en/verify.html?id=QA-2026-SEC-7K3M9P')
     expect(html).toContain('Issued by QualiAdept Academy.')
   })
 })

@@ -80,7 +80,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
 
     // Desktop Nav User Badge (clickable shortcut to My Certificates)
     const desktopNav = doc.querySelector('.VPNavBarMenu');
-    const certHref = isEn ? '/en/certificates' : '/ro/certificates';
+    const certHref = isEn ? '/en/certificates.html' : '/ro/certificates.html';
     const existingBadge = doc.getElementById('user-badge');
     if (desktopNav && isAuth && !existingBadge) {
         const badge = doc.createElement('a');
