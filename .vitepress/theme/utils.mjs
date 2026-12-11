@@ -78,14 +78,21 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
             (isEn ? 'Login' : 'Autentificare');
     });
 
-    // Desktop Nav User Badge
+    // Desktop Nav User Badge (clickable shortcut to My Certificates)
     const desktopNav = doc.querySelector('.VPNavBarMenu');
-    if (desktopNav && isAuth && !doc.getElementById('user-badge')) {
-        const badge = doc.createElement('span');
+    const certHref = isEn ? '/en/certificates' : '/ro/certificates';
+    const existingBadge = doc.getElementById('user-badge');
+    if (desktopNav && isAuth && !existingBadge) {
+        const badge = doc.createElement('a');
         badge.id = 'user-badge';
+        badge.setAttribute('href', certHref);
+        badge.setAttribute('title', isEn ? '🎓 My Certificates' : '🎓 Certificatele Mele');
         badge.innerText = `${user?.email || 'Student'}`;
-        badge.style.cssText = "margin-right: 15px; font-size: 14px; font-weight: 500; color: var(--vp-c-text-2); display: flex; align-items: center;";
+        badge.style.cssText = "margin-right: 15px; font-size: 14px; font-weight: 500; color: var(--vp-c-text-2); display: flex; align-items: center; text-decoration: none; cursor: pointer;";
         desktopNav.insertBefore(badge, desktopNav.firstChild);
+    } else if (existingBadge && existingBadge.tagName === 'A') {
+        existingBadge.setAttribute('href', certHref);
+        existingBadge.setAttribute('title', isEn ? '🎓 My Certificates' : '🎓 Certificatele Mele');
     }
 
     // Premium Links Access Styling (syllabus pages remain publicly accessible and full opacity)
