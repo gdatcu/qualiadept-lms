@@ -201,6 +201,7 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
 .VPNavBarMenu .VPNavBarMenuGroup .button {
   font-size: 13.5px !important;
   font-weight: 600 !important;
+  padding: 0 9px !important;
   color: var(--vp-c-text-2);
   transition: color 0.16s ease;
 }
@@ -332,9 +333,10 @@ h1, h2, h3, .VPHero .name, .VPHero .text, .VPNavBarTitle .title {
   display: inline-block !important;
   height: 30px !important;
   max-height: 30px !important;
-  max-width: 150px !important;
+  max-width: 135px !important;
   align-self: center !important;
-  padding: 0 11px !important;
+  padding: 0 10px !important;
+  margin-right: 8px !important;
   border-radius: 999px !important;
   background: var(--qa-cobalt-soft) !important;
   border: 1px solid rgba(11, 107, 184, 0.25) !important;
@@ -1509,6 +1511,15 @@ div[style*="display:flex"] > .download-btn {
 .VPNavBar .container,
 .VPNavBar .content {
   min-width: 0 !important;
+}
+
+.VPNavBar:not(.has-sidebar) .container {
+  max-width: 1560px !important;
+  gap: 16px;
+}
+
+.VPNavBarSearch {
+  padding-left: 12px !important;
 }
 
 @media (min-width: 768px) {
