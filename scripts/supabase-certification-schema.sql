@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS public.certification_courses (
   pass_threshold_pct    INTEGER NOT NULL DEFAULT 80,
   min_lessons_pct       INTEGER NOT NULL DEFAULT 70,
   min_labs_count        INTEGER NOT NULL DEFAULT 0,
+  min_lab_sessions      INTEGER NOT NULL DEFAULT 0,
   practical_challenge_count INTEGER NOT NULL DEFAULT 3,
   min_practical_passed  INTEGER NOT NULL DEFAULT 2,
   practical_weight_pct  INTEGER NOT NULL DEFAULT 30,
@@ -145,6 +146,7 @@ CREATE INDEX IF NOT EXISTS idx_cert_practical_course
   ON public.certification_practical_challenges (course_slug, is_active);
 
 -- Idempotent column upgrades if tables already existed before Phase 2.5
+ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS min_lab_sessions INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS practical_challenge_count INTEGER NOT NULL DEFAULT 3;
 ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS min_practical_passed INTEGER NOT NULL DEFAULT 2;
 ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS practical_weight_pct INTEGER NOT NULL DEFAULT 30;
@@ -196,7 +198,7 @@ INSERT INTO public.certification_courses (
   'standard', 24, 8,
   '["OWASP Top 10:2021 & Threat Modeling","Detectare SQL Injection & XSS","Testare Broken Access Control (IDOR / BOLA)","Autentificare, JWT & Session Security","SSRF, CSRF & Security Misconfiguration","Raportare Vulnerabilități CVSS & DevSecOps"]'::jsonb,
   '["OWASP Top 10:2021 & Threat Modeling","SQL Injection & XSS Detection","Broken Access Control (IDOR / BOLA) Testing","Authentication, JWT & Session Security","SSRF, CSRF & Security Misconfiguration","CVSS Vulnerability Reporting & DevSecOps"]'::jsonb,
-  15, 25, 80, 70, 5, 24,
+  15, 25, 80, 70, 12, 24,
   'Certificat de absolvire și evaluare competențe practice emis de QualiAdept Academy. Nu reprezintă o diplomă acreditată universitar.',
   'Certificate of Completion and Practical Skill Assessment issued by QualiAdept Academy. Not an accredited university degree.',
   true
@@ -582,3 +584,8 @@ ON CONFLICT (id) DO UPDATE SET
   starter_input = EXCLUDED.starter_input,
   validator_rules = EXCLUDED.validator_rules,
   is_active = true;
+
+-- Enforce per-session practical lab coverage on OWASP pilot (≥12/20 labs across all 8 sessions)
+UPDATE public.certification_courses
+SET min_labs_count = 12, min_lab_sessions = 8
+WHERE course_slug = 'security-testing-owasp';

@@ -70,8 +70,10 @@ Deno.serve(async (req) => {
 
     const meetsLessons = progress.lessonsPct >= course.min_lessons_pct
     const meetsLabs = progress.labsCompleted >= course.min_labs_count
+    const minLabSessions = course.min_lab_sessions || 0
+    const meetsLabSessions = progress.labSessionsCount >= minLabSessions
     const eligible = Boolean(
-      course.is_active && !existingCert && meetsLessons && meetsLabs && !cooldownUntil
+      course.is_active && !existingCert && meetsLessons && meetsLabs && meetsLabSessions && !cooldownUntil
     )
 
     return jsonResponse({
@@ -82,8 +84,10 @@ Deno.serve(async (req) => {
         totalSessions: course.total_sessions,
         minLessonsPct: course.min_lessons_pct,
         minLabsCount: course.min_labs_count,
+        minLabSessions,
         meetsLessons,
-        meetsLabs
+        meetsLabs,
+        meetsLabSessions
       },
       cooldownUntil,
       existingCertificate: existingCert || null,

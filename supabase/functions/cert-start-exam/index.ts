@@ -78,7 +78,12 @@ Deno.serve(async (req) => {
       .maybeSingle()
 
     const progress = computeCourseProgress(learningState, course_slug, course.total_sessions)
-    if (progress.lessonsPct < course.min_lessons_pct || progress.labsCompleted < course.min_labs_count) {
+    const minLabSessions = course.min_lab_sessions || 0
+    if (
+      progress.lessonsPct < course.min_lessons_pct ||
+      progress.labsCompleted < course.min_labs_count ||
+      progress.labSessionsCount < minLabSessions
+    ) {
       return jsonResponse({ error: 'PREREQUISITES_NOT_MET', progress }, 403)
     }
 

@@ -323,6 +323,11 @@
             <strong>{{ eligibility.progress.labsCompleted }}</strong>
             — {{ isEn ? 'minimum required' : 'minim necesar' }} {{ eligibility.progress.minLabsCount }}
           </li>
+          <li v-if="eligibility.progress.minLabSessions > 0">
+            {{ eligibility.progress.meetsLabSessions ? '✅' : '⏳' }}
+            {{ isEn ? 'Module coverage (≥1 lab per session):' : 'Acoperire pe module (≥1 lab din fiecare sesiune):' }}
+            <strong>{{ eligibility.progress.labSessionsCount || 0 }} / {{ eligibility.progress.minLabSessions }}</strong>
+          </li>
         </ul>
       </div>
 

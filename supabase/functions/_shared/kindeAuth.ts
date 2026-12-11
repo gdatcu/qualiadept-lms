@@ -38,9 +38,15 @@ export async function verifyKindeBearer(req: Request): Promise<VerifiedKindeUser
   }
 
   const token = match[1].trim()
-  const { payload } = await jwtVerify(token, JWKS, {
-    issuer: KINDE_ISSUER
-  })
+  let payload: Record<string, unknown>
+  try {
+    const verified = await jwtVerify(token, JWKS, {
+      issuer: KINDE_ISSUER
+    })
+    payload = verified.payload as Record<string, unknown>
+  } catch {
+    throw new Error('INVALID_AUTH_TOKEN')
+  }
 
   const sub = typeof payload.sub === 'string' ? payload.sub.trim() : ''
   if (!sub) {
@@ -101,19 +107,36 @@ export function computeCourseProgress(
 
   const central = learningState?.challenge_progress?.central || {}
   let labsCompleted = 0
+  const labSessionsSet = new Set<number>()
   for (const [key, val] of Object.entries(central)) {
     if (val === true || (typeof val === 'object' && val !== null && (val as { passed?: boolean }).passed === true)) {
-      if (courseSlug === 'security-testing-owasp' && key.toLowerCase().includes('sec')) {
+      const lower = key.toLowerCase()
+      let matched = false
+      if (courseSlug === 'security-testing-owasp' && lower.includes('sec')) {
+        matched = true
+      } else if (courseSlug === 'python-for-testing' && lower.includes('py')) {
+        matched = true
+      } else if (courseSlug === 'linux-for-testing' && lower.includes('linux')) {
+        matched = true
+      } else if (courseSlug === 'java-kotlin-for-testing' && (lower.includes('java') || lower.includes('kotlin'))) {
+        matched = true
+      }
+      if (matched) {
         labsCompleted++
-      } else if (courseSlug === 'python-for-testing' && key.toLowerCase().includes('py')) {
-        labsCompleted++
-      } else if (courseSlug === 'linux-for-testing' && key.toLowerCase().includes('linux')) {
-        labsCompleted++
-      } else if (courseSlug === 'java-kotlin-for-testing' && (key.toLowerCase().includes('java') || key.toLowerCase().includes('kotlin'))) {
-        labsCompleted++
+        const sessMatch = lower.match(/(?:^|[-_])s(\d+)(?:[-_]|$)/)
+        if (sessMatch) {
+          labSessionsSet.add(Number(sessMatch[1]))
+        }
       }
     }
   }
 
-  return { lessonsCompleted, lessonsPct, labsCompleted }
+  const labSessionsCovered = Array.from(labSessionsSet).sort((a, b) => a - b)
+  return {
+    lessonsCompleted,
+    lessonsPct,
+    labsCompleted,
+    labSessionsCovered,
+    labSessionsCount: labSessionsCovered.length
+  }
 }
