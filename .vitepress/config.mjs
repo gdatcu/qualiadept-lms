@@ -528,7 +528,8 @@ export default defineConfig({
               text: 'Modulul 4: Date, Business Logic & Security CI/CD',
               items: [
                 { text: 'Sesiunea 7: Criptografie, PII, Race Conditions & SSRF', link: '/ro/sessions/security-testing-owasp/session-7' },
-                { text: 'Sesiunea 8: SCA, Playwright Security Gates & Playbook', link: '/ro/sessions/security-testing-owasp/session-8' }
+                { text: 'Sesiunea 8: SCA, Playwright Security Gates & Playbook', link: '/ro/sessions/security-testing-owasp/session-8' },
+                { text: '🎓 Examen de Certificare & Diplomă Verificabilă', link: '/ro/sessions/security-testing-owasp/certification' }
               ]
             }
           ],
@@ -846,7 +847,8 @@ export default defineConfig({
               text: 'Module 4: Data, Business Logic & Security CI/CD',
               items: [
                 { text: 'Session 7: Crypto, PII, Race Conditions & SSRF', link: '/en/sessions/security-testing-owasp/session-7' },
-                { text: 'Session 8: SCA, Playwright Security Gates & Playbook', link: '/en/sessions/security-testing-owasp/session-8' }
+                { text: 'Session 8: SCA, Playwright Security Gates & Playbook', link: '/en/sessions/security-testing-owasp/session-8' },
+                { text: '🎓 Certification Exam & Verifiable Certificate', link: '/en/sessions/security-testing-owasp/certification' }
               ]
             }
           ],

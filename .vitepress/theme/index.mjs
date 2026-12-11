@@ -25,6 +25,8 @@ import InteractiveChallenge from './components/InteractiveChallenge.vue'
 import SecurityLab from './components/SecurityLab.vue'
 import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
+import CertificationExam from './components/CertificationExam.vue'
+import CertificateVerify from './components/CertificateVerify.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import './custom.css'
@@ -106,6 +108,8 @@ export default {
         app.component('InteractiveChallenge', InteractiveChallenge)
         app.component('SecurityLab', SecurityLab)
         app.component('AndroidAppDownloadCard', AndroidAppDownloadCard)
+        app.component('CertificationExam', CertificationExam)
+        app.component('CertificateVerify', CertificateVerify)
 
         if (inBrowser) {
             if (window.Capacitor?.isNativePlatform?.()) {
@@ -162,6 +166,21 @@ export default {
                     logout_uri: window.location.origin,
                     is_dangerously_use_local_storage: isNativeApp
                 })
+
+                window.__qualiadeptKindeLogin = () => kinde.login()
+                window.__qualiadeptGetAuthToken = async () => {
+                    try {
+                        if (typeof kinde.getIdToken === 'function') {
+                            const idTok = await kinde.getIdToken()
+                            if (idTok) return idTok
+                        }
+                        if (typeof kinde.getToken === 'function') {
+                            const accTok = await kinde.getToken()
+                            if (accTok) return accTok
+                        }
+                    } catch {}
+                    return null
+                }
 
                 let isAuth = await kinde.isAuthenticated()
                 let user = null
