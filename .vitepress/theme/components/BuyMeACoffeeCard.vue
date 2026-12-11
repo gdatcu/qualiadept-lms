@@ -179,12 +179,12 @@ const isEn = computed(() => {
 
 const copy = computed(() => (isEn.value ? SUPPORT_COPY.en : SUPPORT_COPY.ro))
 
-// Auto-scope for doc-after and aside-outline-after slots:
-// Render on course sessions, syllabi, and individual technical articles.
+// Auto-scope for doc-after and aside-top slots:
+// Render on free course sessions, syllabi, and individual technical articles (never on premium courses).
 const shouldRender = computed(() => {
   if (props.variant !== 'doc' && props.variant !== 'aside') return true
   const p = (route.path || '').toLowerCase()
-  if (p.includes('/istqb-simulator') || p.includes('/auth')) return false
+  if (p.includes('/istqb-simulator') || p.includes('/auth') || p.includes('/sessions/premium/')) return false
   if (p.includes('/sessions/')) return true
   if (p.includes('/articles/')) {
     const trimmed = p.replace(/\.html$/, '').replace(/\/$/, '')
