@@ -120,12 +120,13 @@ export function startCertificationExam({
   })
 }
 
-export function submitCertificationExam({ attemptId, answers }) {
+export function submitCertificationExam({ attemptId, answers, practicalSubmissions = {} }) {
   return invokeCertFunction('cert-submit-exam', {
     method: 'POST',
     body: {
       attempt_id: attemptId,
-      answers
+      answers,
+      practical_submissions: practicalSubmissions
     },
     requireAuth: true
   })

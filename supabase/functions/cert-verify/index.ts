@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
     const db = createServiceSupabase()
     const { data: cert, error } = await db
       .from('issued_certificates')
-      .select('certificate_code, holder_name, course_slug, course_title_ro, course_title_en, tier, hours_invested, lessons_completed, labs_completed, exam_score_pct, skills_ro, skills_en, disclaimer_ro, disclaimer_en, is_public, status, revoked_reason, issued_at')
+      .select('certificate_code, holder_name, course_slug, course_title_ro, course_title_en, tier, hours_invested, lessons_completed, labs_completed, practical_passed_count, practical_total_count, exam_score_pct, skills_ro, skills_en, disclaimer_ro, disclaimer_en, is_public, status, revoked_reason, issued_at')
       .eq('certificate_code', certId)
       .maybeSingle()
 
@@ -54,6 +54,8 @@ Deno.serve(async (req) => {
         hours_invested: cert.hours_invested,
         lessons_completed: cert.lessons_completed,
         labs_completed: cert.labs_completed,
+        practical_passed_count: cert.practical_passed_count,
+        practical_total_count: cert.practical_total_count,
         exam_score_pct: cert.exam_score_pct,
         skills_ro: cert.skills_ro,
         skills_en: cert.skills_en,

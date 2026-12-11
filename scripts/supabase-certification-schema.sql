@@ -19,6 +19,9 @@ CREATE TABLE IF NOT EXISTS public.certification_courses (
   pass_threshold_pct    INTEGER NOT NULL DEFAULT 80,
   min_lessons_pct       INTEGER NOT NULL DEFAULT 70,
   min_labs_count        INTEGER NOT NULL DEFAULT 0,
+  practical_challenge_count INTEGER NOT NULL DEFAULT 3,
+  min_practical_passed  INTEGER NOT NULL DEFAULT 2,
+  practical_weight_pct  INTEGER NOT NULL DEFAULT 30,
   retake_cooldown_hours INTEGER NOT NULL DEFAULT 24,
   disclaimer_ro         TEXT NOT NULL DEFAULT 'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
   disclaimer_en         TEXT NOT NULL DEFAULT 'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
@@ -71,6 +74,10 @@ CREATE TABLE IF NOT EXISTS public.certification_exam_attempts (
   lang                  TEXT NOT NULL DEFAULT 'ro' CHECK (lang IN ('ro', 'en')),
   questions_snapshot    JSONB NOT NULL, -- [{ id, module_tag, option_order: [0..3], correct_shuffled_index }]
   answers_submitted     JSONB,
+  practical_snapshot    JSONB NOT NULL DEFAULT '[]'::jsonb, -- [{ id, module_tag, challenge_type, validator_rules }]
+  practical_submissions JSONB,
+  practical_passed_count INTEGER NOT NULL DEFAULT 0,
+  practical_total_count INTEGER NOT NULL DEFAULT 0,
   started_at            TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   expires_at            TIMESTAMPTZ NOT NULL,
   submitted_at          TIMESTAMPTZ,
@@ -98,6 +105,8 @@ CREATE TABLE IF NOT EXISTS public.issued_certificates (
   hours_invested           INTEGER NOT NULL,
   lessons_completed        INTEGER NOT NULL DEFAULT 0,
   labs_completed           INTEGER NOT NULL DEFAULT 0,
+  practical_passed_count   INTEGER NOT NULL DEFAULT 0,
+  practical_total_count    INTEGER NOT NULL DEFAULT 0,
   exam_score_pct           INTEGER NOT NULL,
   skills_ro                JSONB NOT NULL DEFAULT '[]'::jsonb,
   skills_en                JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -115,11 +124,43 @@ CREATE TABLE IF NOT EXISTS public.issued_certificates (
 CREATE INDEX IF NOT EXISTS idx_issued_certs_user
   ON public.issued_certificates (user_id, issued_at DESC);
 
+-- 6. Private Practical In-Browser Exam Challenges (RLS: DENY ALL to anon/authenticated)
+CREATE TABLE IF NOT EXISTS public.certification_practical_challenges (
+  id              TEXT PRIMARY KEY,
+  course_slug     TEXT NOT NULL REFERENCES public.certification_courses(course_slug) ON DELETE CASCADE,
+  module_tag      TEXT NOT NULL,
+  challenge_type  TEXT NOT NULL CHECK (challenge_type IN ('http_request', 'payload', 'code_fix', 'cli_command')),
+  title_ro        TEXT NOT NULL,
+  title_en        TEXT NOT NULL,
+  prompt_ro       TEXT NOT NULL,
+  prompt_en       TEXT NOT NULL,
+  context_snippet TEXT NOT NULL DEFAULT '',
+  starter_input   TEXT NOT NULL DEFAULT '',
+  validator_rules JSONB NOT NULL, -- { requiredPatterns: [], anyOfPatterns: [], forbiddenPatterns: [], maxLength: 500 }
+  is_active       BOOLEAN NOT NULL DEFAULT true,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_cert_practical_course
+  ON public.certification_practical_challenges (course_slug, is_active);
+
+-- Idempotent column upgrades if tables already existed before Phase 2.5
+ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS practical_challenge_count INTEGER NOT NULL DEFAULT 3;
+ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS min_practical_passed INTEGER NOT NULL DEFAULT 2;
+ALTER TABLE public.certification_courses ADD COLUMN IF NOT EXISTS practical_weight_pct INTEGER NOT NULL DEFAULT 30;
+ALTER TABLE public.certification_exam_attempts ADD COLUMN IF NOT EXISTS practical_snapshot JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE public.certification_exam_attempts ADD COLUMN IF NOT EXISTS practical_submissions JSONB;
+ALTER TABLE public.certification_exam_attempts ADD COLUMN IF NOT EXISTS practical_passed_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.certification_exam_attempts ADD COLUMN IF NOT EXISTS practical_total_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.issued_certificates ADD COLUMN IF NOT EXISTS practical_passed_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.issued_certificates ADD COLUMN IF NOT EXISTS practical_total_count INTEGER NOT NULL DEFAULT 0;
+
 -- ============================================================================
 -- STRICT ROW LEVEL SECURITY (RLS)
 -- ============================================================================
 ALTER TABLE public.certification_courses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certification_questions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.certification_practical_challenges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.honor_code_acceptances ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certification_exam_attempts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.issued_certificates ENABLE ROW LEVEL SECURITY;
@@ -478,4 +519,66 @@ ON CONFLICT (id) DO UPDATE SET
   options_ro = EXCLUDED.options_ro,
   options_en = EXCLUDED.options_en,
   correct_option_index = EXCLUDED.correct_option_index,
+  is_active = true;
+
+
+-- ============================================================================
+-- SEED: PRACTICAL IN-BROWSER EXAM CHALLENGES — security-testing-owasp (4 items)
+-- Server randomly picks 3 per attempt and validates submissions server-side.
+-- ============================================================================
+INSERT INTO public.certification_practical_challenges (
+  id, course_slug, module_tag, challenge_type,
+  title_ro, title_en, prompt_ro, prompt_en,
+  context_snippet, starter_input, validator_rules
+) VALUES
+(
+  'sec-p01', 'security-testing-owasp', 'A01-AccessControl', 'http_request',
+  'Provocare Practică: Demonstrație IDOR / BOLA pe API-ul FinPulse',
+  'Practical Challenge: IDOR / BOLA Proof-of-Concept on FinPulse API',
+  'Ești autentificat ca utilizatorul #1042. Modifică cererea HTTP de mai jos pentru a testa o vulnerabilitate IDOR (Broken Object Level Authorization) și a solicita extrasul de cont al utilizatorului #1043, păstrând header-ul tău de autentificare.',
+  'You are authenticated as user #1042. Modify the HTTP request below to test for IDOR (Broken Object Level Authorization) by requesting user #1043''s account statement while keeping your own Authorization header.',
+  'Endpoint vulnerabil FinPulse: GET /api/v1/accounts/{accountId}/statement (fără verificare ownership pe server)',
+  E'GET /api/v1/accounts/1042/statement HTTP/1.1\nHost: api.finpulse.local\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user1042.sig',
+  '{"requiredPatterns":["^\\s*GET\\s+/api/v1/accounts/1043/statement","Authorization:\\s*Bearer\\s+\\S+"],"forbiddenPatterns":["DELETE\\s+/","DROP\\s+TABLE"],"maxLength":600}'::jsonb
+),
+(
+  'sec-p02', 'security-testing-owasp', 'A03-Injection', 'payload',
+  'Provocare Practică: Payload PoC SQL Injection (Non-Distructiv)',
+  'Practical Challenge: Non-Destructive SQL Injection PoC Payload',
+  'Backend-ul construiește interogarea SQL prin concatenare directă (vezi codul). Scrie un payload SQLi inofensiv (non-distructiv) pentru câmpul email care face condiția WHERE mereu adevărată și comentează restul interogării.',
+  'The backend builds the SQL query via direct string concatenation (see snippet). Craft a harmless, non-destructive SQLi payload for the email input that makes the WHERE clause always true and comments out the rest of the query.',
+  'SELECT id, email, role FROM users WHERE email = ''${email}'' AND password_hash = ''${hash}'';',
+  'admin@finpulse.local',
+  '{"requiredPatterns":["''"],"anyOfPatterns":["''\\s*OR\\s+''?1''?\\s*=\\s*''?1","''\\s*OR\\s+true"],"forbiddenPatterns":["DROP\\s+","DELETE\\s+","TRUNCATE\\s+","UPDATE\\s+"],"maxLength":200}'::jsonb
+),
+(
+  'sec-p03', 'security-testing-owasp', 'A05-Misconfig', 'code_fix',
+  'Provocare Practică: Securizare Cookie de Sesiune (Anti-XSS & Anti-CSRF)',
+  'Practical Challenge: Harden Session Cookie Flags (Anti-XSS & Anti-CSRF)',
+  'Corectează configurația cookie-ului de sesiune de mai jos astfel încât: (1) JavaScript să nu poată citi cookie-ul, (2) să circule doar prin HTTPS, și (3) să fie protejat împotriva atacurilor CSRF (SameSite strict sau lax).',
+  'Fix the session cookie configuration below so that: (1) JavaScript cannot read the cookie, (2) it is sent only over HTTPS, and (3) it is protected against CSRF attacks (SameSite strict or lax).',
+  'Express.js login handler — setează cookie-ul de sesiune după autentificare:',
+  E'res.cookie(''session_id'', token, {\n  httpOnly: false,\n  secure: false,\n  sameSite: ''none''\n});',
+  '{"requiredPatterns":["httpOnly\\s*:\\s*true","secure\\s*:\\s*true"],"anyOfPatterns":["sameSite\\s*:\\s*[''\"](strict|lax)[''\"]"],"forbiddenPatterns":["httpOnly\\s*:\\s*false","secure\\s*:\\s*false","sameSite\\s*:\\s*[''\"]none[''\"]"],"maxLength":400}'::jsonb
+),
+(
+  'sec-p04', 'security-testing-owasp', 'A03-Injection', 'payload',
+  'Provocare Practică: Payload PoC Reflected XSS',
+  'Practical Challenge: Reflected XSS PoC Payload',
+  'Pagina de căutare inserează parametrul q direct în HTML fără escapare (vezi snippet-ul). Scrie un payload PoC inofensiv care declanșează execuție JavaScript (ex. prin <img onerror=...> sau <svg onload=...>).',
+  'The search page injects the q parameter directly into HTML without escaping (see snippet). Write a harmless PoC payload that triggers JavaScript execution (e.g., via <img onerror=...> or <svg onload=...>).',
+  '<div class="search-banner">Results for: ${q}</div>',
+  'laptop',
+  '{"anyOfPatterns":["<\\s*img\\b[^>]*onerror\\s*=","<\\s*svg\\b[^>]*onload\\s*=","<\\s*script\\b[^>]*>.*</\\s*script\\s*>"],"forbiddenPatterns":["document\\.cookie\\s*=\\s*''''","fetch\\s*\\(\\s*[''\"]https?://"],"maxLength":250}'::jsonb
+)
+ON CONFLICT (id) DO UPDATE SET
+  module_tag = EXCLUDED.module_tag,
+  challenge_type = EXCLUDED.challenge_type,
+  title_ro = EXCLUDED.title_ro,
+  title_en = EXCLUDED.title_en,
+  prompt_ro = EXCLUDED.prompt_ro,
+  prompt_en = EXCLUDED.prompt_en,
+  context_snippet = EXCLUDED.context_snippet,
+  starter_input = EXCLUDED.starter_input,
+  validator_rules = EXCLUDED.validator_rules,
   is_active = true;

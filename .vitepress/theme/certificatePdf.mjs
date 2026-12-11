@@ -149,7 +149,8 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
         <span><strong>${escapeHtml(cert.hours_invested)}h</strong> ${isEn ? 'Verified Curriculum' : 'Ore Curriculă Verificată'}</span>
         <span>•</span>
         <span><strong>${escapeHtml(cert.exam_score_pct)}%</strong> ${isEn ? 'Exam Score' : 'Scor Examen'}</span>
-        ${cert.labs_completed > 0 ? `<span>•</span><span><strong>${escapeHtml(cert.labs_completed)}</strong> ${isEn ? 'Practical Labs' : 'Laboratoare Practice'}</span>` : ''}
+        ${cert.practical_total_count > 0 ? `<span>•</span><span><strong>${escapeHtml(cert.practical_passed_count)}/${escapeHtml(cert.practical_total_count)}</strong> ${isEn ? 'Practical Challenges' : 'Provocări Practice'}</span>` : ''}
+        ${cert.labs_completed > 0 ? `<span>•</span><span><strong>${escapeHtml(cert.labs_completed)}</strong> ${isEn ? 'Course Labs' : 'Lab-uri Curs'}</span>` : ''}
         <span>•</span>
         <span>${isEn ? 'Issued' : 'Emis la'}: <strong>${escapeHtml(issuedDate)}</strong></span>
       </div>

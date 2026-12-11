@@ -168,6 +168,33 @@ Deno.serve(async (req) => {
       }
     })
 
+    // Fetch private practical challenges (service_role only) and sample randomly
+    const { data: allPractical } = await db
+      .from('certification_practical_challenges')
+      .select('id, module_tag, challenge_type, title_ro, title_en, prompt_ro, prompt_en, context_snippet, starter_input, validator_rules')
+      .eq('course_slug', course_slug)
+      .eq('is_active', true)
+
+    const practicalCount = Math.min(course.practical_challenge_count || 0, (allPractical || []).length)
+    const pickedPractical = practicalCount > 0 ? shuffleArray(allPractical || []).slice(0, practicalCount) : []
+
+    const practicalSnapshot = pickedPractical.map((p) => ({
+      id: p.id,
+      module_tag: p.module_tag,
+      challenge_type: p.challenge_type,
+      validator_rules: p.validator_rules
+    }))
+
+    const clientPractical = pickedPractical.map((p) => ({
+      id: p.id,
+      module_tag: p.module_tag,
+      challenge_type: p.challenge_type,
+      title: useEn ? p.title_en : p.title_ro,
+      prompt: useEn ? p.prompt_en : p.prompt_ro,
+      context_snippet: p.context_snippet,
+      starter_input: p.starter_input
+    }))
+
     const expiresAt = new Date(Date.now() + course.time_limit_minutes * 60 * 1000).toISOString()
 
     const { data: attempt, error: attemptErr } = await db
@@ -178,6 +205,8 @@ Deno.serve(async (req) => {
         honor_code_id: honorRecord.id,
         lang: useEn ? 'en' : 'ro',
         questions_snapshot: questionsSnapshot,
+        practical_snapshot: practicalSnapshot,
+        practical_total_count: clientPractical.length,
         expires_at: expiresAt,
         total_count: clientQuestions.length,
         status: 'in_progress'
@@ -195,7 +224,9 @@ Deno.serve(async (req) => {
       expires_at: attempt.expires_at,
       time_limit_minutes: course.time_limit_minutes,
       pass_threshold_pct: course.pass_threshold_pct,
-      questions: clientQuestions
+      min_practical_passed: course.min_practical_passed || 0,
+      questions: clientQuestions,
+      practical_challenges: clientPractical
     })
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'UNAUTHORIZED'

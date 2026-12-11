@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
     // Check existing issued certificate
     const { data: existingCert } = await db
       .from('issued_certificates')
-      .select('certificate_code, holder_name, course_slug, course_title_ro, course_title_en, tier, hours_invested, lessons_completed, labs_completed, exam_score_pct, skills_ro, skills_en, disclaimer_ro, disclaimer_en, is_public, status, issued_at')
+      .select('certificate_code, holder_name, course_slug, course_title_ro, course_title_en, tier, hours_invested, lessons_completed, labs_completed, practical_passed_count, practical_total_count, exam_score_pct, skills_ro, skills_en, disclaimer_ro, disclaimer_en, is_public, status, issued_at')
       .eq('user_id', user.userId)
       .eq('course_slug', course_slug)
       .maybeSingle()

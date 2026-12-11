@@ -5,6 +5,7 @@ import {
   jsonResponse,
   verifyKindeBearer
 } from '../_shared/kindeAuth.ts'
+import { evaluatePracticalSubmission, type PracticalValidatorRules } from '../_shared/practicalValidator.ts'
 
 const GRACE_WINDOW_MS = 30_000
 
@@ -35,7 +36,7 @@ Deno.serve(async (req) => {
 
   try {
     const user = await verifyKindeBearer(req)
-    const { attempt_id, answers } = await req.json().catch(() => ({}))
+    const { attempt_id, answers, practical_submissions = {} } = await req.json().catch(() => ({}))
 
     if (!attempt_id || typeof attempt_id !== 'string' || !answers || typeof answers !== 'object') {
       return jsonResponse({ error: 'attempt_id and answers object are required' }, 400)
@@ -90,14 +91,51 @@ Deno.serve(async (req) => {
     }
 
     const totalCount = snapshot.length || 1
-    const scorePct = isExpired ? 0 : Math.round((correctCount / totalCount) * 100)
-    const passed = !isExpired && scorePct >= course.pass_threshold_pct
+    const mcqScorePct = isExpired ? 0 : Math.round((correctCount / totalCount) * 100)
+
+    // Grade Part B: Practical In-Browser Challenges strictly on server
+    const practicalSnapshot: Array<{
+      id: string
+      module_tag: string
+      challenge_type: string
+      validator_rules: PracticalValidatorRules
+    }> = Array.isArray(attempt.practical_snapshot) ? attempt.practical_snapshot : []
+
+    let practicalPassedCount = 0
+    const practicalResults: Record<string, { passed: boolean; reason: string }> = {}
+    const safePracticalSubs =
+      practical_submissions && typeof practical_submissions === 'object'
+        ? (practical_submissions as Record<string, unknown>)
+        : {}
+
+    for (const p of practicalSnapshot) {
+      const evalRes = isExpired
+        ? { passed: false, reason: 'EXPIRED' }
+        : evaluatePracticalSubmission(safePracticalSubs[p.id], p.validator_rules)
+      practicalResults[p.id] = evalRes
+      if (evalRes.passed) practicalPassedCount++
+    }
+
+    const practicalTotalCount = practicalSnapshot.length
+    const practicalWeight = practicalTotalCount > 0 ? (course.practical_weight_pct || 30) : 0
+    const practicalScorePct =
+      practicalTotalCount > 0 ? Math.round((practicalPassedCount / practicalTotalCount) * 100) : 100
+
+    const scorePct = isExpired
+      ? 0
+      : Math.round((mcqScorePct * (100 - practicalWeight) + practicalScorePct * practicalWeight) / 100)
+
+    const minPracticalRequired = practicalTotalCount > 0 ? Math.min(course.min_practical_passed || 0, practicalTotalCount) : 0
+    const passed = !isExpired && scorePct >= course.pass_threshold_pct && practicalPassedCount >= minPracticalRequired
     const submittedAt = new Date(nowMs).toISOString()
 
     await db
       .from('certification_exam_attempts')
       .update({
         answers_submitted: answers,
+        practical_submissions: safePracticalSubs,
+        practical_passed_count: isExpired ? 0 : practicalPassedCount,
+        practical_total_count: practicalTotalCount,
         submitted_at: submittedAt,
         score_pct: scorePct,
         correct_count: isExpired ? 0 : correctCount,
@@ -140,6 +178,8 @@ Deno.serve(async (req) => {
           hours_invested: course.estimated_hours,
           lessons_completed: progress.lessonsCompleted,
           labs_completed: progress.labsCompleted,
+          practical_passed_count: practicalPassedCount,
+          practical_total_count: practicalTotalCount,
           exam_score_pct: scorePct,
           skills_ro: course.skills_ro,
           skills_en: course.skills_en,
@@ -150,7 +190,7 @@ Deno.serve(async (req) => {
           is_public: honor?.agreed_public_verification !== false,
           status: 'valid'
         })
-        .select('certificate_code, holder_name, course_slug, course_title_ro, course_title_en, tier, hours_invested, lessons_completed, labs_completed, exam_score_pct, skills_ro, skills_en, disclaimer_ro, disclaimer_en, is_public, status, issued_at')
+        .select('certificate_code, holder_name, course_slug, course_title_ro, course_title_en, tier, hours_invested, lessons_completed, labs_completed, practical_passed_count, practical_total_count, exam_score_pct, skills_ro, skills_en, disclaimer_ro, disclaimer_en, is_public, status, issued_at')
         .single()
 
       if (!certErr) {
@@ -166,8 +206,13 @@ Deno.serve(async (req) => {
       passed,
       expired: isExpired,
       score_pct: scorePct,
+      mcq_score_pct: mcqScorePct,
       correct_count: isExpired ? 0 : correctCount,
       total_count: totalCount,
+      practical_passed_count: isExpired ? 0 : practicalPassedCount,
+      practical_total_count: practicalTotalCount,
+      min_practical_required: minPracticalRequired,
+      practical_results: practicalResults,
       pass_threshold_pct: course.pass_threshold_pct,
       topic_breakdown: breakdown,
       next_retake_at: nextRetakeAt,

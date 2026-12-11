@@ -24,8 +24,11 @@
       <div class="verify-metrics">
         <div><strong>{{ result.certificate.hours_invested }}h</strong> {{ isEn ? 'Verified Curriculum' : 'Ore Verificate' }}</div>
         <div><strong>{{ result.certificate.exam_score_pct }}%</strong> {{ isEn ? 'Exam Score' : 'Scor Examen' }}</div>
+        <div v-if="result.certificate.practical_total_count > 0">
+          <strong>{{ result.certificate.practical_passed_count }}/{{ result.certificate.practical_total_count }}</strong> {{ isEn ? 'Practical Exam Challenges' : 'Provocări Practice Examen' }}
+        </div>
         <div v-if="result.certificate.labs_completed > 0">
-          <strong>{{ result.certificate.labs_completed }}</strong> {{ isEn ? 'Practical Labs' : 'Lab-uri Practice' }}
+          <strong>{{ result.certificate.labs_completed }}</strong> {{ isEn ? 'Course Labs' : 'Lab-uri Curs' }}
         </div>
         <div>
           {{ isEn ? 'Issued:' : 'Emis la:' }}

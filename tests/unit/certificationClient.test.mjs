@@ -66,6 +66,8 @@ describe('Certification Client & Printable Certificate Generator', () => {
         tier: 'standard',
         hours_invested: 24,
         labs_completed: 12,
+        practical_passed_count: 3,
+        practical_total_count: 3,
         exam_score_pct: 93,
         skills_ro: ['OWASP Top 10', 'SQLi & XSS'],
         skills_en: ['OWASP Top 10', 'SQLi & XSS'],
@@ -81,6 +83,7 @@ describe('Certification Client & Printable Certificate Generator', () => {
     expect(html).toContain('QA-2026-SEC-7K3M9P')
     expect(html).toContain('24h')
     expect(html).toContain('93%')
+    expect(html).toContain('3/3')
     expect(html).toContain('https://qualiadept.eu/en/verify?id=QA-2026-SEC-7K3M9P')
     expect(html).toContain('Issued by QualiAdept Academy.')
   })

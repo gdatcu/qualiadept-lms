@@ -53,9 +53,13 @@
           <span class="cert-metric-val">{{ activeCertificate.lessons_completed }}</span>
           <span class="cert-metric-lbl">{{ isEn ? 'Sessions Completed' : 'Sesiuni Parcurse' }}</span>
         </div>
+        <div class="cert-metric" v-if="activeCertificate.practical_total_count > 0">
+          <span class="cert-metric-val">{{ activeCertificate.practical_passed_count }}/{{ activeCertificate.practical_total_count }}</span>
+          <span class="cert-metric-lbl">{{ isEn ? 'Practical Challenges' : 'Provocări Practice' }}</span>
+        </div>
         <div class="cert-metric" v-if="activeCertificate.labs_completed > 0">
           <span class="cert-metric-val">{{ activeCertificate.labs_completed }}</span>
-          <span class="cert-metric-lbl">{{ isEn ? 'Practical Labs' : 'Lab-uri Practice' }}</span>
+          <span class="cert-metric-lbl">{{ isEn ? 'Course Labs' : 'Lab-uri Curs' }}</span>
         </div>
       </div>
 
@@ -105,84 +109,158 @@
       </div>
     </div>
 
-    <!-- Active Timed Exam -->
+    <!-- Active Timed Hybrid Exam (Part A: Scenarios + Part B: In-Browser Practical Challenges) -->
     <div v-else-if="stage === 'exam'" class="cert-card">
       <div class="cert-exam-topbar">
-        <div>
-          <strong>{{ isEn ? 'Question' : 'Întrebarea' }} {{ currentIndex + 1 }} / {{ questions.length }}</strong>
-          <span class="cert-module-chip">{{ currentQuestion.module_tag }}</span>
+        <div class="cert-part-tabs">
+          <button
+            type="button"
+            class="cert-part-tab"
+            :class="{ active: examPart === 'mcq' }"
+            @click="examPart = 'mcq'"
+          >
+            {{ isEn ? 'Part A: Scenarios' : 'Partea A: Scenarii' }}
+            ({{ answeredMcqCount }}/{{ questions.length }})
+          </button>
+          <button
+            v-if="practicalChallenges.length > 0"
+            type="button"
+            class="cert-part-tab"
+            :class="{ active: examPart === 'practical' }"
+            @click="examPart = 'practical'"
+          >
+            🧪 {{ isEn ? 'Part B: Practical Labs' : 'Partea B: Provocări Practice' }}
+            ({{ answeredPracticalCount }}/{{ practicalChallenges.length }})
+          </button>
         </div>
         <div class="cert-timer" :class="{ 'cert-timer-warn': remainingSeconds < 180 }">
           ⏱️ {{ formattedRemaining }}
         </div>
       </div>
 
-      <h3 class="cert-question-text">{{ currentQuestion.text }}</h3>
-
-      <div class="cert-options-list">
-        <label
-          v-for="(opt, idx) in currentQuestion.options"
-          :key="idx"
-          class="cert-option"
-          :class="{ selected: answers[currentQuestion.id] === idx }"
-        >
-          <input
-            type="radio"
-            :name="'q_' + currentQuestion.id"
-            :value="idx"
-            v-model="answers[currentQuestion.id]"
-          />
-          <span>{{ opt }}</span>
-        </label>
-      </div>
-
-      <div class="cert-nav-row">
-        <button
-          type="button"
-          class="cert-btn"
-          :disabled="currentIndex === 0"
-          @click="currentIndex--"
-        >{{ isEn ? 'Previous' : 'Înapoi' }}</button>
-
-        <div class="cert-dots">
-          <button
-            v-for="(q, idx) in questions"
-            :key="q.id"
-            type="button"
-            class="cert-dot"
-            :class="{
-              active: idx === currentIndex,
-              answered: answers[q.id] !== undefined
-            }"
-            @click="currentIndex = idx"
-          >{{ idx + 1 }}</button>
+      <!-- Part A: MCQ Questions -->
+      <template v-if="examPart === 'mcq'">
+        <div class="cert-q-meta">
+          <strong>{{ isEn ? 'Question' : 'Întrebarea' }} {{ currentIndex + 1 }} / {{ questions.length }}</strong>
+          <span class="cert-module-chip">{{ currentQuestion.module_tag }}</span>
         </div>
 
-        <button
-          v-if="currentIndex < questions.length - 1"
-          type="button"
-          class="cert-btn cert-btn-primary"
-          @click="currentIndex++"
-        >{{ isEn ? 'Next' : 'Următoarea' }}</button>
+        <h3 class="cert-question-text">{{ currentQuestion.text }}</h3>
 
-        <button
-          v-else
-          type="button"
-          class="cert-btn cert-btn-submit"
-          :disabled="submitting"
-          @click="handleSubmitExam"
-        >{{ submitting ? (isEn ? 'Grading...' : 'Se evaluează...') : (isEn ? 'Submit Exam' : 'Trimite Examenul') }}</button>
-      </div>
+        <div class="cert-options-list">
+          <label
+            v-for="(opt, idx) in currentQuestion.options"
+            :key="idx"
+            class="cert-option"
+            :class="{ selected: answers[currentQuestion.id] === idx }"
+          >
+            <input
+              type="radio"
+              :name="'q_' + currentQuestion.id"
+              :value="idx"
+              v-model="answers[currentQuestion.id]"
+            />
+            <span>{{ opt }}</span>
+          </label>
+        </div>
+
+        <div class="cert-nav-row">
+          <button
+            type="button"
+            class="cert-btn"
+            :disabled="currentIndex === 0"
+            @click="currentIndex--"
+          >{{ isEn ? 'Previous' : 'Înapoi' }}</button>
+
+          <div class="cert-dots">
+            <button
+              v-for="(q, idx) in questions"
+              :key="q.id"
+              type="button"
+              class="cert-dot"
+              :class="{
+                active: idx === currentIndex,
+                answered: answers[q.id] !== undefined
+              }"
+              @click="currentIndex = idx"
+            >{{ idx + 1 }}</button>
+          </div>
+
+          <button
+            v-if="currentIndex < questions.length - 1"
+            type="button"
+            class="cert-btn cert-btn-primary"
+            @click="currentIndex++"
+          >{{ isEn ? 'Next' : 'Următoarea' }}</button>
+
+          <button
+            v-else-if="practicalChallenges.length > 0"
+            type="button"
+            class="cert-btn cert-btn-primary"
+            @click="examPart = 'practical'"
+          >{{ isEn ? 'Go to Part B (Practical Labs) →' : 'Mergi la Partea B (Provocări Practice) →' }}</button>
+
+          <button
+            v-else
+            type="button"
+            class="cert-btn cert-btn-submit"
+            :disabled="submitting"
+            @click="handleSubmitExam"
+          >{{ submitting ? (isEn ? 'Grading...' : 'Se evaluează...') : (isEn ? 'Submit Exam' : 'Trimite Examenul') }}</button>
+        </div>
+      </template>
+
+      <!-- Part B: In-Browser Practical Challenges (Server-Validated) -->
+      <template v-else>
+        <div class="cert-practical-list">
+          <div
+            v-for="(ch, idx) in practicalChallenges"
+            :key="ch.id"
+            class="cert-practical-card"
+          >
+            <div class="cert-q-meta">
+              <strong>{{ idx + 1 }}. {{ ch.title }}</strong>
+              <span class="cert-module-chip">{{ ch.module_tag }} · {{ ch.challenge_type }}</span>
+            </div>
+            <p class="cert-practical-prompt">{{ ch.prompt }}</p>
+            <pre v-if="ch.context_snippet" class="cert-context-code"><code>{{ ch.context_snippet }}</code></pre>
+            <label class="cert-field">
+              <span>{{ isEn ? 'Your solution (evaluated server-side on submit):' : 'Soluția ta (evaluată pe server la trimitere):' }}</span>
+              <textarea
+                v-model="practicalSubmissions[ch.id]"
+                rows="4"
+                class="cert-code-textarea"
+                spellcheck="false"
+              ></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="cert-nav-row">
+          <button type="button" class="cert-btn" @click="examPart = 'mcq'">
+            ← {{ isEn ? 'Back to Part A' : 'Înapoi la Partea A' }}
+          </button>
+          <button
+            type="button"
+            class="cert-btn cert-btn-submit"
+            :disabled="submitting"
+            @click="handleSubmitExam"
+          >{{ submitting ? (isEn ? 'Grading on server...' : 'Se evaluează pe server...') : (isEn ? 'Submit Full Exam' : 'Trimite Examenul Complet') }}</button>
+        </div>
+      </template>
     </div>
 
     <!-- Failed Result Screen -->
     <div v-else-if="stage === 'failed' && submitResult" class="cert-card">
       <h3>{{ isEn ? 'Exam Not Passed Yet' : 'Examenul nu a fost promovat încă' }}</h3>
       <p>
-        {{ isEn ? 'Your score:' : 'Scorul tău:' }}
+        {{ isEn ? 'Your total score:' : 'Scorul tău total:' }}
         <strong>{{ submitResult.score_pct }}%</strong>
-        ({{ submitResult.correct_count }} / {{ submitResult.total_count }} ·
-        {{ isEn ? 'Required:' : 'Prag minim:' }} {{ submitResult.pass_threshold_pct }}%)
+        ({{ isEn ? 'Scenarios:' : 'Scenarii:' }} {{ submitResult.correct_count }} / {{ submitResult.total_count }}
+        <template v-if="submitResult.practical_total_count > 0">
+          · {{ isEn ? 'Practical:' : 'Practic:' }} {{ submitResult.practical_passed_count }} / {{ submitResult.practical_total_count }}
+        </template>
+        · {{ isEn ? 'Required:' : 'Prag minim:' }} {{ submitResult.pass_threshold_pct }}%)
       </p>
       <p v-if="submitResult.expired" class="cert-alert cert-alert-error">
         {{ isEn ? 'The server-enforced time limit expired before submission.' : 'Timpul limită impus de server a expirat înainte de trimitere.' }}
@@ -208,7 +286,11 @@
     <div v-else-if="eligibility" class="cert-card">
       <div class="cert-badge-row">
         <span class="cert-status-pill">
-          🎓 {{ eligibility.course.estimated_hours }}h · {{ eligibility.course.exam_question_count }} {{ isEn ? 'Questions' : 'Întrebări' }} · {{ eligibility.course.time_limit_minutes }} min
+          🎓 {{ eligibility.course.estimated_hours }}h · {{ eligibility.course.exam_question_count }} {{ isEn ? 'Scenarios' : 'Scenarii' }}
+          <template v-if="eligibility.course.practical_challenge_count > 0">
+            + {{ eligibility.course.practical_challenge_count }} {{ isEn ? 'Practical Labs' : 'Provocări Practice' }}
+          </template>
+          · {{ eligibility.course.time_limit_minutes }} min
         </span>
         <span class="cert-status-pill">
           {{ isEn ? 'Pass threshold:' : 'Prag promovare:' }} {{ eligibility.course.pass_threshold_pct }}%
@@ -334,9 +416,12 @@ const formError = ref('')
 const starting = ref(false)
 
 const attemptId = ref('')
+const examPart = ref('mcq') // 'mcq' | 'practical'
 const questions = ref([])
+const practicalChallenges = ref([])
 const currentIndex = ref(0)
 const answers = ref({})
+const practicalSubmissions = ref({})
 const remainingSeconds = ref(0)
 const submitting = ref(false)
 const submitResult = ref(null)
@@ -346,6 +431,13 @@ const togglingVisibility = ref(false)
 let timerHandle = null
 
 const currentQuestion = computed(() => questions.value[currentIndex.value] || { id: '', text: '', options: [] })
+const answeredMcqCount = computed(() => Object.keys(answers.value).length)
+const answeredPracticalCount = computed(() =>
+  practicalChallenges.value.filter((c) => {
+    const val = (practicalSubmissions.value[c.id] || '').trim()
+    return val.length > 0 && val !== (c.starter_input || '').trim()
+  }).length
+)
 
 const formattedRemaining = computed(() => {
   const s = Math.max(0, remainingSeconds.value)
@@ -429,9 +521,16 @@ async function handleStartExam() {
       agreedPublicVerification: agreedPublicVerification.value
     })
     attemptId.value = data.attempt_id
+    examPart.value = 'mcq'
     questions.value = data.questions || []
+    practicalChallenges.value = data.practical_challenges || []
     currentIndex.value = 0
     answers.value = {}
+    const initialPractical = {}
+    for (const ch of practicalChallenges.value) {
+      initialPractical[ch.id] = ch.starter_input || ''
+    }
+    practicalSubmissions.value = initialPractical
     const expiresMs = new Date(data.expires_at).getTime()
     remainingSeconds.value = Math.max(0, Math.floor((expiresMs - Date.now()) / 1000))
     stage.value = 'exam'
@@ -459,7 +558,8 @@ async function handleSubmitExam() {
   try {
     const res = await submitCertificationExam({
       attemptId: attemptId.value,
-      answers: answers.value
+      answers: answers.value,
+      practicalSubmissions: practicalSubmissions.value
     })
     submitResult.value = res
     if (res.passed && res.certificate) {
@@ -631,4 +731,50 @@ onUnmounted(() => {
 .cert-breakdown-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--vp-c-divider); }
 .cert-privacy-bar { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--vp-c-divider); font-size: 0.85rem; }
 .cert-toggle-label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.cert-part-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cert-part-tab {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cert-part-tab.active {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.cert-q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 0.5rem; }
+.cert-practical-list { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0; }
+.cert-practical-card {
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+}
+.cert-practical-prompt { margin: 0.4rem 0 0.75rem; font-size: 0.92rem; line-height: 1.5; }
+.cert-context-code {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+.cert-code-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  resize: vertical;
+}
 </style>
