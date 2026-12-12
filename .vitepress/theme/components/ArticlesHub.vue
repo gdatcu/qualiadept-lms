@@ -150,6 +150,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: 'Career Radar #01: Ce crește și ce se răcește pentru inginerii QA, Java și AI',
+          excerpt: 'Angajările nu s-au oprit, s-au îngustat: ce crește (AI Engineer, Playwright, testarea AI, Java 25 / Spring Boot 4), ce se răcește (QA doar de execuție, generaliștii, nivelul entry) și ce înseamnă pentru inginerii QA, Java și AI, cu fiecare sursă etichetată.',
+          link: '/ro/articles/career-radar-01-piata-qa-java-ai',
+          tags: ['Career', 'QA Strategy', 'AI & LLM'],
+          date: '2026-12-12',
+          displayDate: '12 Decembrie 2026',
+          readTime: '8 min lectură',
+          readMinutes: 8
+        },
+        {
           title: '10 scenarii reale de interviu QA (și cum răspunde un senior, nu un manual)',
           excerpt: 'De la bug-uri doar în producție și dublu-click pe Plătește, la API 200 OK mincinos, IDOR, SQL și decizii de release — diferența concretă dintre răspunsul de manual și gândirea de senior.',
           link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior',
@@ -231,6 +241,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: 'Career Radar #01: What\'s Rising and What\'s Cooling for QA, Java and AI Engineers',
+          excerpt: 'Hiring hasn\'t stopped, it has narrowed: what\'s rising (AI Engineer, Playwright, AI testing, Java 25 / Spring Boot 4), what\'s cooling (execution-only QA, generalists, entry level) and what it means for QA, Java and AI engineers, with every source labeled.',
+          link: '/en/articles/career-radar-01-qa-java-ai-market',
+          tags: ['Career', 'QA Strategy', 'AI & LLM'],
+          date: '2026-12-12',
+          displayDate: 'December 12, 2026',
+          readTime: '8 min read',
+          readMinutes: 8
+        },
         {
           title: '10 Real-World QA Interview Scenarios (And How a Senior Answers, Not a Textbook)',
           excerpt: 'From prod-only bugs and double-clicking Pay to lying HTTP 200 OKs, IDOR, SQL mismatches, and release decisions — textbook vs. senior diagnostic answers.',
