@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normalizePath, getMappedArticleRoute, updateTranslationLinks, ARTICLE_LOCALE_MAP } from '../../.vitepress/theme/utils.mjs'
+import { normalizePath, toPageUrl, getMappedArticleRoute, getCorrectLanguageSwitchRoute, updateTranslationLinks, ARTICLE_LOCALE_MAP } from '../../.vitepress/theme/utils.mjs'
 
 describe('Article Route Mapping & Translation Switcher Utilities', () => {
     it('normalizes paths properly', () => {
@@ -38,8 +38,8 @@ describe('Article Route Mapping & Translation Switcher Utilities', () => {
 
     it('handles naive language switch paths and language switching', () => {
         // When switcher blindly changes /ro/ to /en/
-        expect(getMappedArticleRoute('/en/articles/ghid-testare-qa-llm-ai')).toBe('/en/articles/qa-testing-for-llms-and-ai')
-        expect(getMappedArticleRoute('/ro/articles/qa-testing-for-llms-and-ai')).toBe('/ro/articles/ghid-testare-qa-llm-ai')
+        expect(getMappedArticleRoute('/en/articles/ghid-testare-qa-llm-ai')).toBe('/en/articles/qa-testing-for-llms-and-ai.html')
+        expect(getMappedArticleRoute('/ro/articles/qa-testing-for-llms-and-ai')).toBe('/ro/articles/ghid-testare-qa-llm-ai.html')
 
         // Valid routes return null from getMappedArticleRoute (no redirect needed)
         expect(getMappedArticleRoute('/ro/articles/ghid-testare-qa-llm-ai')).toBeNull()
@@ -58,6 +58,32 @@ describe('Article Route Mapping & Translation Switcher Utilities', () => {
         })
 
         const link = document.querySelector('.VPNavBarTranslations a')
-        expect(link.getAttribute('href')).toBe('/en/articles/qa-testing-for-llms-and-ai')
+        expect(link.getAttribute('href')).toBe('/en/articles/qa-testing-for-llms-and-ai.html')
+    })
+
+    it('builds real .html page URLs that the static host can serve', () => {
+        expect(toPageUrl('/en/articles/qa-testing-for-llms-and-ai')).toBe('/en/articles/qa-testing-for-llms-and-ai.html')
+        expect(toPageUrl('/ro/articles/cnp-din-perspectiva-qa.html')).toBe('/ro/articles/cnp-din-perspectiva-qa.html')
+        expect(toPageUrl('/ro/articles/cnp-din-perspectiva-qa?tab=1#sec')).toBe('/ro/articles/cnp-din-perspectiva-qa.html?tab=1#sec')
+        expect(toPageUrl('/en/articles/')).toBe('/en/articles/')
+        expect(toPageUrl(undefined)).toBe(undefined)
+    })
+
+    it('maps Career Radar #01 in both directions and always lands on an .html page', () => {
+        expect(ARTICLE_LOCALE_MAP['/ro/articles/career-radar-01-piata-qa-java-ai']).toBe('/en/articles/career-radar-01-qa-java-ai-market')
+        expect(ARTICLE_LOCALE_MAP['/en/articles/career-radar-01-qa-java-ai-market']).toBe('/ro/articles/career-radar-01-piata-qa-java-ai')
+        // Naive switch (same slug, other locale) from the RO page
+        expect(getCorrectLanguageSwitchRoute('/ro/articles/career-radar-01-piata-qa-java-ai.html', '/en/articles/career-radar-01-piata-qa-java-ai.html'))
+            .toBe('/en/articles/career-radar-01-qa-java-ai-market.html')
+        expect(getCorrectLanguageSwitchRoute('/en/articles/career-radar-01-qa-java-ai-market.html', '/ro/articles/career-radar-01-qa-java-ai-market.html'))
+            .toBe('/ro/articles/career-radar-01-piata-qa-java-ai.html')
+    })
+
+    it('never returns an extensionless article URL from any locale mapping', () => {
+        for (const [from, to] of Object.entries(ARTICLE_LOCALE_MAP)) {
+            const naive = from.startsWith('/ro/') ? from.replace('/ro/', '/en/') : from.replace('/en/', '/ro/')
+            const mapped = getCorrectLanguageSwitchRoute(from + '.html', naive + '.html')
+            expect(mapped).toBe(to + '.html')
+        }
     })
 })
