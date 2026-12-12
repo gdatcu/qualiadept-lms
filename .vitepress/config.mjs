@@ -45,6 +45,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  'career-radar-01-piata-qa-java-ai': {
+    title: 'Career Radar #01: Ce crește și ce se răcește pentru inginerii QA, Java și AI',
+    description: 'Angajările nu s-au oprit. S-au îngustat spre roluri senior, AI, Playwright și Java modern. Cum citește un interviewer tehnic piața din decembrie 2026 pentru inginerii QA, Java și AI, cu fiecare sursă etichetată ca date, vendor, opinie sau predicție.',
+    image: `${SITE_URL}/images/articles/career-radar-01-og-ro.jpg`
+  },
+  'career-radar-01-qa-java-ai-market': {
+    title: 'Career Radar #01: What\'s Rising and What\'s Cooling for QA, Java and AI Engineers',
+    description: 'Hiring hasn\'t stopped. It has narrowed toward senior roles, AI, Playwright and modern Java. A technical interviewer\'s read on the December 2026 market for QA, Java and AI engineers, with every source labeled as data, vendor, opinion or prediction.',
+    image: `${SITE_URL}/images/articles/career-radar-01-og-en.jpg`
+  },
   '10-scenarii-interviu-qa-raspunsuri-senior': {
     title: '10 scenarii reale de interviu QA (și cum răspunde un senior, nu un manual)',
     description: 'Nu te întreabă nimeni definiția Smoke Testing. Iată 10 scenarii reale de interviu QA — de la bug-uri doar în producție și plăți duble, la IDOR, SQL și decizii de release — cu diferența dintre răspunsul de manual și gândirea de senior.',
@@ -538,6 +548,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: 'Career Radar #01: piața QA, Java și AI', link: '/ro/articles/career-radar-01-piata-qa-java-ai' },
                 { text: '10 scenarii de interviu QA', link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior' },
                 { text: 'Plan de studiu ISTQB (30 zile)', link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile' },
                 { text: 'AI-ul nu a micșorat QA-ul', link: '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare' },
@@ -857,6 +868,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: 'Career Radar #01: QA, Java & AI Market', link: '/en/articles/career-radar-01-qa-java-ai-market' },
                 { text: '10 QA Interview Scenarios', link: '/en/articles/10-real-world-qa-interview-scenarios' },
                 { text: 'ISTQB 30-Day Study Plan', link: '/en/articles/istqb-ctfl-30-day-study-plan' },
                 { text: 'AI Didn\'t Shrink QA', link: '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger' },
