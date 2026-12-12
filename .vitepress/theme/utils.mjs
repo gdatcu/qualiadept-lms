@@ -116,6 +116,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
  */
 export const ARTICLE_LOCALE_MAP = {
     // Romanian -> English
+    '/ro/articles/career-radar-01-piata-qa-java-ai': '/en/articles/career-radar-01-qa-java-ai-market',
     '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior': '/en/articles/10-real-world-qa-interview-scenarios',
     '/ro/articles/plan-studiu-istqb-ctfl-30-zile': '/en/articles/istqb-ctfl-30-day-study-plan',
     '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare': '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger',
@@ -126,6 +127,7 @@ export const ARTICLE_LOCALE_MAP = {
     '/ro/articles/ghid-selectoare-playwright': '/en/articles/playwright-selector-guide',
 
     // English -> Romanian
+    '/en/articles/career-radar-01-qa-java-ai-market': '/ro/articles/career-radar-01-piata-qa-java-ai',
     '/en/articles/10-real-world-qa-interview-scenarios': '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior',
     '/en/articles/istqb-ctfl-30-day-study-plan': '/ro/articles/plan-studiu-istqb-ctfl-30-zile',
     '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger': '/ro/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare',
@@ -137,6 +139,8 @@ export const ARTICLE_LOCALE_MAP = {
 };
 
 export const NAIVE_SWITCH_MAP = {
+    '/en/articles/career-radar-01-piata-qa-java-ai': '/en/articles/career-radar-01-qa-java-ai-market',
+    '/ro/articles/career-radar-01-qa-java-ai-market': '/ro/articles/career-radar-01-piata-qa-java-ai',
     '/en/articles/10-scenarii-interviu-qa-raspunsuri-senior': '/en/articles/10-real-world-qa-interview-scenarios',
     '/en/articles/plan-studiu-istqb-ctfl-30-zile': '/en/articles/istqb-ctfl-30-day-study-plan',
     '/en/articles/ai-nu-a-micsorat-qa-l-a-facut-mai-mare': '/en/articles/ai-didnt-shrink-qa-it-made-it-bigger',
@@ -156,6 +160,20 @@ export const NAIVE_SWITCH_MAP = {
 };
 
 /**
+ * Turns a clean route (/en/articles/slug) into the real page URL the static
+ * Apache host serves (/en/articles/slug.html). Paths that already end in .html
+ * or a slash (directory index) are returned unchanged; query and hash are kept.
+ */
+export function toPageUrl(path) {
+    if (!path || typeof path !== 'string') return path;
+    const cut = path.search(/[?#]/);
+    const base = cut === -1 ? path : path.slice(0, cut);
+    const tail = cut === -1 ? '' : path.slice(cut);
+    if (!base || base.endsWith('/') || /\.html$/.test(base)) return path;
+    return base + '.html' + tail;
+}
+
+/**
  * Normalizes a URL path by removing search, hash, trailing slashes, and .html extension.
  */
 export function normalizePath(path) {
@@ -171,7 +189,7 @@ export function getCorrectLanguageSwitchRoute(currentPath, targetPath) {
     const cleanCurrent = normalizePath(currentPath);
 
     if (NAIVE_SWITCH_MAP[cleanTarget]) {
-        return NAIVE_SWITCH_MAP[cleanTarget];
+        return toPageUrl(NAIVE_SWITCH_MAP[cleanTarget]);
     }
 
     // If target is already the correct mapped destination, no rewrite needed
@@ -183,7 +201,7 @@ export function getCorrectLanguageSwitchRoute(currentPath, targetPath) {
                          (cleanCurrent.startsWith('/en/') && cleanTarget.startsWith('/ro/'));
 
     if (isLangSwitch && ARTICLE_LOCALE_MAP[cleanCurrent]) {
-        return ARTICLE_LOCALE_MAP[cleanCurrent];
+        return toPageUrl(ARTICLE_LOCALE_MAP[cleanCurrent]);
     }
 
     return null;
@@ -194,7 +212,7 @@ export function getCorrectLanguageSwitchRoute(currentPath, targetPath) {
  */
 export function getMappedArticleRoute(path) {
     const clean = normalizePath(path);
-    return NAIVE_SWITCH_MAP[clean] || null;
+    return NAIVE_SWITCH_MAP[clean] ? toPageUrl(NAIVE_SWITCH_MAP[clean]) : null;
 }
 
 /**
@@ -203,7 +221,7 @@ export function getMappedArticleRoute(path) {
 export function updateTranslationLinks({ pathname = '/', doc = typeof document !== 'undefined' ? document : null }) {
     if (!doc) return;
     const cleanPath = normalizePath(pathname);
-    const targetPath = ARTICLE_LOCALE_MAP[cleanPath];
+    const targetPath = toPageUrl(ARTICLE_LOCALE_MAP[cleanPath]);
     if (!targetPath) return;
 
     const links = doc.querySelectorAll('a');
@@ -227,7 +245,7 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
 
     // Only intercept if `to` is a broken naive route that needs rewriting
     if (NAIVE_SWITCH_MAP[cleanTo]) {
-        const target = NAIVE_SWITCH_MAP[cleanTo];
+        const target = toPageUrl(NAIVE_SWITCH_MAP[cleanTo]);
         if (router?.go) {
             router.go(target);
         } else if (typeof window !== 'undefined') {
