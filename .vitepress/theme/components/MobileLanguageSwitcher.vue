@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useData, useRoute, useRouter } from 'vitepress'
-import { getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP } from '../utils.mjs'
+import { getCorrectLanguageSwitchRoute, normalizePath, toPageUrl, ARTICLE_LOCALE_MAP } from '../utils.mjs'
 
 const { lang } = useData()
 const route = useRoute()
@@ -20,7 +20,7 @@ function getTargetUrl(targetLang) {
     // Check article map first
     const clean = normalizePath(currentPath)
     if (ARTICLE_LOCALE_MAP[clean]) {
-      return ARTICLE_LOCALE_MAP[clean]
+      return toPageUrl(ARTICLE_LOCALE_MAP[clean])
     }
     // General /ro/ -> /en/ path replacement
     return currentPath.replace(/^\/ro\/?/, '/en/') || '/en/'
@@ -29,7 +29,7 @@ function getTargetUrl(targetLang) {
   if (targetLang === 'ro' && currentPath.startsWith('/en/')) {
     const clean = normalizePath(currentPath)
     if (ARTICLE_LOCALE_MAP[clean]) {
-      return ARTICLE_LOCALE_MAP[clean]
+      return toPageUrl(ARTICLE_LOCALE_MAP[clean])
     }
     return currentPath.replace(/^\/en\/?/, '/ro/') || '/ro/'
   }
