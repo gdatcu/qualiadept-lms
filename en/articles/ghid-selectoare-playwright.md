@@ -10,15 +10,15 @@ const router = useRouter()
 
 onMounted(() => {
   if (router?.go) {
-    router.go('/en/articles/playwright-selector-guide')
+    router.go('/en/articles/playwright-selector-guide.html')
   } else {
-    window.location.replace('/en/articles/playwright-selector-guide')
+    window.location.replace('/en/articles/playwright-selector-guide.html')
   }
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/en/articles/playwright-selector-guide">
+<meta http-equiv="refresh" content="0; url=/en/articles/playwright-selector-guide.html">
 
 <div style="padding: 3rem; text-align: center;">
-  <p>Redirecting to <a href="/en/articles/playwright-selector-guide">Complete Guide: Writing Resilient Selectors in Playwright</a>...</p>
+  <p>Redirecting to <a href="/en/articles/playwright-selector-guide.html">Complete Guide: Writing Resilient Selectors in Playwright</a>...</p>
 </div>
