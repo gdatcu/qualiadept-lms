@@ -125,7 +125,7 @@ La salarii, un singur punct de referință și atât. [Levels.fyi](https://www.l
 
 ## 🧪 5. Construiește abilitatea, nu doar citi despre ea
 
-Am construit un laborator de 2 ore ca să exersez asta. Scrii un eval gate pentru un LLM, pentru un mic bot de suport, și treci două versiuni de model prin el.
+Am pregătit un laborator de 2 ore ca să exersezi asta: **[gdatcu/llm-eval-gate-lab](https://github.com/gdatcu/llm-eval-gate-lab)**. Scrii un eval gate pentru un LLM, pentru un mic bot de suport, și treci două versiuni de model prin el. Ai nevoie doar de Node.js 20+, fără cheie de API, iar testele pornesc roșii intenționat.
 
 Gate-ul prinde trei lucruri:
 
@@ -135,7 +135,7 @@ Gate-ul prinde trei lucruri:
 
 Rezultatul: v1 trece cu **10/10**, iar v2 e blocat la **7/10**.
 
-Asta e toată ideea de QA pentru AI într-un singur exercițiu. Repo-ul laboratorului nu e încă public; îl adaug aici când îl public.
+Asta e toată ideea de QA pentru AI într-un singur exercițiu. Clonează [repo-ul laboratorului](https://github.com/gdatcu/llm-eval-gate-lab), fă testele verzi și scrie în `DECISION.md` dacă v2 ar trebui să ajungă în producție. Apoi caută ce *nu* prinde gate-ul.
 
 > [!NOTE]
 > **O notă despre date:** sunt semnale de direcție din surse amestecate, măsurate mai ales în SUA. Nu sunt numărători live de joburi. Verifică-le cu anunțurile din piața ta.
