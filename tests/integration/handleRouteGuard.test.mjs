@@ -213,7 +213,7 @@ describe('handleRouteGuard Integration Test', () => {
             router: mockRouter
         })
         expect(result).toBe(false)
-        expect(mockRouter.go).toHaveBeenCalledWith('/en/articles/qa-testing-for-llms-and-ai')
+        expect(mockRouter.go).toHaveBeenCalledWith('/en/articles/qa-testing-for-llms-and-ai.html')
     })
 
     it('allows normal navigation to valid English and Romanian article routes', async () => {
