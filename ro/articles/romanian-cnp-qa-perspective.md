@@ -10,15 +10,15 @@ const router = useRouter()
 
 onMounted(() => {
   if (router?.go) {
-    router.go('/ro/articles/cnp-din-perspectiva-qa')
+    router.go('/ro/articles/cnp-din-perspectiva-qa.html')
   } else {
-    window.location.replace('/ro/articles/cnp-din-perspectiva-qa')
+    window.location.replace('/ro/articles/cnp-din-perspectiva-qa.html')
   }
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/ro/articles/cnp-din-perspectiva-qa">
+<meta http-equiv="refresh" content="0; url=/ro/articles/cnp-din-perspectiva-qa.html">
 
 <div style="padding: 3rem; text-align: center;">
-  <p>Redirecționare către <a href="/ro/articles/cnp-din-perspectiva-qa">CNP-ul din Perspectiva unui Software QA</a>...</p>
+  <p>Redirecționare către <a href="/ro/articles/cnp-din-perspectiva-qa.html">CNP-ul din Perspectiva unui Software QA</a>...</p>
 </div>
