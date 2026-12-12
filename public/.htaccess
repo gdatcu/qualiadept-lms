@@ -43,6 +43,13 @@ Options -Indexes
     RewriteRule ^verify/?$ /ro/verify.html [R=301,L,QSA]
     RewriteRule ^(ro|en)/verify/?$ /$1/verify.html [L,QSA]
     RewriteRule ^(ro|en)/certificates/?$ /$1/certificates.html [L,QSA]
+
+    # Extensionless page URLs (e.g. /en/articles/<slug>) -> canonical .html page.
+    # Fixes old shared links and redirects that dropped the .html extension.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+)$ /$1.html [R=301,L,QSA]
 </IfModule>
 
 # 4. Android APK MIME Type & Download Header
