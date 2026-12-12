@@ -125,7 +125,7 @@ For pay, here's one reference point and nothing more. [Levels.fyi](https://www.l
 
 ## 🧪 5. Build the Skill, Don't Just Read About It
 
-I built a 2-hour lab to practice this. You write an LLM eval gate for a small support bot and run two model versions through it.
+I put together a 2-hour lab to practice this: **[gdatcu/llm-eval-gate-lab](https://github.com/gdatcu/llm-eval-gate-lab)**. You write an LLM eval gate for a small support bot and run two model versions through it. It needs only Node.js 20+, no API key, and the tests start red on purpose.
 
 The gate catches three things:
 
@@ -135,7 +135,7 @@ The gate catches three things:
 
 Result: v1 passes **10/10**, and v2 is blocked at **7/10**.
 
-That's the whole idea of QA for AI in one exercise. The lab repo isn't public yet; I'll link it here once it is.
+That's the whole idea of QA for AI in one exercise. Clone the [lab repo](https://github.com/gdatcu/llm-eval-gate-lab), make the tests green, and write in `DECISION.md` whether v2 should ship. Then look for what the gate *misses*.
 
 > [!NOTE]
 > **A note on the data:** these are directional signals from mixed sources, mostly US-measured. They are not live job counts. Check them against the postings in your own market.
