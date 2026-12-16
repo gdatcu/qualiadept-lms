@@ -1,0 +1,45 @@
+# OWASP ZAP baseline rules for qualiadept.eu - used by .github/workflows/zap-scan.yml (-c rules.tsv)
+# Format: <rule id><TAB><IGNORE|INFO|WARN|FAIL|OUTOFSCOPE><TAB><name or URL regex>
+# Rules not listed here stay WARN (reported, never fail the build).
+# Triage: ZAP baseline runs 49771728039 and 49782298002 (16 Dec 2026).
+
+# --- FAIL: security headers fixed in commit 9ea83d4 - a regression fails the build ---
+10020	FAIL	Anti-clickjacking Header
+10021	FAIL	X-Content-Type-Options Header Missing
+10035	FAIL	Strict-Transport-Security Header Not Set
+10038	FAIL	Content Security Policy (CSP) Header Not Set
+10063	FAIL	Permissions Policy Header Not Set
+
+# --- OUTOFSCOPE for the FAIL header rules: paths blocked by Hostico before .htaccess runs ---
+# Dotfiles (/.env, /app/.env, /home/x/.ssh) and *.sh probes found in lesson text return the host's
+# own 403/challenge page without our headers. Nothing is served from them (verified 403).
+10035	OUTOFSCOPE	.*/\.[^/]*$
+10035	OUTOFSCOPE	.*\.sh$
+10038	OUTOFSCOPE	.*/\.[^/]*$
+10038	OUTOFSCOPE	.*\.sh$
+10063	OUTOFSCOPE	.*/\.[^/]*$
+10063	OUTOFSCOPE	.*\.sh$
+
+# --- IGNORE: false positives from lesson content (QA/security course examples) ---
+90022	IGNORE	Application Error Disclosure (lesson text about HTTP 500 "Internal Server Error"; pages return 200)
+10023	IGNORE	Information Disclosure - Debug Error Messages (same lesson text)
+10099	IGNORE	Source Code Disclosure - Java/SQL (code samples in Java/Kotlin and SQL lessons)
+2	IGNORE	Private IP Disclosure (example IPs 192.168.x / 10.0.x in Linux lessons)
+10024	IGNORE	Information Disclosure - Sensitive Information in URL (example login/reset links in lesson text)
+10111	IGNORE	Authentication Request Identified (same example login link)
+10057	IGNORE	Username Hash Found (build hashes)
+10094	IGNORE	Base64 Disclosure (SVG path data)
+10096	IGNORE	Timestamp Disclosure - Unix (build/version numbers)
+10044	IGNORE	Big Redirect Detected (normal Apache trailing-slash / .html 301s, ~340 bytes)
+
+# --- IGNORE: informational, expected for a static VitePress site ---
+10109	IGNORE	Modern Web Application
+10049	IGNORE	Storable and Cacheable Content
+10015	IGNORE	Re-examine Cache-control Directives
+90005	IGNORE	Sec-Fetch-* Header is Missing (request headers sent by ZAP itself)
+90011	IGNORE	Charset Mismatch (only on Hostico's bot-challenge page, meta charset=utf8)
+
+# --- Kept as WARN on purpose (accepted risk, stays visible in every report) ---
+10055	WARN	CSP: unsafe-inline + unsafe-eval - needed by VitePress and the in-browser Python/JVM IDEs
+10110	WARN	Dangerous JS Functions (eval in the IDE runners, allowlisted in tests/security)
+90004	WARN	Cross-Origin-Embedder/Opener/Resource-Policy (COEP intentionally not set: YouTube/Docs iframes)
