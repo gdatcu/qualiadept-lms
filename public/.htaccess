@@ -11,6 +11,15 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# 2b. Custom error pages (OWASP ZAP baseline 16 Dec 2026)
+# Apache's built-in 403/404 pages are generated before the header rules below run,
+# so they were served without CSP / Permissions-Policy / HSTS, with an
+# "Apache Server at ..." banner and a utf-8 vs utf8 charset mismatch.
+# Serving the VitePress 404 page instead keeps the original status code (403/404)
+# but gets the full header set and hides the server signature.
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+
 # 3. Canonical Course Directory Redirects
 # Redirects directory paths without explicit index files to their respective syllabus or homepage
 <IfModule mod_rewrite.c>
@@ -61,12 +70,40 @@ AddType application/vnd.android.package-archive .apk
     </IfModule>
 </FilesMatch>
 
+# 4b. PWA manifest MIME type (was served without Content-Type)
+AddType application/manifest+json .webmanifest
+
 # 5. Strict Security Headers
 <IfModule mod_headers.c>
+    # HSTS: the site is HTTPS-only (see the redirect above). includeSubDomains/preload are
+    # deliberately NOT set until every *.qualiadept.eu subdomain is confirmed HTTPS-only.
+    Header always set Strict-Transport-Security "max-age=31536000"
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "DENY"
     Header always set X-XSS-Protection "1; mode=block"
     Header always set Referrer-Policy "no-referrer"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    # Accepted risk: 'unsafe-inline' (VitePress inline hydration/theme scripts) and 'unsafe-eval'
+    # (in-browser Python/Pyodide + JVM IDE runners) are required by the site's features.
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://qualiadept.eu https://img.shields.io https://*.googleusercontent.com; connect-src 'self' https://qualiadeptlms.kinde.com https://uibnmpubdszfpuydefkg.supabase.co wss://uibnmpubdszfpuydefkg.supabase.co https://cdn.jsdelivr.net https://api.github.com https://godbolt.org https://api.kotlinlang.org; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://docs.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://qualiadeptlms.kinde.com"
 </IfModule>
+
+# 5b. Cross-origin isolation headers for HTML documents only.
+# Scoped to .html so images/fonts stay loadable by the Capacitor Android WebView.
+# Cross-Origin-Embedder-Policy is intentionally NOT set: require-corp would break
+# the YouTube and Google Docs iframes.
+<FilesMatch "\.html$">
+    <IfModule mod_headers.c>
+        Header always set Cross-Origin-Opener-Policy "same-origin"
+        Header always set Cross-Origin-Resource-Policy "same-origin"
+    </IfModule>
+</FilesMatch>
+
+# 6. Long-term caching for content-hashed VitePress build assets
+# (e.g. /assets/chunks/theme.NqFeJIYl.js). The hash changes on every build, so the
+# files are immutable. HTML, sw.js and un-hashed public files are NOT matched.
+<FilesMatch "\.[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </IfModule>
+</FilesMatch>
