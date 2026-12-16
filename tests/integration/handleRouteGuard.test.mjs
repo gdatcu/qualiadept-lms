@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { handleRouteGuard } from '../../.vitepress/theme/utils.mjs'
+import { handleRouteGuard, getAuthLang, kindeAuthOptions } from '../../.vitepress/theme/utils.mjs'
 
 describe('handleRouteGuard Integration Test', () => {
     it('redirects unauthenticated user to login when accessing auth route', async () => {
@@ -236,6 +236,31 @@ describe('handleRouteGuard Integration Test', () => {
         expect(resultRo).toBe(true)
         expect(mockRouter.go).not.toHaveBeenCalled()
     })
+
+    it('passes the page language to Kinde register (RO and EN)', async () => {
+        const ro = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+        await handleRouteGuard({ to: '/ro/auth?mode=register', isAuth: false, kindeClient: ro })
+        expect(ro.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'ro' } })
+
+        const en = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+        await handleRouteGuard({ to: '/en/auth.html?mode=register', isAuth: false, kindeClient: en })
+        expect(en.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' } })
+    })
+
+    it('passes the page language to Kinde login, including premium lesson redirects', async () => {
+        const k = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+        await handleRouteGuard({ to: '/en/auth', isAuth: false, kindeClient: k })
+        expect(k.login).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' } })
+
+        const p = { login: vi.fn() }
+        await handleRouteGuard({ to: '/ro/sessions/premium/typescript-playwright/session-1', isAuth: false, kindeClient: p })
+        expect(p.login).toHaveBeenCalledWith({ authUrlParams: { lang: 'ro' } })
+    })
+
+    it('getAuthLang prefers the target route, then the current page, then Romanian', () => {
+        expect(getAuthLang('/en/auth', '/ro/')).toBe('en')
+        expect(getAuthLang('', '/en/certificates.html')).toBe('en')
+        expect(getAuthLang('/auth', '/')).toBe('ro')
+        expect(kindeAuthOptions('', '/ro/verify.html')).toEqual({ authUrlParams: { lang: 'ro' } })
+    })
 })
-
-
