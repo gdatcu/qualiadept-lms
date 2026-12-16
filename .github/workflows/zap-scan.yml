@@ -73,9 +73,17 @@ jobs:
 
           set +e
           docker run --rm -v "$PWD/zap-out:/zap/wrk:rw" \
-            ghcr.io/zaproxy/zaproxy:stable "$SCRIPT" "${ARGS[@]}"
-          RC=$?
+            ghcr.io/zaproxy/zaproxy:stable "$SCRIPT" "${ARGS[@]}" 2>&1 | tee zap-out/zap-console.txt
+          RC=${PIPESTATUS[0]}
           set -e
+
+          # zap-baseline still exits 1 for a FAIL rule whose instances were ALL excluded by
+          # OUTOFSCOPE in .zap/rules.tsv (it prints "FAIL-NEW: <rule> [id] x 0").
+          # Only fail when a FAIL rule has at least one in-scope instance (x 1 or more).
+          if [ "$RC" = "1" ] && ! grep -Eq '^FAIL-(NEW|INPROG): .*\] x [1-9]' zap-out/zap-console.txt; then
+            echo "All FAIL-rule instances are OUTOFSCOPE (x 0) - treating as pass"
+            RC=0
+          fi
           echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
           echo "ZAP exit code: $RC  (0 = ok/warnings only, 1 = FAIL rule hit, 3 = ZAP error)"
 
