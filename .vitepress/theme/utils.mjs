@@ -53,6 +53,25 @@ export function showToast(message, type = 'success', timeout = 3000, targetDocum
     return toast;
 }
 
+/**
+ * Language for Kinde-hosted sign-in / sign-up pages ('ro' | 'en').
+ * Uses the target route first (e.g. /en/auth?mode=register), then the current page.
+ * Kinde otherwise picks the visitor's browser language, which can differ from the site language.
+ */
+export function getAuthLang(to = '', pathname = '') {
+    for (const p of [to, pathname]) {
+        const s = String(p || '');
+        if (s.startsWith('/en/') || s === '/en') return 'en';
+        if (s.startsWith('/ro/') || s === '/ro') return 'ro';
+    }
+    return 'ro';
+}
+
+/** Options for kinde.login() / kinde.register() that pass the page language in the auth URL (?lang=). */
+export function kindeAuthOptions(to = '', pathname = '') {
+    return { authUrlParams: { lang: getAuthLang(to, pathname) } };
+}
+
 export function isPublicPremiumSyllabus(url = '') {
     return /\/premium\/[^/]+\/syllabus(?:\.html)?(?:[?#]|$)/.test(String(url || ''));
 }
@@ -268,10 +287,11 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
             }
             if (kindeClient?.logout) await kindeClient.logout();
         } else {
+            const authOptions = kindeAuthOptions(to, pathname);
             if (to.includes('register') && kindeClient?.register) {
-                await kindeClient.register();
+                await kindeClient.register(authOptions);
             } else if (kindeClient?.login) {
-                await kindeClient.login();
+                await kindeClient.login(authOptions);
             }
         }
         return false;
@@ -279,7 +299,7 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
 
     if (to.includes('/premium/') && !isPublicPremiumSyllabus(to)) {
         if (!isAuth) {
-            if (kindeClient?.login) await kindeClient.login();
+            if (kindeClient?.login) await kindeClient.login(kindeAuthOptions(to, pathname));
             return false;
         }
 
