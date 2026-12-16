@@ -1,0 +1,103 @@
+# OWASP ZAP scan for the QualiAdept LMS (qualiadept.eu)
+# Place at: .github/workflows/zap-scan.yml
+#
+# baseline = spider + PASSIVE rules only (no attack traffic, safe for production)
+# full     = spider + passive + ACTIVE attacks (throttled + time-boxed; run in a quiet window)
+
+name: OWASP ZAP scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "URL to scan"
+        required: true
+        default: "https://qualiadept.eu/ro/"
+      scan_type:
+        description: "baseline = passive only (safe) | full = passive + active attacks"
+        type: choice
+        options: [baseline, full]
+        default: baseline
+      spider_minutes:
+        description: "Spider duration (minutes)"
+        required: true
+        default: "5"
+  # Uncomment for a weekly passive scan (Monday 06:00 Bucharest = 04:00 UTC in winter)
+  # schedule:
+  #   - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zap-scan
+  cancel-in-progress: false
+
+jobs:
+  zap:
+    name: ZAP ${{ inputs.scan_type || 'baseline' }} - ${{ inputs.target || 'https://qualiadept.eu/ro/' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TARGET: ${{ inputs.target || 'https://qualiadept.eu/ro/' }}
+      SCAN_TYPE: ${{ inputs.scan_type || 'baseline' }}
+      SPIDER_MIN: ${{ inputs.spider_minutes || '5' }}
+
+    steps:
+      - name: Checkout (only needed for optional .zap/rules.tsv)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Prepare report folder
+        run: |
+          mkdir -p zap-out
+          chmod 777 zap-out            # ZAP container runs as uid 1000
+          if [ -f .zap/rules.tsv ]; then cp .zap/rules.tsv zap-out/rules.tsv; fi
+
+      - name: Run ZAP (${{ env.SCAN_TYPE }})
+        id: zap
+        run: |
+          ARGS=(-t "$TARGET" -m "$SPIDER_MIN" -I
+                -r report.html -J report.json -w report.md -x report.xml)
+          [ -f zap-out/rules.tsv ] && ARGS+=(-c rules.tsv)
+
+          if [ "$SCAN_TYPE" = "full" ]; then
+            SCRIPT=zap-full-scan.py
+            # Throttle + time-box the active scan so production is not hammered
+            ARGS+=(-z "-config scanner.threadPerHost=2 -config scanner.delayInMs=200 -config scanner.maxScanDurationInMins=30 -config scanner.maxRuleDurationInMins=5")
+          else
+            SCRIPT=zap-baseline.py
+            ARGS+=(-a)                 # include alpha passive rules
+          fi
+
+          set +e
+          docker run --rm -v "$PWD/zap-out:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable "$SCRIPT" "${ARGS[@]}"
+          RC=$?
+          set -e
+          echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
+          echo "ZAP exit code: $RC  (0 = ok/warnings only, 1 = FAIL rule hit, 3 = ZAP error)"
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## OWASP ZAP ${SCAN_TYPE} scan - ${TARGET}"
+            echo
+            echo "ZAP exit code: \`${{ steps.zap.outputs.exit_code }}\`"
+            echo
+            if [ -f zap-out/report.md ]; then cat zap-out/report.md; else echo "No report generated."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload ZAP reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-${{ env.SCAN_TYPE }}-report
+          path: zap-out/
+          retention-days: 30
+
+      - name: Fail on ZAP error or FAIL-level rules
+        if: steps.zap.outputs.exit_code == '1' || steps.zap.outputs.exit_code == '3'
+        run: exit 1
