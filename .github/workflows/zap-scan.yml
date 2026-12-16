@@ -22,9 +22,10 @@ on:
         description: "Spider duration (minutes)"
         required: true
         default: "5"
-  # Uncomment for a weekly passive scan (Monday 06:00 Bucharest = 04:00 UTC in winter)
-  # schedule:
-  #   - cron: "0 4 * * 1"
+  # Weekly passive baseline scan: Monday 04:00 UTC = 06:00 Bucharest in winter (07:00 in summer, EEST).
+  # Scheduled runs use the input defaults above (baseline, https://qualiadept.eu/ro/, 5 min spider).
+  schedule:
+    - cron: "0 4 * * 1"
 
 permissions:
   contents: read
