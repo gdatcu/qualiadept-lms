@@ -3,7 +3,7 @@ import { inBrowser, useRoute } from 'vitepress'
 import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
 import { h, onMounted, watch, nextTick } from 'vue'
 import mediumZoom from 'medium-zoom'
-import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP } from './utils.mjs'
+import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions } from './utils.mjs'
 import ArticleInteractions from './components/ArticleInteractions.vue'
 import ArticlesHub from './components/ArticlesHub.vue'
 import PythonCompiler from './components/PythonCompiler.vue'
@@ -169,7 +169,7 @@ export default {
                     is_dangerously_use_local_storage: isNativeApp
                 })
 
-                window.__qualiadeptKindeLogin = () => kinde.login()
+                window.__qualiadeptKindeLogin = () => kinde.login(kindeAuthOptions('', window.location.pathname))
                 window.__qualiadeptGetAuthToken = async () => {
                     try {
                         if (typeof kinde.getIdToken === 'function') {
