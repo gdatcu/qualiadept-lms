@@ -16,3 +16,6 @@ android/local.properties
 android/app/release.keystore
 android/app/src/main/assets/public/
 android/app/src/main/res/xml/config.xml
+# IDE settings and local logs
+.idea/
+n8n_logs*.txt
