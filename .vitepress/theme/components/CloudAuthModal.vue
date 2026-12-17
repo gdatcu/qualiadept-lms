@@ -57,14 +57,17 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vitepress'
+import { normalizeSource, withSignupSource } from '../analytics.mjs'
 
 const route = useRoute()
 const router = useRouter()
 const isOpen = ref(false)
+const signupSource = ref('cloud_modal')
 
 const isEn = computed(() => (route.path || '').startsWith('/en/'))
 
-function openModal() {
+function openModal(event) {
+  signupSource.value = normalizeSource(event?.detail?.source) || 'cloud_modal'
   isOpen.value = true
 }
 
@@ -82,7 +85,7 @@ function navigateTo(target) {
 }
 
 function goRegister() {
-  navigateTo(isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register')
+  navigateTo(withSignupSource(isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register', signupSource.value))
 }
 
 function goLogin() {
