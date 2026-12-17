@@ -730,7 +730,7 @@ function refreshSyncState() {
 function triggerFreeAccountSync() {
   isOpen.value = false
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal'))
+    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal', { detail: { source: 'study_hub' } }))
   }
 }
 
