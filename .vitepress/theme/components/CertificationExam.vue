@@ -397,6 +397,7 @@ import {
 } from '../certificationClient.mjs'
 import { openPrintableCertificate } from '../certificatePdf.mjs'
 import { getAuthenticatedUser } from '../cloudProgressSync.mjs'
+import { trackEvent } from '../analytics.mjs'
 
 const props = defineProps({
   courseSlug: {
@@ -539,6 +540,7 @@ async function handleStartExam() {
     const expiresMs = new Date(data.expires_at).getTime()
     remainingSeconds.value = Math.max(0, Math.floor((expiresMs - Date.now()) / 1000))
     stage.value = 'exam'
+    trackEvent('exam_started', { source: props.courseSlug, page: route.path })
 
     clearInterval(timerHandle)
     timerHandle = setInterval(() => {
