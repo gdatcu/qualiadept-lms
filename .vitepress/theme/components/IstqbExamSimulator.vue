@@ -1120,7 +1120,7 @@ function refreshSyncState() {
 
 function triggerFreeAccountSync() {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal'))
+    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal', { detail: { source: 'istqb_simulator' } }))
   }
 }
 
