@@ -240,11 +240,11 @@ describe('handleRouteGuard Integration Test', () => {
     it('passes the page language to Kinde register (RO and EN)', async () => {
         const ro = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
         await handleRouteGuard({ to: '/ro/auth?mode=register', isAuth: false, kindeClient: ro })
-        expect(ro.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'ro' } })
+        expect(ro.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'ro' }, app_state: { qa_signup_source: 'direct' } })
 
         const en = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
         await handleRouteGuard({ to: '/en/auth.html?mode=register', isAuth: false, kindeClient: en })
-        expect(en.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' } })
+        expect(en.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' }, app_state: { qa_signup_source: 'direct' } })
     })
 
     it('passes the page language to Kinde login, including premium lesson redirects', async () => {
@@ -262,5 +262,15 @@ describe('handleRouteGuard Integration Test', () => {
         expect(getAuthLang('', '/en/certificates.html')).toBe('en')
         expect(getAuthLang('/auth', '/')).toBe('ro')
         expect(kindeAuthOptions('', '/ro/verify.html')).toEqual({ authUrlParams: { lang: 'ro' } })
+    })
+
+    it('counts the sign-up click and sends the button name to Kinde in app_state', async () => {
+        const k = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+        await handleRouteGuard({ to: '/ro/auth?mode=register&src=header', isAuth: false, pathname: '/ro/', kindeClient: k })
+        expect(k.register).toHaveBeenCalledWith({
+            authUrlParams: { lang: 'ro' },
+            app_state: { qa_signup_source: 'header' }
+        })
+        expect(k.login).not.toHaveBeenCalled()
     })
 })
