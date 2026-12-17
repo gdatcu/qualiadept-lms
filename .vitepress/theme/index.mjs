@@ -4,6 +4,7 @@ import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
 import { h, onMounted, watch, nextTick } from 'vue'
 import mediumZoom from 'medium-zoom'
 import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions } from './utils.mjs'
+import { trackEvent, KINDE_SOURCE_KEY } from './analytics.mjs'
 import ArticleInteractions from './components/ArticleInteractions.vue'
 import ArticlesHub from './components/ArticlesHub.vue'
 import PythonCompiler from './components/PythonCompiler.vue'
@@ -166,6 +167,11 @@ export default {
                     domain: 'https://qualiadeptlms.kinde.com',
                     redirect_uri: window.location.origin,
                     logout_uri: window.location.origin,
+                    // P1-2: count completed sign-ups per button (the button name comes back in Kinde app_state)
+                    on_redirect_callback: (_user, appState) => {
+                        const source = appState && appState[KINDE_SOURCE_KEY]
+                        if (source) trackEvent('signup_completed', { source, page: appState.kindeOriginUrl })
+                    },
                     is_dangerously_use_local_storage: isNativeApp
                 })
 
