@@ -146,6 +146,7 @@ import { useRoute, useRouter } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
 import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 import CourseCoverArt from './CourseCoverArt.vue'
+import { trackEvent } from '../analytics.mjs'
 
 const STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 const route = useRoute()
@@ -215,12 +216,13 @@ function refreshSyncState() {
 
 function triggerFreeAccountSync() {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal'))
+    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal', { detail: { source: 'lesson_header' } }))
   }
 }
 
 function toggleLessonDone() {
   const key = normalizedLessonKey.value
+  const hadNoLessons = !Object.keys(completedMap.value).some((k) => completedMap.value[k])
   const next = { ...completedMap.value }
   if (next[key]) {
     delete next[key]
@@ -236,6 +238,9 @@ function toggleLessonDone() {
     }
   }
   scheduleCloudSync()
+  if (hadNoLessons && next[key]) {
+    trackEvent('first_lesson_completed', { page: route.path })
+  }
 }
 
 function handleCloudSynced() {
