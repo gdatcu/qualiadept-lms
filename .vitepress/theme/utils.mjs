@@ -1,3 +1,5 @@
+import { trackEvent, getSignupSource, KINDE_SOURCE_KEY } from './analytics.mjs';
+
 /**
  * JWT Token Parser
  * Decodes base64 payload from JWT string safely.
@@ -289,7 +291,10 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
         } else {
             const authOptions = kindeAuthOptions(to, pathname);
             if (to.includes('register') && kindeClient?.register) {
-                await kindeClient.register(authOptions);
+                // P1-2: count the click and remember which button started the sign-up (returned by Kinde in app_state)
+                const source = getSignupSource(to);
+                trackEvent('signup_click', { source, page: pathname, lang: authOptions.authUrlParams.lang });
+                await kindeClient.register({ ...authOptions, app_state: { [KINDE_SOURCE_KEY]: source } });
             } else if (kindeClient?.login) {
                 await kindeClient.login(authOptions);
             }
