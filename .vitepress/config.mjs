@@ -286,7 +286,7 @@ export default defineConfig({
             ]
           },
           { text: 'Autentificare', link: '/ro/auth' },
-          { text: 'Cont gratuit', link: '/ro/auth?mode=register' }
+          { text: 'Cont gratuit', link: '/ro/auth?mode=register&src=header' }
         ],
         sidebar: {
           '/ro/sessions/it-made-easy/': [
@@ -606,7 +606,7 @@ export default defineConfig({
             ]
           },
           { text: 'Login', link: '/en/auth' },
-          { text: 'Sign up', link: '/en/auth?mode=register' }
+          { text: 'Sign up', link: '/en/auth?mode=register&src=header' }
         ],
         sidebar: {
           '/en/sessions/it-made-easy/': [
