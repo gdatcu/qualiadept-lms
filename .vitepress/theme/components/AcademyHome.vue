@@ -647,12 +647,12 @@ function refreshSyncState() {
 
 function openAuthChooser() {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal'))
+    window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal', { detail: { source: 'home_hero' } }))
   }
 }
 
 function triggerFreeAccount() {
-  const target = isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register'
+  const target = isEn.value ? '/en/auth?mode=register&src=home_account_section' : '/ro/auth?mode=register&src=home_account_section'
   if (router?.go) {
     router.go(target)
   } else if (typeof window !== 'undefined') {
