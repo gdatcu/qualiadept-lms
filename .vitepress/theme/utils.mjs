@@ -74,6 +74,32 @@ export function kindeAuthOptions(to = '', pathname = '') {
     return { authUrlParams: { lang: getAuthLang(to, pathname) } };
 }
 
+/**
+ * Page to open after Kinde sends the visitor back to the site root (P1-3).
+ * Uses the page the visitor was on when sign-in/sign-up started (Kinde app_state.kindeOriginUrl).
+ * Only same-site /ro/ or /en/ pages are used; auth pages and anything else fall back to that language's home.
+ */
+export function getPostAuthRedirect(appState, siteOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://qualiadept.eu') {
+    const fallback = '/ro/';
+    const origin = appState && appState.kindeOriginUrl;
+    if (!origin || typeof origin !== 'string') return fallback;
+    let url;
+    let site;
+    try {
+        site = new URL(siteOrigin);
+        url = new URL(origin, site);
+    } catch (e) {
+        return fallback;
+    }
+    if (url.origin !== site.origin) return fallback;
+    const path = url.pathname;
+    const m = path.match(/^\/(ro|en)(\/|$)/);
+    if (!m) return fallback;
+    if (/\/auth(\.html)?$/.test(path)) return `/${m[1]}/`;
+    ['code', 'state', 'error', 'error_description', 'mode'].forEach((k) => url.searchParams.delete(k));
+    return path + url.search + url.hash;
+}
+
 export function isPublicPremiumSyllabus(url = '') {
     return /\/premium\/[^/]+\/syllabus(?:\.html)?(?:[?#]|$)/.test(String(url || ''));
 }
