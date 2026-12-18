@@ -1,8 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 
+const { routerGo } = vi.hoisted(() => ({ routerGo: vi.fn() }))
+
 vi.mock('vitepress', () => ({
-  useRouter: () => ({ go: vi.fn() }),
+  useRouter: () => ({ go: routerGo }),
   useRoute: () => ({ path: '/ro/' }),
   useData: () => ({ lang: { value: 'ro' }, isDark: { value: true } })
 }))
@@ -76,5 +78,34 @@ describe('Layer 2 — AcademyHome Component Integration', () => {
     const downloadBtn = wrapper.find('[data-testid="android-apk-download-btn"]')
     expect(downloadBtn.attributes('href')).toBe('/downloads/app/qualiadept-lms-latest.apk')
     expect(downloadBtn.attributes('download')).toBe('qualiadept-lms-latest.apk')
+  })
+
+  it('P1-4: guests see "Începe gratuit" first in the hero and it starts sign-up with src=home_hero_cta', async () => {
+    routerGo.mockClear()
+    const wrapper = mount(AcademyHome, {
+      props: { lang: 'ro' }
+    })
+
+    const row = wrapper.find('.hero-cta-row')
+    const first = row.element.firstElementChild
+    expect(first.classList.contains('btn-start-free')).toBe(true)
+    expect(first.textContent).toContain('Începe gratuit')
+    // Only one blue primary action in the hero
+    expect(row.findAll('.btn-primary').length).toBe(1)
+
+    await wrapper.find('.btn-start-free').trigger('click')
+    expect(routerGo).toHaveBeenCalledWith('/ro/auth?mode=register&src=home_hero_cta')
+  })
+
+  it('P1-4: English hero shows "Start free" and keeps the English sign-up', async () => {
+    routerGo.mockClear()
+    const wrapper = mount(AcademyHome, {
+      props: { lang: 'en' }
+    })
+
+    const btn = wrapper.find('.btn-start-free')
+    expect(btn.text()).toContain('Start free')
+    await btn.trigger('click')
+    expect(routerGo).toHaveBeenCalledWith('/en/auth?mode=register&src=home_hero_cta')
   })
 })
