@@ -35,12 +35,22 @@
           </p>
 
           <div class="hero-cta-row">
+            <!-- P1-4: one clear free sign-up action first (guests only); src=home_hero_cta in the sign-up report -->
+            <button
+              v-if="!syncState.isAuthenticated"
+              type="button"
+              class="btn-primary btn-start-free"
+              @click="triggerStartFree"
+            >
+              <span>{{ isEn ? 'Start free' : 'Începe gratuit' }}</span>
+              <span class="btn-arrow">→</span>
+            </button>
             <a :href="simulatorUrl" class="btn-sim-hero">
               <span class="sim-live-dot" aria-hidden="true"></span>
               <span>{{ isEn ? 'ISTQB Exam Simulator (3,880+ Q)' : 'Simulator ISTQB (3.880+ Q)' }}</span>
               <span class="btn-arrow">→</span>
             </a>
-            <a :href="isEn ? '/en/sessions/masterclass-qa-manual/syllabus' : '/ro/sessions/masterclass-qa-manual/syllabus'" class="btn-primary">
+            <a :href="isEn ? '/en/sessions/masterclass-qa-manual/syllabus' : '/ro/sessions/masterclass-qa-manual/syllabus'" class="btn-secondary">
               <span>{{ isEn ? 'Start Manual QA Masterclass' : 'Masterclass QA Manual' }}</span>
               <span class="btn-arrow">→</span>
             </a>
@@ -651,6 +661,15 @@ function openAuthChooser() {
   }
 }
 
+function triggerStartFree() {
+  const target = isEn.value ? '/en/auth?mode=register&src=home_hero_cta' : '/ro/auth?mode=register&src=home_hero_cta'
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
+  }
+}
+
 function triggerFreeAccount() {
   const target = isEn.value ? '/en/auth?mode=register&src=home_account_section' : '/ro/auth?mode=register&src=home_account_section'
   if (router?.go) {
@@ -1136,6 +1155,33 @@ const latestArticles = computed(() =>
   border-color: #146EF5;
   color: #146EF5 !important;
   transform: translateY(-1px);
+}
+
+/* P1-4: "Începe gratuit" is a <button>, reset the native button look */
+.btn-start-free {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* P1-4: on phones the two main actions are full width, the other links are compact */
+@media (max-width: 640px) {
+  .hero-cta-row {
+    gap: 10px;
+  }
+
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-sim-hero {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-cta-row .btn-secondary,
+  .hero-cta-row .btn-android-hero {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
 }
 
 .hero-stack-strip {
