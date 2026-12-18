@@ -330,7 +330,15 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
 
     if (to.includes('/premium/') && !isPublicPremiumSyllabus(to)) {
         if (!isAuth) {
-            if (kindeClient?.login) await kindeClient.login(kindeAuthOptions(to, pathname));
+            // P1-7: guests opening a premium lesson get the free sign-up (src=premium_gate) instead of login.
+            // Kinde's sign-up page links to "Sign in" for people who already have an account.
+            const authOptions = kindeAuthOptions(to, pathname);
+            if (kindeClient?.register) {
+                trackEvent('signup_click', { source: 'premium_gate', page: pathname, lang: authOptions.authUrlParams.lang });
+                await kindeClient.register({ ...authOptions, app_state: { [KINDE_SOURCE_KEY]: 'premium_gate' } });
+            } else if (kindeClient?.login) {
+                await kindeClient.login(authOptions);
+            }
             return false;
         }
 
