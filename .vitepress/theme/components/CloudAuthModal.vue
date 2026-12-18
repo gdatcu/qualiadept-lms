@@ -6,24 +6,25 @@
         class="qa-auth-backdrop"
         role="dialog"
         aria-modal="true"
-        :aria-label="isEn ? 'Save your progress to the cloud' : 'Salvează progresul în cloud'"
+        :aria-label="isEn ? 'Create your free QualiAdept account' : 'Creează-ți contul gratuit QualiAdept'"
         @click.self="closeModal"
       >
         <div class="qa-auth-modal">
           <div class="qam-head">
             <span class="qam-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
               </svg>
             </span>
             <div class="qam-head-copy">
               <h3 class="qam-title">
-                {{ isEn ? 'Cloud Progress Sync (100% Free)' : 'Salvează Progresul în Cloud (100% Gratuit)' }}
+                {{ isEn ? 'Free account: certificate + saved progress' : 'Cont gratuit: certificat + progres salvat' }}
               </h3>
               <p class="qam-sub">
                 {{ isEn
-                  ? 'Keep your lessons, ISTQB exam history, bookmarks & code synced across phone and laptop.'
-                  : 'Păstrează-ți lecțiile, scorurile ISTQB, favoritele și codul sincronizate între telefon și laptop.'
+                  ? 'Earn a verifiable QualiAdept certificate you can add to LinkedIn, and keep your lessons, ISTQB scores, bookmarks and code saved on phone and laptop.'
+                  : 'Obții un certificat QualiAdept verificabil, pe care îl poți adăuga pe LinkedIn, iar lecțiile, scorurile ISTQB, favoritele și codul tău rămân salvate pe telefon și laptop.'
                 }}
               </p>
             </div>
