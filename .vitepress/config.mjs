@@ -562,8 +562,8 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">🎓 Certificatele Mele</a> · <a href="/ro/verify.html">🛡️ Verificare Certificat</a>',
-          copyright: '© 2026 QualiAdept. Toate drepturile rezervate.'
+          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">🎓 Certificatele Mele</a> · <a href="/ro/verify.html">🛡️ Verificare Certificat</a> · <a href="/ro/privacy.html">Confidențialitate</a> · <a href="/ro/terms.html">Termeni și condiții</a>',
+          copyright: '© 2026 QualiAdept · DATCU GEORGE-CRISTIAN PFA · CUI 53430793. Toate drepturile rezervate.'
         }
       }
     },
@@ -882,8 +882,8 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">🎓 My Certificates</a> · <a href="/en/verify.html">🛡️ Verify Certificate</a>',
-          copyright: '© 2026 QualiAdept. All rights reserved.'
+          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">🎓 My Certificates</a> · <a href="/en/verify.html">🛡️ Verify Certificate</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a>',
+          copyright: '© 2026 QualiAdept · DATCU GEORGE-CRISTIAN PFA · CUI 53430793. All rights reserved.'
         }
       }
     }
