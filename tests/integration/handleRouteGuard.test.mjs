@@ -69,7 +69,23 @@ describe('handleRouteGuard Integration Test', () => {
         expect(mockKinde.login).not.toHaveBeenCalled()
     })
 
-    it('redirects unauthenticated user trying to access premium lesson routes', async () => {
+    it('P1-7: sends unauthenticated user opening a premium lesson to free sign-up (src=premium_gate), not login', async () => {
+        const mockKinde = { login: vi.fn(), register: vi.fn() }
+        const result = await handleRouteGuard({
+            to: '/ro/sessions/premium/typescript-playwright/session-1',
+            isAuth: false,
+            pathname: '/ro/sessions/premium/typescript-playwright/syllabus',
+            kindeClient: mockKinde
+        })
+        expect(result).toBe(false)
+        expect(mockKinde.register).toHaveBeenCalledWith({
+            authUrlParams: { lang: 'ro' },
+            app_state: { qa_signup_source: 'premium_gate' }
+        })
+        expect(mockKinde.login).not.toHaveBeenCalled()
+    })
+
+    it('P1-7: falls back to login for premium lessons if the client has no register()', async () => {
         const mockKinde = { login: vi.fn() }
         const result = await handleRouteGuard({
             to: '/ro/sessions/premium/typescript-playwright/session-1',
@@ -77,7 +93,24 @@ describe('handleRouteGuard Integration Test', () => {
             kindeClient: mockKinde
         })
         expect(result).toBe(false)
-        expect(mockKinde.login).toHaveBeenCalled()
+        expect(mockKinde.login).toHaveBeenCalledWith({ authUrlParams: { lang: 'ro' } })
+    })
+
+    it('P1-7: the syllabus of any premium course stays public for guests and signed-in non-buyers', async () => {
+        const mockKinde = { login: vi.fn(), register: vi.fn() }
+        const mockToast = vi.fn()
+        const syllabi = [
+            '/ro/sessions/premium/future-course/syllabus',
+            '/en/sessions/premium/future-course/syllabus.html',
+            '/ro/sessions/premium/future-course/syllabus?src=catalog'
+        ]
+        for (const to of syllabi) {
+            expect(await handleRouteGuard({ to, isAuth: false, pathname: '/ro/', kindeClient: mockKinde })).toBe(true)
+            expect(await handleRouteGuard({ to, isAuth: true, cursuriPermise: 'qa_manual', pathname: '/ro/', kindeClient: mockKinde, showToastFn: mockToast })).toBe(true)
+        }
+        expect(mockKinde.register).not.toHaveBeenCalled()
+        expect(mockKinde.login).not.toHaveBeenCalled()
+        expect(mockToast).not.toHaveBeenCalled()
     })
 
     it('allows authenticated users without ts permission to view premium syllabus in RO and EN', async () => {
@@ -247,14 +280,15 @@ describe('handleRouteGuard Integration Test', () => {
         expect(en.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' }, app_state: { qa_signup_source: 'direct' } })
     })
 
-    it('passes the page language to Kinde login, including premium lesson redirects', async () => {
+    it('passes the page language to Kinde login and to the premium lesson sign-up', async () => {
         const k = { login: vi.fn(), register: vi.fn(), logout: vi.fn() }
         await handleRouteGuard({ to: '/en/auth', isAuth: false, kindeClient: k })
         expect(k.login).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' } })
 
-        const p = { login: vi.fn() }
-        await handleRouteGuard({ to: '/ro/sessions/premium/typescript-playwright/session-1', isAuth: false, kindeClient: p })
-        expect(p.login).toHaveBeenCalledWith({ authUrlParams: { lang: 'ro' } })
+        const p = { login: vi.fn(), register: vi.fn() }
+        await handleRouteGuard({ to: '/en/sessions/premium/typescript-playwright/session-1', isAuth: false, kindeClient: p })
+        expect(p.register).toHaveBeenCalledWith({ authUrlParams: { lang: 'en' }, app_state: { qa_signup_source: 'premium_gate' } })
+        expect(p.login).not.toHaveBeenCalled()
     })
 
     it('getAuthLang prefers the target route, then the current page, then Romanian', () => {
