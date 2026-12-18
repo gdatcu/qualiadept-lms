@@ -83,8 +83,8 @@
               <span>
                 <strong>{{ isEn ? '100% Free Account:' : 'Cont 100% Gratuit:' }}</strong>
                 {{ isEn
-                  ? ' sync lessons, ISTQB exam history & bookmarks across phone and laptop — Sign up or Log in →'
-                  : ' salvează-ți lecțiile, istoricul ISTQB și favoritele între telefon și laptop — Cont nou sau Login →'
+                  ? ' a verifiable certificate for LinkedIn + your progress saved on phone and laptop — Sign up or Log in →'
+                  : ' certificat verificabil pentru LinkedIn + progresul salvat pe telefon și laptop — Cont nou sau Login →'
                 }}
               </span>
             </button>
@@ -353,7 +353,7 @@
     </section>
 
     <!-- ================================================================
-         3.5 FREE ACCOUNT — CLOUD PROGRESS SYNC ADVANTAGE BAND
+         3.5 FREE ACCOUNT — VERIFIABLE CERTIFICATE + CLOUD PROGRESS (P1-4/P1-5)
          ================================================================ -->
     <section class="acad-section free-account-section">
       <div class="acad-container">
@@ -362,18 +362,18 @@
             <div class="fa-copy">
               <div class="fa-kicker-row">
                 <span class="fa-pill-free">{{ isEn ? '100% FREE ACCOUNT' : 'CONT 100% GRATUIT' }}</span>
-                <span class="fa-pill-meta">{{ isEn ? 'No credit card · Optional · Syncs in real time' : 'Fără card · Opțional · Sincronizare automată' }}</span>
+                <span class="fa-pill-meta">{{ isEn ? 'No credit card · Verifiable certificate · Progress saved' : 'Fără card · Certificat verificabil · Progres salvat' }}</span>
               </div>
               <h2 class="fa-title">
                 {{ isEn
-                  ? 'Why create a free QualiAdept account?'
-                  : 'De ce merită să-ți creezi un cont gratuit pe QualiAdept?'
+                  ? 'Free account: a verifiable certificate and your progress saved'
+                  : 'Cont gratuit: certificat verificabil și progresul tău salvat'
                 }}
               </h2>
               <p class="fa-desc">
                 {{ isEn
-                  ? 'All free courses and the ISTQB simulator work immediately without login. Creating a free account takes 30 seconds and automatically syncs everything you learn across phone, laptop, and work PC.'
-                  : 'Toate cursurile gratuite și simulatorul ISTQB merg și fără cont. Un cont gratuit durează 30 de secunde și îți salvează automat tot progresul în cloud, ca să nu pierzi nimic între telefon, laptop și PC.'
+                  ? 'With a free account you can take the certification exam and earn a QualiAdept certificate that anyone can verify online and that you can add to LinkedIn. Your lessons, ISTQB scores and code solutions also stay saved on phone, laptop and PC. It takes 30 seconds.'
+                  : 'Cu un cont gratuit poți susține examenul de certificare și primești un certificat QualiAdept pe care oricine îl poate verifica online și pe care îl adaugi pe LinkedIn. În plus, lecțiile, scorurile ISTQB și soluțiile tale rămân salvate pe telefon, laptop și PC. Durează 30 de secunde.'
                 }}
               </p>
             </div>
@@ -413,6 +413,25 @@
           </div>
 
           <div class="fa-perks-grid">
+            <!-- P1-5: the verifiable certificate is the main reason to create an account -->
+            <div class="fa-perk fa-perk-cert">
+              <span class="fa-perk-ico ico-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              <div>
+                <strong>{{ isEn ? 'Verifiable QualiAdept certificate' : 'Certificat QualiAdept verificabil' }}</strong>
+                <p>
+                  {{ isEn
+                    ? 'Available now for Applied Security Testing (OWASP Top 10): a timed exam graded on the server, then a PDF in RO and EN, a public verification page and an "Add to LinkedIn" button.'
+                    : 'Disponibil acum pentru Security Testing (OWASP Top 10): examen cronometrat, notat pe server, apoi PDF în RO și EN, pagină publică de verificare și buton „Adaugă pe LinkedIn”.'
+                  }}
+                </p>
+                <a :href="isEn ? '/en/sessions/security-testing-owasp/certification' : '/ro/sessions/security-testing-owasp/certification'" class="fa-perk-link">
+                  {{ isEn ? 'See the certification exam →' : 'Vezi examenul de certificare →' }}
+                </a>
+              </div>
+            </div>
+
             <div class="fa-perk">
               <span class="fa-perk-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -2674,6 +2693,26 @@ const latestArticles = computed(() =>
   .fa-perks-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* P1-5: certificate perk spans the whole row and stands out */
+.fa-perk-cert {
+  grid-column: 1 / -1;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(20, 110, 245, 0.06) 100%), var(--qa-surface-recessed);
+}
+
+.fa-perk-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--qa-cobalt, #146EF5) !important;
+  text-decoration: none !important;
+}
+
+.fa-perk-link:hover {
+  text-decoration: underline !important;
 }
 
 .fa-perk {
