@@ -97,6 +97,36 @@ describe('Layer 2 — AcademyHome Component Integration', () => {
     expect(routerGo).toHaveBeenCalledWith('/ro/auth?mode=register&src=home_hero_cta')
   })
 
+  it('P1-5: Romanian account pitch leads with the verifiable certificate and no longer says "fără cont"', () => {
+    const wrapper = mount(AcademyHome, {
+      props: { lang: 'ro' }
+    })
+
+    expect(wrapper.find('.hc-guest-btn').text()).toContain('LinkedIn')
+
+    const band = wrapper.find('.free-account-section')
+    expect(band.text()).toContain('certificat verificabil')
+    expect(band.text()).not.toContain('fără cont')
+    expect(band.text()).not.toContain('Opțional')
+
+    const certPerk = band.find('.fa-perk-cert')
+    expect(certPerk.exists()).toBe(true)
+    expect(band.findAll('.fa-perk')[0].classes()).toContain('fa-perk-cert')
+    expect(certPerk.find('a').attributes('href')).toBe('/ro/sessions/security-testing-owasp/certification')
+  })
+
+  it('P1-5: English account pitch leads with the certificate and drops "without login"', () => {
+    const wrapper = mount(AcademyHome, {
+      props: { lang: 'en' }
+    })
+
+    const band = wrapper.find('.free-account-section')
+    expect(band.text()).toContain('verifiable certificate')
+    expect(band.text()).not.toContain('without login')
+    expect(band.text()).not.toContain('Optional')
+    expect(band.find('.fa-perk-cert a').attributes('href')).toBe('/en/sessions/security-testing-owasp/certification')
+  })
+
   it('P1-4: English hero shows "Start free" and keeps the English sign-up', async () => {
     routerGo.mockClear()
     const wrapper = mount(AcademyHome, {
