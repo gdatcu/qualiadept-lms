@@ -6,16 +6,22 @@
     </div>
 
     <!-- Guest / Not authenticated -->
+    <!-- P1-6: guests get a free sign-up first (src=certificate_page), login second -->
     <div v-else-if="!isAuthenticated" class="cert-card cert-center">
-      <h3>{{ isEn ? 'Sign in required for Verified Certification' : 'Autentificare necesară pentru Certificarea Verificată' }}</h3>
+      <h3>{{ isEn ? 'Create your free account to earn this certificate' : 'Creează-ți contul gratuit ca să obții certificatul' }}</h3>
       <p class="cert-muted">
         {{ isEn
-          ? 'Sign in with your QualiAdept account to verify your completed lessons, sign the Honor Code, and take the timed certification exam.'
-          : 'Autentifică-te în contul tău QualiAdept pentru a verifica progresul, a semna Acordul de Onestitate și a susține examenul cronometrat.' }}
+          ? 'Your QualiAdept certificate is tied to your account: that is how we check your completed lessons, you sign the Honor Code and take the timed exam. Once you pass, you get a PDF in RO and EN, a public verification link and an "Add to LinkedIn" button. The account is free, no credit card.'
+          : 'Certificatul QualiAdept se leagă de contul tău: așa îți verificăm lecțiile parcurse, semnezi Acordul de Onestitate și susții examenul cronometrat. După promovare primești PDF în RO și EN, un link public de verificare și butonul „Adaugă pe LinkedIn”. Contul este gratuit, fără card.' }}
       </p>
-      <button type="button" class="cert-btn cert-btn-primary" @click="triggerLogin">
-        {{ isEn ? 'Sign in to Continue' : 'Autentifică-te pentru a continua' }}
-      </button>
+      <div class="cert-actions-row cert-auth-actions">
+        <button type="button" class="cert-btn cert-btn-primary cert-signup-btn" @click="triggerRegister">
+          {{ isEn ? 'Create free account →' : 'Creează cont gratuit →' }}
+        </button>
+        <button type="button" class="cert-btn cert-login-btn" @click="triggerLogin">
+          {{ isEn ? 'I already have an account · Log in' : 'Am deja cont · Autentificare' }}
+        </button>
+      </div>
     </div>
 
     <!-- Backend error -->
@@ -385,7 +391,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vitepress'
+import { useRoute, useRouter } from 'vitepress'
 import {
   buildLinkedInCertUrl,
   buildVerifyUrl,
@@ -397,7 +403,7 @@ import {
 } from '../certificationClient.mjs'
 import { openPrintableCertificate } from '../certificatePdf.mjs'
 import { getAuthenticatedUser } from '../cloudProgressSync.mjs'
-import { trackEvent } from '../analytics.mjs'
+import { trackEvent, withSignupSource } from '../analytics.mjs'
 
 const props = defineProps({
   courseSlug: {
@@ -407,6 +413,7 @@ const props = defineProps({
 })
 
 const route = useRoute()
+const router = useRouter()
 const isEn = computed(() => (route.path || '').startsWith('/en/'))
 
 const loading = ref(true)
@@ -469,6 +476,17 @@ function formatDateTime(iso) {
     return new Date(iso).toLocaleString(isEn.value ? 'en-US' : 'ro-RO')
   } catch {
     return iso
+  }
+}
+
+function triggerRegister() {
+  // P1-6: the route guard records signup_click and opens Kinde sign-up in this language;
+  // after Kinde, P1-3 brings the visitor back to this page
+  const target = withSignupSource(isEn.value ? '/en/auth?mode=register' : '/ro/auth?mode=register', 'certificate_page')
+  if (router?.go) {
+    router.go(target)
+  } else if (typeof window !== 'undefined') {
+    window.location.href = target
   }
 }
 
@@ -624,6 +642,7 @@ onUnmounted(() => {
   padding: 1.5rem;
 }
 .cert-center { text-align: center; }
+.cert-auth-actions { justify-content: center; }
 .cert-muted { color: var(--vp-c-text-2); font-size: 0.94rem; }
 .cert-badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.75rem; align-items: center; }
 .cert-status-pill {
