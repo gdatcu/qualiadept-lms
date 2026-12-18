@@ -12,6 +12,7 @@ import LinuxTerminal from './components/LinuxTerminal.vue'
 import JavaKotlinCompiler from './components/JavaKotlinCompiler.vue'
 import SidebarToggle from './components/SidebarToggle.vue'
 import MobileLanguageSwitcher from './components/MobileLanguageSwitcher.vue'
+import MobileSignupLink from './components/MobileSignupLink.vue'
 import CourseProgress from './components/CourseProgress.vue'
 import SessionBadge from './components/SessionBadge.vue'
 import GitHubSyncModal from './components/GitHubSyncModal.vue'
@@ -41,6 +42,7 @@ export default {
     Layout() {
         return h(DefaultTheme.Layout, null, {
             'nav-bar-content-before': () => h(SidebarToggle),
+            'nav-bar-content-after': () => h(MobileSignupLink),
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
             'doc-before': () => h(CoursePageHeader),
             'doc-after': () => [h(AndroidAppDownloadCard, { variant: 'compact' }), h(BuyMeACoffeeCard, { variant: 'doc' })],
