@@ -3,7 +3,7 @@ import { inBrowser, useRoute } from 'vitepress'
 import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
 import { h, onMounted, watch, nextTick } from 'vue'
 import mediumZoom from 'medium-zoom'
-import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions } from './utils.mjs'
+import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions, getPostAuthRedirect } from './utils.mjs'
 import { trackEvent, KINDE_SOURCE_KEY } from './analytics.mjs'
 import ArticleInteractions from './components/ArticleInteractions.vue'
 import ArticlesHub from './components/ArticlesHub.vue'
@@ -162,6 +162,8 @@ export default {
 
             try {
                 const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.())
+                // P1-3: page to return to after Kinde, set by on_redirect_callback (runs before createKindeClient resolves)
+                let postAuthTarget = null
                 const kinde = await createKindeClient({
                     client_id: 'c101f3ba9cc843a9b65b250e146b995e',
                     domain: 'https://qualiadeptlms.kinde.com',
@@ -169,6 +171,7 @@ export default {
                     logout_uri: window.location.origin,
                     // P1-2: count completed sign-ups per button (the button name comes back in Kinde app_state)
                     on_redirect_callback: (_user, appState) => {
+                        postAuthTarget = getPostAuthRedirect(appState, window.location.origin)
                         const source = appState && appState[KINDE_SOURCE_KEY]
                         if (source) trackEvent('signup_completed', { source, page: appState.kindeOriginUrl })
                     },
@@ -253,12 +256,13 @@ export default {
                     window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
                 }
 
-                // After OAuth callback on root (/), transition smoothly to /ro/ via SPA router without full reload
+                // After OAuth callback on root (/), go back to the page and language the visitor started from (P1-3), else /ro/
                 if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+                    const target = postAuthTarget || '/ro/'
                     if (router?.go) {
-                        router.go('/ro/')
+                        router.go(target)
                     } else {
-                        window.location.replace('/ro/')
+                        window.location.replace(target)
                     }
                 }
 
