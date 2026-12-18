@@ -1629,17 +1629,21 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
+  /* P1-4: icon-only round button on phones so it does not cover page text (name stays in aria-label) */
   .qa-hub-fab {
-    right: 14px;
-    bottom: 14px;
-    height: 40px;
-    padding: 0 13px;
-    font-size: 12.8px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
   }
-  .fab-kbd { display: none; }
+  .fab-kbd,
+  .fab-label,
+  .fab-live-dot { display: none; }
   .qa-hub-panel {
     right: 12px;
-    bottom: 62px;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
     width: calc(100vw - 24px);
     max-height: calc(100vh - 88px);
   }
