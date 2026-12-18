@@ -1,0 +1,81 @@
+---
+title: Privacy Policy — QualiAdept Academy
+description: What personal data QualiAdept Academy processes, why, how long we keep it and your rights under the GDPR.
+aside: false
+---
+
+# Privacy Policy
+
+_Last updated: 18 December 2026_
+
+## 1. Who is responsible for your data
+
+The data controller is:
+
+**DATCU GEORGE-CRISTIAN PERSOANĂ FIZICĂ AUTORIZATĂ** (Romanian sole trader, hereinafter "QualiAdept", "we")
+- Tax ID (CUI): 53430793 · Trade Register no.: F2026003426005 · EUID: ROONRC.F2026003426005
+- Registered office: 136 Bucureștii Noi Blvd., ground floor, apt. 5, Sector 1, Bucharest, postal code 012366, Romania
+- Not registered for VAT
+- Contact: [george@qualiadept.eu](mailto:george@qualiadept.eu)
+
+## 2. What we process and why
+
+| Situation | Data | Why | Legal basis (GDPR Art. 6) |
+|---|---|---|---|
+| You use the site without an account | Lesson progress, ISTQB simulations, bookmarks and settings (e.g. theme) stay **only in your browser** | So you can continue where you left off | Legitimate interest — it never reaches us |
+| You create an account | Email, name (if you enter it), technical sign-in data | Creating and securing your account | Performance of a contract |
+| You use your account | Completed lessons, ISTQB history, bookmarks, challenge progress and saved code solutions | Keeping your progress on every device | Performance of a contract |
+| You take a certification exam | Name on the certificate, score, hours, labs, date, honor code agreement | Issuing and verifying the certificate | Performance of a contract |
+| Sign-up statistics | Action type (e.g. a click on "Sign up"), button, page, language, platform (web/Android), time | To see which buttons work | Legitimate interest |
+| You email us | Your address and message | To reply | Legitimate interest / contract |
+
+**Sign-up statistics contain no name, email, IP address or other identifier of yours** and use no cookies. We don't collect them at all if your browser sends "Do Not Track" or "Global Privacy Control".
+
+**We don't use** Google Analytics, advertising pixels or marketing cookies, and we don't sell data.
+
+## 3. Certificates and the public verification page
+
+Anyone who has a certificate's code (link or QR code) can verify it. The verification page shows the name, course, score and date. In **My Certificates** you can turn public verification off for any certificate at any time.
+
+## 4. Providers that process data for us
+
+| Provider | Purpose |
+|---|---|
+| Kinde (kinde.com) | Sign-in and account management |
+| Supabase (supabase.com) | Database: progress, certificates, sign-up statistics |
+| Hostico (hostico.ro) | Website hosting (technical server logs) |
+
+Other services receive data **only when you use that feature**, mainly your IP address and the data the feature needs:
+
+- **YouTube / Google Docs** — when you open a video or presentation embedded in a lesson;
+- **Compiler Explorer (godbolt.org) and JetBrains (api.kotlinlang.org)** — the Java/Kotlin code you run in the in-browser IDE;
+- **jsDelivr (cdn.jsdelivr.net)** — loading the Python environment (Pyodide) for Python exercises;
+- **GitHub (api.github.com) and shields.io** — when you import a GitHub portfolio;
+- **Buy Me a Coffee** — when you buy PRO access or support the project; payment happens on their site and we only receive the purchase confirmation.
+
+The site's fonts are served from qualiadept.eu, not from Google.
+
+Some providers may process data outside the European Economic Area. In that case we rely on the safeguards under Chapter V of the GDPR (for example EU Standard Contractual Clauses) offered by that provider.
+
+## 5. How long we keep data
+
+- **Account and progress:** for as long as you have an account; deleted within 30 days after you ask us to delete it.
+- **Certificates:** for as long as the account exists, so they can be verified. If you delete your account, the certificate can no longer be verified.
+- **Sign-up statistics:** at most 24 months.
+- **Emails:** as long as needed for your request, then at most 2 years.
+
+## 6. Your rights
+
+You have the right of access, rectification, erasure, restriction, portability and objection, and the right not to be subject to a decision based solely on automated processing. For any of them, including **deleting your account**, email [george@qualiadept.eu](mailto:george@qualiadept.eu) from your account's address. We reply within one month.
+
+You can lodge a complaint with the Romanian supervisory authority, **ANSPDCP**, [www.dataprotection.ro](https://www.dataprotection.ro), or with the authority in your EU country.
+
+## 7. Minimum age
+
+Accounts are for people aged 16 or over. Under 16, an account may be created only with a parent's or guardian's consent.
+
+## 8. Changes
+
+If we change this policy, we update the date above. For important changes we let you know by email or on the site.
+
+See also the [Terms and Conditions](/en/terms.html).
