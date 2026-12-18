@@ -1,0 +1,49 @@
+import { describe, it, expect } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const ROOT = process.cwd()
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
+
+describe('Layer 4 — Privacy: legal pages and self-hosted fonts (P2-2)', () => {
+  it('loads no Google Fonts: no @import, @font-face points to local files that exist', () => {
+    const css = read('.vitepress/theme/custom.css')
+    expect(css).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/)
+    const urls = [...css.matchAll(/url\('\.\/fonts\/([^']+\.woff2)'\)/g)].map((m) => m[1])
+    expect(urls.length).toBe(6)
+    for (const f of urls) {
+      const file = path.join(ROOT, '.vitepress', 'theme', 'fonts', f)
+      expect(fs.existsSync(file), f).toBe(true)
+      expect(fs.readFileSync(file).subarray(0, 4).toString('latin1'), f).toBe('wOF2')
+    }
+    for (const family of ['Bricolage Grotesque', 'Plus Jakarta Sans', 'JetBrains Mono']) {
+      expect(css).toContain(`font-family: '${family}';`)
+    }
+  })
+
+  it('CSP no longer allows Google Fonts hosts', () => {
+    const htaccess = read('public/.htaccess')
+    expect(htaccess).not.toContain('fonts.googleapis.com')
+    expect(htaccess).not.toContain('fonts.gstatic.com')
+    expect(htaccess).toContain("font-src 'self' data:;")
+  })
+
+  it('privacy and terms pages exist in RO and EN with the operator details', () => {
+    for (const p of ['ro/privacy.md', 'en/privacy.md', 'ro/terms.md', 'en/terms.md']) {
+      const md = read(p)
+      expect(md, p).toContain('DATCU GEORGE-CRISTIAN PERSOANĂ FIZICĂ AUTORIZATĂ')
+      expect(md, p).toContain('53430793')
+      expect(md, p).toContain('F2026003426005')
+      expect(md, p).toContain('george@qualiadept.eu')
+    }
+    expect(read('ro/privacy.md')).toContain('ANSPDCP')
+    expect(read('ro/terms.md')).toContain('Neplătitor de TVA')
+  })
+
+  it('footer links to the legal pages in both languages', () => {
+    const config = read('.vitepress/config.mjs')
+    for (const href of ['/ro/privacy.html', '/ro/terms.html', '/en/privacy.html', '/en/terms.html']) {
+      expect(config).toContain(`href="${href}"`)
+    }
+  })
+})
