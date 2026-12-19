@@ -1,7 +1,8 @@
 ---
 layout: page
-title: "QualiAdept — QA Engineering Academy: Manual QA, ISTQB, Playwright, Python, Linux & AI"
-description: "QualiAdept e-learning academy: hands-on courses in Manual QA (ISTQB CTFL v4.0), Jira, Postman, SQL, Playwright, Python, Linux, Java/Kotlin, and AI RAG with live in-browser labs."
+title: "QualiAdept — QA courses: ISTQB, manual testing, API, SQL and automation"
+titleTemplate: false
+description: "Learn QA with George Datcu, a technical interviewer with 7 years in QA automation: manual testing, ISTQB CTFL v4.0, API, SQL, Playwright and Python, with labs in your browser. 8 of the 9 courses are free."
 ---
 
 <AcademyHome lang="en" />
