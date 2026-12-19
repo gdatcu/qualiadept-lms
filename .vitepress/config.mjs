@@ -207,7 +207,7 @@ function resolvePageSeo(pageData) {
 }
 
 export default defineConfig({
-  appearance: 'dark',
+  appearance: true, // P1-2: follow the device setting (light for most visitors); theme toggle kept
   ignoreDeadLinks: true,
   srcExclude: ['**/playwright-report/**', '**/test-results/**', '**/coverage/**', '**/backups/**', '**/android/**', '**/artifacts/**', '**/.vitepress/mobile-dist/**'],
   markdown: {
