@@ -19,7 +19,7 @@ In Mid and Senior QA interviews, classic trivia questions — *"What's the diffe
 
 They have been replaced by **real-world production scenarios**: a bug you can't reproduce in UAT, an API returning `200 OK` with wrong business data, two users booking the last seat at the same millisecond, or a client demanding a release today with two critical bugs still open.
 
-Here are **10 of the strongest real-world QA interview scenarios**, each broken down into the **textbook answer (which fails the interview)** and the **senior answer (which passes it)**. Everything you need to practice these skills hands-on — our [Manual QA Masterclass](/en/sessions/masterclass-qa-manual/syllabus), [Linux for Testing](/en/sessions/linux-for-testing/syllabus), and [ISTQB Exam Simulator](/en/sessions/masterclass-qa-manual/istqb-simulator) — is **100% free** on the QualiAdept LMS platform.
+Here are **10 of the strongest real-world QA interview scenarios**, each broken down into the **textbook answer (which fails the interview)** and the **senior answer (which passes it)**. Everything you need to practice these skills hands-on — our [Manual QA Masterclass](/en/sessions/masterclass-qa-manual/syllabus), [Linux for Testing](/en/sessions/linux-for-testing/syllabus), and [ISTQB Exam Simulator](/en/sessions/masterclass-qa-manual/istqb-simulator) — is **100% free** on the QualiAdept platform.
 
 ![What the 10 scenarios actually test: 4 pillars of senior QA thinking](/images/articles/qa-interview-10-domains-en.svg)
 <span class="image-caption">Fig. 2 — The 10 questions span four real-world pillars: production & data, concurrency & payments, security & reliability, and strategy & release decisions</span>
@@ -216,9 +216,9 @@ If you also want to see how **QA Automation** interviews are evolving in the age
 
 ---
 
-## 🚀 Practice These Scenarios Hands-On (100% Free on QualiAdept LMS)
+## 🚀 Practice These Scenarios Hands-On (100% Free on QualiAdept)
 
-You don't need a paid bootcamp to build the fundamentals behind these 10 questions. On **QualiAdept LMS**, you get free, interactive in-browser labs:
+You don't need a paid bootcamp to build the fundamentals behind these 10 questions. On **QualiAdept**, you get free, interactive in-browser labs:
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0;">
   <a href="/en/sessions/masterclass-qa-manual/syllabus" style="display: block; text-decoration: none; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 14px; padding: 18px;">

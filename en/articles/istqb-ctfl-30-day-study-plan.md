@@ -25,7 +25,7 @@ The difference is rarely intelligence. People who pass on their first attempt us
 2. They practice **application problems (K3)** with pen and paper instead of just reading about them.
 3. They track progress with **timed mock exams** and treat every wrong answer like a bug with a root cause.
 
-This guide turns those three habits into a 30-day plan you can start tomorrow. Everything you need on the **QualiAdept LMS platform** — including the [Manual QA Masterclass](/en/sessions/masterclass-qa-manual/syllabus) and the [ISTQB Exam Simulator](/en/sessions/masterclass-qa-manual/istqb-simulator) — is **100% free**.
+This guide turns those three habits into a 30-day plan you can start tomorrow. Everything you need on the **QualiAdept platform** — including the [Manual QA Masterclass](/en/sessions/masterclass-qa-manual/syllabus) and the [ISTQB Exam Simulator](/en/sessions/masterclass-qa-manual/istqb-simulator) — is **100% free**.
 
 ---
 
@@ -259,13 +259,13 @@ And one golden rule: **don't change an answer unless you have a concrete reason*
 
 ## ❓ Frequently Asked Questions
 
-**Are 30 days really enough?** If you have some testing experience or finished a foundational course, yes, at 60–90 minutes a day. If you're starting from zero, budget 6–8 weeks and start with our [Manual QA Masterclass](/en/sessions/masterclass-qa-manual/syllabus) — it's **100% free** on the QualiAdept LMS platform and covers all 15 sessions plus the final project.
+**Are 30 days really enough?** If you have some testing experience or finished a foundational course, yes, at 60–90 minutes a day. If you're starting from zero, budget 6–8 weeks and start with our [Manual QA Masterclass](/en/sessions/masterclass-qa-manual/syllabus) — it's **100% free** on the QualiAdept platform and covers all 15 sessions plus the final project.
 
 **Do I need an accredited training course to sit the exam?** No. CTFL has no prerequisites.
 
 **Can I get extra time if English isn't my native language?** Yes — ISTQB grants a 25% time extension (75 minutes instead of 60) when taking the exam in a non-native language. Request it when booking with your exam provider.
 
-**How much does the exam cost?** You only pay the official exam fee (which varies by country and accredited exam provider — check current pricing via istqb.org). All preparation on the **QualiAdept LMS platform** (the Manual QA Masterclass, Session 15, and the ISTQB simulator) is **completely free**.
+**How much does the exam cost?** You only pay the official exam fee (which varies by country and accredited exam provider — check current pricing via istqb.org). All preparation on the **QualiAdept platform** (the Manual QA Masterclass, Session 15, and the ISTQB simulator) is **completely free**.
 
 **What if I fail?** You can retake the exam. Ask for the chapter breakdown if your provider offers one, and repeat Week 4 focused on your weakest chapters.
 
@@ -283,7 +283,7 @@ And one golden rule: **don't change an answer unless you have a concrete reason*
 
 ## 🚀 Start Today: Day 1
 
-The whole plan starts with one step: **a cold diagnostic mock exam** to see where you stand right now. Every resource below is **100% free** on the QualiAdept LMS platform (and a free account automatically saves your progress and mock exam history):
+The whole plan starts with one step: **a cold diagnostic mock exam** to see where you stand right now. Every resource below is **100% free** on the QualiAdept platform (and a free account automatically saves your progress and mock exam history):
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0;">
   <a href="/en/sessions/masterclass-qa-manual/istqb-simulator" style="display: block; text-decoration: none; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 18px;">
