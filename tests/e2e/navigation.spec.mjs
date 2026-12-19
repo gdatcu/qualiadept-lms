@@ -22,7 +22,7 @@ test.describe('Navigation and UI E2E Tests', () => {
     await expect(page).toHaveURL(/\/ro\/sessions\/it-made-easy\/syllabus/)
 
     const heading = page.locator('h1')
-    await expect(heading).toContainText('IT Masterclass')
+    await expect(heading).toContainText('IT-ul pe Înțelesul Tuturor')
   })
 
   test('navigates to Masterclass QA Manual syllabus page', async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe('Navigation and UI E2E Tests', () => {
     await expect(page).toHaveURL(/\/en\/sessions\/masterclass-qa-manual\/syllabus/)
 
     const heading = page.locator('h1')
-    await expect(heading).toContainText('Masterclass QA Manual')
+    await expect(heading).toContainText('Masterclass Manual QA')
   })
 
   test('navigates to Romanian Articles hub and opens an article with interactions', async ({ page }) => {

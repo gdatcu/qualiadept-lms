@@ -301,7 +301,7 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
     test('verifies English syllabus page, sidebar modules, PDF and SQL links for QA Manual Masterclass', async ({ page }) => {
         await page.goto('/en/sessions/masterclass-qa-manual/syllabus')
 
-        await expect(page.locator('h1')).toContainText('Masterclass QA Manual')
+        await expect(page.locator('h1')).toContainText('Masterclass Manual QA')
 
         const pdfBtn = page.locator('a.download-btn[href*=".pdf"]')
         await expect(pdfBtn).toBeVisible()
