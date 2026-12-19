@@ -152,7 +152,7 @@
           </div>
 
           <p class="gh-token-help">
-            <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=QualiAdept+LMS+Portfolio" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=QualiAdept+Portfolio" target="_blank" rel="noopener noreferrer">
               🔗 {{ isEn ? 'Generate a token on GitHub in 30 seconds ↗' : 'Generează un token pe GitHub în 30 de secunde ↗' }}
             </a>
           </p>
