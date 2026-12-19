@@ -1387,7 +1387,7 @@ Verify DTO sensitive-field masking, server-side transfer amount validation, and 
 ## Chapter 9: Interactive challenges and the practical mission 🎮
 
 ::: info 🧠 Perspective
-The chapter has **15 challenges**: exactly the ones on the Session 7 page of the QualiAdept LMS (the `<InteractiveChallenge>` component), in progressive order, from ★☆☆ Easy to ★★☆ Medium and ★★★ Advanced. Each one lists its type, its OWASP tag and the handout chapter it refers to. In the LMS you choose the answer, press **Check** and get the explanation; your progress is saved by the challenge **ID**. The answers and explanations are in the Appendix: try each challenge before you read them.
+The chapter has **15 challenges**: exactly the ones on the Session 7 page of the QualiAdept (the `<InteractiveChallenge>` component), in progressive order, from ★☆☆ Easy to ★★☆ Medium and ★★★ Advanced. Each one lists its type, its OWASP tag and the handout chapter it refers to. In the LMS you choose the answer, press **Check** and get the explanation; your progress is saved by the challenge **ID**. The answers and explanations are in the Appendix: try each challenge before you read them.
 :::
 
 > 💡 Did you know? Most challenges have a plausible distractor, built from the mistakes testers make most often when they start. If you got it wrong, go back to the chapter indicated before trying again: the "Solved" badge shows you ticked the challenge, not that you understood it.
