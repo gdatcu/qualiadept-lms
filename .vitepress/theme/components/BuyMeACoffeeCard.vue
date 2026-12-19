@@ -185,6 +185,8 @@ const shouldRender = computed(() => {
   if (props.variant !== 'doc' && props.variant !== 'aside') return true
   const p = (route.path || '').toLowerCase()
   if (p.includes('/istqb-simulator') || p.includes('/auth') || p.includes('/sessions/premium/')) return false
+  // P1-5: course pages (/syllabus) keep only the course's own actions; the aside support box stays on lessons
+  if (props.variant === 'aside' && p.includes('/syllabus')) return false
   if (p.includes('/sessions/')) return true
   if (p.includes('/articles/')) {
     const trimmed = p.replace(/\.html$/, '').replace(/\/$/, '')
