@@ -56,7 +56,7 @@ test.describe('Layer 4 — Runtime Security, Privacy & Resilience E2E', () => {
     })
 
     await page.goto('/ro/', { waitUntil: 'networkidle' })
-    await expect(page.locator('.hero-brand-line')).toContainText('QualiAdept')
+    await expect(page.getByTestId('home-hero-title')).toBeVisible()
     expect(pageErrors).toEqual([])
   })
 })

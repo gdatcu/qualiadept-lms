@@ -1,24 +1,13 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Layer 3 — Core App Journeys & Persistence E2E', () => {
-  test('loads Romanian homepage, filters courses, and exposes latest Android APK download', async ({ page }) => {
+  test('loads Romanian homepage with the 9 courses and the latest Android APK download', async ({ page }) => {
     await page.goto('/ro/')
     await expect(page).toHaveTitle(/QualiAdept/)
 
-    await expect(page.locator('.hero-brand-line')).toContainText('QualiAdept')
-    await expect(page.locator('.course-card')).toHaveCount(9)
-
-    // Filter by AI & RAG category
-    await page.locator('.filter-tab').filter({ hasText: 'AI & RAG' }).click()
-    await expect(page.locator('.course-card')).toHaveCount(1)
-
-    // Filter by Securitate & OWASP category
-    await page.locator('.filter-tab').filter({ hasText: 'Securitate & OWASP' }).click()
-    await expect(page.locator('.course-card')).toHaveCount(1)
-
-    // Reset to all courses
-    await page.locator('.filter-tab').filter({ hasText: 'Toate' }).click()
-    await expect(page.locator('.course-card')).toHaveCount(9)
+    // P1-4: new hero in George's voice
+    await expect(page.getByTestId('home-hero-title')).toContainText('Știu ce se cere la un interviu de QA')
+    await expect(page.locator('#catalog .course-card')).toHaveCount(9)
 
     // Verify Android APK download section is visible and links to latest APK
     const apkBtn = page.getByTestId('android-apk-download-btn')
@@ -27,17 +16,17 @@ test.describe('Layer 3 — Core App Journeys & Persistence E2E', () => {
     await expect(apkBtn).toHaveAttribute('download', 'qualiadept-lms-latest.apk')
   })
 
-  test('loads English homepage and solves interactive QA skill check', async ({ page }) => {
+  test('loads English homepage and answers the sample ISTQB question', async ({ page }) => {
     await page.goto('/en/')
     await expect(page).toHaveTitle(/QualiAdept/)
-    await expect(page.locator('.hero-title-line')).toContainText('Learning Platform')
+    await expect(page.getByTestId('home-hero-title')).toContainText('I know what QA interviews ask for')
 
     const options = page.locator('.q-option')
     await expect(options).toHaveCount(4)
     await options.nth(1).click()
 
     await expect(page.locator('.q-feedback.fb-ok')).toBeVisible()
-    await expect(page.locator('.q-feedback')).toContainText('Correct!')
+    await expect(page.locator('.q-feedback')).toContainText('Correct')
   })
 
   test('persists localStorage learning progress across full page reloads', async ({ page }) => {

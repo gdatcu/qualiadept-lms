@@ -72,7 +72,7 @@ test.describe('Layer 3 — WCAG 2.1 AA Accessibility & Mobile Ergonomics', () =>
     expect(viewportContent).not.toMatch(/maximum-scale\s*=\s*1(\.0)?(\D|$)/i)
 
     // Verify key primary CTAs meet >= 44px height for touch ergonomics
-    const primaryCta = page.locator('.btn-sim-hero').first()
+    const primaryCta = page.locator('.btn-start-free').first()
     await expect(primaryCta).toBeVisible()
     const ctaBox = await primaryCta.boundingBox()
     expect(ctaBox).not.toBeNull()

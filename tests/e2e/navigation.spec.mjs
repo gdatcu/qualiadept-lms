@@ -5,24 +5,20 @@ test.describe('Navigation and UI E2E Tests', () => {
     await page.goto('/ro/')
     await expect(page).toHaveTitle(/QualiAdept/)
 
-    const heroName = page.locator('.VPHero .name')
-    await expect(heroName).toContainText('QualiAdept')
-
-    const features = page.locator('.VPFeature')
-    await expect(features).toHaveCount(9)
+    await expect(page.getByTestId('home-hero-title')).toContainText('interviu de QA')
+    await expect(page.locator('#catalog .course-card')).toHaveCount(9)
   })
 
   test('loads English homepage correctly', async ({ page }) => {
     await page.goto('/en/')
     await expect(page).toHaveTitle(/QualiAdept/)
 
-    const heroText = page.locator('.VPHero .text')
-    await expect(heroText).toContainText('Learning Platform')
+    await expect(page.getByTestId('home-hero-title')).toContainText('QA interviews')
   })
 
   test('navigates to IT Made Easy syllabus page', async ({ page }) => {
     await page.goto('/ro/')
-    await page.locator('.VPFeature').filter({ hasText: 'IT-ul' }).click()
+    await page.locator('#catalog .course-card').filter({ hasText: 'IT-ul' }).click()
     await expect(page).toHaveURL(/\/ro\/sessions\/it-made-easy\/syllabus/)
 
     const heading = page.locator('h1')
@@ -31,7 +27,7 @@ test.describe('Navigation and UI E2E Tests', () => {
 
   test('navigates to Masterclass QA Manual syllabus page', async ({ page }) => {
     await page.goto('/en/')
-    await page.locator('.VPFeature').filter({ hasText: 'Masterclass Manual QA' }).click()
+    await page.locator('#catalog .course-card').filter({ hasText: 'Masterclass Manual QA' }).click()
     await expect(page).toHaveURL(/\/en\/sessions\/masterclass-qa-manual\/syllabus/)
 
     const heading = page.locator('h1')

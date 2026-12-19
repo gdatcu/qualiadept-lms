@@ -23,7 +23,7 @@ test.describe('Layer 3 — PWA Offline Resilience E2E', () => {
 
     try {
       await page.reload({ waitUntil: 'domcontentloaded' })
-      await expect(page.locator('.hero-brand-line')).toContainText('QualiAdept')
+      await expect(page.getByTestId('home-hero-title')).toBeVisible()
       await expect(page.locator('.course-card').first()).toBeVisible()
     } finally {
       await context.setOffline(false)
