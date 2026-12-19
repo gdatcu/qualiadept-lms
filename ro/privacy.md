@@ -1,6 +1,6 @@
 ---
-title: Politica de confidențialitate — QualiAdept Academy
-description: Ce date personale prelucrează QualiAdept Academy, de ce, cât timp le păstrăm și ce drepturi ai conform GDPR.
+title: Politica de confidențialitate — QualiAdept
+description: Ce date personale prelucrează QualiAdept, de ce, cât timp le păstrăm și ce drepturi ai conform GDPR.
 aside: false
 ---
 

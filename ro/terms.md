@@ -1,6 +1,6 @@
 ---
-title: Termeni și condiții — QualiAdept Academy
-description: Condițiile de folosire a QualiAdept Academy, a contului gratuit, a certificatelor și a accesului PRO.
+title: Termeni și condiții — QualiAdept
+description: Condițiile de folosire a QualiAdept, a contului gratuit, a certificatelor și a accesului PRO.
 aside: false
 ---
 
@@ -37,7 +37,7 @@ Putem actualiza, îmbunătăți sau retrage conținut. Facem tot posibilul ca si
 
 ## 4. Certificatele
 
-- Certificatele sunt **certificate de absolvire și de evaluare a competențelor practice emise de QualiAdept Academy**. Nu sunt diplome acreditate și nu sunt certificări oficiale ISTQB®. ISTQB® este marcă înregistrată a International Software Testing Qualifications Board.
+- Certificatele sunt **certificate de absolvire și de evaluare a competențelor practice emise de QualiAdept**. Nu sunt diplome acreditate și nu sunt certificări oficiale ISTQB®. ISTQB® este marcă înregistrată a International Software Testing Qualifications Board.
 - Examenul se susține personal, cu acordul de onestitate semnat. Putem **revoca** un certificat obținut prin fraudă, prin ajutorul altei persoane sau prin ocolirea sistemului de notare; certificatul revocat apare ca „Revocat” la verificare.
 
 ## 5. Accesul PRO

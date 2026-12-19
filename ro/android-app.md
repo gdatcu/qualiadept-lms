@@ -1,10 +1,10 @@
 ---
-title: "Aplicația Mobilă QualiAdept LMS pentru Android (APK)"
-description: "Descarcă gratuit aplicația oficială QualiAdept LMS pentru Android: toate cele 9 cursuri QA, Simulatorul ISTQB CTFL v4.0 (3.880+ întrebări), sincronizare în cloud și auto-update integrat."
+title: "Aplicația Mobilă QualiAdept pentru Android (APK)"
+description: "Descarcă gratuit aplicația oficială QualiAdept pentru Android: toate cele 9 cursuri QA, Simulatorul ISTQB CTFL v4.0 (3.880+ întrebări), sincronizare în cloud și auto-update integrat."
 ogImage: /images/og-android-app.jpg
 ---
 
-# 📱 Aplicația Mobilă QualiAdept LMS pentru Android
+# 📱 Aplicația Mobilă QualiAdept pentru Android
 
 Ia cu tine întreaga academie QualiAdept direct pe telefon — rapidă, 100% gratuită, fără reclame și cu **auto-update integrat**.
 
@@ -25,7 +25,7 @@ Deoarece distribuim aplicația direct de pe `qualiadept.eu` (fără comisioane �
 1. **Descarcă APK-ul:** Apasă butonul verde **„Descarcă Ultimul APK”** de mai sus (fișierul `qualiadept-lms-latest.apk`, ~27 MB).
 2. **Deschide fișierul:** Apasă pe notificarea de descărcare finalizată sau deschide aplicația **Fișierele mele / Downloads** și selectează `qualiadept-lms-latest.apk`.
 3. **Permite instalarea din browser (o singură dată):** Dacă Android afișează mesajul *„Pentru securitatea ta, telefonul nu permite instalarea aplicațiilor necunoscute din această sursă”*, apasă **Setări** → activează comutatorul **Permite din această sursă** pentru Chrome (sau browserul folosit) → apasă **Înapoi**.
-4. **Apasă „Instalează”:** În câteva secunde iconița **QualiAdept LMS** apare pe ecranul principal!
+4. **Apasă „Instalează”:** În câteva secunde iconița **QualiAdept** apare pe ecranul principal!
 
 ::: tip Sfat pentru actualizările viitoare
 După prima instalare, nu mai trebuie să descarci manual de pe site. Când lansăm funcționalități sau cursuri noi, aplicația îți afișează automat un banner **„Versiune nouă disponibilă”** cu buton **Actualizează** — un singur tap și ești la zi!
