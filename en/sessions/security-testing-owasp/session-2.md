@@ -1176,7 +1176,7 @@ Audit FinPulse security headers, exposed configuration files, and CORS policies 
 ## Chapter 9: Interactive Challenges and the Practical Mission 🎮
 
 ::: info 🧠 Perspective
-The **15 challenges** below are the ones on the Session 2 page of the QualiAdept LMS (the interactive challenge component): you choose the answer, press **Check** and get the explanation right away. Your progress is saved by the challenge **ID**. The order is progressive: first the **Easy** challenges, then **Medium**, then **Advanced** (5 easy, 7 medium, 3 advanced); each one names the handout section it practises. Try each challenge before reading the solution in the Appendix: most of them have a plausible distractor, built from the mistakes testers make most often when they start.
+The **15 challenges** below are the ones on the Session 2 page of the QualiAdept (the interactive challenge component): you choose the answer, press **Check** and get the explanation right away. Your progress is saved by the challenge **ID**. The order is progressive: first the **Easy** challenges, then **Medium**, then **Advanced** (5 easy, 7 medium, 3 advanced); each one names the handout section it practises. Try each challenge before reading the solution in the Appendix: most of them have a plausible distractor, built from the mistakes testers make most often when they start.
 
 | Level | Challenges | What it asks of you |
 |---|---|---|

@@ -1,6 +1,6 @@
 ---
 title: Certification Exam — Applied Security Testing (OWASP Top 10)
-description: Take the timed server-graded certification exam for Applied Security Testing (OWASP Top 10) and earn a verifiable QualiAdept Academy certificate.
+description: Take the timed server-graded certification exam for Applied Security Testing (OWASP Top 10) and earn a verifiable QualiAdept certificate.
 aside: false
 ---
 
