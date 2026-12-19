@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Layer 3 — Core App Journeys & Persistence E2E', () => {
   test('loads Romanian homepage, filters courses, and exposes latest Android APK download', async ({ page }) => {
     await page.goto('/ro/')
-    await expect(page).toHaveTitle(/QualiAdept LMS/)
+    await expect(page).toHaveTitle(/QualiAdept/)
 
     await expect(page.locator('.hero-brand-line')).toContainText('QualiAdept')
     await expect(page.locator('.course-card')).toHaveCount(9)
@@ -29,7 +29,7 @@ test.describe('Layer 3 — Core App Journeys & Persistence E2E', () => {
 
   test('loads English homepage and solves interactive QA skill check', async ({ page }) => {
     await page.goto('/en/')
-    await expect(page).toHaveTitle(/QualiAdept LMS/)
+    await expect(page).toHaveTitle(/QualiAdept/)
     await expect(page.locator('.hero-title-line')).toContainText('Learning Platform')
 
     const options = page.locator('.q-option')

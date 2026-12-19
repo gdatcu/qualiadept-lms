@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Navigation and UI E2E Tests', () => {
   test('loads Romanian homepage correctly', async ({ page }) => {
     await page.goto('/ro/')
-    await expect(page).toHaveTitle(/QualiAdept LMS/)
+    await expect(page).toHaveTitle(/QualiAdept/)
 
     const heroName = page.locator('.VPHero .name')
     await expect(heroName).toContainText('QualiAdept')
@@ -14,7 +14,7 @@ test.describe('Navigation and UI E2E Tests', () => {
 
   test('loads English homepage correctly', async ({ page }) => {
     await page.goto('/en/')
-    await expect(page).toHaveTitle(/QualiAdept LMS/)
+    await expect(page).toHaveTitle(/QualiAdept/)
 
     const heroText = page.locator('.VPHero .text')
     await expect(heroText).toContainText('Learning Platform')

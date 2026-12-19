@@ -15,8 +15,8 @@ const MOCK_CERT = {
   exam_score_pct: 95,
   skills_ro: ['OWASP Top 10:2021 & Threat Modeling', 'Detectare SQL Injection & XSS'],
   skills_en: ['OWASP Top 10:2021 & Threat Modeling', 'SQL Injection & XSS Detection'],
-  disclaimer_ro: 'Certificat de absolvire emis de QualiAdept Academy.',
-  disclaimer_en: 'Certificate of Completion issued by QualiAdept Academy.',
+  disclaimer_ro: 'Certificat de absolvire emis de QualiAdept.',
+  disclaimer_en: 'Certificate of Completion issued by QualiAdept.',
   is_public: true,
   status: 'valid',
   issued_at: '2026-12-11T12:00:00Z'
