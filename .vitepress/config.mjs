@@ -268,7 +268,7 @@ export default defineConfig({
             items: [
               { text: 'Masterclass QA Manual <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/masterclass-qa-manual/syllabus' },
               { text: 'IT-ul pe Înțelesul Tuturor <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/it-made-easy/syllabus' },
-              { text: 'TypeScript & Playwright <span class="nav-tier-badge nav-tier-premium">Premium</span>', link: '/ro/sessions/premium/typescript-playwright/syllabus' },
+              { text: 'TypeScript & Playwright <span class="nav-tier-badge nav-tier-premium">PRO</span>', link: '/ro/sessions/premium/typescript-playwright/syllabus' },
               { text: 'Python for Testing <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/python-for-testing/syllabus' },
               { text: 'Linux pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/linux-for-testing/syllabus' },
               { text: 'Java vs. Kotlin pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
@@ -588,7 +588,7 @@ export default defineConfig({
             items: [
               { text: 'Masterclass QA Manual <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/masterclass-qa-manual/syllabus' },
               { text: 'IT Made Easy for Everyone <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/it-made-easy/syllabus' },
-              { text: 'TypeScript & Playwright <span class="nav-tier-badge nav-tier-premium">Premium</span>', link: '/en/sessions/premium/typescript-playwright/syllabus' },
+              { text: 'TypeScript & Playwright <span class="nav-tier-badge nav-tier-premium">PRO</span>', link: '/en/sessions/premium/typescript-playwright/syllabus' },
               { text: 'Python for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/python-for-testing/syllabus' },
               { text: 'Linux for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/linux-for-testing/syllabus' },
               { text: 'Java vs. Kotlin for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
