@@ -23,8 +23,8 @@ const COURSE_META = {
     en: 'TypeScript & Playwright Automation — Premium modern End-to-End automated testing course: DOM, CSS, async JavaScript, TypeScript, and Playwright frameworks.'
   },
   'python-for-testing': {
-    ro: 'Python for Test Automation 🐍 — Învață Python, OOP, pytest, requests și Selenium/Selene cu compilator interactiv direct în browser pe QualiAdept LMS.',
-    en: 'Python for Test Automation 🐍 — Master Python, OOP, pytest, requests, and Selenium/Selene with an interactive in-browser compiler on QualiAdept LMS.'
+    ro: 'Python for Test Automation 🐍 — Învață Python, OOP, pytest, requests și Selenium/Selene cu compilator interactiv direct în browser pe QualiAdept.',
+    en: 'Python for Test Automation 🐍 — Master Python, OOP, pytest, requests, and Selenium/Selene with an interactive in-browser compiler on QualiAdept.'
   },
   'linux-for-testing': {
     ro: 'Linux pentru Testare 🐧 — Navigare în linia de comandă, analiză de log-uri cu grep, permisiuni, Bash scripting și CI/CD cu terminal virtual în browser.',
@@ -154,10 +154,10 @@ function resolvePageSeo(pageData) {
   const rawTitle = cleanText(pageData.frontmatter?.title || pageData.title || articleMeta?.title || '')
 
   let title = rawTitle
-    ? (rawTitle.includes('QualiAdept') ? rawTitle : `${rawTitle} | QualiAdept LMS`)
+    ? (rawTitle.includes('QualiAdept') ? rawTitle : `${rawTitle} | QualiAdept`)
     : (isEn
-        ? 'QualiAdept LMS — Interactive QA Automation, Playwright, Python, Linux & AI Platform'
-        : 'QualiAdept LMS — Platforma Interactivă de QA Automation, Playwright, Python, Linux & AI')
+        ? 'QualiAdept — Interactive QA Automation, Playwright, Python, Linux & AI Platform'
+        : 'QualiAdept — Platforma Interactivă de QA Automation, Playwright, Python, Linux & AI')
 
   let description = cleanText(pageData.frontmatter?.description || pageData.description || articleMeta?.description || '')
 
@@ -222,8 +222,8 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
-    ['meta', { name: 'theme-color', content: '#0B6BB8' }],
-    ['meta', { property: 'og:site_name', content: 'QualiAdept LMS' }],
+    ['meta', { name: 'theme-color', content: '#1262DC' }],
+    ['meta', { property: 'og:site_name', content: 'QualiAdept' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
   transformHead({ pageData }) {
@@ -251,7 +251,7 @@ export default defineConfig({
       label: 'Română',
       lang: 'ro',
       link: '/ro/',
-      title: "QualiAdept LMS",
+      title: "QualiAdept",
       description: "Platforma oficială de cursuri QA",
       themeConfig: {
         darkModeSwitchTitle: 'Comută pe tema întunecată',
@@ -571,7 +571,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en',
       link: '/en/',
-      title: "QualiAdept LMS",
+      title: "QualiAdept",
       description: "Official QA training platform",
       themeConfig: {
         darkModeSwitchTitle: 'Switch to dark theme',
