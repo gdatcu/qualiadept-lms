@@ -1,6 +1,6 @@
 {
   "appId": "eu.qualiadept.lms",
-  "appName": "QualiAdept LMS",
+  "appName": "QualiAdept",
   "webDir": ".vitepress/mobile-dist",
   "server": {
     "androidScheme": "https",
