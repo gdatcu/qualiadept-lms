@@ -61,131 +61,206 @@
    Brand Palette: QualiAdept Cobalt + Verification Emerald + Warm Amber
    ========================================================================== */
 
+/* ==========================================================================
+   QualiAdept design tokens (P1-2, 19 Dec 2026)
+   One accent (blue), neutrals, status colours only for status.
+   Light is the default theme; .dark is VitePress' dark mode.
+   ========================================================================== */
+:root {
+  /* Type */
+  --qa-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --qa-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --qa-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --qa-text-display: clamp(2.25rem, 4.2vw, 3.5rem);   /* 36-56 px, hero only */
+  --qa-text-h1: clamp(2rem, 3vw, 2.5rem);             /* 32-40 px */
+  --qa-text-h2: clamp(1.5rem, 2.2vw, 1.875rem);       /* 24-30 px */
+  --qa-text-h3: 1.25rem;                              /* 20 px */
+  --qa-text-lead: 1.1875rem;                          /* 19 px */
+  --qa-text-body: 1.0625rem;                          /* 17 px */
+  --qa-text-small: 0.9375rem;                         /* 15 px */
+  --qa-text-caption: 0.8125rem;                       /* 13 px */
+
+  /* Spacing (4 px grid) */
+  --qa-space-1: 4px;  --qa-space-2: 8px;  --qa-space-3: 12px; --qa-space-4: 16px;
+  --qa-space-5: 24px; --qa-space-6: 32px; --qa-space-7: 48px; --qa-space-8: 72px;
+
+  /* Shape */
+  --qa-radius-sm: 8px;   /* badges, inputs, inline code */
+  --qa-radius-md: 12px;  /* buttons, callouts */
+  --qa-radius-lg: 16px;  /* cards */
+  --qa-radius-xl: 20px;  /* hero media */
+  --qa-shadow-float: 0 8px 24px -8px rgba(20, 33, 61, 0.18); /* only for things that float */
+
+  /* Colour, light (default) */
+  --qa-bg: #FFFFFF;
+  --qa-bg-soft: #F5F7FB;
+  --qa-surface: #FFFFFF;
+  --qa-ink: #14213D;
+  --qa-ink-2: #4A5568;
+  --qa-ink-3: #5B6676;
+  --qa-line: #E3E8F0;
+  --qa-line-strong: #CBD3DF;
+  --qa-accent: #1262DC;        /* buttons + links, white text 5.5:1 */
+  --qa-accent-hover: #0F57C4;
+  --qa-accent-tint: #EAF1FD;
+  --qa-on-accent: #FFFFFF;
+  --qa-success: #0E7A43;       /* only "Verificat", passed */
+  --qa-success-tint: #E7F5EE;
+  --qa-warning: #B45309;
+  --qa-warning-tint: #FDF3E7;
+  --qa-danger: #C62828;
+  --qa-danger-tint: #FCEBEB;
+  --qa-code-bg: #F5F7FB;
+}
+.dark {
+  --qa-bg: #0F1623;
+  --qa-bg-soft: #131C2B;
+  --qa-surface: #172131;
+  --qa-ink: #EEF2F7;
+  --qa-ink-2: #A9B4C4;
+  --qa-ink-3: #8492A6;
+  --qa-line: rgba(238, 242, 247, 0.10);
+  --qa-line-strong: rgba(238, 242, 247, 0.18);
+  --qa-accent: #6EA8FF;        /* links on dark, 7.5:1 */
+  --qa-accent-hover: #93BFFF;
+  --qa-accent-tint: rgba(110, 168, 255, 0.12);
+  --qa-button: #2F6FE0;        /* button fill on dark, white text 4.7:1 */
+  --qa-on-accent: #FFFFFF;
+  --qa-success: #34D399;
+  --qa-success-tint: rgba(52, 211, 153, 0.12);
+  --qa-warning: #FBBF24;
+  --qa-warning-tint: rgba(251, 191, 36, 0.12);
+  --qa-danger: #F87171;
+  --qa-danger-tint: rgba(248, 113, 113, 0.12);
+  --qa-code-bg: #131C2B;
+  --qa-shadow-float: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+}
+
 :root {
   /* Typography */
   --vp-font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --qa-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, sans-serif;
 
-  /* Brand & Semantic Tokens — Light (Warm Architectural Ivory) */
-  --qa-cobalt: #0B6BB8;
-  --qa-cobalt-hover: #085594;
-  --qa-cobalt-soft: rgba(11, 107, 184, 0.09);
-  --qa-emerald: #047857;
-  --qa-emerald-soft: rgba(14, 159, 110, 0.10);
-  --qa-amber: #D97706;
-  --qa-amber-soft: rgba(217, 119, 6, 0.10);
-  --qa-crimson: #DC2626;
-  --qa-crimson-soft: rgba(220, 38, 38, 0.09);
+  /* Legacy tokens mapped to the P1-2 design system (light) */
+  --qa-cobalt: #1262DC;
+  --qa-cobalt-hover: #0F57C4;
+  --qa-cobalt-soft: rgba(18, 98, 220, 0.09);
+  --qa-emerald: #0E7A43;
+  --qa-emerald-soft: rgba(14, 122, 67, 0.10);
+  --qa-amber: #B45309;
+  --qa-amber-soft: rgba(180, 83, 9, 0.10);
+  --qa-crimson: #C62828;
+  --qa-crimson-soft: rgba(198, 40, 40, 0.09);
 
   /* Surfaces & Borders — Light */
-  --qa-surface-page: #F8F8F5;
+  --qa-surface-page: #FFFFFF;
   --qa-surface-card: #FFFFFF;
-  --qa-surface-recessed: #F1F3F6;
-  --qa-border-subtle: rgba(15, 23, 42, 0.09);
-  --qa-border-strong: rgba(15, 23, 42, 0.16);
+  --qa-surface-recessed: #F5F7FB;
+  --qa-border-subtle: #E3E8F0;
+  --qa-border-strong: #CBD3DF;
 
   /* VitePress Core Mapping — Light */
-  --vp-c-brand-1: #0B6BB8;
-  --vp-c-brand-2: #085594;
-  --vp-c-brand-3: #1484D8;
-  --vp-c-brand-next: #085594;
-  --vp-c-brand-soft: rgba(11, 107, 184, 0.10);
+  --vp-c-brand-1: #1262DC;
+  --vp-c-brand-2: #0F57C4;
+  --vp-c-brand-3: #1262DC;
+  --vp-c-brand-next: #0F57C4;
+  --vp-c-brand-soft: rgba(18, 98, 220, 0.10);
 
-  --vp-c-bg: #F8F8F5;
-  --vp-c-bg-alt: #F0F2F4;
-  --vp-c-bg-soft: #F2F4F7;
+  --vp-c-bg: #FFFFFF;
+  --vp-c-bg-alt: #F5F7FB;
+  --vp-c-bg-soft: #F5F7FB;
   --vp-c-bg-elv: #FFFFFF;
-  --vp-c-bg-mute: #E8ECEF;
+  --vp-c-bg-mute: #EDF1F7;
 
-  --vp-c-text-1: #0D1520;
-  --vp-c-text-2: #3E4C5E;
-  --vp-c-text-3: #475569;
-  --vp-c-divider: rgba(15, 23, 42, 0.09);
-  --vp-c-gutter: rgba(15, 23, 42, 0.09);
+  --vp-c-text-1: #14213D;
+  --vp-c-text-2: #4A5568;
+  --vp-c-text-3: #5B6676;
+  --vp-c-divider: #E3E8F0;
+  --vp-c-gutter: #E3E8F0;
 
-  --vp-nav-bg-color: rgba(248, 248, 245, 0.88);
-  --vp-sidebar-bg-color: #F3F4F1;
-  --vp-code-block-bg: #F3F5F8;
-  --vp-code-tab-bg: #E7ECF2;
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.92);
+  --vp-sidebar-bg-color: #F8FAFC;
+  --vp-code-block-bg: #F5F7FB;
+  --vp-code-tab-bg: #EDF1F7;
   --vp-code-tab-divider: rgba(15, 23, 42, 0.12);
-  --vp-code-tab-text-color: #334155;
-  --vp-code-tab-hover-text-color: #0D1520;
-  --vp-code-tab-active-text-color: #0B6BB8;
-  --vp-code-copy-code-bg: #E8EDF3;
+  --vp-code-tab-text-color: #4A5568;
+  --vp-code-tab-hover-text-color: #14213D;
+  --vp-code-tab-active-text-color: #1262DC;
+  --vp-code-copy-code-bg: #EDF1F7;
   --vp-code-copy-code-hover-bg: #FFFFFF;
   --vp-code-copy-code-border-color: rgba(15, 23, 42, 0.14);
-  --vp-code-copy-code-hover-border-color: #0B6BB8;
-  --vp-code-copy-code-active-text: #0D1520;
-  --vp-code-bg: rgba(11, 107, 184, 0.08);
-  --vp-code-color: #085594;
-  --vp-c-tip-1: #047857;
-  --vp-c-tip-soft: rgba(14, 159, 110, 0.09);
-  --vp-c-warning-1: #D97706;
-  --vp-c-warning-soft: rgba(217, 119, 6, 0.09);
-  --vp-c-danger-1: #DC2626;
-  --vp-c-danger-soft: rgba(220, 38, 38, 0.09);
+  --vp-code-copy-code-hover-border-color: #1262DC;
+  --vp-code-copy-code-active-text: #14213D;
+  --vp-code-bg: rgba(18, 98, 220, 0.08);
+  --vp-code-color: #0F57C4;
+  --vp-c-tip-1: #0E7A43;
+  --vp-c-tip-soft: rgba(14, 122, 67, 0.09);
+  --vp-c-warning-1: #B45309;
+  --vp-c-warning-soft: rgba(180, 83, 9, 0.09);
+  --vp-c-danger-1: #C62828;
+  --vp-c-danger-soft: rgba(198, 40, 40, 0.09);
 
-  --vp-home-hero-name-color: #0B6BB8;
+  --vp-home-hero-name-color: #1262DC;
   --vp-home-hero-name-background: none;
   --vp-home-hero-image-background-image: none;
   --vp-home-hero-image-filter: none;
-  --course-qa-glow: rgba(11, 107, 184, 0.16);
+  --course-qa-glow: rgba(18, 98, 220, 0);
 }
 
 .dark {
-  /* Brand & Semantic Tokens — Dark (Matte Obsidian, Zero Purple) */
-  --qa-cobalt: #22A7F0;
-  --qa-cobalt-hover: #4DBBF6;
-  --qa-cobalt-soft: rgba(34, 167, 240, 0.12);
-  --qa-emerald: #10B981;
-  --qa-emerald-soft: rgba(16, 185, 129, 0.13);
-  --qa-amber: #F59E0B;
-  --qa-amber-soft: rgba(245, 158, 11, 0.13);
+  /* Legacy tokens mapped to the P1-2 design system (dark) */
+  --qa-cobalt: #6EA8FF;
+  --qa-cobalt-hover: #93BFFF;
+  --qa-cobalt-soft: rgba(110, 168, 255, 0.12);
+  --qa-emerald: #34D399;
+  --qa-emerald-soft: rgba(52, 211, 153, 0.12);
+  --qa-amber: #FBBF24;
+  --qa-amber-soft: rgba(251, 191, 36, 0.12);
   --qa-crimson: #F87171;
   --qa-crimson-soft: rgba(248, 113, 113, 0.12);
 
   /* Surfaces & Borders — Dark */
-  --qa-surface-page: #080B0F;
-  --qa-surface-card: #0F141B;
-  --qa-surface-recessed: #0B1016;
-  --qa-border-subtle: rgba(226, 232, 240, 0.085);
-  --qa-border-strong: rgba(226, 232, 240, 0.16);
+  --qa-surface-page: #0F1623;
+  --qa-surface-card: #172131;
+  --qa-surface-recessed: #131C2B;
+  --qa-border-subtle: rgba(238, 242, 247, 0.10);
+  --qa-border-strong: rgba(238, 242, 247, 0.18);
 
   /* VitePress Core Mapping — Dark */
-  --vp-c-brand-1: #22A7F0;
-  --vp-c-brand-2: #4DBBF6;
-  --vp-c-brand-3: #0B72B9;
-  --vp-c-brand-next: #0B72B9;
-  --vp-c-brand-soft: rgba(34, 167, 240, 0.14);
+  --vp-c-brand-1: #6EA8FF;
+  --vp-c-brand-2: #93BFFF;
+  --vp-c-brand-3: #2F6FE0;
+  --vp-c-brand-next: #2F6FE0;
+  --vp-c-brand-soft: rgba(110, 168, 255, 0.14);
 
-  --vp-c-bg: #080B0F;
-  --vp-c-bg-alt: #0C1117;
-  --vp-c-bg-soft: #0F141B;
-  --vp-c-bg-elv: #141B24;
-  --vp-c-bg-mute: #17202B;
+  --vp-c-bg: #0F1623;
+  --vp-c-bg-alt: #131C2B;
+  --vp-c-bg-soft: #172131;
+  --vp-c-bg-elv: #1B2638;
+  --vp-c-bg-mute: #1F2B3E;
 
-  --vp-c-text-1: #F1F5F9;
-  --vp-c-text-2: #A3B3C6;
-  --vp-c-text-3: #6C7F96;
-  --vp-c-divider: rgba(226, 232, 240, 0.085);
-  --vp-c-gutter: rgba(226, 232, 240, 0.085);
+  --vp-c-text-1: #EEF2F7;
+  --vp-c-text-2: #A9B4C4;
+  --vp-c-text-3: #8492A6;
+  --vp-c-divider: rgba(238, 242, 247, 0.10);
+  --vp-c-gutter: rgba(238, 242, 247, 0.10);
 
-  --vp-nav-bg-color: rgba(8, 11, 15, 0.86);
-  --vp-sidebar-bg-color: #0B0F14;
-  --vp-code-block-bg: #101720;
-  --vp-code-tab-bg: #0B1017;
+  --vp-nav-bg-color: rgba(15, 22, 35, 0.90);
+  --vp-sidebar-bg-color: #111A28;
+  --vp-code-block-bg: #131C2B;
+  --vp-code-tab-bg: #111A28;
   --vp-code-tab-divider: rgba(226, 232, 240, 0.12);
   --vp-code-tab-text-color: #94A3B8;
   --vp-code-tab-hover-text-color: #F8FAFC;
-  --vp-code-tab-active-text-color: #22A7F0;
-  --vp-code-copy-code-bg: #182230;
-  --vp-code-copy-code-hover-bg: #223044;
+  --vp-code-tab-active-text-color: #6EA8FF;
+  --vp-code-copy-code-bg: #1B2638;
+  --vp-code-copy-code-hover-bg: #22304A;
   --vp-code-copy-code-border-color: rgba(226, 232, 240, 0.16);
-  --vp-code-copy-code-hover-border-color: #22A7F0;
+  --vp-code-copy-code-hover-border-color: #6EA8FF;
   --vp-code-copy-code-active-text: #F8FAFC;
-  --vp-code-bg: rgba(34, 167, 240, 0.14);
-  --vp-code-color: #7DD3FC;
+  --vp-code-bg: rgba(110, 168, 255, 0.14);
+  --vp-code-color: #93BFFF;
   --vp-c-tip-1: #34D399;
   --vp-c-tip-soft: rgba(16, 185, 129, 0.11);
   --vp-c-warning-1: #FBBF24;
@@ -193,9 +268,9 @@
   --vp-c-danger-1: #F87171;
   --vp-c-danger-soft: rgba(248, 113, 113, 0.11);
 
-  --vp-home-hero-name-color: #22A7F0;
+  --vp-home-hero-name-color: #6EA8FF;
   --vp-home-hero-name-background: none;
-  --course-qa-glow: rgba(34, 167, 240, 0.2);
+  --course-qa-glow: rgba(110, 168, 255, 0);
 }
 
 /* Base Typography & Global Surface Polish */
