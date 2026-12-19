@@ -534,17 +534,17 @@ export const IT_MADE_EASY_CHALLENGES = {
     answer: 2,
     ro: {
       title: 'IaaS vs. PaaS vs. SaaS',
-      prompt: 'QualiAdept LMS (pe care îl folosești direct din browser fără să instalezi servere sau cod) este un exemplu de:',
+      prompt: 'QualiAdept (pe care îl folosești direct din browser fără să instalezi servere sau cod) este un exemplu de:',
       options: ['IaaS (Infrastructure as a Service)', 'Bare-metal On-Premise', 'SaaS (Software as a Service)', 'Firmware'],
       hint: 'Utilizatorul final consumă direct aplicația gata livrată în browser.',
-      explanation: 'SaaS (Software as a Service) livrează aplicația completă direct utilizatorului final (ex: Gmail, Jira Cloud, QualiAdept LMS).'
+      explanation: 'SaaS (Software as a Service) livrează aplicația completă direct utilizatorului final (ex: Gmail, Jira Cloud, QualiAdept).'
     },
     en: {
       title: 'IaaS vs. PaaS vs. SaaS',
-      prompt: 'QualiAdept LMS (used directly in the browser without managing servers or runtime) is an example of:',
+      prompt: 'QualiAdept (used directly in the browser without managing servers or runtime) is an example of:',
       options: ['IaaS (Infrastructure as a Service)', 'Bare-metal On-Premise', 'SaaS (Software as a Service)', 'Firmware'],
       hint: 'The end user directly consumes a ready-to-use web application.',
-      explanation: 'SaaS (Software as a Service) delivers a complete ready-to-use application to end users (e.g., Gmail, Jira Cloud, QualiAdept LMS).'
+      explanation: 'SaaS (Software as a Service) delivers a complete ready-to-use application to end users (e.g., Gmail, Jira Cloud, QualiAdept).'
     }
   },
   'it-s8-3': {
