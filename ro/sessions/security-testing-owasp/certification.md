@@ -1,6 +1,6 @@
 ---
 title: Examen de Certificare — Testare de Securitate (OWASP Top 10)
-description: Susține examenul cronometrat de certificare pentru cursul de Testare de Securitate Aplicată și obține un certificat verificabil QualiAdept Academy.
+description: Susține examenul cronometrat de certificare pentru cursul de Testare de Securitate Aplicată și obține un certificat verificabil QualiAdept.
 aside: false
 ---
 
