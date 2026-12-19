@@ -3,9 +3,11 @@ import AxeBuilder from '@axe-core/playwright'
 
 test.describe('Layer 3 — WCAG 2.1 AA Accessibility & Mobile Ergonomics', () => {
   test('passes axe-core WCAG 2.1 A/AA checks in both Dark and Light themes with zero critical/serious violations', async ({ page }) => {
+    // P1-2: the theme follows the device setting (appearance: true), light for most visitors.
+    // 1. A device in dark mode gets the dark theme
+    await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/ro/', { waitUntil: 'networkidle' })
 
-    // 1. Audit default Dark theme
     const isDarkInitially = await page.evaluate(() => document.documentElement.classList.contains('dark'))
     expect(isDarkInitially).toBe(true)
 
@@ -52,6 +54,13 @@ test.describe('Layer 3 — WCAG 2.1 AA Accessibility & Mobile Ergonomics', () =>
       lightSevere,
       `Light theme severe a11y violations: ${JSON.stringify(lightSevere.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.html) })), null, 2)}`
     ).toEqual([])
+  })
+
+  test('P1-2: a device in light mode gets the light theme by default', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/ro/', { waitUntil: 'networkidle' })
+    const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'))
+    expect(isDark).toBe(false)
   })
 
   test('viewport meta allows user pinch-zoom and primary CTAs meet 44x44px touch target minimum', async ({ page }) => {
