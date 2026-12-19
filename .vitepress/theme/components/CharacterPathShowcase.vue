@@ -27,7 +27,7 @@
           <div class="insight-meta-row">
             <span class="insight-kicker">{{ isEn ? 'QA INSIGHT' : 'CONCEPT QA' }}</span>
             <span class="insight-sep">·</span>
-            <span class="insight-source">{{ currentTip.sourceTitle || 'QualiAdept LMS' }}</span>
+            <span class="insight-source">{{ currentTip.sourceTitle || 'QualiAdept' }}</span>
             <span class="insight-counter">{{ activeTipIdx + 1 }} / {{ allHomepageTips.length }}</span>
           </div>
           <p class="insight-text">

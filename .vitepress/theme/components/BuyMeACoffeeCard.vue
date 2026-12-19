@@ -3,7 +3,7 @@
     v-if="shouldRender"
     class="qa-bmc-card"
     :class="[`variant-${variant}`, { 'is-passed': variant === 'simulator' && passed }]"
-    :aria-label="isEn ? 'Support QualiAdept Academy' : 'Susține QualiAdept Academy'"
+    :aria-label="isEn ? 'Support QualiAdept' : 'Susține QualiAdept'"
   >
     <!-- VARIANT 0: STICKY RIGHT-SIDEBAR MINI CARD (EVERY LESSON & ARTICLE) -->
     <template v-if="variant === 'aside'">

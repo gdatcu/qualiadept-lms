@@ -72,8 +72,8 @@
           <h4>{{ isEn ? 'Build your QA Portfolio while you learn' : 'Construiește-ți Portofoliul de QA în timp ce înveți' }}</h4>
           <p>
             {{ isEn
-              ? 'Connect your GitHub account. QualiAdept LMS will create a dedicated showcase repository on your profile and automatically commit your code when tests pass.'
-              : 'Conectează contul de GitHub. QualiAdept LMS va crea un repository pe profilul tău și va salva automat codul și aserțiunile validate.'
+              ? 'Connect your GitHub account. QualiAdept will create a dedicated showcase repository on your profile and automatically commit your code when tests pass.'
+              : 'Conectează contul de GitHub. QualiAdept va crea un repository pe profilul tău și va salva automat codul și aserțiunile validate.'
             }}
           </p>
         </div>

@@ -33,8 +33,8 @@
       <h3>{{ isEn ? 'No certificates earned yet' : 'Nu ai obținut încă niciun certificat' }}</h3>
       <p class="my-certs-muted">
         {{ isEn
-          ? 'Complete a course and pass its server-graded certification exam to earn a publicly verifiable QualiAdept Academy certificate.'
-          : 'Finalizează un curs și promovează examenul de certificare notat pe server pentru a obține un certificat verificabil QualiAdept Academy.' }}
+          ? 'Complete a course and pass its server-graded certification exam to earn a publicly verifiable QualiAdept certificate.'
+          : 'Finalizează un curs și promovează examenul de certificare notat pe server pentru a obține un certificat verificabil QualiAdept.' }}
       </p>
       <a
         :href="isEn ? '/en/sessions/security-testing-owasp/certification' : '/ro/sessions/security-testing-owasp/certification'"

@@ -360,8 +360,8 @@
           <input type="checkbox" v-model="agreedHonesty" />
           <span>
             {{ isEn
-              ? 'I pledge that all completed labs and exam answers represent my own individual work. I will not share or publish exam questions, and I acknowledge that QualiAdept Academy may revoke my certificate if academic dishonesty is detected.'
-              : 'Declar pe propria răspundere că laboratoarele și răspunsurile la acest examen reprezintă munca mea individuală. Nu voi distribui întrebările examenului și accept dreptul QualiAdept Academy de a revoca certificatul în caz de fraudă.' }}
+              ? 'I pledge that all completed labs and exam answers represent my own individual work. I will not share or publish exam questions, and I acknowledge that QualiAdept may revoke my certificate if academic dishonesty is detected.'
+              : 'Declar pe propria răspundere că laboratoarele și răspunsurile la acest examen reprezintă munca mea individuală. Nu voi distribui întrebările examenului și accept dreptul QualiAdept de a revoca certificatul în caz de fraudă.' }}
           </span>
         </label>
 

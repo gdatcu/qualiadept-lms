@@ -55,7 +55,7 @@
 
     <div v-else-if="result && result.status === 'revoked'" class="verify-card verify-revoked">
       <span class="verify-pill verify-pill-bad">⛔ {{ isEn ? 'REVOKED' : 'REVOCAT' }}</span>
-      <p>{{ isEn ? 'This certificate has been revoked by QualiAdept Academy.' : 'Acest certificat a fost revocat de QualiAdept Academy.' }}</p>
+      <p>{{ isEn ? 'This certificate has been revoked by QualiAdept.' : 'Acest certificat a fost revocat de QualiAdept.' }}</p>
     </div>
 
     <div v-else-if="result && result.status === 'private'" class="verify-card">
@@ -65,7 +65,7 @@
 
     <div v-else-if="result && result.status === 'not_found'" class="verify-card verify-revoked">
       <span class="verify-pill verify-pill-bad">❌ {{ isEn ? 'NOT FOUND' : 'INEXISTENT' }}</span>
-      <p>{{ isEn ? 'No QualiAdept Academy certificate matches this ID.' : 'Nu există niciun certificat QualiAdept Academy cu acest ID.' }}</p>
+      <p>{{ isEn ? 'No QualiAdept certificate matches this ID.' : 'Nu există niciun certificat QualiAdept cu acest ID.' }}</p>
     </div>
   </div>
 </template>
