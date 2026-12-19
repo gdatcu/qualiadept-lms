@@ -19,7 +19,7 @@ La interviurile pentru poziții de QA Mid sau Senior, întrebările clasice — 
 
 În locul lor apar **scenarii reale de producție**: un bug care nu se reproduce pe UAT, un API care returnează `200 OK` cu date greșite, doi utilizatori care rezervă același ultim loc în același timp, sau un client care cere release-ul azi, cu două bug-uri critice deschise.
 
-Am adunat **10 dintre cele mai bune scenarii de interviu QA** și, pentru fiecare, am pus față în față **răspunsul de manual (care pică interviul)** și **răspunsul de senior (care îl trece)**. Tot ce ai nevoie ca să exersezi practic aceste zone — [Masterclass-ul QA Manual](/ro/sessions/masterclass-qa-manual/syllabus), [Linux pentru Testare](/ro/sessions/linux-for-testing/syllabus) și [Simulatorul ISTQB](/ro/sessions/masterclass-qa-manual/istqb-simulator) — este **100% gratuit** pe platforma QualiAdept LMS.
+Am adunat **10 dintre cele mai bune scenarii de interviu QA** și, pentru fiecare, am pus față în față **răspunsul de manual (care pică interviul)** și **răspunsul de senior (care îl trece)**. Tot ce ai nevoie ca să exersezi practic aceste zone — [Masterclass-ul QA Manual](/ro/sessions/masterclass-qa-manual/syllabus), [Linux pentru Testare](/ro/sessions/linux-for-testing/syllabus) și [Simulatorul ISTQB](/ro/sessions/masterclass-qa-manual/istqb-simulator) — este **100% gratuit** pe platforma QualiAdept.
 
 ![Ce testează cele 10 scenarii: 4 piloni ai gândirii de senior QA](/images/articles/qa-interview-10-domains-ro.svg)
 <span class="image-caption">Fig. 2 — Cele 10 întrebări acoperă patru piloni reali: producție și date, concurență și plăți, securitate și stabilitate, strategie și decizie</span>
@@ -216,9 +216,9 @@ Dacă vrei să vezi și cum s-au schimbat interviurile de **QA Automation** odat
 
 ---
 
-## 🚀 Unde exersezi practic aceste scenarii (100% gratuit pe QualiAdept LMS)
+## 🚀 Unde exersezi practic aceste scenarii (100% gratuit pe QualiAdept)
 
-Nu ai nevoie să plătești un curs ca să stăpânești fundamentele din spatele celor 10 întrebări. Pe platforma **QualiAdept LMS** ai acces gratuit la laboratoare interactive direct în browser:
+Nu ai nevoie să plătești un curs ca să stăpânești fundamentele din spatele celor 10 întrebări. Pe platforma **QualiAdept** ai acces gratuit la laboratoare interactive direct în browser:
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0;">
   <a href="/ro/sessions/masterclass-qa-manual/syllabus" style="display: block; text-decoration: none; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 14px; padding: 18px;">

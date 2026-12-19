@@ -25,7 +25,7 @@ Diferența dintre ei aproape niciodată nu e inteligența. Cei care trec din pri
 2. Exersează **problemele de aplicare (K3)** cu creionul în mână, nu doar le citesc.
 3. Își măsoară progresul cu **simulări cronometrate** și își tratează greșelile ca pe niște bug-uri, cu o cauză-rădăcină.
 
-Articolul ăsta transformă cele trei idei într-un plan de 30 de zile pe care îl poți începe de mâine. Tot ce ai nevoie pentru pregătire pe **platforma QualiAdept LMS** — inclusiv cursul [Masterclass QA Manual](/ro/sessions/masterclass-qa-manual/syllabus) și [simulatorul ISTQB](/ro/sessions/masterclass-qa-manual/istqb-simulator) — este **100% gratuit**.
+Articolul ăsta transformă cele trei idei într-un plan de 30 de zile pe care îl poți începe de mâine. Tot ce ai nevoie pentru pregătire pe **platforma QualiAdept** — inclusiv cursul [Masterclass QA Manual](/ro/sessions/masterclass-qa-manual/syllabus) și [simulatorul ISTQB](/ro/sessions/masterclass-qa-manual/istqb-simulator) — este **100% gratuit**.
 
 ---
 
@@ -259,13 +259,13 @@ Ai, în medie, 90 de secunde pe întrebare. Dar întrebările nu durează la fel
 
 ## ❓ Întrebări frecvente
 
-**Îmi ajung 30 de zile?** Dacă ai lucrat deja puțin în testare sau ai terminat un curs de bază, da, cu 60–90 de minute pe zi. Dacă pornești de la zero, alocă 6–8 săptămâni și parcurge mai întâi [Masterclass-ul QA Manual](/ro/sessions/masterclass-qa-manual/syllabus) — este **complet gratuit** pe platforma QualiAdept LMS și acoperă toate cele 15 sesiuni plus proiectul final.
+**Îmi ajung 30 de zile?** Dacă ai lucrat deja puțin în testare sau ai terminat un curs de bază, da, cu 60–90 de minute pe zi. Dacă pornești de la zero, alocă 6–8 săptămâni și parcurge mai întâi [Masterclass-ul QA Manual](/ro/sessions/masterclass-qa-manual/syllabus) — este **complet gratuit** pe platforma QualiAdept și acoperă toate cele 15 sesiuni plus proiectul final.
 
 **Trebuie să urmez un curs acreditat ca să mă pot înscrie?** Nu. Examenul nu are condiții de înscriere.
 
 **În ce limbă dau examenul?** Limbile disponibile diferă de la un furnizor la altul. Verifică la înscriere și, dacă nu dai examenul în limba maternă, cere timpul suplimentar de 25%.
 
-**Cât costă?** Plătești doar taxa oficială de examen (care depinde de furnizorul acreditat și de țară — verifică prețul actual prin istqb.org). Pregătirea pe **platforma QualiAdept LMS** (cursul Masterclass QA Manual, Sesiunea 15 și simulatorul ISTQB) este **gratuită**.
+**Cât costă?** Plătești doar taxa oficială de examen (care depinde de furnizorul acreditat și de țară — verifică prețul actual prin istqb.org). Pregătirea pe **platforma QualiAdept** (cursul Masterclass QA Manual, Sesiunea 15 și simulatorul ISTQB) este **gratuită**.
 
 **Ce fac dacă pic?** Te poți reînscrie. Cere raportul pe capitole, dacă furnizorul îl oferă, și reia planul de la săptămâna 4, concentrat pe capitolele slabe.
 
@@ -283,7 +283,7 @@ Ai, în medie, 90 de secunde pe întrebare. Dar întrebările nu durează la fel
 
 ## 🚀 Începe azi: ziua 1
 
-Planul începe cu o singură acțiune: **o simulare completă, la rece**, ca să afli de unde pornești. Toate resursele de mai jos sunt **100% gratuite** pe platforma QualiAdept LMS (iar cu un cont gratuit îți salvezi automat progresul și istoricul simulărilor):
+Planul începe cu o singură acțiune: **o simulare completă, la rece**, ca să afli de unde pornești. Toate resursele de mai jos sunt **100% gratuite** pe platforma QualiAdept (iar cu un cont gratuit îți salvezi automat progresul și istoricul simulărilor):
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0;">
   <a href="/ro/sessions/masterclass-qa-manual/istqb-simulator" style="display: block; text-decoration: none; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 18px;">
