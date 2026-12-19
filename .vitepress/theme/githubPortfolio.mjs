@@ -1,5 +1,5 @@
 /**
- * QualiAdept LMS - 1-Click GitHub Portfolio & Cross-Device Progress Sync Engine
+ * QualiAdept - 1-Click GitHub Portfolio & Cross-Device Progress Sync Engine
  * 
  * Features:
  * 1. 1-Click Supabase GitHub OAuth (public_repo scope)
@@ -224,7 +224,7 @@ export function formatSolutionFile({ title, challengeId, code, sessionTitle, lan
   if (lang.includes('java')) {
     return `/*
 =============================================================================
-QualiAdept LMS - Java for QA Automation Portfolio
+QualiAdept - Java for QA Automation Portfolio
 =============================================================================
 Challenge : ${title || challengeId}
 Session   : ${sessionTitle || 'Java vs Kotlin for Test Automation'}
@@ -242,7 +242,7 @@ ${cleanCode}
   if (lang.includes('kotlin') || lang === 'kt') {
     return `/*
 =============================================================================
-QualiAdept LMS - Kotlin for QA Automation Portfolio
+QualiAdept - Kotlin for QA Automation Portfolio
 =============================================================================
 Challenge : ${title || challengeId}
 Session   : ${sessionTitle || 'Java vs Kotlin for Test Automation'}
@@ -260,7 +260,7 @@ ${cleanCode}
   if (lang.includes('bash') || lang.includes('sh') || lang.includes('linux')) {
     return `#!/usr/bin/env bash
 # =============================================================================
-# QualiAdept LMS - Linux & Bash for QA Automation Portfolio
+# QualiAdept - Linux & Bash for QA Automation Portfolio
 # =============================================================================
 # Challenge : ${title || challengeId}
 # Session   : ${sessionTitle || 'Linux for Test Automation'}
@@ -286,7 +286,7 @@ export function formatSolutionPythonFile({ title, challengeId, code, sessionTitl
 
   return `"""
 =============================================================================
-QualiAdept LMS - Python for QA Automation Portfolio
+QualiAdept - Python for QA Automation Portfolio
 =============================================================================
 Challenge : ${title || challengeId}
 Session   : ${sessionTitle || 'Python for Test Automation'}
@@ -334,13 +334,13 @@ export function generatePortfolioReadme({ username, completedChallenges = [] }) 
 
   return `# 🐍 Python Test Automation Portfolio
 
-[![QualiAdept LMS](https://img.shields.io/badge/QualiAdept-Certified_QA_Automation-4f46e5?style=for-the-badge&logo=python&logoColor=white)](https://qualiadept.eu)
+[![QualiAdept](https://img.shields.io/badge/QualiAdept-Certified_QA_Automation-4f46e5?style=for-the-badge&logo=python&logoColor=white)](https://qualiadept.eu)
 [![Progress](https://img.shields.io/badge/Challenges-${count}%2F${total}_Completed_${percent}%25-10b981?style=for-the-badge)](https://qualiadept.eu)
 [![Python Version](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Linux & Bash](https://img.shields.io/badge/Linux-Bash_Terminal_QA-0891b2?style=for-the-badge&logo=gnubash&logoColor=white)](https://qualiadept.eu)
 [![Java & Kotlin](https://img.shields.io/badge/Java_21_&_Kotlin_2.0-JVM_Automation-ea580c?style=for-the-badge&logo=openjdk&logoColor=white)](https://qualiadept.eu)
 
-This repository showcases my hands-on solutions, algorithmic parsing routines, and test automation frameworks developed as part of the **QA & Test Automation Engineering** curriculum (Python, Linux Terminal, Java 21 & Kotlin 2.0) on [QualiAdept LMS](https://qualiadept.eu).
+This repository showcases my hands-on solutions, algorithmic parsing routines, and test automation frameworks developed as part of the **QA & Test Automation Engineering** curriculum (Python, Linux Terminal, Java 21 & Kotlin 2.0) on [QualiAdept](https://qualiadept.eu).
 
 ---
 
@@ -382,7 +382,7 @@ bash linux/session-01/example.sh
 \`\`\`
 
 ---
-*Automatically verified and published via [QualiAdept LMS](https://qualiadept.eu) 1-Click GitHub Portfolio Sync.*
+*Automatically verified and published via [QualiAdept](https://qualiadept.eu) 1-Click GitHub Portfolio Sync.*
 `
 }
 
@@ -428,7 +428,7 @@ export async function ensurePortfolioRepo({ token, username }) {
       headers: { ...headers, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: GH_REPO_NAME,
-        description: '🐍 Python Test Automation Portfolio: Solved Challenges & Frameworks | QualiAdept LMS',
+        description: '🐍 Python Test Automation Portfolio: Solved Challenges & Frameworks | QualiAdept',
         homepage: 'https://qualiadept.eu',
         private: false,
         auto_init: true

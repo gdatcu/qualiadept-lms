@@ -23,7 +23,7 @@ export const SUPPORT_COPY = {
     docKicker: 'RESURSĂ 100% GRATUITĂ',
     docTitle: 'Ți-a fost utilă această lecție?',
     docDesc:
-      'QualiAdept Academy rămâne independentă și fără reclame cu sprijinul comunității. O cafea ne ajută să publicăm noi cursuri, exerciții și simulări.',
+      'QualiAdept rămâne independentă și fără reclame cu sprijinul comunității. O cafea ne ajută să publicăm noi cursuri, exerciții și simulări.',
     asideTitle: 'Susține QualiAdept',
     asideDesc: '100% gratuit și fără reclame datorită comunității.',
     asideCta: 'Oferă o cafea ☕',
@@ -51,7 +51,7 @@ export const SUPPORT_COPY = {
     docKicker: '100% FREE RESOURCE',
     docTitle: 'Found this lesson helpful?',
     docDesc:
-      'QualiAdept Academy stays independent and ad-free thanks to community support. A coffee helps us build new labs, articles, and exam simulations.',
+      'QualiAdept stays independent and ad-free thanks to community support. A coffee helps us build new labs, articles, and exam simulations.',
     asideTitle: 'Support QualiAdept',
     asideDesc: '100% free & ad-free thanks to community support.',
     asideCta: 'Buy a coffee ☕',

@@ -22,7 +22,7 @@ function escapeHtml(str) {
 }
 
 /**
- * Build print-ready A4 landscape HTML for a verified QualiAdept Academy certificate.
+ * Build print-ready A4 landscape HTML for a verified QualiAdept certificate.
  * Uses zero Supabase Storage egress; verification truth always lives at /verify?id=...
  */
 export function buildCertificatePrintHtml(cert, lang = 'ro') {
@@ -52,7 +52,7 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
 <html lang="${isEn ? 'en' : 'ro'}">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(cert.certificate_code)} — QualiAdept Academy</title>
+  <title>${escapeHtml(cert.certificate_code)} — QualiAdept</title>
   <style>
     @page { size: A4 landscape; margin: 12mm; }
     * { box-sizing: border-box; }
@@ -158,7 +158,7 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
 <body>
   <div class="cert-sheet">
     <div class="header">
-      <div class="brand">QualiAdept Academy</div>
+      <div class="brand">QualiAdept</div>
       <div class="tier-badge">${escapeHtml(tierLabel)}</div>
     </div>
 

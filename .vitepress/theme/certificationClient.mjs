@@ -47,7 +47,7 @@ export function buildLinkedInCertUrl(cert, lang = 'ro') {
   const params = new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: title,
-    organizationName: 'QualiAdept Academy',
+    organizationName: 'QualiAdept',
     issueYear: String(issuedDate.getUTCFullYear()),
     issueMonth: String(issuedDate.getUTCMonth() + 1),
     certId: cert.certificate_code,

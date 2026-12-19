@@ -67,7 +67,7 @@ export default {
             })
             document.querySelectorAll('.VPNavBarTitle a.title').forEach((link) => {
                 if (!link.getAttribute('aria-label')) {
-                    link.setAttribute('aria-label', 'QualiAdept LMS')
+                    link.setAttribute('aria-label', 'QualiAdept')
                 }
             })
         }

@@ -173,8 +173,8 @@ export function classifyContentSource(url = '', text = '') {
     slug: 'general',
     mentor: 'wizard',
     category: 'istqb',
-    labelRo: 'QualiAdept LMS',
-    labelEn: 'QualiAdept LMS'
+    labelRo: 'QualiAdept',
+    labelEn: 'QualiAdept'
   }
 
   let category = baseMeta.category
@@ -662,7 +662,7 @@ export function normalizeSearchTerm(str = '') {
 }
 
 /**
- * Domain-specific synonyms and expanded keyword concepts across QualiAdept LMS.
+ * Domain-specific synonyms and expanded keyword concepts across QualiAdept.
  */
 export const MENTOR_QA_SYNONYMS = {
   bva: ['boundary', 'value', 'analysis', 'limita', 'valori', 'critice'],
