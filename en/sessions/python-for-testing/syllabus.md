@@ -1,8 +1,6 @@
-# **Python for Test Automation: From Fundamentals to Selenium & Selene** <Badge type="tip" text="Free" />
-
-::: tip 🎁 100% Free Course
-All sessions and interactive in-browser Python labs in this course are **completely free** — no account or credit card required. You can start learning right away.
-:::
+---
+title: "Python for Test Automation: From Fundamentals to Selenium & Selene"
+---
 
 - 🐍 **Format:** Theory & Live Coding
 - 🎯 **Level:** Beginner / Intermediate (Manual QA to QA Automation)
