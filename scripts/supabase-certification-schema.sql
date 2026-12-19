@@ -1,5 +1,5 @@
 -- ============================================================================
--- QualiAdept LMS — Certification Exams, Honor Code & Verifiable Certificates
+-- QualiAdept — Certification Exams, Honor Code & Verifiable Certificates
 -- Supabase Project: uibnmpubdszfpuydefkg
 -- Run once in Supabase Dashboard -> SQL Editor (Safe & Idempotent)
 -- ============================================================================
@@ -24,8 +24,8 @@ CREATE TABLE IF NOT EXISTS public.certification_courses (
   min_practical_passed  INTEGER NOT NULL DEFAULT 2,
   practical_weight_pct  INTEGER NOT NULL DEFAULT 30,
   retake_cooldown_hours INTEGER NOT NULL DEFAULT 24,
-  disclaimer_ro         TEXT NOT NULL DEFAULT 'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
-  disclaimer_en         TEXT NOT NULL DEFAULT 'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
+  disclaimer_ro         TEXT NOT NULL DEFAULT 'Certificat de absolvire și evaluare competențe emis de QualiAdept.',
+  disclaimer_en         TEXT NOT NULL DEFAULT 'Certificate of Completion and Skill Assessment issued by QualiAdept.',
   is_active             BOOLEAN NOT NULL DEFAULT false,
   created_at            TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at            TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -199,8 +199,8 @@ INSERT INTO public.certification_courses (
   '["OWASP Top 10:2021 & Threat Modeling","Detectare SQL Injection & XSS","Testare Broken Access Control (IDOR / BOLA)","Autentificare, JWT & Session Security","SSRF, CSRF & Security Misconfiguration","Raportare Vulnerabilități CVSS & DevSecOps"]'::jsonb,
   '["OWASP Top 10:2021 & Threat Modeling","SQL Injection & XSS Detection","Broken Access Control (IDOR / BOLA) Testing","Authentication, JWT & Session Security","SSRF, CSRF & Security Misconfiguration","CVSS Vulnerability Reporting & DevSecOps"]'::jsonb,
   15, 25, 80, 70, 12, 24,
-  'Certificat de absolvire și evaluare competențe practice emis de QualiAdept Academy. Nu reprezintă o diplomă acreditată universitar.',
-  'Certificate of Completion and Practical Skill Assessment issued by QualiAdept Academy. Not an accredited university degree.',
+  'Certificat de absolvire și evaluare competențe practice emis de QualiAdept. Nu reprezintă o diplomă acreditată universitar.',
+  'Certificate of Completion and Practical Skill Assessment issued by QualiAdept. Not an accredited university degree.',
   true
 ),
 (
@@ -211,8 +211,8 @@ INSERT INTO public.certification_courses (
   '["Fundamente QA & Test Design (EP, BVA, Decision Tables)","Jira & Test Management (TestRail)","Web DevTools & Testare API cu Postman/Newman","Baze de Date Relaționale & SQL (MySQL 8)","Pregătire Examen ISTQB CTFL v4.0"]'::jsonb,
   '["QA Fundamentals & Test Design (EP, BVA, Decision Tables)","Jira & Test Management (TestRail)","Web DevTools & API Testing with Postman/Newman","Relational Databases & SQL (MySQL 8)","ISTQB CTFL v4.0 Exam Preparation"]'::jsonb,
   30, 45, 80, 70, 0, 24,
-  'Certificat de absolvire emis de QualiAdept Academy. Nu este o certificare oficială ISTQB®.',
-  'Certificate of Completion issued by QualiAdept Academy. This is not an official ISTQB® certification.',
+  'Certificat de absolvire emis de QualiAdept. Nu este o certificare oficială ISTQB®.',
+  'Certificate of Completion issued by QualiAdept. This is not an official ISTQB® certification.',
   false
 ),
 (
@@ -223,8 +223,8 @@ INSERT INTO public.certification_courses (
   '["HTML5, CSS Selectors & DOM Architecture","JavaScript Asincron & TypeScript Static Typing","Playwright Locators & Web-First Assertions","Page Object Model, Custom Fixtures & Auth State","API Mocking, Trace Viewer & CI/CD GitHub Actions"]'::jsonb,
   '["HTML5, CSS Selectors & DOM Architecture","Asynchronous JavaScript & TypeScript Static Typing","Playwright Locators & Web-First Assertions","Page Object Model, Custom Fixtures & Auth State","API Mocking, Trace Viewer & CI/CD GitHub Actions"]'::jsonb,
   25, 40, 80, 80, 0, 24,
-  'Certificare Practică Verificată PRO emisă de QualiAdept Academy.',
-  'PRO Verified Practical Certification issued by QualiAdept Academy.',
+  'Certificare Practică Verificată PRO emisă de QualiAdept.',
+  'PRO Verified Practical Certification issued by QualiAdept.',
   false
 ),
 (
@@ -235,8 +235,8 @@ INSERT INTO public.certification_courses (
   '["Fundamente Python & Structuri de Date","OOP & Manipulare Fișiere JSON/CSV","Framework-ul Pytest, Fixtures & Parametrizare","Testare API REST cu Requests"]'::jsonb,
   '["Python Fundamentals & Data Structures","OOP & JSON/CSV File Handling","Pytest Framework, Fixtures & Parametrization","REST API Testing with Requests"]'::jsonb,
   20, 30, 80, 70, 5, 24,
-  'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
-  'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
+  'Certificat de absolvire și evaluare competențe emis de QualiAdept.',
+  'Certificate of Completion and Skill Assessment issued by QualiAdept.',
   false
 ),
 (
@@ -247,8 +247,8 @@ INSERT INTO public.certification_courses (
   '["Navigare Filesystem & Permisiuni UNIX","Procesare Log-uri (grep, awk, sed, pipes)","Procese, Rețelistică & Debugging Medii de Test","Bash Scripting pentru Automatizare QA"]'::jsonb,
   '["Filesystem Navigation & UNIX Permissions","Log Processing (grep, awk, sed, pipes)","Processes, Networking & Test Environment Debugging","Bash Scripting for QA Automation"]'::jsonb,
   15, 25, 80, 70, 4, 24,
-  'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
-  'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
+  'Certificat de absolvire și evaluare competențe emis de QualiAdept.',
+  'Certificate of Completion and Skill Assessment issued by QualiAdept.',
   false
 ),
 (
@@ -259,8 +259,8 @@ INSERT INTO public.certification_courses (
   '["Fundamente Java & Kotlin pentru QA","OOP, Colecții, Lambdas & Null Safety","JUnit 5 & Arhitectură Teste Automate","Comparare Idiomatică Java vs. Kotlin"]'::jsonb,
   '["Java & Kotlin Fundamentals for QA","OOP, Collections, Lambdas & Null Safety","JUnit 5 & Automated Test Architecture","Idiomatic Java vs. Kotlin Comparison"]'::jsonb,
   20, 30, 80, 70, 5, 24,
-  'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
-  'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
+  'Certificat de absolvire și evaluare competențe emis de QualiAdept.',
+  'Certificate of Completion and Skill Assessment issued by QualiAdept.',
   false
 ),
 (
@@ -271,8 +271,8 @@ INSERT INTO public.certification_courses (
   '["Arhitectură Hardware (CPU, RAM, Storage)","Sisteme de Operare & Procese","Rețele, HTTP/HTTPS, DNS & Cloud","Fundamente AI & Perspectivă QA"]'::jsonb,
   '["Hardware Architecture (CPU, RAM, Storage)","Operating Systems & Processes","Networking, HTTP/HTTPS, DNS & Cloud","AI Fundamentals & QA Perspective"]'::jsonb,
   15, 25, 80, 70, 0, 24,
-  'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
-  'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
+  'Certificat de absolvire și evaluare competențe emis de QualiAdept.',
+  'Certificate of Completion and Skill Assessment issued by QualiAdept.',
   false
 ),
 (
@@ -283,8 +283,8 @@ INSERT INTO public.certification_courses (
   '["Workflow Automation cu n8n & Webhooks","Integrare LLM & Prompt Engineering","Arhitectură RAG & Baze de Date Vectoriale","Testare și Evaluare Workflow-uri AI"]'::jsonb,
   '["Workflow Automation with n8n & Webhooks","LLM Integration & Prompt Engineering","RAG Architecture & Vector Databases","Testing and Evaluating AI Workflows"]'::jsonb,
   15, 25, 80, 70, 0, 24,
-  'Certificat de absolvire și evaluare competențe emis de QualiAdept Academy.',
-  'Certificate of Completion and Skill Assessment issued by QualiAdept Academy.',
+  'Certificat de absolvire și evaluare competențe emis de QualiAdept.',
+  'Certificate of Completion and Skill Assessment issued by QualiAdept.',
   false
 )
 ON CONFLICT (course_slug) DO UPDATE SET

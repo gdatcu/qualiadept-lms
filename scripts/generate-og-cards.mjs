@@ -217,7 +217,7 @@ const CARDS = [
         <div class="left">
           <div class="brand-row">
             <div class="brand-logo">${LOGO_SVG}</div>
-            <span class="brand-name">QualiAdept LMS</span>
+            <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu</span>
           </div>
           <div class="badge">100% FREE COURSES · RO &amp; EN</div>
@@ -257,7 +257,7 @@ const CARDS = [
         <div class="left">
           <div class="brand-row">
             <div class="brand-logo">${LOGO_SVG}</div>
-            <span class="brand-name">QualiAdept LMS</span>
+            <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu/ro/android-app</span>
           </div>
           <div class="badge">ANDROID MOBILE APP · FREE APK</div>
@@ -295,7 +295,7 @@ const CARDS = [
         <div class="left">
           <div class="brand-row">
             <div class="brand-logo">${LOGO_SVG}</div>
-            <span class="brand-name">QualiAdept LMS</span>
+            <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu</span>
           </div>
           <div class="badge badge-blue">OFFICIAL CTFL v4.0 · 100% FREE</div>
