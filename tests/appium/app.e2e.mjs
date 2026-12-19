@@ -34,8 +34,8 @@ async function waitForHomeReady() {
     { timeout: 25000, interval: 500, timeoutMsg: 'Expected WebView URL to reach /ro/ or /en/' }
   )
 
-  // Target visible hero brand inside <body> (not <title> inside <head>)
-  const brand = await $('//h1//*[contains(@class, "hero-brand-line") and contains(text(), "QualiAdept")]')
+  // P1-4: visible home page title inside <body> (not <title> inside <head>)
+  const brand = await $('//h1[@data-testid="home-hero-title"]')
   await brand.waitForDisplayed({ timeout: 25000 })
   return brand
 }
