@@ -1,4 +1,6 @@
-# **QA Automation Bootcamp: From Zero to CI/CD with TypeScript & Playwright**
+---
+title: "QA Automation Bootcamp: From Zero to CI/CD with TypeScript & Playwright"
+---
 
 | Format: Live Sessions / Technical Mentoring · Total duration: 50 hours · Structure: 20 sessions x 2.5 hours/session · Level: Beginner / Intermediate (Manual QA to QA Automation) |
 | :---- |
