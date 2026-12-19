@@ -220,7 +220,10 @@ export default defineConfig({
     }
   },
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    // P1-2b logo "QA": SVG favicon, ICO fallback, Apple touch icon
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#1262DC' }],
     ['meta', { property: 'og:site_name', content: 'QualiAdept' }],
@@ -890,7 +893,9 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo-mark.svg',
+    // P1-2b: the logo is the wordmark "QualiAdept" with Q and A in blue
+    logo: { light: '/logo-wordmark.svg', dark: '/logo-wordmark-dark.svg', alt: 'QualiAdept' },
+    siteTitle: false,
     search: { provider: 'local' },
     outline: { level: [2, 3], label: 'În această sesiune' },
     docFooter: { prev: 'Înapoi', next: 'Înainte' },
