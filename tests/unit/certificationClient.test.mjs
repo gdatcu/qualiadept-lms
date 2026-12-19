@@ -50,7 +50,7 @@ describe('Certification Client & Printable Certificate Generator', () => {
     )
 
     expect(linkedInUrl).toContain('https://www.linkedin.com/profile/add?')
-    expect(linkedInUrl).toContain('organizationName=QualiAdept+Academy')
+    expect(linkedInUrl).toContain('organizationName=QualiAdept&')
     expect(linkedInUrl).toContain('certId=QA-2026-SEC-7K3M9P')
     expect(linkedInUrl).toContain('issueYear=2026')
     expect(linkedInUrl).toContain('issueMonth=12')
