@@ -71,8 +71,8 @@ describe('Certification Client & Printable Certificate Generator', () => {
         exam_score_pct: 93,
         skills_ro: ['OWASP Top 10', 'SQLi & XSS'],
         skills_en: ['OWASP Top 10', 'SQLi & XSS'],
-        disclaimer_ro: 'Emis de QualiAdept Academy.',
-        disclaimer_en: 'Issued by QualiAdept Academy.',
+        disclaimer_ro: 'Emis de QualiAdept.',
+        disclaimer_en: 'Issued by QualiAdept.',
         issued_at: '2026-12-11T10:00:00Z'
       },
       'en'
@@ -87,6 +87,6 @@ describe('Certification Client & Printable Certificate Generator', () => {
     expect(html).toContain('aria-label="QR Verification Code"')
     expect(html).toContain('<svg')
     expect(html).toContain('https://qualiadept.eu/en/verify.html?id=QA-2026-SEC-7K3M9P')
-    expect(html).toContain('Issued by QualiAdept Academy.')
+    expect(html).toContain('Issued by QualiAdept.')
   })
 })

@@ -22,7 +22,7 @@ describe('githubPortfolio utility functions', () => {
       sessionTitle: 'Session 1'
     })
 
-    expect(formatted).toContain('QualiAdept LMS - Python for QA Automation Portfolio')
+    expect(formatted).toContain('QualiAdept - Python for QA Automation Portfolio')
     expect(formatted).toContain('Challenge : Cart Price Parser')
     expect(formatted).toContain('Challenge ID: py-s1-c1')
     expect(formatted).toContain('Status    : PASSED')
