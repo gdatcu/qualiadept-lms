@@ -10,7 +10,8 @@ import path from 'node:path'
 import { chromium } from '@playwright/test'
 
 const ROOT = process.cwd()
-const LOGO_SVG = fs.readFileSync(path.join(ROOT, 'public', 'logo-mark.svg'), 'utf8')
+// P1-2b: the wordmark logo (dark-background version) instead of the old square mark
+const LOGO_SVG = fs.readFileSync(path.join(ROOT, 'public', 'logo-wordmark-dark.svg'), 'utf8')
 const OUT_DIR = path.join(ROOT, 'public', 'images')
 
 const FONT_DIR = path.join(ROOT, '.vitepress', 'theme', 'fonts')
@@ -64,20 +65,11 @@ const BASE_CSS = `
     margin-bottom: 24px;
   }
   .brand-logo {
-    width: 44px;
-    height: 44px;
+    height: 30px;
     display: flex;
     align-items: center;
-    justify-content: center;
   }
-  .brand-logo svg { width: 44px; height: 44px; }
-  .brand-name {
-    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #E2E8F0;
-  }
+  .brand-logo svg { height: 30px; width: auto; display: block; }
   .domain-pill {
     margin-left: auto;
     padding: 6px 14px;
@@ -229,7 +221,6 @@ const CARDS = [
         <div class="left">
           <div class="brand-row">
             <div class="brand-logo">${LOGO_SVG}</div>
-            <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu</span>
           </div>
           <div class="badge">FREE QA COURSES · RO &amp; EN</div>
@@ -269,7 +260,6 @@ const CARDS = [
         <div class="left">
           <div class="brand-row">
             <div class="brand-logo">${LOGO_SVG}</div>
-            <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu/ro/android-app</span>
           </div>
           <div class="badge">ANDROID MOBILE APP · FREE APK</div>
@@ -307,7 +297,6 @@ const CARDS = [
         <div class="left">
           <div class="brand-row">
             <div class="brand-logo">${LOGO_SVG}</div>
-            <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu</span>
           </div>
           <div class="badge badge-blue">OFFICIAL CTFL v4.0 · 100% FREE</div>
