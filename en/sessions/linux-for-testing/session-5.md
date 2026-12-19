@@ -1401,7 +1401,7 @@ An AI model doesn't know what runs on your server, who else works on it and what
 
 **🧠 Perspective**
 
-You have seen every command run on a real Bash. Now it is your turn. The challenges below are the same as on the session page of the QualiAdept LMS (`lms.qualiadept.eu`), where you solve them straight in the browser, in the `<LinuxTerminal>` virtual terminal, and the LMS checks the result automatically.
+You have seen every command run on a real Bash. Now it is your turn. The challenges below are the same as on the session page of the QualiAdept (`lms.qualiadept.eu`), where you solve them straight in the browser, in the `<LinuxTerminal>` virtual terminal, and the LMS checks the result automatically.
 
 ### Challenge 1: Find the Backend Process
 

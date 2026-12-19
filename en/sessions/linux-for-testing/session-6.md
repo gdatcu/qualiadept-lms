@@ -1495,7 +1495,7 @@ An AI assistant optimises for "the script does what was asked", not for "the scr
 
 **🧠 Perspective**
 
-You have written and run real scripts. The challenges below are the ones on the session page of the QualiAdept LMS, where you solve them in the `<LinuxTerminal>` virtual terminal and immediately get the result of the automatic tests.
+You have written and run real scripts. The challenges below are the ones on the session page of the QualiAdept, where you solve them in the `<LinuxTerminal>` virtual terminal and immediately get the result of the automatic tests.
 
 ### Challenge 1: grep’s Three Exit Codes
 
