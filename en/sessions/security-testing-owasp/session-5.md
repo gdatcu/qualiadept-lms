@@ -1581,7 +1581,7 @@ Test query parameterization and tenant row isolation on `/api/v1/transactions` d
 ## Chapter 9: Interactive Challenges and the Practical Mission 🎮
 
 ::: info 🧠 Perspective
-The **15 challenges** below are the ones on the Session 5 page of the QualiAdept LMS (the `<InteractiveChallenge>` component), in progressive order: Easy → Medium → Advanced. Each one shows its LMS ID, type, tag and the handout chapter it refers to. You choose the answer, press **Check** and get the explanation right away. Your progress is saved by the challenge **ID**. Try each challenge before reading the solution in the Appendix: most of them have a plausible distractor, built from the mistakes testers make most often when they start.
+The **15 challenges** below are the ones on the Session 5 page of the QualiAdept (the `<InteractiveChallenge>` component), in progressive order: Easy → Medium → Advanced. Each one shows its LMS ID, type, tag and the handout chapter it refers to. You choose the answer, press **Check** and get the explanation right away. Your progress is saved by the challenge **ID**. Try each challenge before reading the solution in the Appendix: most of them have a plausible distractor, built from the mistakes testers make most often when they start.
 :::
 
 > 💡 Did you know? The LMS component shows the explanation and the correct option even after a wrong answer. Read the explanation to the end; don't stop at the green colour: the "Solved" badge shows you ticked the challenge, not that you understood it.

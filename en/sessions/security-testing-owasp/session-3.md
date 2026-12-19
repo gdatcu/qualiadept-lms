@@ -1365,7 +1365,7 @@ Test FinPulse session cookie flags, login rate limiting (`429`), and JWT signatu
 ## Chapter 9: Interactive challenges and the practical mission 🎮
 
 ::: info 🧠 Perspective
-The challenges below are the ones on the Session 3 page of the QualiAdept LMS (the interactive challenge component): you choose the answer, press **Check** and get the explanation right away. Your progress is saved by the challenge **ID**. Try each challenge before reading the solution in the Appendix: most of them have a plausible distractor, built from the mistakes testers make most often when they start.
+The challenges below are the ones on the Session 3 page of the QualiAdept (the interactive challenge component): you choose the answer, press **Check** and get the explanation right away. Your progress is saved by the challenge **ID**. Try each challenge before reading the solution in the Appendix: most of them have a plausible distractor, built from the mistakes testers make most often when they start.
 :::
 
 > 💡 Did you know? The challenges are ordered progressively: 9.1–9.4 are Easy, 9.5–9.11 Medium, 9.12–9.15 Advanced. Read the explanation to the end; don't stop at the green colour: the "Solved" badge shows you ticked the challenge, not that you understood it.
