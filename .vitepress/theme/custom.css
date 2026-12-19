@@ -2050,3 +2050,70 @@ html.is-native-app .btn-android-hero {
 @media (max-width: 767px) {
   .VPNavBarTitle .logo { height: 20px !important; width: auto !important; }
 }
+
+/* ==========================================================================
+   P1-5 (19 Dec 2026): course pages (/syllabus). html.qa-syllabus is set by CoursePageHeader.
+   ========================================================================== */
+html.qa-syllabus .vp-doc .qa-syl-collapsed {
+  display: none !important;
+}
+.qa-syl-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--qa-line-strong);
+  border-radius: 8px;
+  background: var(--qa-surface);
+  color: var(--qa-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qa-syl-toggle::after {
+  content: '▾';
+  font-size: 11px;
+}
+.qa-syl-toggle[aria-expanded='true']::after {
+  content: '▴';
+}
+.qa-syl-toggle:hover {
+  border-color: var(--qa-accent);
+}
+.qa-syl-toggle:focus-visible {
+  outline: 3px solid var(--qa-accent);
+  outline-offset: 2px;
+}
+html.qa-syllabus .vp-doc blockquote .qa-syl-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 6px 0 4px;
+}
+html.qa-syllabus .vp-doc h2 {
+  border-top: 1px solid var(--qa-line);
+  padding-top: 28px;
+  margin-top: 40px;
+}
+html.qa-syllabus .vp-doc h3 {
+  margin-top: 26px;
+}
+html.qa-syllabus .vp-doc a.download-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+/* Right column title on course pages: "Course content" instead of "In this session" */
+html.qa-syllabus .VPDocAsideOutline .outline-title {
+  font-size: 0 !important;
+}
+html.qa-syllabus .VPDocAsideOutline .outline-title::after {
+  content: 'Conținutul cursului';
+  font-size: 14px;
+}
+html.qa-syllabus[lang='en'] .VPDocAsideOutline .outline-title::after,
+html.qa-syllabus[lang='en-US'] .VPDocAsideOutline .outline-title::after {
+  content: 'Course content';
+}
