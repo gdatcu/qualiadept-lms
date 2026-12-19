@@ -41,7 +41,7 @@ async function waitForHomeReady() {
 }
 
 describe('Layer 5 — Native Android App E2E (Capacitor + Appium)', () => {
-  it('launches QualiAdept LMS in WebView, renders courses, and hides web-only APK download banner', async () => {
+  it('launches QualiAdept in WebView, renders courses, and hides web-only APK download banner', async () => {
     await switchToWebView()
     await waitForHomeReady()
 
