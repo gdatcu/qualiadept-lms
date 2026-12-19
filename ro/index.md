@@ -1,7 +1,8 @@
 ---
 layout: page
-title: "QualiAdept — Academie de Inginerie QA, ISTQB, Playwright, Python, Linux & AI"
-description: "Platforma de e-learning QualiAdept: cursuri practice de QA Manual (ISTQB CTFL v4.0), Jira, Postman, SQL, Playwright, Python, Linux, Java/Kotlin și automatizări AI cu laboratoare live în browser."
+title: "QualiAdept — Cursuri de QA: ISTQB, testare manuală, API, SQL și automatizare"
+titleTemplate: false
+description: "Învață QA cu George Datcu, intervievator tehnic cu 7 ani în QA automation: testare manuală, ISTQB CTFL v4.0, API, SQL, Playwright și Python, cu laboratoare în browser. 8 din 9 cursuri sunt gratuite."
 ---
 
 <AcademyHome lang="ro" />
