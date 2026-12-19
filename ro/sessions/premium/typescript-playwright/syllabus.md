@@ -1,4 +1,6 @@
-# **QA Automation Bootcamp: De la Zero la CI/CD cu TypeScript & Playwright**
+---
+title: "QA Automation Bootcamp: De la Zero la CI/CD cu TypeScript & Playwright"
+---
 
 | Format: Sesiuni Live / Mentorat tehnic · Durată totală: 50 de ore · Structură: 20 de sesiuni x 2.5 ore/sesiune · Nivel: Începător / Intermediar (QA Manual spre QA Automation) |
 | :---- |
