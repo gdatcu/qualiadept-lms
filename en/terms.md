@@ -1,6 +1,6 @@
 ---
-title: Terms and Conditions — QualiAdept Academy
-description: Conditions for using QualiAdept Academy, the free account, certificates and PRO access.
+title: Terms and Conditions — QualiAdept
+description: Conditions for using QualiAdept, the free account, certificates and PRO access.
 aside: false
 ---
 
@@ -37,7 +37,7 @@ We may update, improve or withdraw content. We do our best to keep the site avai
 
 ## 4. Certificates
 
-- Certificates are **certificates of completion and practical skill assessment issued by QualiAdept Academy**. They are not accredited degrees and not official ISTQB® certifications. ISTQB® is a registered trademark of the International Software Testing Qualifications Board.
+- Certificates are **certificates of completion and practical skill assessment issued by QualiAdept**. They are not accredited degrees and not official ISTQB® certifications. ISTQB® is a registered trademark of the International Software Testing Qualifications Board.
 - You take the exam yourself, after signing the honor code. We may **revoke** a certificate obtained by fraud, with someone else's help or by bypassing the grading system; a revoked certificate shows as "Revoked" when verified.
 
 ## 5. PRO access

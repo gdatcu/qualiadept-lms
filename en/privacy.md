@@ -1,6 +1,6 @@
 ---
-title: Privacy Policy — QualiAdept Academy
-description: What personal data QualiAdept Academy processes, why, how long we keep it and your rights under the GDPR.
+title: Privacy Policy — QualiAdept
+description: What personal data QualiAdept processes, why, how long we keep it and your rights under the GDPR.
 aside: false
 ---
 

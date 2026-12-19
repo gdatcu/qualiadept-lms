@@ -1,10 +1,10 @@
 ---
-title: "QualiAdept LMS Android Mobile App (APK)"
-description: "Download the free official QualiAdept LMS Android App: all 8 QA courses, ISTQB CTFL v4.0 Exam Simulator (3,880+ questions), cloud progress sync, and built-in auto-updates."
+title: "QualiAdept Android Mobile App (APK)"
+description: "Download the free official QualiAdept Android App: all 8 QA courses, ISTQB CTFL v4.0 Exam Simulator (3,880+ questions), cloud progress sync, and built-in auto-updates."
 ogImage: /images/og-android-app.jpg
 ---
 
-# 📱 QualiAdept LMS Mobile App for Android
+# 📱 QualiAdept Mobile App for Android
 
 Take the entire QualiAdept QA Academy anywhere — fast, 100% free, ad-free, and equipped with **built-in 1-tap auto-updates**.
 
@@ -25,7 +25,7 @@ Because we distribute the APK directly from `qualiadept.eu` (free and instant, w
 1. **Download the APK:** Tap the green **"Download Latest APK"** button above (`qualiadept-lms-latest.apk`, ~27 MB).
 2. **Open the file:** Tap the completed download notification, or open your **Files / Downloads** app and tap `qualiadept-lms-latest.apk`.
 3. **Allow your browser once:** If Android prompts *"For your security, your phone currently isn't allowed to install unknown apps from this source"*, tap **Settings** → toggle **Allow from this source** for Chrome (or your browser) → press **Back**.
-4. **Tap "Install":** Within seconds, **QualiAdept LMS** appears on your home screen!
+4. **Tap "Install":** Within seconds, **QualiAdept** appears on your home screen!
 
 ::: tip Automatic Future Updates
 After this first install, you never have to hunt for new downloads manually. Whenever a new build ships, the app automatically shows a **"New App Version Available"** banner with a 1-tap **Update** button.
