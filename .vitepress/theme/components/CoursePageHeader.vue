@@ -266,7 +266,9 @@ function setupSyllabusCollapse() {
 
 function scheduleSyllabusSetup() {
   if (typeof window === 'undefined') return
-  nextTick(() => [60, 400, 1200].forEach((ms) => setTimeout(setupSyllabusCollapse, ms)))
+  document.documentElement.classList.toggle('qa-syllabus', isSyllabusPage.value)
+  // content can arrive later on slow connections; setup is idempotent
+  nextTick(() => [60, 400, 1200, 2500, 5000].forEach((ms) => setTimeout(setupSyllabusCollapse, ms)))
 }
 
 function loadProgress() {
