@@ -443,7 +443,7 @@ function pickAnswer(idx) {
         </div>
         <div class="cert-paper" aria-hidden="true">
           <div class="cp-top">
-            <span class="cp-brand"><img src="/logo-mark.svg" alt="" width="24" height="24" />QualiAdept</span>
+            <span class="cp-brand"><img class="cp-wm cp-wm-light" src="/logo-wordmark.svg" alt="QualiAdept" height="20" /><img class="cp-wm cp-wm-dark" src="/logo-wordmark-dark.svg" alt="QualiAdept" height="20" /></span>
             <span class="cp-valid">✓ VALID</span>
           </div>
           <small>{{ t.sample.to }}</small>
@@ -973,6 +973,18 @@ function pickAnswer(idx) {
   align-items: center;
   font-family: var(--qa-font-display);
   font-weight: 800;
+}
+.cp-wm {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+.cp-wm-dark,
+.dark .cp-wm-light {
+  display: none;
+}
+.dark .cp-wm-dark {
+  display: block;
 }
 .cp-valid {
   font-size: 0.75rem;
