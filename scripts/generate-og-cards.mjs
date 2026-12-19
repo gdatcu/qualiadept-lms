@@ -13,13 +13,23 @@ const ROOT = process.cwd()
 const LOGO_SVG = fs.readFileSync(path.join(ROOT, 'public', 'logo-mark.svg'), 'utf8')
 const OUT_DIR = path.join(ROOT, 'public', 'images')
 
+const FONT_DIR = path.join(ROOT, '.vitepress', 'theme', 'fonts')
+const fontUrl = (file) => `data:font/woff2;base64,${fs.readFileSync(path.join(FONT_DIR, file)).toString('base64')}`
+// P1-3: same self-hosted fonts as the site (Bricolage Grotesque headings, Plus Jakarta Sans text)
+const FONT_CSS = `
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; src: url(${fontUrl('bricolage-grotesque-latin.woff2')}) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-22FF; }
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; src: url(${fontUrl('bricolage-grotesque-latin-ext.woff2')}) format('woff2'); unicode-range: U+0100-02FF; }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; src: url(${fontUrl('plus-jakarta-sans-latin.woff2')}) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-22FF; }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400 800; src: url(${fontUrl('plus-jakarta-sans-latin-ext.woff2')}) format('woff2'); unicode-range: U+0100-02FF; }
+`
+
 const BASE_CSS = `
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     width: 1200px;
     height: 630px;
     overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #F8FAFC;
     background: #080E1A;
   }
@@ -33,9 +43,9 @@ const BASE_CSS = `
     gap: 44px;
     align-items: center;
     background:
-      radial-gradient(circle at 82% 20%, rgba(11, 107, 184, 0.28), transparent 46%),
-      radial-gradient(circle at 18% 88%, rgba(16, 185, 129, 0.20), transparent 42%),
-      linear-gradient(135deg, #070C16 0%, #0C1628 55%, #091322 100%);
+      radial-gradient(circle at 82% 20%, rgba(47, 111, 224, 0.30), transparent 46%),
+      radial-gradient(circle at 18% 88%, rgba(14, 122, 67, 0.22), transparent 42%),
+      linear-gradient(135deg, #0A1222 0%, #14213D 55%, #0D1830 100%);
   }
   .grid-overlay {
     position: absolute;
@@ -62,7 +72,8 @@ const BASE_CSS = `
   }
   .brand-logo svg { width: 44px; height: 44px; }
   .brand-name {
-    font-size: 22px;
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #E2E8F0;
@@ -83,17 +94,18 @@ const BASE_CSS = `
     gap: 8px;
     padding: 8px 16px;
     border-radius: 999px;
-    background: #047857;
+    background: #0E7A43;
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 0.04em;
     margin-bottom: 20px;
   }
-  .badge-blue { background: #0B6BB8; }
+  .badge-blue { background: #2F6FE0; }
   h1 {
-    font-size: 56px;
-    font-weight: 900;
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    font-size: 58px;
+    font-weight: 800;
     line-height: 1.06;
     letter-spacing: -0.03em;
     color: #FFFFFF;
@@ -141,8 +153,8 @@ const BASE_CSS = `
   .pill-ok {
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.18);
-    color: #34D399;
+    background: rgba(14, 122, 67, 0.28);
+    color: #6EE7A8;
     font-size: 12px;
     font-weight: 700;
   }
@@ -184,7 +196,7 @@ const BASE_CSS = `
     color: #E2E8F0;
   }
   .list-row:last-child { margin-bottom: 0; }
-  .check { color: #34D399; font-weight: 800; }
+  .check { color: #6EE7A8; font-weight: 800; }
   .bar-row { margin-bottom: 12px; }
   .bar-row:last-child { margin-bottom: 0; }
   .bar-meta {
@@ -204,7 +216,7 @@ const BASE_CSS = `
   .bar-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #0B6BB8, #10B981);
+    background: linear-gradient(90deg, #2F6FE0, #6EA8FF);
   }
 `
 
@@ -220,7 +232,7 @@ const CARDS = [
             <span class="brand-name">QualiAdept</span>
             <span class="domain-pill">qualiadept.eu</span>
           </div>
-          <div class="badge">100% FREE COURSES · RO &amp; EN</div>
+          <div class="badge">FREE QA COURSES · RO &amp; EN</div>
           <h1>QA Engineering<br/>by Real Practice.</h1>
           <p class="subtitle">Manual QA (ISTQB CTFL v4.0), Playwright, Python, Linux, Java/Kotlin &amp; AI Automation — directly in your browser &amp; Android App.</p>
           <div class="chips">
@@ -233,11 +245,11 @@ const CARDS = [
         <div class="right">
           <div class="panel">
             <div class="panel-header">
-              <span>ACADEMY TELEMETRY</span>
+              <span>AT A GLANCE</span>
               <span class="pill-ok">LIVE · FREE ACCESS</span>
             </div>
             <div class="metric-grid">
-              <div class="metric"><strong>8</strong><span>Hands-On Courses</span></div>
+              <div class="metric"><strong>9</strong><span>Hands-On Courses</span></div>
               <div class="metric"><strong>3,880+</strong><span>ISTQB CTFL v4.0 Q</span></div>
               <div class="metric"><strong>3 IDEs</strong><span>Python · Linux · JVM</span></div>
               <div class="metric"><strong>RO &amp; EN</strong><span>Bilingual Platform</span></div>
@@ -262,25 +274,25 @@ const CARDS = [
           </div>
           <div class="badge">ANDROID MOBILE APP · FREE APK</div>
           <h1>Learn QA Anywhere<br/>on Android.</h1>
-          <p class="subtitle">All 8 courses, the 3,880+ question ISTQB Exam Simulator, Cloud Progress Sync, and built-in 1-tap Auto-Updates in one lightweight app.</p>
+          <p class="subtitle">All 9 courses, the 3,880+ question ISTQB Exam Simulator, Cloud Progress Sync, and built-in 1-tap Auto-Updates in one lightweight app.</p>
           <div class="chips">
             <span class="chip">Offline Ready</span>
             <span class="chip">Auto-Update</span>
             <span class="chip">Cloud Sync</span>
-            <span class="chip">0 Ads · 100% Free</span>
+            <span class="chip">No Ads</span>
           </div>
         </div>
         <div class="right">
           <div class="panel">
             <div class="panel-header">
-              <span>PACKAGE: EU.QUALIADEPT.LMS</span>
+              <span>INSTALL IN 4 STEPS</span>
               <span class="pill-ok">5-LAYER VERIFIED</span>
             </div>
             <div class="list-row"><span>1. Download verified APK (~27 MB)</span><span class="check">✓</span></div>
             <div class="list-row"><span>2. Allow browser install (once)</span><span class="check">✓</span></div>
             <div class="list-row"><span>3. Sign in for instant Cloud Sync</span><span class="check">✓</span></div>
             <div class="list-row"><span>4. Automatic 1-tap in-app updates</span><span class="check">✓</span></div>
-            <div style="margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: #047857; text-align: center; font-size: 18px; font-weight: 800; color: #FFFFFF;">
+            <div style="margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: #0E7A43; text-align: center; font-size: 18px; font-weight: 800; color: #FFFFFF;">
               Download Latest APK → qualiadept.eu
             </div>
           </div>
@@ -329,7 +341,8 @@ const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
 
 for (const card of CARDS) {
-  await page.setContent(`<!doctype html><html><head><style>${BASE_CSS}</style></head><body>${card.html}</body></html>`)
+  await page.setContent(`<!doctype html><html><head><style>${FONT_CSS}${BASE_CSS}</style></head><body>${card.html}</body></html>`)
+  await page.evaluate(() => document.fonts.ready)
   for (const filename of card.files) {
     const outPath = path.join(OUT_DIR, filename)
     await page.screenshot({ path: outPath, type: 'jpeg', quality: 86 })
