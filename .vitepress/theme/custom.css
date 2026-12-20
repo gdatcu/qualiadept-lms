@@ -2260,3 +2260,17 @@ html.qa-lesson [data-testid='android-apk-compact'] {
   background: var(--qa-bg-soft) !important;
   border-color: var(--qa-line-strong) !important;
 }
+
+/* P1-6 phone check (20 Dec 2026): on phones narrower than 400px the header
+   items overlapped the wordmark, and the end-of-lesson button wrapped. */
+@media (max-width: 399px) {
+  .VPNavBar .wrapper { padding: 0 4px 0 12px !important; }
+  .VPNavBarSearch { padding-left: 4px !important; }
+  .VPNavBarSearch .DocSearch-Button { padding: 0 8px !important; }
+  html[lang="ro"] .VPNavBarTranslations .button .text::before,
+  html[lang="en"] .VPNavBarTranslations .button .text::before { display: none !important; }
+  .VPNavBarTranslations .button { padding: 0 4px !important; }
+  .qa-mobile-signup { margin-left: 2px !important; }
+  .lesson-end { padding: 20px 18px !important; }
+  .lesson-end .le-done-btn { width: 100% !important; padding: 0 12px !important; }
+}
