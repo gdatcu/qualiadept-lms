@@ -2117,3 +2117,130 @@ html.qa-syllabus[lang='en'] .VPDocAsideOutline .outline-title::after,
 html.qa-syllabus[lang='en-US'] .VPDocAsideOutline .outline-title::after {
   content: 'Course content';
 }
+
+/* ==========================================================================
+   P1-6 (20 Dec 2026): lesson pages. html.qa-lesson is set by CoursePageHeader.
+   ========================================================================== */
+/* Reading column: about 70 characters per line */
+html.qa-lesson .VPDoc .content-container,
+html.qa-lesson.sidebar-collapsed .VPDoc .content-container {
+  max-width: 760px !important;
+}
+html.qa-lesson .vp-doc {
+  font-size: 17px;
+  line-height: 1.72;
+}
+html.qa-lesson .vp-doc p,
+html.qa-lesson .vp-doc li {
+  color: var(--qa-ink);
+}
+html.qa-lesson .vp-doc h1 {
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem) !important;
+  line-height: 1.12 !important;
+  margin-top: 22px !important;
+}
+html.qa-lesson .vp-doc h2 {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--qa-line);
+  font-size: 1.6875rem;
+  line-height: 1.22;
+}
+html.qa-lesson .vp-doc h3 {
+  margin-top: 34px;
+  font-size: 1.25rem;
+}
+/* Callouts: one calm look, a coloured bar on the left */
+html.qa-lesson .vp-doc .custom-block {
+  border: 0 !important;
+  border-left: 3px solid var(--qa-accent) !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: var(--qa-accent-tint) !important;
+  padding: 14px 18px !important;
+  box-shadow: none !important;
+  font-size: 16px;
+}
+html.qa-lesson .vp-doc .custom-block.tip {
+  border-left-color: var(--qa-success) !important;
+  background: var(--qa-success-tint) !important;
+}
+html.qa-lesson .vp-doc .custom-block.warning {
+  border-left-color: var(--qa-warning) !important;
+  background: var(--qa-warning-tint) !important;
+}
+html.qa-lesson .vp-doc .custom-block.danger {
+  border-left-color: var(--qa-danger) !important;
+  background: var(--qa-danger-tint) !important;
+}
+html.qa-lesson .vp-doc .custom-block.details {
+  border-left-color: var(--qa-line-strong) !important;
+  background: var(--qa-bg-soft) !important;
+}
+html.qa-lesson .vp-doc .custom-block .custom-block-title {
+  font-family: var(--qa-font-body) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--qa-ink) !important;
+  margin-bottom: 4px !important;
+}
+html.qa-lesson .vp-doc .custom-block p,
+html.qa-lesson .vp-doc .custom-block li {
+  color: var(--qa-ink-2);
+}
+/* Code blocks */
+html.qa-lesson .vp-doc div[class*='language-'] {
+  border-radius: 12px !important;
+  border: 1px solid var(--qa-line);
+}
+/* Right column: outline title readable, room for the Study Hub button */
+html.qa-lesson .VPDocAsideOutline .outline-title {
+  font-family: var(--qa-font-body) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.08em;
+  color: var(--qa-ink-3) !important;
+}
+html.qa-lesson .VPDocAside {
+  padding-bottom: 80px;
+}
+/* End of lesson: the prev/next pager reads as "next lesson" cards */
+html.qa-lesson .VPDocFooter .pager-link {
+  border-radius: 14px !important;
+  border-color: var(--qa-line) !important;
+  padding: 14px 18px !important;
+}
+html.qa-lesson .VPDocFooter .pager-link.next {
+  background: var(--qa-bg-soft);
+}
+html.qa-lesson .VPDocFooter .pager-link:hover {
+  border-color: var(--qa-accent) !important;
+}
+html.qa-lesson .VPDocFooter .pager-link .desc {
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--qa-ink-3) !important;
+}
+html.qa-lesson .VPDocFooter .pager-link .title {
+  color: var(--qa-ink) !important;
+  font-size: 15px !important;
+}
+/* The big Android banner becomes the discreet line in LessonEnd */
+html.qa-lesson [data-testid='android-apk-compact'] {
+  display: none !important;
+}
+/* Study Hub button: smaller, solid, no glow */
+.qa-hub-fab {
+  height: 40px !important;
+  background: #14213D !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 24px -10px rgba(20, 33, 61, 0.45) !important;
+}
+.dark .qa-hub-fab {
+  background: #2F6FE0 !important;
+}
+.qa-hub-fab.is-open {
+  background: var(--qa-surface) !important;
+  color: var(--qa-ink) !important;
+  border-color: var(--qa-line-strong) !important;
+}

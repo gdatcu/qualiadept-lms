@@ -19,6 +19,7 @@ import GitHubSyncModal from './components/GitHubSyncModal.vue'
 import AcademyHome from './components/AcademyHome.vue'
 import CourseCoverArt from './components/CourseCoverArt.vue'
 import CoursePageHeader from './components/CoursePageHeader.vue'
+import LessonEnd from './components/LessonEnd.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
 import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
@@ -45,7 +46,9 @@ export default {
             'nav-bar-content-after': () => h(MobileSignupLink),
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
             'doc-before': () => h(CoursePageHeader),
-            'doc-after': () => [h(AndroidAppDownloadCard, { variant: 'compact' }), h(BuyMeACoffeeCard, { variant: 'doc' })],
+            // P1-6: end-of-lesson box before the prev/next pager; discreet support + app lines after it
+            'doc-footer-before': () => h(LessonEnd, { part: 'finish' }),
+            'doc-after': () => [h(LessonEnd, { part: 'extras' }), h(AndroidAppDownloadCard, { variant: 'compact' }), h(BuyMeACoffeeCard, { variant: 'doc' })],
             'aside-top': () => h(BuyMeACoffeeCard, { variant: 'aside' }),
             'layout-bottom': () => [h(CharacterCompanion), h(CloudAuthModal), h(AndroidAutoUpdateBanner)]
         })
