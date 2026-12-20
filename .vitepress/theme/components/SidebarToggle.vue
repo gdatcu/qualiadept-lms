@@ -5,8 +5,8 @@
     class="sidebar-nav-toggle-btn"
     :class="{ 'is-collapsed': isCollapsed }"
     @click.stop.prevent="toggleSidebar"
-    :title="isCollapsed ? (isEn ? 'Expand Sidebar (Ctrl+B)' : 'Afișează Bara Laterală (Ctrl+B)') : (isEn ? 'Collapse Sidebar (Ctrl+B)' : 'Restrânge Bara Laterală (Ctrl+B)')"
-    :aria-label="isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'"
+    :title="isCollapsed ? (isEn ? 'Expand sidebar (Ctrl+B)' : 'Afișează bara laterală (Ctrl+B)') : (isEn ? 'Collapse sidebar (Ctrl+B)' : 'Restrânge bara laterală (Ctrl+B)')"
+    :aria-label="isCollapsed ? (isEn ? 'Expand sidebar' : 'Afișează bara laterală') : (isEn ? 'Collapse sidebar' : 'Restrânge bara laterală')"
   >
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
