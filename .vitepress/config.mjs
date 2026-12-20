@@ -261,6 +261,18 @@ export default defineConfig({
         lightModeSwitchTitle: 'Comută pe tema luminoasă',
         outline: { level: [2, 3], label: 'În această sesiune' },
         docFooter: { prev: 'Înapoi', next: 'Înainte' },
+        // P3-3: VitePress labels in Romanian (default is English)
+        sidebarMenuLabel: 'Meniu',
+        returnToTopLabel: 'Înapoi sus',
+        langMenuLabel: 'Schimbă limba',
+        darkModeSwitchLabel: 'Aspect',
+        skipToContentLabel: 'Sari la conținut',
+        notFound: {
+          title: 'PAGINA NU A FOST GĂSITĂ',
+          quote: 'Linkul poate fi greșit sau pagina a fost mutată. Toate cursurile și articolele sunt pe pagina principală.',
+          linkLabel: 'Mergi la pagina principală',
+          linkText: 'Înapoi la pagina principală'
+        },
         nav: [
           { text: 'Acasă', link: '/ro/' },
           {
@@ -581,6 +593,17 @@ export default defineConfig({
         lightModeSwitchTitle: 'Switch to light theme',
         outline: { level: [2, 3], label: 'In this session' },
         docFooter: { prev: 'Previous', next: 'Next' },
+        sidebarMenuLabel: 'Menu',
+        returnToTopLabel: 'Back to top',
+        langMenuLabel: 'Change language',
+        darkModeSwitchLabel: 'Appearance',
+        skipToContentLabel: 'Skip to content',
+        notFound: {
+          title: 'PAGE NOT FOUND',
+          quote: 'The link may be wrong or the page has moved. All courses and articles are on the home page.',
+          linkLabel: 'Go to the home page',
+          linkText: 'Back to the home page'
+        },
         nav: [
           { text: 'Home', link: '/en/' },
           {
@@ -896,7 +919,34 @@ export default defineConfig({
     // P1-2b: the logo is the wordmark "QualiAdept" with Q and A in blue
     logo: { light: '/logo-wordmark.svg', dark: '/logo-wordmark-dark.svg', alt: 'QualiAdept' },
     siteTitle: false,
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      // P3-3: search box in Romanian on the Romanian pages (root locale); English stays the default
+      options: {
+        locales: {
+          root: {
+            translations: {
+              button: { buttonText: 'Caută', buttonAriaLabel: 'Caută' },
+              modal: {
+                displayDetails: 'Arată lista detaliată',
+                resetButtonTitle: 'Șterge căutarea',
+                backButtonTitle: 'Închide căutarea',
+                noResultsText: 'Niciun rezultat pentru',
+                footer: {
+                  selectText: 'deschide',
+                  selectKeyAriaLabel: 'Enter',
+                  navigateText: 'navighează',
+                  navigateUpKeyAriaLabel: 'săgeată sus',
+                  navigateDownKeyAriaLabel: 'săgeată jos',
+                  closeText: 'închide',
+                  closeKeyAriaLabel: 'Escape'
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     outline: { level: [2, 3], label: 'În această sesiune' },
     docFooter: { prev: 'Înapoi', next: 'Înainte' },
   }
