@@ -54,7 +54,7 @@ describe('Layer 2 — Lesson page (P1-6)', () => {
     end.unmount()
   })
 
-  it('extras: one discreet support line and the Android app line (EN), no app line inside the app', () => {
+  it('extras: one discreet support line and the Android app line (EN), no app line inside the app', async () => {
     routeState.path = '/en/sessions/python-for-testing/session-3'
     const w = mount(LessonEnd, { props: { part: 'extras' } })
     expect(w.text()).toContain('you can buy a coffee')
@@ -62,6 +62,7 @@ describe('Layer 2 — Lesson page (P1-6)', () => {
 
     window.Capacitor = { isNativePlatform: () => true }
     const app = mount(LessonEnd, { props: { part: 'extras' } })
+    await app.vm.$nextTick()
     expect(app.find('a[href="/en/android-app"]').exists()).toBe(false)
   })
 
