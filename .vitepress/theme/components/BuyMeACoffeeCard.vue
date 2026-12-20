@@ -187,6 +187,8 @@ const shouldRender = computed(() => {
   if (p.includes('/istqb-simulator') || p.includes('/auth') || p.includes('/sessions/premium/')) return false
   // P1-5: course pages (/syllabus) keep only the course's own actions; the aside support box stays on lessons
   if (props.variant === 'aside' && p.includes('/syllabus')) return false
+  // P1-6: lessons show one discreet support line at the end (LessonEnd) instead of the boxes
+  if (p.includes('/sessions/') && !p.includes('/syllabus')) return false
   if (p.includes('/sessions/')) return true
   if (p.includes('/articles/')) {
     const trimmed = p.replace(/\.html$/, '').replace(/\/$/, '')

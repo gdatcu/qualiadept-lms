@@ -85,57 +85,52 @@
       <p class="ch-content-label">{{ isEn ? 'What you learn, session by session' : 'Ce înveți, sesiune cu sesiune' }}</p>
     </header>
 
-    <!-- MODE B: LESSON / SESSION CONTEXT BAR -->
-    <div v-else class="lesson-context-bar">
-      <div class="lesson-bar-left">
-        <a :href="isEn ? course.syllabusEn : course.syllabusRo" class="lesson-back-link">
-          ← {{ isEn ? course.titleEn : course.titleRo }}
-        </a>
-        <span class="lesson-sep">·</span>
-        <span class="lesson-badge">
-          {{ isEn ? course.badgeEn : course.badgeRo }}
-        </span>
+    <!-- MODE B (P1-6): lesson bar, quiet: back to the course, reading time, progress, mark complete -->
+    <div v-else class="lesson-context-bar" data-testid="lesson-bar">
+      <div class="lesson-bar-top">
+        <a :href="isEn ? course.syllabusEn : course.syllabusRo" class="lesson-back-link">← {{ courseTitle }}</a>
+        <span v-if="readingInfo" class="lesson-meta" data-testid="lesson-meta">{{ readingInfo }}</span>
       </div>
-
-      <div class="lesson-bar-right">
-        <span class="lesson-progress-pill">
-          {{ completedCount }}/{{ course.sessionsCount }} {{ isEn ? 'completed' : 'finalizate' }}
-        </span>
-        <span
-          v-if="syncState.isAuthenticated"
-          class="lesson-sync-pill"
-          :class="`status-${syncState.status}`"
-          :title="syncState.user?.email || ''"
-        >
-          <span class="sync-dot" :class="`dot-${syncState.status}`" aria-hidden="true"></span>
-          {{ syncLabelShort }}
-        </span>
-        <button
-          v-else
-          type="button"
-          class="lesson-sync-btn"
-          @click="triggerFreeAccountSync"
-          :title="isEn ? 'Create a free account to sync progress across devices' : 'Creează un cont gratuit pentru a salva progresul între dispozitive'"
-        >
-          <svg class="sync-svg-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-          </svg>
-          <span>{{ isEn ? 'Cloud Sync (Free)' : 'Salvează în cloud (Gratuit)' }}</span>
-        </button>
-        <button
-          type="button"
-          class="lesson-complete-btn"
-          :class="{ 'is-done': isCurrentLessonDone }"
-          @click="toggleLessonDone"
-        >
-          <span class="btn-icon">{{ isCurrentLessonDone ? '✓' : '○' }}</span>
-          <span>
-            {{ isCurrentLessonDone
-              ? (isEn ? 'Completed' : 'Lecție finalizată')
-              : (isEn ? 'Mark complete' : 'Marchează finalizată')
-            }}
+      <div class="lesson-bar-row">
+        <div class="lesson-progress">
+          <div class="lesson-track" role="progressbar" :aria-valuenow="progressPercent" aria-valuemin="0" aria-valuemax="100" :aria-label="isEn ? 'Course progress' : 'Progresul în curs'"><i :style="{ width: `${progressPercent}%` }"></i></div>
+          <span class="lesson-progress-pill">
+            {{ completedCount }} {{ isEn ? 'of' : 'din' }} {{ course.sessionsCount }} {{ isEn ? 'lessons done' : 'lecții finalizate' }}
           </span>
-        </button>
+        </div>
+        <div class="lesson-bar-actions">
+          <span
+            v-if="syncState.isAuthenticated"
+            class="lesson-sync-pill"
+            :class="`status-${syncState.status}`"
+            :title="syncState.user?.email || ''"
+          >
+            <span class="sync-dot" :class="`dot-${syncState.status}`" aria-hidden="true"></span>
+            {{ syncLabelShort }}
+          </span>
+          <button
+            v-else
+            type="button"
+            class="lesson-sync-btn"
+            @click="triggerFreeAccountSync"
+            :title="isEn ? 'Create a free account to sync progress across devices' : 'Creează un cont gratuit pentru a salva progresul între dispozitive'"
+          >{{ isEn ? 'Save progress (free)' : 'Salvează progresul (gratuit)' }}</button>
+          <button
+            type="button"
+            class="lesson-complete-btn"
+            :class="{ 'is-done': isCurrentLessonDone }"
+            :aria-pressed="isCurrentLessonDone ? 'true' : 'false'"
+            @click="toggleLessonDone"
+          >
+            <span class="btn-icon" aria-hidden="true">{{ isCurrentLessonDone ? '✓' : '○' }}</span>
+            <span>
+              {{ isCurrentLessonDone
+                ? (isEn ? 'Completed' : 'Finalizată')
+                : (isEn ? 'Mark complete' : 'Marchează finalizată')
+              }}
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -271,6 +266,39 @@ function scheduleSyllabusSetup() {
   nextTick(() => [60, 400, 1200, 2500, 5000].forEach((ms) => setTimeout(setupSyllabusCollapse, ms)))
 }
 
+
+// P1-6: lesson pages: reading time + chapter count, html.qa-lesson class, sync with the end-of-lesson box
+const readingInfo = ref('')
+const isLessonPage = computed(() => Boolean(course.value) && !isSyllabusPage.value && !isSimulatorPage.value)
+
+function setupLessonMeta() {
+  if (typeof document === 'undefined') return
+  document.documentElement.classList.toggle('qa-lesson', isLessonPage.value)
+  if (!isLessonPage.value) { readingInfo.value = ''; return }
+  const doc = document.querySelector('.vp-doc')
+  if (!doc) return
+  const words = (doc.innerText || '').split(/\s+/).filter(Boolean).length
+  if (words < 80) return
+  const minutes = Math.max(1, Math.round(words / 200))
+  const chapters = doc.querySelectorAll('h2').length
+  const en = isEn.value
+  const parts = [en ? `≈ ${minutes} min read` : `≈ ${minutes} min de citit`]
+  if (chapters > 1) parts.push(en ? `${chapters} chapters` : `${chapters} capitole`)
+  readingInfo.value = parts.join(' · ')
+}
+
+function scheduleLessonMeta() {
+  if (typeof window === 'undefined') return
+  nextTick(() => [60, 600, 2000].forEach((ms) => setTimeout(setupLessonMeta, ms)))
+}
+
+function announceLessonProgress() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new CustomEvent('qualiadept-lesson-progress', {
+    detail: { key: normalizedLessonKey.value, done: isCurrentLessonDone.value }
+  }))
+}
+
 function loadProgress() {
   if (typeof window === 'undefined') return
   try {
@@ -312,26 +340,31 @@ function toggleLessonDone() {
   if (hadNoLessons && next[key]) {
     trackEvent('first_lesson_completed', { page: route.path })
   }
+  announceLessonProgress()
 }
 
 function handleCloudSynced() {
   loadProgress()
   refreshSyncState()
+  announceLessonProgress()
 }
 
 onMounted(() => {
   loadProgress()
   refreshSyncState()
   scheduleSyllabusSetup()
+  scheduleLessonMeta()
   if (typeof window !== 'undefined') {
+    window.addEventListener('qualiadept-toggle-lesson-done', toggleLessonDone)
     window.addEventListener('qualiadept-cloud-synced', handleCloudSynced)
     window.addEventListener('qualiadept-sync-status', refreshSyncState)
   }
 })
 
 onUnmounted(() => {
-  if (typeof document !== 'undefined') document.documentElement.classList.remove('qa-syllabus')
+  if (typeof document !== 'undefined') document.documentElement.classList.remove('qa-syllabus', 'qa-lesson')
   if (typeof window !== 'undefined') {
+    window.removeEventListener('qualiadept-toggle-lesson-done', toggleLessonDone)
     window.removeEventListener('qualiadept-cloud-synced', handleCloudSynced)
     window.removeEventListener('qualiadept-sync-status', refreshSyncState)
   }
@@ -341,6 +374,7 @@ watch(() => route.path, () => {
   loadProgress()
   refreshSyncState()
   scheduleSyllabusSetup()
+  scheduleLessonMeta()
 })
 </script>
 
@@ -585,186 +619,139 @@ watch(() => route.path, () => {
   }
 }
 
-/* MODE B: Lesson Context Bar */
+/* MODE B (P1-6): quiet lesson bar, --qa-* tokens */
 .lesson-context-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--qa-line);
+  font-family: var(--qa-font-body);
+}
+.lesson-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+.lesson-back-link {
+  font-weight: 600;
+  color: var(--qa-ink-2) !important;
+  text-decoration: none !important;
+}
+.lesson-back-link:hover {
+  color: var(--qa-accent) !important;
+}
+.lesson-meta {
+  font-size: 13px;
+  color: var(--qa-ink-3);
+}
+.lesson-bar-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: var(--qa-surface-card);
-  border: 1px solid var(--qa-border-subtle);
+  gap: 10px 16px;
 }
-
-.lesson-bar-left {
+.lesson-progress {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 10px;
 }
-
-.lesson-back-link {
-  font-weight: 700;
-  color: var(--qa-cobalt) !important;
-  text-decoration: none !important;
+.lesson-track {
+  width: 140px;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--qa-bg-soft);
+  overflow: hidden;
 }
-
-.lesson-back-link:hover {
-  text-decoration: underline !important;
+.lesson-track i {
+  display: block;
+  height: 100%;
+  background: var(--qa-accent);
 }
-
-.lesson-sep {
-  color: var(--vp-c-text-3);
-}
-
-.lesson-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: var(--qa-cobalt-soft);
-  color: var(--qa-cobalt);
-}
-
-.lesson-bar-right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 .lesson-progress-pill {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  color: var(--vp-c-text-3);
+  font-size: 13px;
+  color: var(--qa-ink-3);
 }
-
-.prog-sync-row {
-  margin-top: 8px;
+.lesson-bar-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px;
 }
-
-.sync-badge-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  color: #a7f3d0;
-}
-
-.sync-cta-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 255, 255, 0.4);
-  transition: color 0.15s ease;
-}
-
-.sync-cta-banner:hover {
-  color: #6ee7b7;
-  text-decoration-color: #6ee7b7;
-}
-
 .lesson-sync-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 9px;
-  border-radius: 7px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #059669;
-}
-
-.dark .lesson-sync-pill {
-  color: #34d399;
-}
-
-.lesson-sync-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px dashed var(--qa-border-strong);
-  background: transparent;
-  color: var(--vp-c-text-2);
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.lesson-sync-btn:hover {
-  border-color: var(--qa-cobalt);
-  border-style: solid;
-  color: var(--qa-cobalt);
-  background: var(--qa-cobalt-soft);
-}
-
-.sync-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-}
-
-.sync-dot.dot-syncing {
-  background: #f59e0b;
-}
-
-.sync-dot.dot-offline {
-  background: #94a3b8;
-}
-
-.lesson-complete-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 32px;
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid var(--qa-border-strong);
-  background: var(--qa-surface-recessed);
-  color: var(--vp-c-text-1);
   font-size: 12.5px;
+  font-weight: 600;
+  background: var(--qa-success-tint);
+  color: var(--qa-success);
+}
+.lesson-sync-btn {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--qa-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lesson-sync-btn:hover {
+  text-decoration: underline;
+}
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--qa-success);
+}
+.sync-dot.dot-syncing {
+  background: var(--qa-warning);
+}
+.sync-dot.dot-offline {
+  background: var(--qa-ink-3);
+}
+.lesson-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--qa-line-strong);
+  background: var(--qa-surface);
+  color: var(--qa-ink);
+  font: inherit;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: border-color 0.15s, background-color 0.15s;
 }
-
 .lesson-complete-btn:hover {
-  border-color: var(--qa-emerald);
-  color: var(--qa-emerald);
+  border-color: var(--qa-success);
+  color: var(--qa-success);
 }
-
 .lesson-complete-btn.is-done {
-  background: var(--qa-emerald);
-  border-color: var(--qa-emerald);
-  color: #ffffff;
+  background: var(--qa-success-tint);
+  border-color: transparent;
+  color: var(--qa-success);
 }
-
+.lesson-complete-btn:focus-visible,
+.lesson-sync-btn:focus-visible,
+.lesson-back-link:focus-visible {
+  outline: 3px solid var(--qa-accent);
+  outline-offset: 2px;
+}
 .btn-icon {
   font-weight: 800;
 }
