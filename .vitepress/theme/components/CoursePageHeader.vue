@@ -1,5 +1,5 @@
 <template>
-  <div v-if="course && !isSimulatorPage" class="course-lms-header">
+  <div v-if="course && !isSimulatorPage && !isCertificationPage" class="course-lms-header">
     <!-- MODE A (P1-5): course page header, light, one main action -->
     <header v-if="isSyllabusPage" class="course-head" data-testid="course-head">
       <nav class="ch-crumbs" :aria-label="isEn ? 'Breadcrumb' : 'Navigare'">
@@ -153,6 +153,8 @@ const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', las
 const isEn = computed(() => (route.path || '').startsWith('/en/'))
 const course = computed(() => findCourseByRoute(route.path))
 const isSimulatorPage = computed(() => (route.path || '').toLowerCase().includes('/istqb-simulator'))
+// P1-7: the certification exam is not a lesson (no reading time, no lesson progress, no "mark complete")
+const isCertificationPage = computed(() => /\/certification(\.html)?\/?$/.test((route.path || '').toLowerCase()))
 
 const syncLabel = computed(() => {
   if (syncState.value.status === 'syncing') return isEn.value ? 'Signed in · Syncing progress to cloud...' : 'Autentificat · Se sincronizează progresul...'
@@ -269,7 +271,7 @@ function scheduleSyllabusSetup() {
 
 // P1-6: lesson pages: reading time + chapter count, html.qa-lesson class, sync with the end-of-lesson box
 const readingInfo = ref('')
-const isLessonPage = computed(() => Boolean(course.value) && !isSyllabusPage.value && !isSimulatorPage.value)
+const isLessonPage = computed(() => Boolean(course.value) && !isSyllabusPage.value && !isSimulatorPage.value && !isCertificationPage.value)
 
 function setupLessonMeta() {
   if (typeof document === 'undefined') return
