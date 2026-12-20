@@ -2244,3 +2244,19 @@ html.qa-lesson [data-testid='android-apk-compact'] {
   color: var(--qa-ink) !important;
   border-color: var(--qa-line-strong) !important;
 }
+
+/* P1-6: keep the Alt+Q hint readable on the solid button (WCAG AA) */
+.qa-hub-fab .fab-kbd {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+.dark .qa-hub-fab {
+  background: #1F55B8 !important;
+}
+.qa-hub-fab.is-open .fab-kbd {
+  color: var(--qa-ink) !important;
+  background: var(--qa-bg-soft) !important;
+  border-color: var(--qa-line-strong) !important;
+}
