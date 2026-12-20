@@ -73,6 +73,26 @@ export default {
                     link.setAttribute('aria-label', 'QualiAdept')
                 }
             })
+            // P3-3: labels VitePress hard-codes in English (screen readers, tooltips).
+            // Set both ways so switching RO <-> EN without a reload stays correct.
+            const labels = [
+                ['button.VPNavBarHamburger', 'aria-label', 'mobile navigation', 'Meniu de navigare'],
+                ['.VPNavBarExtra button.button', 'aria-label', 'extra navigation', 'Mai multe opțiuni'],
+                ['#main-nav-aria-label', 'text', 'Main Navigation', 'Navigare principală'],
+                ['#sidebar-aria-label', 'text', 'Sidebar Navigation', 'Navigare laterală'],
+                ['#doc-footer-aria-label', 'text', 'Pager', 'Pagina anterioară și următoare'],
+                ['.vp-doc button.copy', 'title', 'Copy Code', 'Copiază codul']
+            ]
+            for (const [selector, attr, en, ro] of labels) {
+                const value = isEn ? en : ro
+                document.querySelectorAll(selector).forEach((el) => {
+                    if (attr === 'text') {
+                        if (el.textContent !== value) el.textContent = value
+                    } else if (el.getAttribute(attr) !== value) {
+                        el.setAttribute(attr, value)
+                    }
+                })
+            }
         }
         onMounted(() => {
             initZoom()
