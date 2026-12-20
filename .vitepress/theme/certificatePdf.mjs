@@ -206,19 +206,29 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
 </html>`
 }
 
+// P1-7 (20 Dec 2026): print from a hidden frame on the same page.
+// The old version opened a new tab with 'noopener'. Browsers then return null, so the code
+// thought the pop-up was blocked, threw the certificate away and never printed.
+// A frame needs no pop-up permission; the browser's print window offers "Save as PDF".
 export function openPrintableCertificate(cert, lang = 'ro') {
-  if (typeof window === 'undefined' || !cert) return false
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !cert) return false
   const html = buildCertificatePrintHtml(cert, lang)
-  const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
-  const blobUrl = URL.createObjectURL(blob)
-  const popup = window.open(blobUrl, '_blank', 'noopener,noreferrer')
-  if (!popup) {
-    URL.revokeObjectURL(blobUrl)
-    return false
-  }
-  setTimeout(() => {
-    try { popup.print() } catch {}
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000)
-  }, 400)
+  document.querySelectorAll('iframe[data-qa-print-frame]').forEach((old) => old.remove())
+  const frame = document.createElement('iframe')
+  frame.setAttribute('data-qa-print-frame', '')
+  frame.setAttribute('aria-hidden', 'true')
+  frame.setAttribute('tabindex', '-1')
+  frame.title = cert.certificate_code || 'QualiAdept'
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;'
+  frame.addEventListener('load', () => {
+    setTimeout(() => {
+      try {
+        frame.contentWindow.focus()
+        frame.contentWindow.print()
+      } catch {}
+    }, 250)
+  }, { once: true })
+  frame.srcdoc = html
+  document.body.appendChild(frame)
   return true
 }
