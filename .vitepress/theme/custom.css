@@ -2274,3 +2274,8 @@ html.qa-lesson [data-testid='android-apk-compact'] {
   .lesson-end { padding: 20px 18px !important; }
   .lesson-end .le-done-btn { width: 100% !important; padding: 0 12px !important; }
 }
+
+/* P3-3: the "Copied" confirmation on code blocks, in Romanian on /ro/ pages */
+html[lang="ro"] {
+  --vp-code-copy-copied-text-content: 'Copiat';
+}
