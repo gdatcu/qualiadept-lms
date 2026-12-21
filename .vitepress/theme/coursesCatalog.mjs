@@ -113,7 +113,10 @@ export const COURSES_CATALOG = [
     syllabusEn: '/en/sessions/premium/typescript-playwright/syllabus',
     firstLessonRo: '/ro/sessions/premium/typescript-playwright/session-1',
     firstLessonEn: '/en/sessions/premium/typescript-playwright/session-1',
-    shopUrl: 'https://buymeacoffee.com/qualiadept/e/605998'
+    shopUrl: 'https://buymeacoffee.com/qualiadept/e/605998',
+    // Faza 0: coduri exacte din Kinde (user property `cursuri_accesibile`) care deblochează cursul.
+    // 'ts' și 'ts_premium' = valori istorice; verifică în Kinde ce valori au cumpărătorii actuali.
+    accessCodes: ['ts', 'ts_premium', 'typescript-playwright']
   },
   {
     id: 'python-for-testing',
