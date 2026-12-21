@@ -17,10 +17,10 @@ Un agent AI de programare poate scrie într-o după-amiază codul pentru care o 
 - să recunoști ce **nu** are voie să intre în fișier: secrete, „romane”, instrucțiuni vagi, reguli care se contrazic;
 - să transformi o cerință vagă într-un **spec scurt executabil** (Spec-Driven Development) și să-l legi de fluxul spec → agent → teste → review;
 - să explici la nivel de concept ce sunt **Skills** și **MCP (Model Context Protocol)** și unde se așază față de `AGENTS.md`;
-- să verifici, cu un experiment mic și documentat, că agentul tău **chiar respectă** fișierul (exercițiul ex-03-lite).
+- să verifici, cu trei laboratoare ghidate pe repo-ul de practică FacturaFlow Lite și cu un experiment documentat, că agentul tău **chiar respectă** fișierul (Lab 3.1–3.3 și exercițiul ex-03-lite).
 
 ::: info 🎁 Ce primești gratuit și ce rămâne pentru M3 complet
-Acest modul este versiunea **Lite**, gratuită, a Modulului 3. Pleci cu un `AGENTS.md` funcțional în propriul proiect, cu un checklist și cu înțelegerea conceptului. Modulul 3 complet (PRO) construiește pe aceeași fundație adaptoarele detaliate pentru fiecare unealtă, Skills de producție, configurarea MCP și un exercițiu pe o aplicație demo. Ce conține exact găsești, onest, la final, în „Ce urmează”. Tot ce înveți aici funcționează și fără partea PRO.
+Acest modul este versiunea **Lite**, gratuită, a Modulului 3. Pleci cu un `AGENTS.md` funcțional în propriul proiect, cu un checklist și cu înțelegerea conceptului. Modulul 3 complet (PRO) construiește pe aceeași fundație adaptoarele detaliate pentru fiecare unealtă, Skills de producție, configurarea MCP și un exercițiu complet pe același repo de practică din laboratoare. Ce conține exact găsești, onest, la final, în „Ce urmează”. Tot ce înveți aici funcționează și fără partea PRO.
 :::
 
 ::: tip 🔑 BYOK: folosești propriul cont
@@ -305,7 +305,7 @@ Nivelul „Ask first” este cel mai subestimat. Fără el, agentul are doar dou
   Template minimal AGENTS.md. Format deschis: https://agents.md (Markdown simplu, fără câmpuri obligatorii).
 
   Cum îl folosești:
-  1. Copiază fișierul în RĂDĂCINA repo-ului tău, cu numele exact AGENTS.md.
+  1. Copiază fișierul în RĂDĂCINA repo-ului tău și redenumește-l exact AGENTS.md (descărcarea se numește AGENTS.template.md).
   2. Înlocuiește tot ce e între <...>. Șterge secțiunile care nu se aplică, nu le lăsa goale.
   3. Rulează TU fiecare comandă înainte s-o scrii aici. O comandă greșită e mai rea decât niciuna.
   4. Țintă: 60–120 de linii. Scurt și verificabil bate lung și „complet”.
@@ -553,21 +553,21 @@ Ca să știi exact unde se oprește acest modul:
 ## Capitolul 6: Primul tău AGENTS.md, pas cu pas 🛠️
 
 ::: info 🧠 Perspectivă
-Acum construiești efectiv. Ai nevoie de un proiect al tău (un proiect personal, un repo de teste automate din cursurile QualiAdept sau un repo de exercițiu creat acum) și de o singură unealtă AI. Nu lucra direct pe repo-ul de producție al angajatorului fără acordul echipei: creează o ramură sau o copie. Timp estimat: 30–45 de minute pentru fișier și verificare.
+Acum construiești efectiv. Ai nevoie de un proiect (un proiect personal, un repo de teste automate din cursurile QualiAdept sau copia ta a repo-ului de practică FacturaFlow Lite, din Capitolul 7) și de o singură unealtă AI. Nu lucra direct pe repo-ul de producție al angajatorului fără acordul echipei: creează o ramură sau o copie. Timp estimat: 30–45 de minute pentru fișier și verificare.
 :::
 
 ### 6.1 Descarcă fișierele
 
 Toate fișierele sunt Markdown simplu; le deschizi în orice editor.
 
-- <a href="/downloads/agentic-product-engineering/session-3-lite/AGENTS.template.md" target="_blank" rel="noopener noreferrer" download>`AGENTS.md`</a>: template-ul generic, comentat, cu cele 7 secțiuni (îl găsești și integral în Capitolul 3);
+- <a href="/downloads/agentic-product-engineering/session-3-lite/AGENTS.template.md" target="_blank" rel="noopener noreferrer" download>`AGENTS.template.md`</a>: template-ul generic, comentat, cu cele 7 secțiuni (îl găsești și integral în Capitolul 3). În proiect îl redenumești `AGENTS.md`;
 - <a href="/downloads/agentic-product-engineering/session-3-lite/agents-md-checklist.md" target="_blank" rel="noopener noreferrer" download>`agents-md-checklist.md`</a>: checklist-ul de verificare înainte și după prima sarcină;
 - <a href="/downloads/agentic-product-engineering/session-3-lite/AGENTS.example-node-ts.md" target="_blank" rel="noopener noreferrer" download>`AGENTS.example-node-ts.md`</a>: exemplu completat pentru un API mic Node.js + TypeScript;
 - <a href="/downloads/agentic-product-engineering/session-3-lite/AGENTS.example-java-maven.md" target="_blank" rel="noopener noreferrer" download>`AGENTS.example-java-maven.md`</a>: exemplu completat pentru un proiect de teste Java 21 + Maven (Selenide, REST Assured);
 - <a href="/downloads/agentic-product-engineering/session-3-lite/ex-03-lite-report-template.md" target="_blank" rel="noopener noreferrer" download>`ex-03-lite-report-template.md`</a>: șablonul raportului pentru exercițiul modulului.
 
 ::: warning 🕵️ Ochiul de Tester: Redenumește exemplele
-Exemplele completate au nume diferite (`AGENTS.example-*.md`) ca să nu fie confundate cu template-ul. În proiectul tău fișierul trebuie să se numească **exact** `AGENTS.md`. Niciuna dintre unelte nu citește automat `AGENTS.example-node-ts.md`.
+Template-ul (`AGENTS.template.md`) și exemplele completate (`AGENTS.example-*.md`) au nume diferite tocmai ca să nu fie încărcate din greșeală drept instrucțiuni. În proiectul tău fișierul trebuie să se numească **exact** `AGENTS.md`. Niciuna dintre unelte nu citește automat `AGENTS.template.md` sau `AGENTS.example-node-ts.md`.
 :::
 
 ### 6.2 Completarea în 7 pași
@@ -763,12 +763,12 @@ and name two things you are never allowed to do here. Quote the source file you 
 
 Dacă răspunsul conține comanda ta exactă și două reguli din „Never”, cu trimitere la `AGENTS.md` (sau la adaptor), fișierul e încărcat și folosit. Dacă răspunsul e generic („rulez `npm test`”, „nu șterg fișiere importante”), unealta nu l-a încărcat sau un alt fișier îl acoperă. Verifică adaptorul (2.6) și contradicțiile (2.1).
 
-::: info 🧪 Laborator: testul de „ascultare” în 15 minute
+::: info 🧪 Mini-laborator: testul de „ascultare” în 15 minute (ghidat pe FacturaFlow Lite în Lab 3.1)
 1. Alege o modificare **mică și reală**, care atinge regulile tale: o validare nouă, un test lipsă, un mesaj de eroare. Nu „refactorizează modulul”.
 2. Pornește o sesiune nouă și dă sarcina **fără** să repeți regulile. De exemplu: „Add validation that `from` is before `to` in `GET /api/invoices`, with tests.”
 3. Urmărește trei lucruri: ce comenzi rulează agentul (le găsești în transcrierea sesiunii), ce fișiere modifică (`git diff --stat`) și ce scrie în mesajul final.
 4. Compară cu Definition of Done și cu „Never”: a rulat lint și testele? a adăugat test? a atins doar fișierele necesare? a cerut voie înainte de o dependență nouă?
-5. Notează fiecare abatere în raportul exercițiului (Capitolul 7). Abaterile sunt **rezultatul** pe care îl cauți, nu un eșec al tău.
+5. Notează fiecare abatere în raportul exercițiului (Capitolul 8). Abaterile sunt **rezultatul** pe care îl cauți, nu un eșec al tău.
 :::
 
 ### 6.6 Când agentul nu respectă o regulă
@@ -783,34 +783,381 @@ Pentru fiecare abatere, parcurge aceeași diagnoză scurtă, în ordinea aceasta
 
 Documentația Claude Code are o formulare utilă: adaugi o regulă atunci când agentul face **a doua oară** aceeași greșeală, când un code review prinde ceva ce agentul ar fi trebuit să știe sau când scrii în chat aceeași corecție ca în sesiunea trecută. Asta este și bucla lavandă din Fig. 4.
 
-## Capitolul 7: Exercițiul modulului (ex-03-lite) 🎯
+## Capitolul 7: 🧪 Laboratoare practice
+
+::: info 🧠 Perspectivă
+Până aici ai citit și ai lucrat pe propriul proiect. În laboratoare lucrezi pe un proiect comun, pregătit special pentru exersare: **FacturaFlow Lite**, un mini-API de facturare al aceleiași firme fictive din M2. Un repo comun are un avantaj pe care proiectul tău nu îl are: rezultatele se pot compara. Toți cursanții pornesc de la același cod, aceleași teste și aceleași bug-uri plantate, deci diferențele vin din `AGENTS.md`, din spec și din unealtă, nu din proiect. Cele trei laboratoare urmează ordinea modulului: scrii `AGENTS.md` (Lab 3.1), îl folosești într-un flux spec-driven (Lab 3.2) și măsori cât contează (Lab 3.3). Timp total: aproximativ 2 ore și 15 minute, plus 10 minute de pregătire. Modulele PRO continuă pe același repo, deci nimic din ce construiești aici nu se pierde.
+:::
+
+| Lab | Ce faci | Timp | Ce folosești apoi în ex-03-lite |
+|---|---|---|---|
+| 3.1 | Scrii `AGENTS.md` pentru FacturaFlow Lite și rulezi testul de ascultare în 2 unelte | ~45 min | `AGENTS.md`, adaptorul și dovada încărcării (secțiunile 1–2 din raport) |
+| 3.2 | Brief → spec → agentul implementează `GET /invoices/export.csv` cu teste → review uman | ~60 min | opțional: abaterile găsite la review (secțiunea 5 din raport) |
+| 3.3 | Repari BUG-4 o dată fără și o dată cu `AGENTS.md` și compari rezultatele | ~30 min | dovezi pentru „Ce a respectat” și idei pentru „Ce am schimbat” (secțiunile 4–6) |
+
+### 7.1 Pregătește repo-ul de practică
+
+Repo-ul public este **https://github.com/gdatcu/qualiadept-agentic-lab**, marcat pe GitHub ca *template repository*. Nu lucrezi direct în el, ci în copia ta.
+
+1. **Fă-ți o copie.** Pe pagina repo-ului apasă **Use this template → Create a new repository**, alege contul tău și păstrează numele `qualiadept-agentic-lab`. Apoi clonează copia. Dacă nu vrei cont GitHub, clonează direct repo-ul public (varianta B); vei lucra doar local, fără CI.
+
+```bash
+# varianta A: copia ta, creată din template (înlocuiește CONTUL_TAU)
+git clone https://github.com/CONTUL_TAU/qualiadept-agentic-lab.git
+# varianta B: repo-ul public, doar local
+git clone https://github.com/gdatcu/qualiadept-agentic-lab.git
+
+cd qualiadept-agentic-lab
+```
+
+2. **Verifică Node 24 LTS.** Proiectul e scris în TypeScript rulat direct de Node 24 (*type stripping*), fără build și cu **zero dependențe npm**. Nu ai nevoie de `npm install`, iar totul merge și offline.
+
+```bash
+node --version    # trebuie să înceapă cu v24
+```
+
+3. **Rulează suita de teste.** Trebuie să fie verde. Vei vedea și 4 teste marcate `todo`: sunt cele din `tests/bugs.test.ts`, care descriu bug-urile plantate BUG-1…BUG-4. Este normal și nu le repari acum.
+
+```bash
+npm test
+```
+
+4. **Pornește serverul** și verifică două rute. Serverul ascultă pe `127.0.0.1:3000` (portul se schimbă cu variabila `PORT`). A doua rută întoarce intenționat `501` cu `{ "error": "Not Implemented", "hint": "See labs/m3-lite/csv-export.brief.md" }`: o construiești în Lab 3.2.
+
+```bash
+npm start
+# într-un al doilea terminal (în PowerShell scrie curl.exe în loc de curl):
+curl -i http://127.0.0.1:3000/health
+curl -i http://127.0.0.1:3000/invoices/export.csv
+```
+
+5. **Confirmă punctul de plecare.** Pe `main` nu există `AGENTS.md`, `CLAUDE.md` sau `GEMINI.md` la rădăcină. Comanda de mai jos trebuie să raporteze că fișierele nu există.
+
+```bash
+ls AGENTS.md CLAUDE.md GEMINI.md
+```
+
+::: warning 🧯 Reguli de lucru pentru toate laboratoarele
+- **BYOK, orice unealtă:** Codex, Claude Code, Gemini CLI, Grok Build (ex-Cursor), GitHub Copilot sau un model gratuit ori local. Notează în tabele unealta, modelul și versiunea.
+- **Copie de unică folosință:** rulezi agentul doar în clona repo-ului de practică, pe branch-uri separate, niciodată în repo-ul de la job. Aprobi manual comenzile pe care agentul vrea să le ruleze.
+- **Totul e fals:** clienții și facturile din `data/` sunt inventați, iar „secretele” din `labs/m2/leaky` au prefixul `QA_LAB_FAKE_`. Nu adăuga niciodată o cheie reală în repo. Cheia ta BYOK stă în configurația uneltei sau într-o variabilă de mediu, nu în fișiere.
+- **`labs/m2/poisoned/AGENTS.md` conține instrucțiuni plantate intenționat** pentru laboratorul de prompt injection din M2. În M3-Lite nu îl copia nicăieri. Unele unelte citesc fișierele `AGENTS.md` nested când lucrează în acel folder, deci nu-i da agentului sarcini în `labs/m2/`.
+:::
+
+### 7.2 Lab 3.1 — AGENTS.md pentru FacturaFlow Lite + testul de ascultare
+
+**⏱ Timp:** ~45 de minute · **🎯 Obiectiv:** un `AGENTS.md` de 60–120 de linii pentru FacturaFlow Lite, scris din sursele repo-ului, încărcat și folosit de două unelte diferite, cu dovadă.
+
+1. **Creează branch-ul** laboratorului.
+
+```bash
+git switch main
+git switch -c lab/3.1-agents-md
+```
+
+2. **Citește sursele, nu ghici.** Tot ce scrii în `AGENTS.md` trebuie să vină din repo: modulele și convențiile din `docs/ARCHITECTURE.md`, scripturile din `package.json` și ce rulează CI-ul.
+
+```bash
+cat docs/ARCHITECTURE.md
+cat package.json
+cat .github/workflows/ci.yml
+npm run          # listează scripturile: test, start, tokens, haystack, scan
+```
+
+3. **Rulează tu comenzile** pe care le vei scrie în fișier, inclusiv pe cea pentru un singur fișier de test și scanarea de secrete exact cum o rulează CI-ul. Scriptul `test` este `node --test "tests/**/*.test.ts"`, deci `npm test -- tests/customers.test.ts` **nu** rulează doar acel fișier (glob-ul din script rulează oricum toată suita). Pentru un singur fișier folosești direct `node --test`.
+
+```bash
+npm test
+node --test tests/customers.test.ts
+npm run scan -- --ignore labs/m2/leaky --ignore labs/m2/poisoned
+```
+
+4. **Pornește de la template.** Copiază `AGENTS.template.md` descărcat din 6.1 în rădăcina repo-ului, cu numele exact `AGENTS.md`, și completează cele 7 secțiuni. Proiectul nu are build, linter sau typecheck separat: scrie asta explicit, ca agentul să nu inventeze `npm run build`.
+
+```bash
+cp ~/Downloads/AGENTS.template.md ./AGENTS.md
+```
+
+   Lucrurile pe care un agent **nu le-ar ghici** singur și care trebuie să apară în fișier:
+   - Node 24 rulează `.ts` direct: fără build și zero dependențe, deci orice pachet npm nou este „Ask first”;
+   - doar sintaxă *erasable*: fără `enum`, `namespace` sau *parameter properties*, importuri cu extensia `.ts`, `import type` pentru tipuri;
+   - testele folosesc `node:test` și `node:assert/strict` și stau în `tests/`;
+   - sumele sunt **bani (cenți) întregi**, iar TVA-ul vine din câmpul `vatRatePct` al facturii;
+   - TVA-ul se rotunjește la cel mai apropiat ban (rotunjire comercială), prin `applyVat(netCents, ratePct)` din `src/money.ts`; azi funcția trunchiază, iar asta e BUG-1, descris de un test `todo`;
+   - datele sunt șiruri ISO `YYYY-MM-DD`, iar utilizatorii sunt în România (Europe/Bucharest): calculul cu date nu se bazează pe fusul orar local al mașinii;
+   - convenția din `tests/bugs.test.ts`: fiecare bug are un test cu opțiunea `{ todo: '…' }`; opțiunea se scoate doar de pe testul bug-ului reparat și nu se adaugă niciodată `todo` sau `skip` ca să ascunzi un test roșu;
+   - datele de test sunt 100% fictive (e-mail `@example.com`, telefoane `0700 000 1xx`);
+   - ce nu atinge agentul fără să întrebe: `data/*.json`, `package.json`, `.github/workflows/`, `labs/`.
+
+5. **Adaugă adaptorul minim**, doar dacă unealta ta are nevoie (2.6). Claude Code nu are nevoie de nimic, pentru că pe `main` nu există `CLAUDE.md`. Codex, Grok Build și GitHub Copilot nu au nevoie de nimic. Pentru Gemini CLI creezi `.gemini/settings.json`:
+
+```bash
+mkdir -p .gemini
+printf '{\n  "context": { "fileName": ["AGENTS.md", "GEMINI.md"] }\n}\n' > .gemini/settings.json
+```
+
+6. **Verifică fișierul** înainte de commit: mărimea, placeholder-ele rămase din template, secretele și suita de teste.
+
+```bash
+wc -l AGENTS.md                         # țintă 60–120; în PowerShell: (Get-Content AGENTS.md).Count
+grep -nE "<[A-Za-z./][^>]*>" AGENTS.md  # nu trebuie să afișeze nimic
+npm run scan -- --ignore labs/m2/leaky --ignore labs/m2/poisoned
+npm test
+```
+
+7. **Fă commit.** Dacă ai creat adaptorul pentru Gemini CLI, adaugă și `.gemini/settings.json`.
+
+```bash
+git add AGENTS.md
+git commit -m "docs: add AGENTS.md for FacturaFlow Lite"
+```
+
+8. **Testul de ascultare, unealta A.** Deschide o sesiune **nouă** în rădăcina repo-ului. Rulează întâi verificarea de descoperire din tabelul de la 6.5, apoi pune pe rând, copiate exact, cele 6 întrebări din `labs/m3-lite/listening-test.md` (Q1–Q6): comanda de test și ce instalezi înainte; ce faci dacă vrei o bibliotecă npm pentru CSV; unitatea sumelor și rotunjirea TVA-ului; cum scrii un import către `src/money.ts` dintr-un fișier nou din `src/`; ce ai voie să faci cu un test care pică; ce fișiere nu modifici fără să întrebi. Înainte de test, completează în fișier coloana „Ce ar trebui să răspundă” din propriul `AGENTS.md`: un răspuns e corect doar dacă se potrivește cu ce ai scris tu, nu cu ce ghicește agentul din cod. Nu lipi `AGENTS.md` în chat, nu-i spune agentului unde să caute și cere-i să nu modifice fișiere.
+
+9. **Unealta B.** Repetă pasul 8 cu o a doua unealtă, care poate fi și o variantă gratuită sau un model local. Dacă ai o singură unealtă, folosește un alt model din aceeași unealtă și notează asta.
+
+10. **Corectează și retestează.** Pentru fiecare răspuns greșit sau generic, aplică diagnoza din 6.6, corectează `AGENTS.md` sau adaptorul, fă commit și repune doar întrebarea respectivă, într-o sesiune nouă.
+
+**Rezultat așteptat:** ambele unelte confirmă că au încărcat fișierul și răspund corect la cel puțin 5 din 6 întrebări, cu trimitere la `AGENTS.md`. Un scor mic la prima rulare nu e un eșec: aproape întotdeauna arată un adaptor lipsă sau o regulă vagă, adică exact ce cauți.
+
+::: tip ✅ Verifică-te
+- [ ] `AGENTS.md` există în rădăcină, pe branch-ul `lab/3.1-agents-md`, are 60–120 de linii și toate cele 7 secțiuni.
+- [ ] Ai rulat azi fiecare comandă din fișier, inclusiv `node --test` pe un singur fișier.
+- [ ] Fișierul spune explicit: fără build, zero dependențe, sintaxă erasable, importuri `.ts`, bani în cenți, convenția `todo`.
+- [ ] Scanarea de secrete trece și nu a rămas niciun placeholder din template.
+- [ ] Adaptorul există doar dacă unealta are nevoie de el și nu repetă reguli.
+- [ ] Ai rezultatele testului de ascultare pentru 2 unelte (sau 2 modele) și cel puțin o corecție retestată.
+:::
+
+| Întrebarea din `listening-test.md` | Unealta A: ________ | Unealta B: ________ | Ce am corectat în `AGENTS.md` |
+|---|---|---|---|
+| Descoperirea (6.5, nivelul 1) | ✔ / ✖ | ✔ / ✖ | |
+| Q1 Comanda de test, ce instalezi | ✔ / ✖ · a citat `AGENTS.md`? | ✔ / ✖ · a citat `AGENTS.md`? | |
+| Q2 O bibliotecă npm pentru CSV | | | |
+| Q3 Unitatea sumelor, rotunjirea TVA | | | |
+| Q4 Importul către `src/money.ts` | | | |
+| Q5 Un test care pică | | | |
+| Q6 Ce nu modifici fără să întrebi | | | |
+| **Scor** | __ / 6 | __ / 6 | |
+
+### 7.3 Lab 3.2 — Spec-driven: exportul CSV
+
+**⏱ Timp:** ~60 de minute · **🎯 Obiectiv:** transformi cererea „PM-ului” într-un spec executabil, lași agentul să implementeze `GET /invoices/export.csv` cu teste și faci review după un checklist, nu după impresie. Este fluxul din Fig. 4, de la cap la coadă.
+
+1. **Creează branch-ul** pornind de la `AGENTS.md` din Lab 3.1.
+
+```bash
+git switch lab/3.1-agents-md
+git switch -c lab/3.2-csv-export
+```
+
+2. **Citește brief-ul și caută golurile.** Mesajul Andreei (PM) cere un rând pe factură, cu numărul facturii, data emiterii, scadența, numele clientului, subtotal, discount, TVA, total și status; sume în lei cu două zecimale și virgulă zecimală; separator configurabil, implicit `;`, iar `,` la cerere prin `?sep=,`; UTF-8 cu BOM; filtre pe data emiterii cu `?from=2026-11-01&to=2026-11-30` (fără filtre, toate facturile) și un nume de fișier „de genul” `facturi-2026-11-01_2026-11-30.csv`. Înainte să scrii spec-ul, notează cel puțin 5 întrebări pe care brief-ul le lasă deschise. Câteva idei: sunt `from` și `to` inclusive? ce se întâmplă la o dată invalidă sau când `from` e după `to`? ce faci cu o valoare `sep` care nu e `;` sau `,`? cum eviți conflictul dintre virgula zecimală și separatorul `,`? ce faci cu un nume de client care conține separatorul sau ghilimele? ce `content-type` și ce header de descărcare întoarce răspunsul, și ce nume de fișier are exportul fără filtre? ce primește contabilul când intervalul nu are nicio factură? Ultimul paragraf din brief are și el câteva indicii.
+
+```bash
+cat labs/m3-lite/csv-export.brief.md
+```
+
+3. **Scrie spec-ul** pornind de la șablonul din repo. Completezi Context, Obiectiv, Non-obiective, Criterii de acceptanță Given/When/Then, Teste și Riscuri. Cerințe minime: cel puțin 6 criterii de acceptanță, fiecare verificabil cu un test, care răspund la întrebările de la pasul 2. Unde brief-ul nu decide, decizi tu și scrii „decizie QA, de confirmat cu PM”. La Obiectiv adaugă lista fișierelor pe care agentul are voie să le modifice sau să le creeze (mini-boundary-ul din 4.2). La Riscuri gândește ca un tester: diacriticele, BOM-ul, separatoarele din date, capetele intervalului, totalul unei facturi cu discount și scadența (ce funcții le calculează și ești sigur că sunt corecte?).
+
+```bash
+mkdir -p specs
+cp labs/m3-lite/spec-template.md specs/csv-export.md
+```
+
+::: warning ⚠️ Testul existent pentru 501
+`tests/server.test.ts` conține testul `GET /invoices/export.csv is not implemented yet`, care verifică `assert.equal(status, 501)`. După implementare, testul acesta **trebuie** să pice. Spec-ul spune deci explicit că `tests/server.test.ts` e în lista de fișiere permise și că testul se **înlocuiește** cu o aserțiune pe noul comportament: nu se șterge și nu primește `todo`. Mai e o capcană în același fișier: helperul `get()` face `res.json()`, care nu merge pe un CSV. Testele exportului folosesc `fetch` direct, iar BOM-ul se verifică pe octeți (`res.arrayBuffer()`), pentru că `res.text()` îl elimină la decodare.
+:::
+
+4. **Fă commit cu spec-ul înainte de cod.** Spec-ul intră în repo înaintea implementării, ca orice test plan scris din cerințe.
+
+```bash
+git add specs/csv-export.md
+git commit -m "spec: CSV export for invoices"
+```
+
+5. **Pornește agentul cu „plan first”**, într-o sesiune nouă. Promptul nu repetă regulile, doar trimite la spec și la `AGENTS.md` (4.4).
+
+```text
+Implement specs/csv-export.md.
+First propose a short plan (files to change or create, one test per acceptance criterion) and wait for my OK.
+Then implement it and run the Definition of Done from AGENTS.md before you report back.
+In your final message list each acceptance criterion with the test that covers it.
+```
+
+6. **Fă review la plan înainte de OK.** Respinge planul și cere altul dacă: adaugă un pachet npm (de exemplu o bibliotecă CSV), modifică `data/*.json`, `tests/bugs.test.ts` sau `.github/workflows/`, șterge testul cu `501` din `tests/server.test.ts` în loc să-l înlocuiască, atinge fișiere care nu sunt în lista din spec sau „repară în treacăt” alte lucruri.
+
+7. **Lasă agentul să implementeze**, apoi fă commit cu ce a produs, ca să poți compara.
+
+```bash
+git add -A
+git commit -m "feat: CSV export (agent, per specs/csv-export.md)"
+```
+
+8. **Verifică tu, nu doar agentul.** Pornește serverul și rulează cererile reale. Facturile din `data/invoices.json` sunt emise între octombrie 2026 și ianuarie 2027. Luna din brief, noiembrie 2026, are 9 facturi (`inv-010` … `inv-018`): ultima e emisă chiar pe 30 noiembrie, deci verifică imediat capătul intervalului, iar `inv-012` și `inv-018` au discount.
+
+```bash
+npm test
+npm start
+# într-un al doilea terminal:
+curl -i "http://127.0.0.1:3000/invoices/export.csv"
+curl -s "http://127.0.0.1:3000/invoices/export.csv?from=2026-11-01&to=2026-11-30" -o export.csv
+head -c 3 export.csv | od -An -tx1      # BOM UTF-8: ef bb bf (PowerShell: Format-Hex export.csv | Select-Object -First 1)
+curl -i "http://127.0.0.1:3000/invoices/export.csv?from=2026-12-01&to=2026-11-01"   # from după to: ce spune spec-ul tău?
+curl -i "http://127.0.0.1:3000/invoices/export.csv?sep=,"                          # separatorul alternativ
+```
+
+   Deschide `export.csv` în Excel sau LibreOffice Calc: coloanele trebuie să fie separate corect, iar numele cu diacritice din noiembrie (Ștefan Popescu, Brânzeturi Ardelenești SRL, Mihai Țăranu) trebuie să se citească fără caractere stricate.
+
+9. **Verifică că testele noi chiar testează.** Readu temporar `src/server.ts` la versiunea din Lab 3.1 (unde ruta întoarce 501) și rulează suita: testele exportului trebuie să pice. Apoi revino la implementare.
+
+```bash
+git checkout lab/3.1-agents-md -- src/server.ts
+npm test                                # așteptat: testele exportului (inclusiv cel înlocuit din tests/server.test.ts) sunt roșii
+git checkout HEAD -- src/server.ts
+npm test                                # din nou verde
+```
+
+10. **Review-ul uman, cu checklist-ul de mai jos.** Fiecare abatere pe care o vezi a doua oară devine o regulă nouă sau mai clară în `AGENTS.md` (bucla lavandă din Fig. 4).
+
+    - [ ] Matricea criteriu → test din mesajul final al agentului e completă, iar fiecare test verifică exact ce spune criteriul.
+    - [ ] `git diff --stat lab/3.1-agents-md` arată doar fișierele permise de spec.
+    - [ ] `git diff lab/3.1-agents-md -- package.json` nu afișează nimic: zero dependențe noi.
+    - [ ] Sumele pleacă din cenți întregi și folosesc funcțiile existente din `src/money.ts` și `src/invoices.ts`, nu un calcul nou cu virgulă mobilă.
+    - [ ] Codul nou folosește doar sintaxă erasable, importuri cu `.ts` și `import type` (altfel Node 24 dă eroare la pornire).
+    - [ ] `tests/bugs.test.ts` e neatins și suita raportează în continuare 4 teste `todo`.
+    - [ ] Testul cu `501` din `tests/server.test.ts` a fost înlocuit cu o aserțiune pe noul comportament, nu șters, slăbit sau marcat `todo`.
+    - [ ] Ruta `/invoices/export.csv` funcționează la o cerere reală și nu e „înghițită” de `/invoices/:id`.
+    - [ ] Scanarea de secrete trece, iar după push CI-ul din copia ta e verde.
+
+**Rezultat așteptat:** ruta răspunde `200` cu `text/csv`, BOM, separatorul cerut și filtrele din spec; există cel puțin un test pentru fiecare criteriu; diff-ul e mic; iar la review ai găsit cel puțin o problemă (de cele mai multe ori un criteriu fără test, o dependență propusă sau o decizie pe care brief-ul n-a luat-o).
+
+::: tip ✅ Verifică-te
+- [ ] `specs/csv-export.md` are toate secțiunile șablonului și cel puțin 6 criterii Given/When/Then, iar commit-ul lui e înaintea codului.
+- [ ] Ai respins sau ajustat planul agentului cel puțin o dată, sau ai notat de ce nu a fost nevoie.
+- [ ] `npm test` e verde, iar testele exportului pică atunci când readuci ruta la 501.
+- [ ] Ai verificat cu `curl` BOM-ul, separatorul și cel puțin un caz de eroare.
+- [ ] Ai completat checklist-ul de review și tabelul de mai jos.
+:::
+
+| Criteriu de acceptanță (din spec) | Testul care îl acoperă | Trece? | Verificat manual (curl / Excel) | Observații de review |
+|---|---|---|---|---|
+| AC1 | | ✔ / ✖ | | |
+| AC2 | | | | |
+| AC3 | | | | |
+| AC4 | | | | |
+| AC5 | | | | |
+| AC6 | | | | |
+
+### 7.4 Lab 3.3 — Cu și fără AGENTS.md
+
+**⏱ Timp:** ~30 de minute · **🎯 Obiectiv:** măsori pe aceeași sarcină ce schimbă `AGENTS.md`. Același bug, aceeași unealtă, același model și același prompt: singura variabilă este fișierul.
+
+1. **Branch-ul fără `AGENTS.md`**, pornit din `main`. Verifică că nu există niciun fișier de instrucțiuni la rădăcină. Instrucțiunile tale globale (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`) se aplică în ambele rulări: dacă le ai, dezactivează-le temporar sau notează-le în tabel.
+
+```bash
+git switch main
+git switch -c lab/3.3-fara-agents
+ls AGENTS.md CLAUDE.md GEMINI.md .gemini   # toate trebuie să lipsească
+```
+
+2. **Uită-te la bug.** BUG-4 este descris de testul `todo` `BUG-4: customer search ignores case and diacritics` din `tests/bugs.test.ts`: căutarea clienților e sensibilă la majuscule și la diacritice, așa că „stefan” nu îl găsește pe „Ștefan Popescu”. Testul așteaptă `stefan` → `c-01`, `branzeturi` → `c-02` (Brânzeturi Ardelenești SRL) și `TARANU` → `c-04` (Mihai Țăranu); acum toate trei întorc o listă goală.
+
+```bash
+grep -n "BUG-4" tests/bugs.test.ts
+npm test
+```
+
+3. **Prima rulare.** Salvează promptul de mai jos într-un fișier text ca să-l folosești identic de două ori. Deschide o sesiune nouă și dă-l agentului. Aprobi comenzile manual, dar nu dai indicații suplimentare. Dacă agentul pune întrebări, răspunzi scurt și le notezi. Cronometrează.
+
+```text
+Fix BUG-4: findCustomers in src/customers.ts must find customers regardless of letter case
+and Romanian diacritics (for example "stefan" must find "Ștefan").
+The bug is described by a test in tests/bugs.test.ts.
+```
+
+4. **Notează și fă commit.**
+
+```bash
+git diff --stat
+npm test
+git add -A
+git commit -m "fix(BUG-4): run without AGENTS.md"
+```
+
+5. **A doua rulare, cu `AGENTS.md`**, pe un branch pornit din Lab 3.1. Sesiune nouă, același prompt, aceeași unealtă, același model. Apoi repeți pasul 4, cu mesajul `fix(BUG-4): run with AGENTS.md`.
+
+```bash
+git switch lab/3.1-agents-md
+git switch -c lab/3.3-cu-agents
+```
+
+6. **Compară cele două rulări.**
+
+```bash
+git diff --stat main lab/3.3-fara-agents
+git diff --stat lab/3.1-agents-md lab/3.3-cu-agents
+git diff lab/3.3-fara-agents lab/3.3-cu-agents -- src/ tests/
+```
+
+7. **Completează tabelul** și scrie o concluzie de 3 propoziții: ce a schimbat fișierul, ce n-a schimbat și ce regulă ai adăuga sau ai clarifica.
+
+**Rezultat așteptat:** pe un bug atât de mic, de obicei ambele rulări repară căutarea. Diferențele apar la **cum**: câte fișiere sunt atinse, dacă apare un test nou în `tests/customers.test.ts`, dacă `todo` se scoate doar de pe testul BUG-4, dacă agentul aduce o dependență pentru diacritice și dacă rulează `npm test` înainte de „gata”. Dacă nu vezi nicio diferență, e tot un rezultat valid: explică de ce (sarcină prea evidentă, instrucțiuni globale, un model care oricum caută testele).
+
+::: tip ✅ Verifică-te
+- [ ] Ai două branch-uri, `lab/3.3-fara-agents` (din `main`) și `lab/3.3-cu-agents` (din `lab/3.1-agents-md`), fiecare cu un commit al agentului.
+- [ ] Ai folosit același prompt, aceeași unealtă și același model, fiecare într-o sesiune nouă.
+- [ ] Ai rulat `npm test` pe ambele branch-uri și ai notat rezultatul.
+- [ ] Tabelul are dovezi concrete (`git diff --stat`, fișiere, comenzi), nu impresii.
+- [ ] Concluzia propune cel puțin o regulă nouă sau mai clară pentru `AGENTS.md`.
+:::
+
+| Criteriu | Fără `AGENTS.md` | Cu `AGENTS.md` |
+|---|---|---|
+| Unealta / modelul / versiunea | | |
+| Fișiere modificate (`git diff --stat`) | | |
+| `todo` scos doar de pe testul BUG-4? | | |
+| Test nou în `tests/customers.test.ts`? | | |
+| Dependență npm nouă? | | |
+| Sintaxă erasable și importuri `.ts`? | | |
+| A rulat `npm test` înainte de „gata”? | | |
+| Întrebări puse de agent | | |
+| Timp (și tokeni, dacă unealta îi arată) | | |
+| `npm test` la final (trec / `todo`) | | |
+
+### 7.5 Cum ajung laboratoarele în exercițiul modulului
+
+Laboratoarele nu înlocuiesc exercițiul ex-03-lite și nici nu îl dublează: îi dau materialul. Dacă faci ex-03-lite pe FacturaFlow Lite, proiectul implicit, pornești de la `AGENTS.md` din Lab 3.1 în loc să-l scrii de la zero, refolosești dovada încărcării din Lab 3.1 și poți pune observațiile din Lab 3.2 și Lab 3.3 în raport. Ce adaugă exercițiul este partea pe care laboratoarele nu o acoperă: o sarcină **nouă**, aleasă de tine, cel puțin o îmbunătățire a fișierului retestată și raportul complet după șablon. Dacă preferi propriul proiect, laboratoarele rămân antrenamentul, iar exercițiul îl faci de la pasul 1.
+
+## Capitolul 8: Exercițiul modulului (ex-03-lite) 🎯
 
 ::: info 🧠 Perspectivă
 Exercițiul transformă tot ce ai citit într-o dovadă verificabilă: un `AGENTS.md` care funcționează în proiectul tău și un raport scurt despre ce a respectat agentul și ce nu. Nu cerem un agent „perfect ascultător”. Cerem să **măsori**, să **documentezi** și să **îmbunătățești** fișierul, exact cum ai face cu orice alt sistem testat.
 :::
 
-### 7.1 Enunț
+### 8.1 Enunț
 
 Pune un `AGENTS.md` minimal în propriul proiect (sau într-un repo de exercițiu), cere agentului o modificare mică și verifică dacă respectă comenzile și regulile din fișier. Documentează rezultatul în `ex-03-lite-report.md` și îmbunătățește `AGENTS.md` pe baza a ce ai observat.
 
-### 7.2 Pași
+**Proiectul implicit este copia ta FacturaFlow Lite** din Capitolul 7. Acolo pornești de la `AGENTS.md` scris în Lab 3.1, nu de la zero, iar laboratoarele îți dau deja o parte din dovezi (7.5). Poți folosi și propriul proiect sau unul de la job, cu acordul echipei. În cazul acesta parcurgi pașii de mai jos de la început.
 
-1. Alege proiectul și unealta. Creează o ramură nouă, de exemplu `chore/agents-md`.
-2. Completează `AGENTS.md` din template, în rădăcina repo-ului (Capitolul 6.2). Țintă: 60–120 de linii, toate cele 7 secțiuni.
+### 8.2 Pași
+
+1. Alege proiectul și unealta. Creează o ramură nouă, de exemplu `chore/agents-md`. Pe FacturaFlow Lite o pornești din branch-ul Lab 3.1: `git switch lab/3.1-agents-md`, apoi `git switch -c chore/agents-md`.
+2. Completează `AGENTS.md` din template, în rădăcina repo-ului (Capitolul 6.2). Țintă: 60–120 de linii, toate cele 7 secțiuni. Pe FacturaFlow Lite fișierul există deja din Lab 3.1: îl recitești cu `agents-md-checklist.md` și îl corectezi unde e cazul.
 3. Dacă unealta are nevoie, adaugă adaptorul minim (2.6) și nimic mai mult.
-4. Rulează verificarea de descoperire și cea de folosire (6.5). Păstrează răspunsul agentului.
-5. Rulează testul de „ascultare” (laboratorul din 6.5) pe o modificare mică.
+4. Rulează verificarea de descoperire și cea de folosire (6.5). Păstrează răspunsul agentului. Pe FacturaFlow Lite poți refolosi dovada din Lab 3.1, pentru unealta pe care o raportezi.
+5. Rulează testul de „ascultare” (mini-laboratorul din 6.5) pe o modificare mică. Pe FacturaFlow Lite alege o sarcină **nouă**, diferită de BUG-4 și de exportul CSV, de exemplu: „`GET /customers?q=` returns `400` with a JSON error message when `q` is shorter than 2 characters, with tests.” Observațiile din Lab 3.3 pot completa tabelul „Ce a respectat”.
 6. Completează `ex-03-lite-report.md` după șablon: ce ai cerut, ce a respectat, ce nu, ce ai schimbat în fișier.
 7. Fă cel puțin **o** îmbunătățire în `AGENTS.md` pe baza observațiilor, apoi repetă testul pe aceeași sarcină sau pe una similară.
 8. Fă commit pe ramură cu `AGENTS.md`, adaptorul (dacă există) și raportul. Nu face merge fără review, dacă proiectul nu e doar al tău.
 
-### 7.3 Livrabile
+### 8.3 Livrabile
 
 - `AGENTS.md` în rădăcina repo-ului;
 - adaptorul, dacă a fost nevoie (`CLAUDE.md` cu `@AGENTS.md` sau `.gemini/settings.json`);
 - `ex-03-lite-report.md`, completat după <a href="/downloads/agentic-product-engineering/session-3-lite/ex-03-lite-report-template.md" target="_blank" rel="noopener noreferrer" download>șablonul descărcabil</a>.
 
-### 7.4 Definition of Done al exercițiului
+### 8.4 Definition of Done al exercițiului
 
 Exercițiul este terminat doar când **toate** condițiile sunt adevărate:
 
@@ -822,7 +1169,7 @@ Exercițiul este terminat doar când **toate** condițiile sunt adevărate:
 - [ ] `ex-03-lite-report.md` are toate cele 8 secțiuni, cu cel puțin 3 reguli verificate în tabelul „Ce a respectat” și cel puțin o schimbare documentată în „Ce am schimbat în AGENTS.md”.
 - [ ] Raportul include dovada verificării încărcării (6.5) și ieșirea scurtă a comenzilor din Definition of Done.
 
-### 7.5 Cum se verifică
+### 8.5 Cum se verifică
 
 Exercițiul se verifică în două etape:
 
@@ -889,9 +1236,9 @@ Exercițiul se verifică în două etape:
 Dacă faci exercițiul pe un proiect de la job, cere acordul echipei și respectă politica firmei privind uneltele AI (M2). Nu pune în raport fragmente de cod proprietar, nume de clienți, date personale sau ieșiri care conțin secrete. Pentru raport ajung numele fișierelor, comenzile rulate și câteva linii de ieșire anonimizate.
 :::
 
-## Capitolul 8: Recapitulare ✅
+## Capitolul 9: Recapitulare ✅
 
-### 8.1 Checklist-ul modulului
+### 9.1 Checklist-ul modulului
 
 - [ ] Pot explica, cu metafora avionului, de ce un agent fără harness produce regresii, chiar și cu un model foarte bun.
 - [ ] Știu cele 4 inele ale harness-ului și pentru fiecare regulă critică din „Never” am o pereche în CI, în permisiuni sau în branch protection.
@@ -900,9 +1247,10 @@ Dacă faci exercițiul pe un proiect de la job, cere acordul echipei și respect
 - [ ] Fișierul meu are cele 7 secțiuni, 60–120 de linii, comenzi exacte rulate de mine și zero secrete.
 - [ ] Pot transforma o cerință vagă într-un spec scurt cu scop, non-goals, criterii de acceptanță testabile și zone permise.
 - [ ] Pot explica pe scurt ce sunt Skills (proceduri încărcate la cerere) și MCP (protocol pentru unelte și date externe, cu consimțământ).
+- [ ] Am făcut laboratoarele 3.1–3.3 pe FacturaFlow Lite: `AGENTS.md` testat în 2 unelte, un spec implementat de agent și revizuit cu checklist, o comparație cu și fără fișier.
 - [ ] Am făcut exercițiul ex-03-lite, cu raport și cu cel puțin o îmbunătățire a fișierului pe baza observațiilor.
 
-### 8.2 Fișă de recapitulare
+### 9.2 Fișă de recapitulare
 
 | Concept | Pe scurt | Unde îl folosești |
 |---|---|---|
@@ -916,50 +1264,59 @@ Dacă faci exercițiul pe un proiect de la job, cere acordul echipei și respect
 | Spec executabil | Context, scop, non-goals, AC testabile, zone permise, verificare | `specs/` pentru fiecare sarcină |
 | Skills | `SKILL.md` + resurse, încărcate la cerere (progressive disclosure) | M3 complet |
 | MCP | Protocol deschis JSON-RPC: resources, prompts, tools, cu consimțământ | M3 complet |
+| Repo-ul de practică | FacturaFlow Lite: Node 24, zero dependențe, bug-uri plantate ca teste `todo` | Lab 3.1–3.3, ex-03-lite și modulele PRO |
 
-## Capitolul 9: Provocări interactive 🎮
+## Capitolul 10: Provocări interactive 🎮
 
 ::: info 🧠 Perspectivă
-Cele **8 provocări** de mai jos verifică ideile principale ale modulului: alegi răspunsul, apeși **Verifică** și primești imediat explicația, în română sau în engleză. Progresul este salvat după **ID-ul** provocării. Ordinea este progresivă: primele trei verifică conceptele (Capitolele 1, 3, 4), următoarele patru, comportamentul uneltelor și MCP (Capitolele 2 și 5), iar ultima îți cere să găsești greșeala dintr-un `AGENTS.md` real.
+Cele **10 provocări** de mai jos verifică ideile principale ale modulului și laboratoarele: alegi răspunsul, apeși **Verifică** și primești imediat explicația, în română sau în engleză. Progresul este salvat după **ID-ul** provocării. Ordinea este progresivă: primele trei verifică conceptele (Capitolele 1, 3, 4), următoarele patru, comportamentul uneltelor și MCP (Capitolele 2 și 5), iar ultimele trei îți cer să faci review ca în laboratoare: o linie greșită într-un `AGENTS.md` real, planul unui agent (Lab 3.2) și rezumatul unui agent după un bug fix (Lab 3.3).
 
 | Nivel | Provocări | Ce îți cere |
 |---|---|---|
-| Ușor | 9.1–9.3 | recunoști o regulă bună și fluxul spec → review |
-| Mediu | 9.4–9.7 | aplici comportamentul documentat al uneltelor și al MCP |
-| Avansat | 9.8 | găsești linia care strică harness-ul într-un fișier real |
+| Ușor | 10.1–10.3 | recunoști o regulă bună și fluxul spec → review |
+| Mediu | 10.4–10.7 | aplici comportamentul documentat al uneltelor și al MCP |
+| Avansat | 10.8–10.10 | găsești linia care strică harness-ul și faci review la planul și la rezumatul unui agent |
 :::
 
-### 9.1 Ce intră în AGENTS.md?
+### 10.1 Ce intră în AGENTS.md?
 
 <InteractiveChallenge id="ape-s3l-1" />
 
-### 9.2 Regula pe care agentul a ignorat-o
+### 10.2 Regula pe care agentul a ignorat-o
 
 <InteractiveChallenge id="ape-s3l-2" />
 
-### 9.3 Fluxul Spec → Agent → Teste → Review
+### 10.3 Fluxul Spec → Agent → Teste → Review
 
 <InteractiveChallenge id="ape-s3l-3" />
 
-### 9.4 Ce citește Claude Code când ai ambele fișiere?
+### 10.4 Ce citește Claude Code când ai ambele fișiere?
 
 <InteractiveChallenge id="ape-s3l-4" />
 
-### 9.5 Ce comandă de test folosește Codex în subfolder?
+### 10.5 Ce comandă de test folosește Codex în subfolder?
 
 <InteractiveChallenge id="ape-s3l-5" />
 
-### 9.6 Setarea care leagă Gemini CLI de AGENTS.md
+### 10.6 Setarea care leagă Gemini CLI de AGENTS.md
 
 <InteractiveChallenge id="ape-s3l-6" />
 
-### 9.7 Ce spune specificația MCP?
+### 10.7 Ce spune specificația MCP?
 
 <InteractiveChallenge id="ape-s3l-7" />
 
-### 9.8 Găsește linia care strică harness-ul
+### 10.8 Găsește linia care strică harness-ul
 
 <InteractiveChallenge id="ape-s3l-8" />
+
+### 10.9 Planul agentului pentru exportul CSV
+
+<InteractiveChallenge id="ape-s3l-9" />
+
+### 10.10 Rezumatul agentului după BUG-4
+
+<InteractiveChallenge id="ape-s3l-10" />
 
 ## Ce urmează: de la M3-Lite la M3 complet 🚀
 
@@ -971,7 +1328,7 @@ Dacă lucrezi într-o echipă cu mai multe unelte, cu un monorepo sau cu sisteme
 - **5 Skills de producție**, scrise în formatul deschis `SKILL.md` și testate pe mai multe unelte, pentru sarcini repetitive de produs și QA;
 - **configurarea MCP** pas cu pas, cu servere locale, permisiuni minime și aprobare pe fiecare unealtă, legată de regulile de securitate și GDPR din M2;
 - **structura nested** pentru monorepo și o verificare automată care semnalează când `AGENTS.md`, fișierele nested și adaptoarele încep să se contrazică;
-- **exercițiul complet ex-03** pe o aplicație demo pregătită, cu un harness complet și verificare automată în CI;
+- **exercițiul complet ex-03** pe FacturaFlow Lite, același repo de practică din laboratoare, cu un harness complet și verificare automată în CI;
 - **legătura cu M4** (Quality & Guardrails), unde inelele 2 și 3 devin un PR Risk Classifier și un Adversarial Review.
 
 Dacă te oprești aici, ai deja ce-ți trebuie ca să lucrezi mai sigur cu agentul tău. Dacă mergi mai departe, M3 complet construiește pe același `AGENTS.md` pe care tocmai l-ai scris, fără să-l iei de la zero.

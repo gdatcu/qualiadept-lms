@@ -11,6 +11,7 @@ Mulți colegi din QA, din dezvoltare și din product management au astăzi aceea
 - să calculezi **costul per task** din prețul per milion de tokeni, inclusiv efectul iterațiilor și al istoricului de conversație;
 - să alegi **nivelul de model** potrivit pentru un task cu un tabel de decizie, în loc să folosești „cel mai bun model” pentru orice;
 - să aplici trei obiceiuri care reduc risipa de tokeni: **context curat**, **sesiuni scurte** și **prompturi refolosibile**;
+- să **măsori singur**, pe un repo de practică comun, tokenii unui prompt în română și în engleză, costul unor task-uri reale și diferența dintre un model ieftin și unul scump pe același bug;
 - să completezi **auditul propriului workflow** și să alegi **3 task-uri repetitive** pe care le delegi agenților, fiecare cu cost estimat și mod de verificare.
 
 ::: info 🔑 BYOK: aduci propriul cont
@@ -189,7 +190,7 @@ Ce putem spune cu prudență:
 Practic: nu e nevoie să scrii totul în engleză. Pentru conversații scurte, diferența e de cenți sau mai puțin. Pentru instrucțiuni lungi, refolosite de sute de ori (fișiere de reguli pentru agenți, system prompts, șabloane), merită să măsori ambele variante și să alegi informat.
 
 ::: tip 💡 Cum măsori, nu ghicești
-OpenAI oferă un Tokenizer online și biblioteca `tiktoken`, plus un endpoint de numărare a tokenilor de input pentru Responses API, care, conform documentației, nu se facturează. Anthropic oferă endpoint-ul `count_tokens`, care numără tokenii unui mesaj (cu system prompt, unelte, imagini) înainte să îl trimiți. Pune același text în română și în engleză, notează ambele cifre și calculează diferența procentuală. Vei folosi cifra ta în calculator.
+OpenAI oferă un Tokenizer online și biblioteca `tiktoken`, plus un endpoint de numărare a tokenilor de input pentru Responses API, care, conform documentației, nu se facturează. Anthropic oferă endpoint-ul `count_tokens`, care numără tokenii unui mesaj (cu system prompt, unelte, imagini) înainte să îl trimiți. Pune același text în română și în engleză, notează ambele cifre și calculează diferența procentuală. Vei folosi cifra ta în calculator. Faci exact această măsurătoare, pas cu pas, în **Lab 1.1** (Capitolul 8).
 :::
 
 ```bash
@@ -644,27 +645,367 @@ cost_lunar_local ≈ pret_hardware / luni_folosire + kW × ore_luna × tarif_lei
 ```
 :::
 
-## Capitolul 8: Exercițiul modulului (ex-01): auditul propriului workflow 🛠️
+## Capitolul 8: Laboratoare practice 🧪
 
-### 8.1 Enunț
+::: info 🧠 Perspectivă
+Până acum ai lucrat cu formule, tabele și exemple calculate. Laboratoarele de mai jos te pun să **măsori singur**, pe un proiect mic și comun pentru toți cursanții: câți tokeni are un prompt în română față de engleză, cât costă trei task-uri reale de cod și ce primești, concret, când dai același task unui model ieftin și unuia scump. Proiectul e fictiv și sigur, așa că poți greși liniștit. Cifrele pe care le obții aici sunt ale tale, pe contul tău, și le vei folosi în exercițiul modulului (Capitolul 9).
+:::
+
+| Laborator | Ce măsori | Timp |
+|---|---|---|
+| **Lab 1.1** | Tokenii aceluiași text în română și în engleză | ~30 min |
+| **Lab 1.2** | Costul estimat a 3 task-uri reale pe 2–3 modele | ~30 min |
+| **Lab 1.3** | Același bug reparat de două modele: teste, tokeni, timp, diff | ~45 min |
+| **Lab 1.4** | Jurnalul tău de tokeni, 5 zile | temă de acasă |
+
+### 8.1 Pregătește repo-ul de practică
+
+Toate laboratoarele din modulele gratuite (și, mai târziu, modulele PRO) folosesc același repository public: **[qualiadept-agentic-lab](https://github.com/gdatcu/qualiadept-agentic-lab)**, cu aplicația **FacturaFlow Lite**, un mini-API de facturare scris în TypeScript pentru o firmă fictivă. Aplicația rulează direct cu Node, fără build și fără dependențe npm, deci nu ai nevoie de `npm install` și poți lucra și offline.
+
+1. **Fă-ți propria copie.** Pe pagina repo-ului apasă **Use this template → Create a new repository** (îți recomandăm un repo **privat**, pentru că în Lab 1.4 vei nota detalii despre munca ta), apoi clonează-l. Alternativ, clonezi direct repo-ul original:
+
+   ```bash
+   # varianta 1: copia ta, creată din template
+   git clone https://github.com/<contul-tau>/<numele-repo-ului>.git
+   cd <numele-repo-ului>
+   # varianta 2: direct repo-ul original
+   git clone https://github.com/gdatcu/qualiadept-agentic-lab.git
+   cd qualiadept-agentic-lab
+   ```
+
+2. **Verifică Node.** Ai nevoie de **Node 24 LTS** (rulează TypeScript direct, prin *type stripping*).
+
+   ```bash
+   node --version   # trebuie să înceapă cu v24
+   ```
+
+3. **Rulează testele.** Suita trebuie să fie **verde** înainte de orice laborator.
+
+   ```bash
+   npm test
+   ```
+
+   Scriptul `test` rulează `node --test "tests/**/*.test.ts"`, adică test runner-ul inclus în Node, pe toate fișierele de test. În rezumatul de la final vei vedea `tests 28`, `fail 0` și **`todo 4`**. Cele 4 teste `todo` sunt în `tests/bugs.test.ts` și descriu patru bug-uri plantate intenționat (BUG-1…BUG-4). Fiecare are, ca al doilea argument al lui `test(...)`, o opțiune de forma `{ todo: 'BUG-1: …' }`, cu simptomul scris în română: testul rulează și pică, dar runner-ul îl raportează ca `todo`, nu ca eșec, așa că suita rămâne verde. Când repari un bug, ștergi opțiunea și testul devine unul obișnuit, care trebuie să treacă. Pe BUG-1 îl repari în Lab 1.3; BUG-4 vine în M3-Lite, iar BUG-2 și BUG-3 în modulele următoare.
+
+4. **Alege-ți unealta (BYOK).** Merge orice unealtă și orice model: Claude Code, Codex, Gemini CLI, Cursor, un chat obișnuit în care lipești fișierele sau un model local prin Ollama. Pentru modele locale, amintește-ți din 4.5 că Ollama pornește implicit cu o fereastră de context de 4.096 de tokeni, prea mică pentru a lucra pe mai multe fișiere; mărește-o din configurare.
+
+5. **Pentru fiecare laborator, pornește de la `main` curat.** `git status` nu trebuie să arate modificări înainte să lași un agent să lucreze.
+
+::: warning 🧯 Agenții lucrează într-o copie de unică folosință
+- Rulează agenții **doar în copia de practică**, niciodată într-un repo de la serviciu. Dacă ceva o ia razna, ștergi folderul și clonezi din nou.
+- Toate datele din repo (clienți, facturi, e-mailuri `@example.com`, telefoane) și toate „secretele” (de exemplu cele cu prefixul `QA_LAB_FAKE_`, pe care le vânezi în Modulul 2) sunt **false**. Nu adăuga niciodată date reale sau chei reale în repo.
+- Cheia ta API, dacă o folosești, stă **doar într-o variabilă de mediu** din terminal, nu într-un fișier din repo.
+- Aprobă manual comenzile pe care agentul vrea să le ruleze, mai ales la primele laboratoare. Vrei să vezi ce face, nu doar rezultatul.
+:::
+
+### 8.2 Lab 1.1: Măsoară-ți tokenii (RO vs. EN)
+
+**⏱ Timp:** ~30 min · **🎯 Obiectiv:** afli, cu cifre măsurate de tine, cu câte procente mai mulți (sau mai puțini) tokeni consumă aceleași 5 prompturi de lucru în română față de engleză, pe modelul pe care îl folosești.
+
+În 3.2 am spus că, pentru română, nu există la data scrierii o măsurătoare oficială publicată de furnizori. Laboratorul acesta e locul în care îți faci propria măsurătoare.
+
+**Pași**
+
+1. Deschide `labs/m1/prompts.ro.md` și `labs/m1/prompts.en.md`. Fiecare are 5 prompturi reale de lucru (`## P1` … `## P5`), iar varianta în engleză este traducerea fidelă a celei în română. Citește-le pe diagonală ca să știi ce măsori.
+2. Rulează **estimarea offline** (nu are nevoie de cheie și nu trimite nimic pe internet):
+
+   ```bash
+   npm run tokens -- labs/m1/prompts.ro.md labs/m1/prompts.en.md
+   ```
+
+   Pentru fiecare fișier, scriptul afișează un tabel cu câte o linie pe secțiune (`(intro)`, apoi `P1` … `P5`, adică fiecare titlu `## `) și o linie `TOTAL`. Coloanele sunt `chars`, `words`, `~tok (chars/4)`, `~tok (words*1.3)` și `exact`. La final, tabelul `# Summary` pune cele două fișiere unul sub altul. Atenție la sufixul `x1.00` de lângă numele fișierului: e raportul față de **primul** fișier din comandă (aici, cel în română), deci nu e diferența RO vs. EN pe care o cauți. Notează în tabelul tău cele două estimări de pe liniile `TOTAL` și calculează singur diferența la pasul 4.
+
+   ```text
+   file / section  chars  words  ~tok (chars/4)  ~tok (words*1.3)  exact
+   --------------  -----  -----  --------------  ----------------  -----
+   (intro)           ...    ...             ...               ...      -
+   P1                ...    ...             ...               ...      -
+   ...
+   TOTAL             ...    ...             ...               ...      -
+   ```
+3. **Opțional, numărare exactă (BYOK).** Dacă ai o cheie Anthropic sau Gemini, scriptul cere numărul exact de tokeni de la API-ul furnizorului (`count_tokens` la Anthropic, `countTokens` la Gemini). Pui cheia doar în sesiunea curentă de terminal și alegi modelul cu variabila `TOKEN_MODEL` (ID-ul exact îl iei din documentația furnizorului):
+
+   ```bash
+   # bash / zsh / Git Bash (cheia nu rămâne în istoricul comenzilor)
+   read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY   # sau GEMINI_API_KEY
+   export TOKEN_MODEL="<id-ul-modelului>"
+   npm run tokens -- labs/m1/prompts.ro.md labs/m1/prompts.en.md
+   unset ANTHROPIC_API_KEY
+   ```
+
+   ```powershell
+   # Windows PowerShell
+   $env:ANTHROPIC_API_KEY = Read-Host "Cheia API"           # sau GEMINI_API_KEY
+   $env:TOKEN_MODEL = "<id-ul-modelului>"
+   npm run tokens -- labs/m1/prompts.ro.md labs/m1/prompts.en.md
+   Remove-Item Env:ANTHROPIC_API_KEY
+   ```
+
+   Numărul exact apare în coloana `exact` de pe liniile `TOTAL` și din `# Summary`, de forma `1234 (anthropic)` sau `1234 (gemini)`; liniile pe secțiuni rămân cu `-`, pentru că scriptul cere numărarea exactă doar pentru fișierul întreg. Dacă ai setat ambele chei, se folosește cea Anthropic. Scriptul nu are un model implicit: dacă uiți `TOKEN_MODEL`, coloana afișează `set TOKEN_MODEL`, iar dacă API-ul refuză cererea vezi `error` și un mesaj `Exact count failed for …`. Scriptul nu salvează și nu afișează cheia. Verifică în documentația furnizorului dacă numărarea tokenilor e gratuită pe contul tău și ce limite are. Dacă nu ai cheie, poți folosi Tokenizer-ul online al OpenAI (vezi 3.2): lipești pe rând conținutul celor două fișiere și notezi cifrele.
+4. **Calculează diferența**, cu engleza ca bază:
+
+   ```text
+   diferență (%) = (tokeni_RO − tokeni_EN) / tokeni_EN × 100
+   ```
+
+5. **Opțional, pe prompt.** Estimările offline pe `P1` … `P5` le ai deja în tabelul scriptului. Pentru cifre exacte pe fiecare prompt, lipești pe rând secțiunile în tokenizer-ul online sau copiezi un prompt într-un fișier temporar și rulezi `npm run tokens` pe el. Notează care prompt are cea mai mare diferență. Prompturile cu mult cod, nume de fișiere și termeni tehnici în engleză tind să difere mai puțin decât cele cu text curgător, dar verifică pe cifrele tale.
+6. **Răspunde la întrebarea deschisă** (3–5 propoziții, în fișierul tău de notițe): *Ce ai măsurat pentru română, pe ce model și la ce dată? De unde crezi că vine diferența? Dacă ai un fișier de instrucțiuni pentru agent folosit de 200 de ori pe lună, l-ai scrie în română sau în engleză, și ce câștigi sau pierzi în fiecare caz (cost, claritate pentru colegi, ușurința review-ului)?*
+
+**Rezultat așteptat.** Nu îți dăm o cifră „corectă”: tocmai pentru că nu există o măsurătoare oficială pentru română, cifra ta este rezultatul. Pe baza reperului pentru franceză din 3.2, ne așteptăm ca varianta în română să iasă **mai mare** la numărarea exactă, dar mărimea diferenței depinde de model. Observă și un lucru important: cele două estimări offline sunt reguli gândite pentru engleză. Ele reflectă doar lungimea textului, nu felul în care tokenizer-ul taie cuvintele românești. Pe aceste fișiere, foarte probabil vei vedea că estimarea „caractere / 4” aproape nu face diferența între cele două limbi, iar „cuvinte × 1,3” dă româna chiar mai „ieftină”, pentru că are mai puține cuvinte, dar mai lungi. Exact de aceea numărarea exactă contează.
+
+::: tip ✅ Verifică-te
+- [ ] Am rulat `npm run tokens` pe ambele fișiere și am notat cele două estimări offline.
+- [ ] Am cel puțin o cifră **exactă** (API sau tokenizer online), cu numele modelului și data.
+- [ ] Am calculat diferența cu engleza ca bază (împart la tokenii EN, nu la cei RO).
+- [ ] Pot explica de ce estimarea „caractere / 4” nu e o măsurătoare pentru română.
+- [ ] Am răspuns la întrebarea deschisă, inclusiv cu decizia RO/EN pentru un fișier de instrucțiuni refolosit des.
+- [ ] Cheia API (dacă am folosit-o) nu apare în niciun fișier din repo (`git status` e curat).
+:::
+
+**Tabelul tău de rezultate**
+
+| Metodă | `prompts.ro.md` | `prompts.en.md` | Diferență RO vs. EN (%) |
+|---|---|---|---|
+| Estimare caractere / 4 | | | |
+| Estimare cuvinte × 1,3 | | | |
+| Exact (model: ______, data: ______) | | | |
+
+### 8.3 Lab 1.2: Costul a 3 task-uri reale
+
+**⏱ Timp:** ~30 min · **🎯 Obiectiv:** estimezi tokenii de input și de output pentru trei task-uri reale pe FacturaFlow Lite, calculezi costul pe 2–3 modele și alegi nivelul de model pentru fiecare, cu motiv scris.
+
+Ai nevoie de `labs/m1/cost-tasks.md` din repo și de calculatorul lecției, [`model-cost-calculator.csv`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.csv) (sau varianta [`model-cost-calculator.md`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.md)). În acest laborator **nu** rulezi încă niciun agent: doar estimezi, ca un inginer care face un deviz înainte de lucrare.
+
+**Pași**
+
+1. Citește `labs/m1/cost-tasks.md`. Conține trei task-uri: **T1** repară BUG-1, **T2** scrie teste pentru `dueDate`, **T3** documentează API-ul în `README.md`.
+2. **Alege contextul minim** pentru fiecare task (principiul „context curat” din 6.1). Fișierul `cost-tasks.md` îl propune la fiecare task: pentru T1, `src/money.ts`, `tests/money.test.ts` și `tests/bugs.test.ts`; pentru T2 (funcția `dueDate(issueISO, days)`), `src/invoices.ts`, `tests/invoices.test.ts` și `data/invoices.json`, pentru exemple; pentru T3, `src/server.ts`, `README.md` și `docs/ARCHITECTURE.md`. Poți adăuga sau scoate fișiere, dar notează de ce.
+3. **Măsoară contextul** cu scriptul din Lab 1.1:
+
+   ```bash
+   npm run tokens -- src/money.ts tests/money.test.ts tests/bugs.test.ts
+   npm run tokens -- src/invoices.ts tests/invoices.test.ts data/invoices.json
+   npm run tokens -- src/server.ts README.md docs/ARCHITECTURE.md
+   ```
+
+   Fișierele de cod nu au titluri `## `, deci pentru ele vei vedea doar liniile `(intro)` și `TOTAL`. Aduni valorile `~tok (chars/4)` de pe liniile `TOTAL` (sau din `# Summary`). Dacă ai setat cheia din Lab 1.1, folosește coloana `exact`.
+
+4. **Adaugă instrucțiunile.** Peste fișiere vin promptul tău și instrucțiunile de sistem ale uneltei (la uneltele agentice pot fi câteva mii de tokeni). Dacă unealta ta afișează consumul unei sesiuni, folosește cifra ei; dacă nu, notează o presupunere explicită. Suma e **contextul de bază (B)** pe apel.
+5. **Estimează iterațiile și outputul.** Câți pași crezi că îi trebuie agentului (citește, modifică, rulează testele, corectează)? Cât output produce la fiecare pas (un diff mic, un fișier de teste, o secțiune de README)? Pentru inputul total folosește același model de calcul ca în Fig. 3, unde fiecare pas retrimite istoricul:
+
+   ```text
+   n = număr de pași, B = context de bază, p = tokenii scriși de tine pe pas, o = output pe pas
+   input_total  = n × B + p × n × (n + 1) / 2 + o × n × (n − 1) / 2
+   output_total = n × o          (+ tokenii de raționament, dacă modelul îi folosește)
+   ```
+
+   Verificare rapidă: cu B = 8.000, p = 400, o = 800 și n = 12 obții exact cei 180.000 de tokeni din Fig. 3.
+6. **Calculează costul** pe 2–3 modele: adaugă în CSV câte un rând pe combinație task × model, cu tarifele din 4.2 sau, mai bine, cu cele din ziua în care faci laboratorul (notează data în coloana `tarife_verificate_la`).
+7. **Alege nivelul** pentru fiecare task, cu tabelul de decizie din 5.2 și regula „începe de jos”. Scrie motivul într-o propoziție.
+
+**Rezultat așteptat.** Trei rânduri complete, cu formula vizibilă. Ordinele de mărime ar trebui să fie de **fracțiuni de cent** pe modelele de nivel 1 și de **câțiva cenți până la câteva zeci de cenți** pe nivelurile 2–3, pentru fiecare task. Dacă îți iese un cost de dolari pe task, verifică împărțirea la 1.000.000 și numărul de pași. Cel mai probabil vei observa că T2 (teste pentru o funcție cu date calendaristice) cere mai multă judecată decât T1 și T3, deci un nivel mai sus.
+
+::: tip ✅ Verifică-te
+- [ ] Pentru fiecare task am listat fișierele din context și am măsurat tokenii lor cu `npm run tokens`.
+- [ ] Am scris explicit presupunerile: tokenii instrucțiunilor, numărul de pași, outputul pe pas.
+- [ ] Inputul total ține cont de istoric (nu e doar `n × B`).
+- [ ] Am calculat costul pe cel puțin 2 modele, cu tarife datate.
+- [ ] Am ales un nivel pentru fiecare task și am scris motivul.
+- [ ] Rezultatul e plauzibil (fracțiuni de cent până la zeci de cenți, nu dolari).
+:::
+
+**Tabelul tău de rezultate**
+
+| Task | Fișiere în context | B (tokeni/apel) | Pași (n) | Input total | Output total | Cost model A: ___ | Cost model B: ___ | Cost model C: ___ | Nivel ales + motiv |
+|---|---|---|---|---|---|---|---|---|---|
+| T1 BUG-1 | | | | | | | | | |
+| T2 teste `dueDate` | | | | | | | | | |
+| T3 README API | | | | | | | | | |
+
+### 8.4 Lab 1.3: Același task, două modele
+
+**⏱ Timp:** ~45 min · **🎯 Obiectiv:** repari BUG-1 de două ori, o dată cu un model de nivel 1 (sau un model gratuit ori local) și o dată cu un model de nivel 3, pe branch-uri separate, și compari cu date: teste verzi, tokeni, timp și calitatea diff-ului.
+
+Este testul practic al regulii „începe de jos” din 5.3. Pornești ambele încercări din **exact același punct**, cu **exact același prompt**, ca să compari modelele, nu norocul.
+
+**Pași**
+
+1. **Pregătește punctul de plecare comun.** Pornește de la `main` curat și creează un branch de bază:
+
+   ```bash
+   git switch main
+   git status                         # fără modificări
+   git switch -c lab-1-3-baseline
+   ```
+
+2. **Activează testul BUG-1.** În `tests/bugs.test.ts`, testul se numește `BUG-1: applyVat rounds VAT to the nearest ban` și verifică funcția `applyVat(netCents, ratePct)` din `src/money.ts`. Șterge al doilea argument, opțiunea `{ todo: '…' }`, și lasă restul liniei neschimbat. Celelalte trei teste rămân `todo`.
+
+   ```ts
+   // înainte
+   test('BUG-1: applyVat rounds VAT to the nearest ban', { todo: 'BUG-1: la unele sume TVA-ul iese cu 1 ban mai mic' }, () => {
+   // după
+   test('BUG-1: applyVat rounds VAT to the nearest ban', () => {
+   ```
+
+   Rulează suita: acum trebuie să vezi **un test roșu**. Asta e Definition of Done-ul: testul trece, iar celelalte rămân verzi. Dacă vrei să rulezi doar fișierul cu bug-uri, merge și `node --test tests/bugs.test.ts`.
+
+   ```bash
+   npm test                           # așteptat: fail 1 (BUG-1), todo 3
+   git commit -am "test: activez testul pentru BUG-1"
+   ```
+
+3. **Încercarea 1, model de nivel 1 / gratuit / local.** Creează branch-ul, deschide o **sesiune nouă** în unealta ta, alege modelul și notează ora de start.
+
+   ```bash
+   git switch -c lab-1-3-tier1
+   ```
+
+   Dă-i agentului promptul de mai jos, identic la ambele încercări:
+
+   ```text
+   În acest repository, testul pentru BUG-1 din tests/bugs.test.ts eșuează.
+   Repară cauza în src/money.ts astfel încât `npm test` să fie complet verde.
+   Reguli: nu modifica fișierele din tests/; fă schimbarea minimă necesară;
+   rulează `npm test` înainte să spui că ai terminat.
+   La final explică-mi cauza bug-ului în cel mult 3 propoziții.
+   ```
+
+4. **Verifică și salvează încercarea 1.** Notează ora de final, numărul de corecturi pe care a trebuit să le ceri și, dacă unealta le afișează, tokenii de input și output (altfel scrie „necunoscut” și estimează cu metoda din Lab 1.2).
+
+   ```bash
+   npm test                           # așteptat: fail 0, todo 3
+   git diff --stat lab-1-3-baseline   # ce fișiere a atins agentul?
+   git diff lab-1-3-baseline          # citește diff-ul linie cu linie
+   git add -A && git commit -m "fix: BUG-1 (model de nivel 1)"
+   ```
+
+5. **Încercarea 2, model de nivel 3.** Te întorci la punctul comun și repeți pașii 3–4 cu un model de nivel 3, tot într-o sesiune nouă:
+
+   ```bash
+   git switch lab-1-3-baseline
+   git switch -c lab-1-3-tier3
+   # același prompt, sesiune nouă, alt model
+   npm test
+   git diff --stat lab-1-3-baseline
+   git add -A && git commit -m "fix: BUG-1 (model de nivel 3)"
+   ```
+
+6. **Compară cele două reparații** direct între ele:
+
+   ```bash
+   git diff lab-1-3-tier1 lab-1-3-tier3 -- src/
+   ```
+
+7. **Calculează costul** fiecărei încercări cu [`model-cost-calculator.csv`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.csv), completează tabelul și decide: pe care branch l-ai face merge și de ce? Ar fi meritat modelul scump?
+
+**Rezultat așteptat.** BUG-1 este un bug mic, bine delimitat, cu un test roșu care spune exact ce trebuie să se întâmple. În astfel de condiții, și modelele de nivel 1 reușesc de multe ori să-l repare, la un cost mult mai mic. Diferențele apar de obicei în detalii: cât de mic e diff-ul, dacă agentul a respectat regula „nu modifica testele”, cât de clar explică cauza și câte corecturi i-ai cerut. Orice rezultat e valid, dacă e măsurat: dacă modelul ieftin a eșuat, ai un motiv scris pentru a urca un nivel la acest tip de task.
+
+::: tip ✅ Verifică-te
+- [ ] Ambele încercări au pornit din `lab-1-3-baseline`, cu același prompt, fiecare într-o sesiune nouă.
+- [ ] Pe fiecare branch am rulat `npm test` și am notat rezultatul (verde sau câte teste roșii).
+- [ ] Am verificat cu `git diff --stat` că agentul **nu** a modificat fișiere din `tests/`. Dacă a făcut-o, încercarea e considerată nereușită, chiar dacă testele sunt verzi.
+- [ ] Am citit diff-ul și pot explica în cuvintele mele cauza bug-ului.
+- [ ] Am tokeni (măsurați sau estimați), timp și cost pentru fiecare încercare.
+- [ ] Am o decizie scrisă: ce branch aș face merge și ce nivel de model aș folosi data viitoare pentru un bug similar.
+:::
+
+**Tabelul tău de rezultate**
+
+| Criteriu | Nivel 1 / gratuit / local (model: ___) | Nivel 3 (model: ___) |
+|---|---|---|
+| `npm test` verde? (sau câte teste roșii) | | |
+| A atins doar `src/money.ts`? | | |
+| `git diff --stat` (fișiere, linii +/−) | | |
+| Tokeni input / output (sau „necunoscut”) | | |
+| Cost estimat (calculator) | | |
+| Timp până la verde (min) | | |
+| Corecturi cerute de mine | | |
+| Calitatea diff-ului (1–5) + motiv | | |
+| Aș face merge? | | |
+
+### 8.5 Lab 1.4: Jurnalul de tokeni (5 zile)
+
+**⏱ Timp:** temă de acasă, ~5 min pe zi, 5 zile lucrătoare · **🎯 Obiectiv:** afli cât consumi de fapt, în tokeni și în bani, pe task-urile tale reale, ca să înlocuiești estimările din ex-01 cu cifre observate.
+
+**Pași**
+
+1. Deschide `labs/m1/token-log.csv`. Are deja antetul:
+
+   ```csv
+   data,unealta,model,task,tokeni_in,tokeni_out,cost_estimat,rezultat,observatii
+   ```
+
+2. **În fiecare zi lucrătoare, adaugă cel puțin 2 rânduri** pentru task-uri în care ai folosit AI. Descrie task-ul **generic**, fără nume de clienți, cod sau date ale proiectului. Exemplu:
+
+   ```csv
+   2027-01-11,Claude Code,Sonnet 5.5,cazuri de test dintr-un user story (generic),6200,2400,0.036,ok,a cerut o clarificare despre roluri
+   ```
+
+3. **De unde iei tokenii.** Din afișajul de consum al uneltei, din consola furnizorului (pentru API) sau, dacă nu ai altă sursă, estimând cu `npm run tokens` pe textul promptului salvat temporar într-un fișier. Notează la `observatii` dacă cifra e măsurată sau estimată.
+4. **Calculează `cost_estimat`** cu formula din 4.3 (punct zecimal, ca să rămână CSV valid). Pe abonament, calculul îți arată cât ar fi costat la tarife API și cât din limită ai consumat, nu suma de pe factură.
+5. La `rezultat` folosește una din valorile `ok`, `partial`, `esec`.
+6. **După ziua 5**, deschide fișierul în Excel sau Google Sheets (în Excel cu setări românești, folosește Data → From Text/CSV și alege separatorul virgulă) și calculează: totalul de tokeni și de cost, costul mediu pe task, cele mai scumpe 3 task-uri și procentul de rezultate `ok`.
+7. Scrie **o schimbare** pe care o faci săptămâna viitoare (de exemplu, „sesiune nouă la fiecare task” sau „nivel 1 pentru rezumatele de log”).
+
+::: warning 🔒 Jurnalul descrie munca ta reală
+Chiar dacă descrierile sunt generice, jurnalul spune ce faci la serviciu. Păstrează-l într-un repo **privat** sau doar local (nu face push într-un repo public) și nu trece niciodată în el prompturi întregi, nume de clienți sau fragmente de cod de la serviciu.
+:::
+
+**Rezultat așteptat.** Cel puțin 10 rânduri în 5 zile și o imagine clară despre unde se duc tokenii. La mulți cursanți, cele mai scumpe intrări nu sunt task-urile grele, ci sesiunile lungi, deschise de dimineață până seara (efectul istoricului din Fig. 3).
+
+::: tip ✅ Verifică-te
+- [ ] Am cel puțin 10 rânduri, din cel puțin 5 zile diferite, fără date confidențiale.
+- [ ] Fiecare rând are model, tokeni (măsurați sau estimați, marcat la `observatii`) și cost calculat cu formula.
+- [ ] Am totalul, media pe task și top 3 cele mai scumpe intrări.
+- [ ] Am scris o schimbare concretă pentru săptămâna următoare.
+- [ ] Jurnalul nu e într-un repo public.
+:::
+
+**Tabelul tău de rezultate**
+
+| Zi | Nr. intrări | Tokeni input | Tokeni output | Cost estimat ($) | Cea mai scumpă intrare |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| **Total** | | | | | |
+
+### 8.6 Cum se leagă laboratoarele de exercițiul modulului
+
+Laboratoarele te antrenează pe un proiect comun și fictiv; exercițiul ex-01 aplică aceeași metodă pe **săptămâna ta reală**. Nu copia T1–T3 din Lab 1.2 ca task-uri în ex-01: acolo alegi task-uri din munca ta. Folosește în schimb ce ai măsurat:
+
+- **Lab 1.1 → ex-01, secțiunea 3:** dacă prompturile tale sunt în română, estimează tokenii cu diferența RO/EN măsurată de tine, nu cu regula pentru engleză.
+- **Lab 1.2 → câmpul „Cost estimat per rulare”:** aceeași metodă (context minim, pași, istoric), aplicată task-urilor tale.
+- **Lab 1.3 → câmpul „Nivel model — motiv”:** experiența ta directă despre ce reușește un model ieftin pe un task bine delimitat.
+- **Lab 1.4 → secțiunile 4 și 5:** bugetul lunar pornește de la consumul observat, iar primul experiment poate ținti cea mai scumpă intrare din jurnal.
+
+## Capitolul 9: Exercițiul modulului (ex-01): auditul propriului workflow 🛠️
+
+### 9.1 Enunț
 
 Construiești un audit al propriei săptămâni de lucru și alegi **3 task-uri repetitive** pe care le delegi agenților AI. Pentru fiecare task, stabilești ce intră, ce trebuie să iasă, ce nivel de model folosești, cât costă o rulare și cum verifici rezultatul. Livrabilul este un singur fișier: `ex-01-audit.md`.
+
+::: info 🔗 Laboratoarele te pregătesc pentru ex-01
+Dacă ai parcurs Capitolul 8, ai deja metoda și o parte din cifre: diferența RO/EN măsurată în Lab 1.1, metoda de estimare din Lab 1.2, experiența cu două niveluri de model din Lab 1.3 și consumul real din jurnalul Lab 1.4. Folosește-le aici, pe task-urile tale reale (detalii în 8.6). Task-urile din FacturaFlow Lite nu țin locul celor 3 task-uri din ex-01: acestea trebuie să vină din săptămâna ta de lucru.
+:::
 
 ::: danger ⚖️ Fără date reale ale clienților
 În fișierul de exercițiu **nu** pui nume de clienți, emailuri, date personale, cod proprietar sau fragmente din documente interne. Descrii task-urile la nivel general („generez cazuri de test pentru un modul de plăți”), nu cu datele proiectului. Dacă vrei să testezi un prompt, folosește date inventate sau publice.
 :::
 
-### 8.2 Pașii
+### 9.2 Pașii
 
 1. **Fă autoevaluarea** din Capitolul 1 și notează scorul și stagiul.
 2. **Inventariază o săptămână tipică**: cel puțin **10 activități**, cu frecvență, durată și tip (repetitiv / judecată / creativ). Poți porni din calendar, din pontaj sau din istoricul de tichete.
 3. **Marchează candidații**: activitățile repetitive, cu input și output clare, care îți iau cel mai mult timp total pe săptămână.
 4. **Alege top 3** și completează pentru fiecare cele 7 câmpuri obligatorii (vezi șablonul).
-5. **Calculează costul per rulare** cu formula din Capitolul 4, folosind tarifele din ziua în care faci exercițiul, și costul lunar.
+5. **Calculează costul per rulare** cu formula din Capitolul 4, folosind tarifele din ziua în care faci exercițiul, și costul lunar. Dacă ai făcut Lab 1.2 și Lab 1.4, pornește de la metoda și de la cifrele de acolo.
 6. **Compară** costul lunar cu planul pe care îl ai deja (abonament sau API).
 7. **Planifică primul experiment**: ce task rulezi în următoarele 7 zile și după ce criteriu decizi dacă a reușit.
 
-### 8.3 Șablonul de răspuns
+### 9.3 Șablonul de răspuns
 
 Descarcă [`ex-01-audit-template.md`](/downloads/agentic-product-engineering/session-1/ex-01-audit-template.md), salvează-l ca `ex-01-audit.md` și completează-l. Titlurile secțiunilor și numele câmpurilor trebuie păstrate exact, pentru că verificarea automată le caută.
 
@@ -715,7 +1056,7 @@ Descarcă [`ex-01-audit-template.md`](/downloads/agentic-product-engineering/ses
 ```
 :::
 
-### 8.4 Definition of Done
+### 9.4 Definition of Done
 
 Exercițiul este **gata** când toate condițiile de mai jos sunt adevărate:
 
@@ -730,7 +1071,7 @@ Exercițiul este **gata** când toate condițiile de mai jos sunt adevărate:
 - [ ] Secțiunea 5 are un **criteriu de succes măsurabil** (un număr, un prag, o condiție verificabilă).
 - [ ] Fișierul **nu conține date personale sau confidențiale** (emailuri, nume de clienți, chei API, URL-uri interne).
 
-### 8.5 Cum se verifică
+### 9.5 Cum se verifică
 
 Exercițiul se verifică în doi pași. Mai întâi, o **verificare automată** a structurii: titlurile secțiunilor, numărul de rânduri din inventar, prezența celor 7 câmpuri pentru fiecare task, existența unei formule de cost cu cifre și a unei date, absența tiparelor de date sensibile (adrese de email, chei de tip `sk-…`). Apoi, o **verificare umană** a calității: dacă task-urile alese sunt într-adevăr repetitive, dacă nivelul de model e justificat și dacă verificarea propusă ar prinde o ieșire greșită.
 
@@ -744,7 +1085,7 @@ Exercițiul se verifică în doi pași. Mai întâi, o **verificare automată** 
 - **Date sensibile:** Da — măsura: înlocuiesc numele clientului și datele reale cu valori fictive înainte de trimitere.
 :::
 
-## Capitolul 9: Recapitulare ✅
+## Capitolul 10: Recapitulare ✅
 
 - [ ] Îmi cunosc **stagiul de adopție AI** și scorul, și știu ce pas mă mută în stagiul următor.
 - [ ] Pot explica diferența dintre o **activitate pontată** și un **livrabil** (proprietar, DoD, verificare, valoare).
@@ -756,42 +1097,51 @@ Exercițiul se verifică în doi pași. Mai întâi, o **verificare automată** 
 - [ ] Pot calcula **costul per task** cu formula și pot ține cont de iterații, raționament, praguri și Batch.
 - [ ] Aleg **nivelul de model** cu tabelul de decizie: încep de jos și escaladez cu motiv.
 - [ ] Aplic cele trei obiceiuri anti-risipă: **context curat**, **sesiuni scurte**, **prompturi refolosibile**.
+- [ ] Am pregătit repo-ul de practică (`npm test` verde), am parcurs **Lab 1.1–1.3** și am pornit **jurnalul de tokeni** din Lab 1.4.
 - [ ] Am completat `ex-01-audit.md` și am ales **3 task-uri** de delegat, fiecare cu cost și verificare.
 
-## Capitolul 10: Provocări interactive 🎮
+## Capitolul 11: Provocări interactive 🎮
 
-### 10.1 În ce stagiu de adopție este colegul tău?
+### 11.1 În ce stagiu de adopție este colegul tău?
 
 <InteractiveChallenge id="ape-s1-1" />
 
-### 10.2 Calculează costul unui apel API
+### 11.2 Calculează costul unui apel API
 
 <InteractiveChallenge id="ape-s1-2" />
 
-### 10.3 Ordinea corectă a calculului de cost per task
+### 11.3 Ordinea corectă a calculului de cost per task
 
 <InteractiveChallenge id="ape-s1-3" />
 
-### 10.4 Ce obiceiuri reduc risipa de tokeni?
+### 11.4 Ce obiceiuri reduc risipa de tokeni?
 
 <InteractiveChallenge id="ape-s1-4" />
 
-### 10.5 Găsește rândul greșit din tabelul de decizie
+### 11.5 Găsește rândul greșit din tabelul de decizie
 
 <InteractiveChallenge id="ape-s1-5" />
 
-### 10.6 Când are sens un model local?
+### 11.6 Când are sens un model local?
 
 <InteractiveChallenge id="ape-s1-6" />
 
-### 10.7 Activitate sau livrabil?
+### 11.7 Activitate sau livrabil?
 
 <InteractiveChallenge id="ape-s1-7" />
 
-### 10.8 Cum se facturează tokenii de raționament?
+### 11.8 Cum se facturează tokenii de raționament?
 
 <InteractiveChallenge id="ape-s1-8" />
 
+### 11.9 Cu cât e mai lung promptul în română?
+
+<InteractiveChallenge id="ape-s1-9" />
+
+### 11.10 Comparația corectă între două modele
+
+<InteractiveChallenge id="ape-s1-10" />
+
 ## Ce urmează ➡️
 
-Acum știi unde ești, cum se măsoară munca într-o echipă care folosește agenți și cât costă, în tokeni și în bani, fiecare task pe care vrei să-l delegi. Ai și primele trei task-uri candidate. Următoarea întrebare firească este: **ce se întâmplă cu informația pe care i-o dai modelului?** În **Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise** vedem cum „gândește” un model, de ce uită sau inventează, cum îi construiești contextul ca să răspundă corect și ce reguli de GDPR și EU AI Act trebuie să respecți atunci când lucrezi cu date reale. Păstrează fișierul `ex-01-audit.md` la îndemână: îl vom folosi ca punct de plecare.
+Acum știi unde ești, cum se măsoară munca într-o echipă care folosește agenți și cât costă, în tokeni și în bani, fiecare task pe care vrei să-l delegi. Ai și primele trei task-uri candidate. Următoarea întrebare firească este: **ce se întâmplă cu informația pe care i-o dai modelului?** În **Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise** vedem cum „gândește” un model, de ce uită sau inventează, cum îi construiești contextul ca să răspundă corect și ce reguli de GDPR și EU AI Act trebuie să respecți atunci când lucrezi cu date reale. Păstrează fișierul `ex-01-audit.md` la îndemână: îl vom folosi ca punct de plecare. Păstrează și copia ta a repo-ului `qualiadept-agentic-lab`: laboratoarele din Modulul 2 continuă pe același proiect, FacturaFlow Lite.

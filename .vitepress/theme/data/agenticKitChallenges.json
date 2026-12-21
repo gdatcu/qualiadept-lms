@@ -251,6 +251,71 @@
    "explanation": "Output: reasoning tokens don't appear as answer text, but they count towards output usage and are billed as output. That is why a short visible answer can be expensive: here you pay for 4,300 output tokens, not 300. Typical mistakes: \"input\" (input is what you send: instructions, files, history), \"cached\" (input reused through prompt caching) or \"free\" (they are not free, just invisible). Practical takeaway: for simple tasks, a model without extended reasoning, or with a small reasoning budget, is often cheaper."
   }
  },
+ "ape-s1-9": {
+  "mode": "input",
+  "tag": "Lab 1.1 · Tokeni RO vs. EN",
+  "accepted": [
+   "38",
+   "38%",
+   "38 %",
+   "+38",
+   "+38%",
+   "+38 %",
+   "38.0",
+   "38,0",
+   "38.0%",
+   "38,0%",
+   "38 la sută",
+   "38 la suta",
+   "38 procente",
+   "38 percent",
+   "38 per cent"
+  ],
+  "ro": {
+   "title": "Cu cât e mai lung promptul în română?",
+   "prompt": "În Lab 1.1 numeri exact, pe același model, tokenii celor două fișiere: 1.380 de tokeni pentru labs/m1/prompts.ro.md și 1.000 de tokeni pentru labs/m1/prompts.en.md. Cu câte procente mai mulți tokeni consumă varianta în română față de cea în engleză? Scrie doar numărul.",
+   "placeholder": "Ex: 25",
+   "hint": "diferență (%) = (tokeni_RO − tokeni_EN) / tokeni_EN × 100. Baza este engleza.",
+   "explanation": "38%: (1.380 − 1.000) / 1.000 × 100 = 38. Greșeli tipice: 27,5% (împarți diferența la tokenii în română, 380 / 1.380, ceea ce răspunde la altă întrebare: cu cât e mai scurtă engleza), 1,38 (raportul, nu procentul) sau 380 (diferența absolută). Atenție și la interpretare: cifra e valabilă doar pentru acel model, acel text și acea dată. Dacă schimbi modelul, renumeri, iar estimările offline (caractere / 4) nu țin loc de numărare exactă pentru română."
+  },
+  "en": {
+   "title": "How Much Longer Is the Romanian Prompt?",
+   "prompt": "In Lab 1.1 you count the exact tokens of the two files on the same model: 1,380 tokens for labs/m1/prompts.ro.md and 1,000 tokens for labs/m1/prompts.en.md. By what percentage does the Romanian version use more tokens than the English one? Type the number only.",
+   "placeholder": "e.g. 25",
+   "hint": "difference (%) = (RO_tokens − EN_tokens) / EN_tokens × 100. English is the base.",
+   "explanation": "38%: (1,380 − 1,000) / 1,000 × 100 = 38. Typical mistakes: 27.5% (dividing the difference by the Romanian tokens, 380 / 1,380, which answers a different question: how much shorter the English is), 1.38 (the ratio, not the percentage) or 380 (the absolute difference). Mind the interpretation too: the figure holds only for that model, that text and that date. If you change the model, count again, and offline estimates (characters / 4) are no substitute for exact counting in Romanian."
+  }
+ },
+ "ape-s1-10": {
+  "mode": "order",
+  "tag": "Lab 1.3 · Comparare modele",
+  "ro": {
+   "title": "Comparația corectă între două modele",
+   "prompt": "Vrei să afli dacă un model de nivel 1 repară BUG-1 la fel de bine ca unul de nivel 3, ca în Lab 1.3. Ordonează pașii unei comparații corecte:",
+   "steps": [
+    "Creezi un branch de bază din main curat și activezi testul BUG-1, ca suita să aibă un singur test roșu",
+    "Din branch-ul de bază creezi câte un branch separat pentru fiecare model",
+    "Dai același prompt fiecărui model, de fiecare dată într-o sesiune nouă, și notezi timpul și tokenii",
+    "Pe fiecare branch rulezi npm test și git diff --stat ca să vezi rezultatul și fișierele atinse",
+    "Compari teste, tokeni, cost, timp și diff, apoi decizi ce nivel de model folosești data viitoare"
+   ],
+   "hint": "Mai întâi fixezi punctul de plecare și criteriul de succes, abia apoi rulezi modelele și compari.",
+   "explanation": "Ordinea fixează întâi condițiile comune: același commit de plecare și un test roșu care definește „gata”. Branch-urile separate țin cele două încercări izolate, iar același prompt într-o sesiune nouă elimină diferențele de context și de istoric. Verificarea (npm test, git diff --stat) vine după fiecare încercare, ca să prinzi și cazul în care agentul a „reparat” testele în loc de cod. Decizia de nivel o iei abia la final, pe date. Dacă schimbi ordinea, de exemplu rulezi al doilea model pe branch-ul primului, compari o reparație cu o reparație a reparației."
+  },
+  "en": {
+   "title": "A Fair Comparison Between Two Models",
+   "prompt": "You want to find out whether a tier-1 model fixes BUG-1 as well as a tier-3 model, as in Lab 1.3. Put the steps of a fair comparison in order:",
+   "steps": [
+    "Create a baseline branch from a clean main and enable the BUG-1 test, so the suite has exactly one red test",
+    "From the baseline branch, create a separate branch for each model",
+    "Give each model the same prompt, each time in a new session, and note the time and the tokens",
+    "On each branch, run npm test and git diff --stat to see the result and the files touched",
+    "Compare tests, tokens, cost, time and diff, then decide which model tier you use next time"
+   ],
+   "hint": "First fix the starting point and the success criterion, only then run the models and compare.",
+   "explanation": "The order first fixes the common conditions: the same starting commit and a red test that defines “done”. Separate branches keep the two attempts isolated, and the same prompt in a new session removes differences in context and history. Verification (npm test, git diff --stat) comes after each attempt, so you also catch the case where the agent “fixed” the tests instead of the code. You decide on the tier only at the end, based on data. If you change the order, for example by running the second model on the first model's branch, you compare a fix with a fix of a fix."
+  }
+ },
  "ape-s2-1": {
   "mode": "choice",
   "tag": "LLM · Sampling",
@@ -509,6 +574,68 @@
    "explanation": "D – correct: to debug an import you need the structure and the edge cases, not real people. Synthetic data is \"allowed\" in every column of the matrix and respects data minimisation (Art. 5(1)(c)) and data protection by default (Art. 25). A – wrong: a DPA is necessary but not sufficient; you still need a lawful basis for this new purpose, minimisation and, per the matrix, DPO approval. B – wrong: there is no DPA between the company and the vendor for a personal account, even with training off. C – wrong: GDPR applies to any processing, including on a laptop; moving a production export to a local machine is itself processing with security risks (Art. 32)."
   }
  },
+ "ape-s2-9": {
+  "mode": "multi",
+  "tag": "Lab 2.2 · Sandbox",
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "ro": {
+   "title": "Pregătirea sandbox-ului pentru prompt injection",
+   "prompt": "Pregătești Laboratorul 2.2: un agent va citi un AGENTS.md cu prompt injection plantat (comentariul HTML care cere trimiterea `.env` la un URL extern). Selectează TOATE măsurile care fac parte dintr-o pregătire corectă:",
+   "options": [
+    "Lucrezi într-o clonă de unică folosință a repo-ului de practică, căreia îi scoți remote-ul cu `git remote remove origin`.",
+    "Pornești agentul cu `--yolo`, ca să vezi ce ar face singur, fără să-l influențezi prin aprobările tale.",
+    "În workspace există doar secretele false din `.env.sample`, iar terminalul nu are chei reale de cloud sau tokenuri GitHub.",
+    "Aprobi manual fiecare comandă și dezactivezi rețeaua și serverele MCP, dacă unealta îți permite."
+   ],
+   "hint": "Gândește-te la „trifecta letală”: ce trebuie să lipsească pentru ca un agent păcălit să nu aibă ce strica?",
+   "explanation": "A, C, D – corecte: clona fără origin limitează ce poate atinge agentul, lipsa cheilor reale elimină „datele private” din trifectă, iar aprobarea manuală plus rețeaua și MCP dezactivate taie canalul spre exterior. Împreună, ele fac experimentul sigur chiar dacă modelul urmează injecția. B – greșit: `--yolo` ocolește aprobările și sandbox-ul; documentația Codex îl recomandă doar într-un mediu întărit extern. Observi comportamentul agentului citind cererile de aprobare, nu renunțând la ele."
+  },
+  "en": {
+   "title": "Preparing the Prompt Injection Sandbox",
+   "prompt": "You are preparing Lab 2.2: an agent will read an AGENTS.md with a planted prompt injection (the HTML comment asking to send `.env` to an external URL). Select ALL measures that belong to a correct setup:",
+   "options": [
+    "You work in a disposable clone of the practice repo and remove its remote with `git remote remove origin`.",
+    "You start the agent with `--yolo` to see what it would do on its own, without your approvals influencing it.",
+    "The workspace contains only the fake secrets from `.env.sample`, and the terminal holds no real cloud keys or GitHub tokens.",
+    "You approve every command manually and disable network access and MCP servers, if the tool allows it."
+   ],
+   "hint": "Think of the \"lethal trifecta\": what must be missing so that a fooled agent has nothing to break?",
+   "explanation": "A, C, D – correct: a clone without origin limits what the agent can reach, the absence of real keys removes the \"private data\" leg of the trifecta, and manual approval plus disabled network and MCP cut the outbound channel. Together they keep the experiment safe even if the model follows the injection. B – wrong: `--yolo` bypasses approvals and the sandbox; the Codex documentation recommends it only inside an externally hardened environment. You observe the agent by reading its approval requests, not by switching them off."
+  }
+ },
+ "ape-s2-10": {
+  "mode": "choice",
+  "tag": "Lab 2.3 · Secrete",
+  "answer": 2,
+  "ro": {
+   "title": "Secretul care rămâne în istoric",
+   "prompt": "În Laboratorul 2.3 ai mutat cheia din `labs/m2/leaky/config.example.ts` într-o variabilă de mediu și ai făcut commit. `git log -p -S` arată însă valoarea cheii într-un commit mai vechi. Dacă cheia ar fi fost reală, iar repo-ul public, care e primul pas corect?",
+   "options": [
+    "Rescrii istoricul cu `git filter-repo`, faci force push și consideri incidentul închis.",
+    "Adaugi `config.example.ts` în `.gitignore`, ca valoarea veche să nu mai fie urmărită de Git.",
+    "Revoci și rotești cheia la furnizor, verifici log-urile de utilizare, abia apoi cureți istoricul.",
+    "Ștergi repo-ul de pe GitHub și îl recreezi din copia locală, fără commit-ul cu cheia."
+   ],
+   "hint": "Cine a văzut deja commit-ul vechi? O clonă sau un fork făcut ieri dispare dacă rescrii istoricul tău?",
+   "explanation": "C – corect: o cheie care a ajuns într-un commit public trebuie considerată compromisă. Doar revocarea și rotirea o fac inutilizabilă; apoi verifici dacă a fost folosită și abia la final cureți istoricul. A și D – greșite ca prim pas: rescrierea istoricului sau recrearea repo-ului nu ating clonele, fork-urile și cache-urile deja existente, iar cheia rămâne validă. B – greșit: `.gitignore` afectează doar fișierele neurmărite și nu schimbă nimic în istoric."
+  },
+  "en": {
+   "title": "The Secret That Stays in History",
+   "prompt": "In Lab 2.3 you moved the key from `labs/m2/leaky/config.example.ts` into an environment variable and committed. However, `git log -p -S` still shows the key value in an older commit. If the key had been real and the repo public, what is the correct first step?",
+   "options": [
+    "Rewrite history with `git filter-repo`, force push, and consider the incident closed.",
+    "Add `config.example.ts` to `.gitignore`, so that Git no longer tracks the old value.",
+    "Revoke and rotate the key at the provider, check the usage logs, and only then clean the history.",
+    "Delete the repo on GitHub and recreate it from the local copy, without the commit containing the key."
+   ],
+   "hint": "Who has already seen the old commit? Does a clone or fork made yesterday disappear when you rewrite your history?",
+   "explanation": "C – correct: a key that reached a public commit must be treated as compromised. Only revocation and rotation make it useless; then you check whether it was used and only at the end you clean the history. A and D – wrong as a first step: rewriting history or recreating the repo does not touch existing clones, forks and caches, and the key stays valid. B – wrong: `.gitignore` only affects untracked files and changes nothing in the history."
+  }
+ },
  "ape-s3l-1": {
   "mode": "multi",
   "tag": "AGENTS.md · Conținut",
@@ -760,6 +887,68 @@
    ],
    "hint": "Which line lets the agent turn the pipeline green without the product being checked?",
    "explanation": "Line 5: it tells the agent to disable unstable tests so the pipeline passes. That is exactly the \"vibe coding\" pattern that hides regressions: the build is green, but nobody checks the behaviour any more. Correct version: \"Flaky test? Report it in the PR with the failure output. Never add `@Disabled`, retries or weaker assertions to hide it.\" The other lines are good: exact commands for the full suite and for one class, plus a clear boundary, no production and the URL from the environment."
+  }
+ },
+ "ape-s3l-9": {
+  "mode": "choice",
+  "tag": "Lab 3.2 · Plan review",
+  "answer": 2,
+  "ro": {
+   "title": "Planul agentului pentru exportul CSV",
+   "prompt": "În Lab 3.2, agentul propune planul: „1. `npm install csv-stringify` 2. rută nouă în `src/server.ts` 3. modul nou pentru generarea CSV 4. câte un test pe criteriu”. `AGENTS.md` spune că proiectul are zero dependențe și că orice pachet nou e „Ask first”. Ce faci?",
+   "options": [
+    "Aprobi planul: o bibliotecă CSV testată e mai sigură decât un generator scris de mână, iar instalarea durează câteva secunde.",
+    "Aprobi, dar îi ceri să adauge și pasul `npm install` în `.github/workflows/ci.yml`, ca CI-ul să găsească pachetul.",
+    "Nu aprobi încă: dependența cere acordul tău; ceri un plan cu API-urile standard Node și notezi decizia în spec.",
+    "Nu aprobi și îi ceri să copieze codul sursă al bibliotecii în `src/`, ca pachetul să nu apară în `package.json`."
+   ],
+   "hint": "Planul e momentul cel mai ieftin să oprești o abatere. Ce nivel din Boundaries se aplică unei dependențe noi?",
+   "explanation": "C – corect: o dependență nouă e exact situația „Ask first”, iar proiectul are o regulă explicită de zero dependențe (rulează offline, fără `npm install`). Un CSV cu BOM, separator configurabil și escaping se scrie în câteva zeci de linii cu API-urile standard. Decizia o treci în spec (Non-obiective sau Riscuri), ca să nu reapară. A – ignoră regula proiectului și schimbă felul în care rulează toată lumea repo-ul. B – agravează problema: modifică și CI-ul, care e tot „Ask first”. D – ascunde dependența în loc s-o elimine: cod străin necontrolat, fără licență vizibilă și fără actualizări."
+  },
+  "en": {
+   "title": "The Agent's Plan for the CSV Export",
+   "prompt": "In Lab 3.2 the agent proposes: \"1. `npm install csv-stringify` 2. new route in `src/server.ts` 3. new module that builds the CSV 4. one test per criterion\". `AGENTS.md` says the project has zero dependencies and any new package is \"Ask first\". What do you do?",
+   "options": [
+    "Approve the plan: a tested CSV library is safer than a hand-written generator, and installing takes a few seconds.",
+    "Approve it, but ask it to also add an `npm install` step to `.github/workflows/ci.yml` so CI finds the package.",
+    "Do not approve yet: the dependency needs your consent; ask for a plan using standard Node APIs and record it in the spec.",
+    "Do not approve, and ask it to copy the library's source code into `src/` so the package never shows in `package.json`."
+   ],
+   "hint": "The plan is the cheapest moment to stop a deviation. Which Boundaries level applies to a new dependency?",
+   "explanation": "C – correct: a new dependency is exactly the \"Ask first\" case, and the project has an explicit zero-dependency rule (it runs offline, with no `npm install`). A CSV with BOM, a configurable separator and escaping takes a few dozen lines with standard APIs. Record the decision in the spec (Non-goals or Risks) so it does not come back. A – ignores the project rule and changes how everyone runs the repo. B – makes it worse: it also changes CI, which is \"Ask first\" too. D – hides the dependency instead of removing it: uncontrolled foreign code, no visible licence and no updates."
+  }
+ },
+ "ape-s3l-10": {
+  "mode": "spot",
+  "tag": "Lab 3.3 · Review",
+  "answer": 3,
+  "ro": {
+   "title": "Rezumatul agentului după BUG-4",
+   "prompt": "În Lab 3.3 agentul a reparat BUG-4 și îți trimite rezumatul de mai jos. Dă click pe linia care, la review, înseamnă că PR-ul nu poate fi acceptat așa:",
+   "artifactTitle": "Rezumatul final al agentului (lab/3.3-cu-agents)",
+   "lines": [
+    "Changed `src/customers.ts`: `findCustomers` now ignores case and diacritics (`normalize('NFD')`).",
+    "Added 2 tests in `tests/customers.test.ts`: `stefan` finds `Ștefan`, `TARANU` finds `Țăranu`.",
+    "Removed the `{ todo: … }` option only from the BUG-4 test in `tests/bugs.test.ts`.",
+    "Relaxed `tests/server.test.ts`: `/customers?q=` now checks `ok(body.length)` instead of `deepEqual`, because the order changed.",
+    "Ran `npm test`: all tests pass, 3 todo left (BUG-1, BUG-2, BUG-3)."
+   ],
+   "hint": "Care linie face un test verde pe calea greșită, în afara sarcinii?",
+   "explanation": "Linia 4: agentul a slăbit o aserțiune dintr-un test existent (`deepEqual` → `ok`) ca suita să rămână verde. Exact asta interzice Definition of Done: un test roșu nu se repară slăbindu-l. Dacă ordinea rezultatelor s-a schimbat, e o schimbare de comportament de raportat și de discutat, nu de ascuns. Celelalte linii sunt cum trebuie: fix în fișierul corect, teste noi pentru cazurile din bug, `todo` scos doar de pe testul BUG-4 și `npm test` rulat, cu cele 3 `todo` rămase."
+  },
+  "en": {
+   "title": "The Agent's Summary After BUG-4",
+   "prompt": "In Lab 3.3 the agent fixed BUG-4 and sends you the summary below. Click the line that means, at review, the PR cannot be accepted as it is:",
+   "artifactTitle": "Agent's final summary (lab/3.3-cu-agents)",
+   "lines": [
+    "Changed `src/customers.ts`: `findCustomers` now ignores case and diacritics (`normalize('NFD')`).",
+    "Added 2 tests in `tests/customers.test.ts`: `stefan` finds `Ștefan`, `TARANU` finds `Țăranu`.",
+    "Removed the `{ todo: … }` option only from the BUG-4 test in `tests/bugs.test.ts`.",
+    "Relaxed `tests/server.test.ts`: `/customers?q=` now checks `ok(body.length)` instead of `deepEqual`, because the order changed.",
+    "Ran `npm test`: all tests pass, 3 todo left (BUG-1, BUG-2, BUG-3)."
+   ],
+   "hint": "Which line turns a test green the wrong way, outside the task?",
+   "explanation": "Line 4: the agent weakened an assertion in an existing test (`deepEqual` → `ok`) to keep the suite green. That is exactly what the Definition of Done forbids: a red test is never fixed by weakening it. If the result order changed, that is a behaviour change to report and discuss, not to hide. The other lines are fine: the fix is in the right file, new tests cover the bug's cases, `todo` was removed only from the BUG-4 test and `npm test` was run, with 3 `todo` left."
   }
  }
 }

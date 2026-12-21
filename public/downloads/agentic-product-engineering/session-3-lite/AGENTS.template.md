@@ -5,7 +5,7 @@
   Template minimal AGENTS.md. Format deschis: https://agents.md (Markdown simplu, fără câmpuri obligatorii).
 
   Cum îl folosești:
-  1. Copiază fișierul în RĂDĂCINA repo-ului tău, cu numele exact AGENTS.md.
+  1. Copiază fișierul în RĂDĂCINA repo-ului tău și redenumește-l exact AGENTS.md (descărcarea se numește AGENTS.template.md).
   2. Înlocuiește tot ce e între <...>. Șterge secțiunile care nu se aplică, nu le lăsa goale.
   3. Rulează TU fiecare comandă înainte s-o scrii aici. O comandă greșită e mai rea decât niciuna.
   4. Țintă: 60–120 de linii. Scurt și verificabil bate lung și „complet”.
