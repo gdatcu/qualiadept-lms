@@ -134,7 +134,7 @@ describe('handleRouteGuard Integration Test', () => {
         expect(mockToast).not.toHaveBeenCalled()
     })
 
-    it('blocks access to other premium files like session-1 if user has no permission', async () => {
+    it('Faza 1: lets a signed-in user without the Kinde code open a premium lesson (the server decides)', async () => {
         const mockToast = vi.fn()
         const result = await handleRouteGuard({
             to: '/ro/sessions/premium/typescript-playwright/session-1',
@@ -143,11 +143,11 @@ describe('handleRouteGuard Integration Test', () => {
             pathname: '/ro/',
             showToastFn: mockToast
         })
-        expect(result).toBe(false)
-        expect(mockToast).toHaveBeenCalledWith('Acces Interzis! Nu ai achiziționat acest modul.', 'error')
+        expect(result).toBe(true)
+        expect(mockToast).not.toHaveBeenCalled()
     })
 
-    it('blocks access and displays English error toast when accessing paid lesson under /en/ route', async () => {
+    it('Faza 1: no client-side block under /en/ either; buyers via Buy Me a Coffee get in', async () => {
         const mockToast = vi.fn()
         const result = await handleRouteGuard({
             to: '/en/sessions/premium/typescript-playwright/session-2',
@@ -156,11 +156,11 @@ describe('handleRouteGuard Integration Test', () => {
             pathname: '/en/',
             showToastFn: mockToast
         })
-        expect(result).toBe(false)
-        expect(mockToast).toHaveBeenCalledWith('Access Denied! Module not purchased.', 'error')
+        expect(result).toBe(true)
+        expect(mockToast).not.toHaveBeenCalled()
     })
 
-    it('blocks access to English premium session-1 if user has no permission', async () => {
+    it('Faza 1: English premium session-1 is not blocked client-side for signed-in users', async () => {
         const mockToast = vi.fn()
         const result = await handleRouteGuard({
             to: '/en/sessions/premium/typescript-playwright/session-1',
@@ -169,8 +169,8 @@ describe('handleRouteGuard Integration Test', () => {
             pathname: '/en/',
             showToastFn: mockToast
         })
-        expect(result).toBe(false)
-        expect(mockToast).toHaveBeenCalledWith('Access Denied! Module not purchased.', 'error')
+        expect(result).toBe(true)
+        expect(mockToast).not.toHaveBeenCalled()
     })
 
     it('allows access to premium route if user has ts permission', async () => {
