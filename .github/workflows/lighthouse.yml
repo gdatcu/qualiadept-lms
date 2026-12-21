@@ -1,0 +1,110 @@
+# P1-8 quality gate: Lighthouse against the live site, started by hand (or via the API).
+# Runs every URL on mobile and desktop several times and reports the median.
+# Results: job summary, artifact "lighthouse-reports" and one "LH_RESULT {json}" log line.
+name: Lighthouse audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Space-separated URLs to audit'
+        required: true
+        default: 'https://qualiadept.eu/ro/ https://qualiadept.eu/ro/sessions/security-testing-owasp/syllabus https://qualiadept.eu/ro/sessions/security-testing-owasp/session-1 https://qualiadept.eu/ro/verify'
+      runs:
+        description: 'Runs per URL and device (median is reported)'
+        required: true
+        default: '3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: false
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Lighthouse
+        run: npm install -g lighthouse@12 --no-fund --no-audit
+
+      - name: Run Lighthouse
+        env:
+          URLS: ${{ inputs.urls }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          mkdir -p lh
+          i=0
+          for url in $URLS; do
+            for ff in mobile desktop; do
+              for r in $(seq 1 "$RUNS"); do
+                i=$((i+1))
+                extra=""
+                if [ "$ff" = "desktop" ]; then extra="--preset=desktop"; fi
+                lighthouse "$url" $extra --quiet \
+                  --output=json --output-path="lh/run-$i.json" \
+                  --only-categories=performance,accessibility,best-practices,seo \
+                  --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
+                  || echo "::warning::Lighthouse run $i failed for $url ($ff)"
+              done
+            done
+          done
+
+      - name: Summarise
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          const files = fs.readdirSync('lh').filter(f => f.endsWith('.json'));
+          const groups = {};
+          for (const f of files) {
+            let r;
+            try { r = JSON.parse(fs.readFileSync('lh/' + f, 'utf8')); } catch { continue; }
+            if (!r.categories) continue;
+            const key = r.requestedUrl + ' | ' + r.configSettings.formFactor;
+            (groups[key] ||= []).push(r);
+          }
+          const median = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+          const out = [];
+          for (const [key, runs] of Object.entries(groups)) {
+            const perf = runs.map(r => r.categories.performance.score ?? 0);
+            const mid = runs[perf.indexOf(median(perf))];
+            const A = mid.audits;
+            const cat = {};
+            for (const c of Object.keys(mid.categories)) cat[c] = Math.round(median(runs.map(r => r.categories[c].score ?? 0)) * 100);
+            const num = id => median(runs.map(r => r.audits[id]?.numericValue ?? 0));
+            const a11yIds = new Set(mid.categories.accessibility.auditRefs.map(x => x.id));
+            const failing = Object.values(A)
+              .filter(a => a.score !== null && a.score < 0.9 && !['informative', 'notApplicable', 'manual'].includes(a.scoreDisplayMode))
+              .map(a => ({ id: a.id, value: a.displayValue || a.score, a11y: a11yIds.has(a.id),
+                nodes: (a.details?.items || []).slice(0, 3).map(i => (i.node?.snippet || i.node?.selector || i.url || '').slice(0, 140)) }));
+            const shifts = (A['layout-shifts']?.details?.items || []).slice(0, 5)
+              .map(i => ({ el: (i.node?.selector || i.node?.snippet || '').slice(0, 140), score: Math.round((i.score || 0) * 1000) / 1000 }));
+            out.push({
+              key, runs: runs.length, title: mid.audits['document-title']?.score === 1 ? undefined : 'no-title',
+              finalUrl: mid.finalDisplayedUrl, cat,
+              lcp_ms: Math.round(num('largest-contentful-paint')), cls: Math.round(num('cumulative-layout-shift') * 1000) / 1000,
+              tbt_ms: Math.round(num('total-blocking-time')), fcp_ms: Math.round(num('first-contentful-paint')),
+              lcpEl: (A['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet || '').slice(0, 160),
+              shifts, failing,
+            });
+          }
+          out.sort((a, b) => a.key.localeCompare(b.key));
+          console.log('LH_RESULT ' + JSON.stringify(out));
+          const rows = out.map(o => `| ${o.key} | ${o.cat.performance} | ${o.cat.accessibility} | ${o.cat['best-practices']} | ${o.cat.seo} | ${(o.lcp_ms / 1000).toFixed(1)} s | ${o.cls} | ${o.tbt_ms} ms |`);
+          const md = ['## Lighthouse (median)', '', '| Page | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT |', '|---|---|---|---|---|---|---|---|', ...rows, ''].join('\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          fs.writeFileSync('lh/summary.json', JSON.stringify(out, null, 2));
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lh/
+          retention-days: 14
