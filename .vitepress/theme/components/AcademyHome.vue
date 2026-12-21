@@ -69,6 +69,7 @@ const COURSE_ORDER = [
   'masterclass-qa-manual',
   'it-made-easy',
   'security-testing-owasp',
+  'agentic-product-engineering',
   'python-for-testing',
   'java-kotlin-for-testing',
   'linux-for-testing',
@@ -89,6 +90,10 @@ const SHORT = {
   'security-testing-owasp': {
     ro: 'Threat modeling, RBAC, security gates în CI/CD.',
     en: 'Threat modeling, RBAC, security gates in CI/CD.'
+  },
+  'agentic-product-engineering': {
+    ro: 'Agenți AI sub control: AGENTS.md, guardrails, EU AI Act.',
+    en: 'AI agents under control: AGENTS.md, guardrails, EU AI Act.'
   },
   'python-for-testing': {
     ro: 'pytest, requests și Selene, cu Python care rulează în browser.',
@@ -121,7 +126,9 @@ const courses = computed(() =>
     .filter(Boolean)
     .map((c) => {
       const en = isEn.value
-      const tag = c.isPro
+      const tag = c.freemium
+        ? (en ? c.badgeEn : c.badgeRo)
+        : c.isPro
         ? 'PRO'
         : CERT_COURSES.includes(c.id)
           ? (en ? 'Free · Certificate' : 'Gratuit · Certificat')
@@ -136,7 +143,7 @@ const courses = computed(() =>
         meta: c.sessionsCount === 1 ? sessions : `${sessions} · ${en ? c.levelEn : c.levelRo}`,
         href: en ? c.syllabusEn : c.syllabusRo,
         tag,
-        tagClass: c.isPro ? 'tag-pro' : CERT_COURSES.includes(c.id) ? 'tag-cert' : ''
+        tagClass: c.freemium ? 'tag-freemium' : c.isPro ? 'tag-pro' : CERT_COURSES.includes(c.id) ? 'tag-cert' : ''
       }
     })
 )
@@ -147,8 +154,8 @@ const COPY = {
     lead: 'Sunt George Datcu. Lucrez de 7 ani în QA automation, am intervievat în jur de 200 de candidați și am predat la peste 250 de cursanți. Pe QualiAdept înveți testare manuală, ISTQB, API, SQL și automatizare, în română și engleză.',
     startFree: 'Începe gratuit',
     continue: 'Continuă să înveți',
-    seeCourses: 'Vezi cele 9 cursuri →',
-    noteGuest: 'Cont gratuit, fără card. 8 din 9 cursuri sunt gratuite.',
+    seeCourses: 'Vezi cele 10 cursuri →',
+    noteGuest: 'Cont gratuit, fără card. 8 din 10 cursuri sunt complet gratuite.',
     noteUser: 'Ești conectat: progresul tău se salvează automat.',
     capRole: 'QA Automation Engineer · Trainer',
     facts: [['7 ani', 'în QA automation'], ['250+', 'cursanți'], ['~200', 'interviuri tehnice'], ['9', 'cursuri, RO și EN']],
@@ -179,7 +186,7 @@ const COPY = {
       }
     ],
     coursesEyebrow: 'Cursuri',
-    coursesTitle: 'Cele 9 cursuri',
+    coursesTitle: 'Cele 10 cursuri',
     coursesLead: 'Lecții scrise, exerciții interactive și laboratoare în browser. Nu instalezi nimic.',
     certEyebrow: 'Certificat',
     certTitle: 'Un certificat pe care oricine îl poate verifica',
@@ -232,8 +239,8 @@ const COPY = {
     lead: "I'm George Datcu. I've worked in QA automation for 7 years, interviewed about 200 candidates and taught more than 250 students. On QualiAdept you learn manual testing, ISTQB, API, SQL and automation, in English and Romanian.",
     startFree: 'Start free',
     continue: 'Continue learning',
-    seeCourses: 'See all 9 courses →',
-    noteGuest: 'Free account, no card. 8 of the 9 courses are free.',
+    seeCourses: 'See all 10 courses →',
+    noteGuest: 'Free account, no card. 8 of the 10 courses are completely free.',
     noteUser: "You're signed in: your progress is saved automatically.",
     capRole: 'QA Automation Engineer · Trainer',
     facts: [['7 years', 'in QA automation'], ['250+', 'students'], ['~200', 'technical interviews'], ['9', 'courses, EN and RO']],
@@ -264,7 +271,7 @@ const COPY = {
       }
     ],
     coursesEyebrow: 'Courses',
-    coursesTitle: 'All 9 courses',
+    coursesTitle: 'All 10 courses',
     coursesLead: 'Written lessons, interactive exercises and labs in your browser. Nothing to install.',
     certEyebrow: 'Certificate',
     certTitle: 'A certificate anyone can verify',
@@ -896,6 +903,14 @@ function pickAnswer(idx) {
 .tag-pro {
   background: var(--qa-warning-tint);
   color: var(--qa-warning);
+}
+.tag-freemium {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6D28D9;
+}
+.dark .tag-freemium {
+  background: rgba(167, 139, 250, 0.16);
+  color: #C4B5FD;
 }
 
 /* 4. Certificate */

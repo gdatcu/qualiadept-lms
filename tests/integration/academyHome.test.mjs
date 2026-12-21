@@ -41,10 +41,13 @@ describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
     expect(routerGo).toHaveBeenCalledWith('/en/auth?mode=register&src=home_hero_cta')
   })
 
-  it('lists all 9 courses with links to their syllabus pages', () => {
+  it('lists all 10 courses with links to their syllabus pages', () => {
     const wrapper = mount(AcademyHome, { props: { lang: 'ro' } })
     const cards = wrapper.findAll('#catalog .course-card')
-    expect(cards.length).toBe(9)
+    expect(cards.length).toBe(10)
+    const freemium = cards.filter((c) => c.find('.tag-freemium').exists())
+    expect(freemium.length).toBe(1)
+    expect(freemium[0].attributes('href')).toBe('/ro/sessions/agentic-product-engineering/syllabus')
     expect(cards[0].find('.course-title').text()).toBe('Masterclass QA Manual')
     expect(cards[0].attributes('href')).toBe('/ro/sessions/masterclass-qa-manual/syllabus')
     const pro = cards.filter((c) => c.find('.tag-pro').exists())
@@ -57,7 +60,7 @@ describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
   it('English course cards link to the English syllabus pages', () => {
     const wrapper = mount(AcademyHome, { props: { lang: 'en' } })
     const hrefs = wrapper.findAll('#catalog .course-card').map((c) => c.attributes('href'))
-    expect(hrefs.length).toBe(9)
+    expect(hrefs.length).toBe(10)
     expect(hrefs.every((h) => h.startsWith('/en/'))).toBe(true)
   })
 

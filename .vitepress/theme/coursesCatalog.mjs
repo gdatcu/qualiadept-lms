@@ -1,6 +1,6 @@
 /**
  * Centralized Bilingual Catalog Metadata for QualiAdept LMS
- * Powers AcademyHome.vue and CoursePageHeader.vue across all 9 courses.
+ * Powers AcademyHome.vue and CoursePageHeader.vue across all 10 courses.
  */
 
 export const COURSES_CATALOG = [
@@ -303,6 +303,43 @@ export const COURSES_CATALOG = [
     syllabusEn: '/en/sessions/security-testing-owasp/syllabus',
     firstLessonRo: '/ro/sessions/security-testing-owasp/session-1',
     firstLessonEn: '/en/sessions/security-testing-owasp/session-1'
+  },
+  {
+    id: 'agentic-product-engineering',
+    slug: 'agentic-product-engineering',
+    art: 'ai-rag',
+    category: 'ai',
+    track: 'nova',
+    featured: false,
+    isPro: false,
+    // Faza 2: freemium — Modulele 1, 2 și 3-Lite gratuite, Modulele 3–7 PRO (servite de premium-content)
+    freemium: true,
+    accent: '#7C3AED',
+    accentBg: 'linear-gradient(135deg, #1E1035 0%, #4C1D95 55%, #7C3AED 100%)',
+    sessionsCount: 7,
+    modulesCount: 7,
+    levelNum: 3,
+    levelRo: 'Intermediar · Era AI',
+    levelEn: 'Intermediate · AI Era',
+    formatRo: '7 Module · 3 gratuite + PRO',
+    formatEn: '7 Modules · 3 free + PRO',
+    badgeRo: '3 module gratuite + PRO',
+    badgeEn: '3 free modules + PRO',
+    titleRo: 'Agentic Product Engineering Kit',
+    titleEn: 'Agentic Product Engineering Kit',
+    subtitleRo: 'Lucrul cu agenți AI, sub control: harness, guardrails și calitate (Ediția 2027)',
+    subtitleEn: 'Working with AI agents, under control: harness, guardrails and quality (2027 Edition)',
+    descRo: 'Kit scris și model-agnostic (BYOK): economia tokenilor, contextul și securitatea (EU AI Act / GDPR), AGENTS.md și Agentic Harness, PR Risk Classifier, vibe fixing, Coherence Engineering și proiect final.',
+    descEn: 'A written, model-agnostic kit (BYOK): token economics, context and security (EU AI Act / GDPR), AGENTS.md and the Agentic Harness, a PR Risk Classifier, vibe fixing, Coherence Engineering and a final project.',
+    tags: ['AGENTS.md', 'Agentic Harness', 'EU AI Act / GDPR', 'PR Risk Classifier'],
+    syllabusRo: '/ro/sessions/agentic-product-engineering/syllabus',
+    syllabusEn: '/en/sessions/agentic-product-engineering/syllabus',
+    firstLessonRo: '/ro/sessions/agentic-product-engineering/session-1',
+    firstLessonEn: '/en/sessions/agentic-product-engineering/session-1',
+    // Buy Me a Coffee: produsul 613805 (acces timpuriu) → premium_products → entitlements (webhook)
+    shopUrl: 'https://buymeacoffee.com/qualiadept/e/613805',
+    // Cod exact din Kinde / entitlements (premium_courses.access_codes) pentru Modulele PRO
+    accessCodes: ['agentic']
   }
 ]
 

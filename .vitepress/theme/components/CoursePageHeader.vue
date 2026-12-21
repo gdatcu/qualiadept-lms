@@ -11,7 +11,7 @@
       </nav>
 
       <div class="ch-tags">
-        <span class="ch-tag" :class="course.isPro ? 'ch-tag-pro' : 'ch-tag-free'">{{ course.isPro ? 'PRO' : (isEn ? 'Free' : 'Gratuit') }}</span>
+        <span class="ch-tag" :class="course.freemium ? 'ch-tag-freemium' : course.isPro ? 'ch-tag-pro' : 'ch-tag-free'">{{ course.freemium ? (isEn ? course.badgeEn : course.badgeRo) : course.isPro ? 'PRO' : (isEn ? 'Free' : 'Gratuit') }}</span>
         <span v-if="hasCertificate" class="ch-tag ch-tag-free">{{ isEn ? 'Certificate' : 'Certificat' }}</span>
         <span class="ch-tag">{{ isEn ? course.badgeEn : course.badgeRo }}</span>
         <span class="ch-tag">{{ isEn ? course.levelEn : course.levelRo }}</span>
@@ -28,7 +28,16 @@
       </ul>
 
       <div class="ch-cta">
-        <template v-if="course.isPro && course.shopUrl">
+        <template v-if="course.freemium">
+          <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-btn ch-btn-primary" data-testid="course-start">
+            {{ completedCount > 0 ? (isEn ? 'Continue the kit' : 'Continuă kit-ul') : (isEn ? 'Start free · Module 1' : 'Începe gratuit · Modulul 1') }}
+          </a>
+          <a v-if="course.shopUrl" :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-ghost" data-testid="course-buy">
+            {{ isEn ? 'Get PRO access' : 'Cumpără acces PRO' }}
+          </a>
+          <span v-else class="ch-soon" data-testid="course-pro-soon">{{ isEn ? 'PRO modules: coming soon' : 'Modulele PRO: în curând' }}</span>
+        </template>
+        <template v-else-if="course.isPro && course.shopUrl">
           <a :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-primary" data-testid="course-buy">
             {{ isEn ? 'Get PRO access' : 'Cumpără acces PRO' }}
           </a>
@@ -446,6 +455,20 @@ watch(() => route.path, () => {
 .ch-tag-pro {
   background: var(--qa-warning-tint);
   color: var(--qa-warning);
+}
+.ch-tag-freemium {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6D28D9;
+}
+.dark .ch-tag-freemium {
+  background: rgba(167, 139, 250, 0.16);
+  color: #C4B5FD;
+}
+.ch-soon {
+  align-self: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--qa-ink-3);
 }
 .course-head h1.ch-title {
   font-family: var(--qa-font-display);
