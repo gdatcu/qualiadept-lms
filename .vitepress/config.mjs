@@ -558,12 +558,12 @@ export default defineConfig({
             {
               text: 'Modulul 0: Fundamente',
               items: [
-                { text: 'Capitolul 0.0: Trusa de matematică', link: '/ro/sessions/embedded-hil/session-0-0' },
-                { text: 'Capitolul 0.1: Sarcină, curent, tensiune & Ohm', link: '/ro/sessions/embedded-hil/session-0-1' },
-                { text: 'Capitolul 0.2: Scheme, Kirchhoff & divizorul', link: '/ro/sessions/embedded-hil/session-0-2' },
-                { text: 'Capitolul 0.3: Unități, prefixe, logaritmi & dB', link: '/ro/sessions/embedded-hil/session-0-3' },
-                { text: 'Capitolul 0.4: Semnale, RMS & True RMS', link: '/ro/sessions/embedded-hil/session-0-4' },
-                { text: 'Capitolul 0.5: ESD și siguranța la banc', link: '/ro/sessions/embedded-hil/session-0-5' }
+                { text: 'Sesiunea 1: Trusa de matematică', link: '/ro/sessions/embedded-hil/session-1' },
+                { text: 'Sesiunea 2: Sarcină, curent, tensiune & Ohm', link: '/ro/sessions/embedded-hil/session-2' },
+                { text: 'Sesiunea 3: Scheme, Kirchhoff & divizorul', link: '/ro/sessions/embedded-hil/session-3' },
+                { text: 'Sesiunea 4: Unități, prefixe, logaritmi & dB', link: '/ro/sessions/embedded-hil/session-4' },
+                { text: 'Sesiunea 5: Semnale, RMS & True RMS', link: '/ro/sessions/embedded-hil/session-5' },
+                { text: 'Sesiunea 6: ESD și siguranța la banc', link: '/ro/sessions/embedded-hil/session-6' }
               ]
             }
           ],
@@ -956,12 +956,12 @@ export default defineConfig({
             {
               text: 'Module 0: Foundations',
               items: [
-                { text: 'Chapter 0.0: The maths toolkit', link: '/en/sessions/embedded-hil/session-0-0' },
-                { text: 'Chapter 0.1: Charge, current, voltage & Ohm', link: '/en/sessions/embedded-hil/session-0-1' },
-                { text: 'Chapter 0.2: Schematics, Kirchhoff & dividers', link: '/en/sessions/embedded-hil/session-0-2' },
-                { text: 'Chapter 0.3: Units, prefixes, logs & dB', link: '/en/sessions/embedded-hil/session-0-3' },
-                { text: 'Chapter 0.4: Signals, RMS & True RMS', link: '/en/sessions/embedded-hil/session-0-4' },
-                { text: 'Chapter 0.5: ESD and bench safety', link: '/en/sessions/embedded-hil/session-0-5' }
+                { text: 'Session 1: The maths toolkit', link: '/en/sessions/embedded-hil/session-1' },
+                { text: 'Session 2: Charge, current, voltage & Ohm', link: '/en/sessions/embedded-hil/session-2' },
+                { text: 'Session 3: Schematics, Kirchhoff & dividers', link: '/en/sessions/embedded-hil/session-3' },
+                { text: 'Session 4: Units, prefixes, logs & dB', link: '/en/sessions/embedded-hil/session-4' },
+                { text: 'Session 5: Signals, RMS & True RMS', link: '/en/sessions/embedded-hil/session-5' },
+                { text: 'Session 6: ESD and bench safety', link: '/en/sessions/embedded-hil/session-6' }
               ]
             }
           ],

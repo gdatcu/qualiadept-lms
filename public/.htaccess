@@ -44,6 +44,15 @@ ErrorDocument 404 /404.html
     RewriteRule ^ro/sessions/masterclass-qa-manual/?$ /ro/sessions/masterclass-qa-manual/syllabus.html [R=301,L]
     RewriteRule ^en/sessions/masterclass-qa-manual/?$ /en/sessions/masterclass-qa-manual/syllabus.html [R=301,L]
 
+    # Embedded & HIL: capitolele 0.0–0.5 au devenit Sesiunile 1–6 (22 Dec 2026); vechile adrese trimit la noile pagini
+    RewriteRule ^(ro|en)/sessions/embedded-hil/?$ /$1/sessions/embedded-hil/syllabus.html [R=301,L]
+    RewriteRule ^(ro|en)/sessions/embedded-hil/session-0-0(\.html)?$ /$1/sessions/embedded-hil/session-1.html [R=301,L]
+    RewriteRule ^(ro|en)/sessions/embedded-hil/session-0-1(\.html)?$ /$1/sessions/embedded-hil/session-2.html [R=301,L]
+    RewriteRule ^(ro|en)/sessions/embedded-hil/session-0-2(\.html)?$ /$1/sessions/embedded-hil/session-3.html [R=301,L]
+    RewriteRule ^(ro|en)/sessions/embedded-hil/session-0-3(\.html)?$ /$1/sessions/embedded-hil/session-4.html [R=301,L]
+    RewriteRule ^(ro|en)/sessions/embedded-hil/session-0-4(\.html)?$ /$1/sessions/embedded-hil/session-5.html [R=301,L]
+    RewriteRule ^(ro|en)/sessions/embedded-hil/session-0-5(\.html)?$ /$1/sessions/embedded-hil/session-6.html [R=301,L]
+
     # Route /ro/sessions/ and /en/sessions/ to their respective home portals
     RewriteRule ^ro/sessions/?$ /ro/ [R=301,L]
     RewriteRule ^en/sessions/?$ /en/ [R=301,L]
