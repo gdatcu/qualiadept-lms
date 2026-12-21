@@ -193,7 +193,7 @@ INSERT INTO public.certification_courses (
 ) VALUES
 (
   'security-testing-owasp',
-  'Testare de Securitate Aplicată pentru QA (OWASP Top 10)',
+  'Security Testing Aplicat pentru QA (OWASP Top 10)',
   'Applied Security Testing for QA (OWASP Top 10)',
   'standard', 24, 8,
   '["OWASP Top 10:2021 & Threat Modeling","Detectare SQL Injection & XSS","Testare Broken Access Control (IDOR / BOLA)","Autentificare, JWT & Session Security","SSRF, CSRF & Security Misconfiguration","Raportare Vulnerabilități CVSS & DevSecOps"]'::jsonb,
