@@ -88,7 +88,8 @@ const readingCache = new Map()
 export function readingStatsFromMarkdown(md) {
   if (typeof md !== 'string') return null
   let text = md.replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
-  const chapters = (text.match(/^##[ \t]+\S/gm) || []).length
+  // chapters = real ## headings only (not the ## lines inside fenced code blocks / templates)
+  const chapters = (text.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '').match(/^##[ \t]+\S/gm) || []).length
   text = text
     .replace(/^(```|~~~)[^\n]*$/gm, ' ')
     .replace(/<[^>]+>/g, ' ')

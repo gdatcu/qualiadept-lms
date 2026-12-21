@@ -1,18 +1,30 @@
-# Modulul 1: Resetarea & Economia Tokenilor
+# Sesiunea 1: Resetarea & Economia Tokenilor
 
-Mulți colegi din QA, din dezvoltare și din product management au astăzi aceeași senzație: au la îndemână unelte AI tot mai capabile, dar nu știu exact ce să facă cu ele. O parte se tem pentru job, o parte au încercat de câteva ori, au primit un răspuns slab și au tras concluzia că „nu merge pe proiectul nostru”, iar o parte plătesc un abonament pe care îl folosesc la jumătate din potențial. Modulul acesta nu încearcă să te convingă că AI-ul rezolvă totul. Face un lucru mai modest și mai util: te ajută să vezi unde ești acum, să înțelegi cum se schimbă felul în care se măsoară munca noastră și să faci calculul concret, în dolari și în tokeni, pentru fiecare task pe care vrei să-l delegi unui agent. La final vei avea un audit al propriului workflow și primele trei task-uri candidate, alese cu cap, nu din entuziasm.
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">
+  <a href="/pdfs/sessions/agentic-product-engineering/session-1.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Vizualizează suportul de curs (PDF)</a>
+  <a href="/pdfs/sessions/agentic-product-engineering/session-1-cheatsheet.pdf" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Cheatsheet (PDF)</a>
+  <a href="/downloads/agentic-product-engineering/session-1-code-ro.zip" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă codul sursă (ZIP)</a>
+  <a href="https://github.com/gdatcu/qualiadept-agentic-lab" class="download-btn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.84c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 22 12 10 10 0 0 0 12 2z"/></svg>Repo de practică (GitHub)</a>
+</div>
 
-**La finalul acestui modul vei putea:**
+::: info 🎯 Obiective de Învățare
+La finalul acestei sesiuni vei putea să:
 
-- să-ți identifici stadiul de adopție AI (**Fear → Curiosity → Experimentation → Systematization**) cu o autoevaluare punctată și să alegi pasul următor potrivit pentru tine;
-- să explici, fără alarmism, de ce munca se măsoară tot mai des în **livrabile verificabile** și mai rar în **ore pontate**, și ce înseamnă asta concret pentru un QA, un dev și un PM;
-- să explici ce este un **token**, diferența dintre tokenii de **input**, **output**, **cached** și de **raționament**, și de ce același text în română poate costa mai mulți tokeni decât în engleză;
-- să compari cele trei moduri de a plăti pentru AI: **abonamente consumer**, **API cu plată per token** și **modele locale / open-weights**, cu avantajele și limitele fiecăruia;
-- să calculezi **costul per task** din prețul per milion de tokeni, inclusiv efectul iterațiilor și al istoricului de conversație;
-- să alegi **nivelul de model** potrivit pentru un task cu un tabel de decizie, în loc să folosești „cel mai bun model” pentru orice;
-- să aplici trei obiceiuri care reduc risipa de tokeni: **context curat**, **sesiuni scurte** și **prompturi refolosibile**;
-- să **măsori singur**, pe un repo de practică comun, tokenii unui prompt în română și în engleză, costul unor task-uri reale și diferența dintre un model ieftin și unul scump pe același bug;
-- să completezi **auditul propriului workflow** și să alegi **3 task-uri repetitive** pe care le delegi agenților, fiecare cu cost estimat și mod de verificare.
+- îți identifici stadiul de adopție AI (**Fear → Curiosity → Experimentation → Systematization**) cu o autoevaluare punctată și alegi pasul următor potrivit pentru tine;
+- explici, fără alarmism, de ce munca se măsoară tot mai des în **livrabile verificabile** și mai rar în **ore pontate**, și ce înseamnă asta concret pentru un QA, un dev și un PM;
+- explici ce este un **token**, diferența dintre tokenii de **input**, **output**, **cached** și de **raționament**, și de ce același text în română poate costa mai mulți tokeni decât în engleză;
+- compari cele trei moduri de a plăti pentru AI: **abonamente consumer**, **API cu plată per token** și **modele locale / open-weights**, cu avantajele și limitele fiecăruia;
+- calculezi **costul per task** din prețul per milion de tokeni, inclusiv efectul iterațiilor și al istoricului de conversație;
+- alegi **nivelul de model** potrivit pentru un task cu un tabel de decizie, în loc să folosești „cel mai bun model” pentru orice;
+- aplici trei obiceiuri care reduc risipa de tokeni: **context curat**, **sesiuni scurte** și **prompturi refolosibile**;
+- **măsori singur**, pe un repo de practică comun, tokenii unui prompt în română și în engleză, costul unor task-uri reale și diferența dintre un model ieftin și unul scump pe același bug;
+- completezi **auditul propriului workflow** și alegi **3 task-uri repetitive** pe care le delegi agenților, fiecare cu cost estimat și mod de verificare.
+- recunoști, în trei incidente reale, ce se întâmplă când costul sau verificarea rezultatelor AI scapă de sub control și ce ar fi prins un tester atent.
+:::
+
+> 💡 Știai că? Toate blocurile de cod din această sesiune au un buton de copiere (colțul din dreapta-sus). Același cod, plus fișierele de lucru, se află în arhiva „Descarcă codul sursă (ZIP)” și în repo-ul de practică FacturaFlow Lite.
+
+Mulți colegi din QA, din dezvoltare și din product management au astăzi aceeași senzație: au la îndemână unelte AI tot mai capabile, dar nu știu exact ce să facă cu ele. O parte se tem pentru job, o parte au încercat de câteva ori, au primit un răspuns slab și au tras concluzia că „nu merge pe proiectul nostru”, iar o parte plătesc un abonament pe care îl folosesc la jumătate din potențial. Sesiunea aceasta este **Modulul 1 al kitului** Agentic Product Engineering Kit (Ediția 2027). Modulul nu încearcă să te convingă că AI-ul rezolvă totul. Face un lucru mai modest și mai util: te ajută să vezi unde ești acum, să înțelegi cum se schimbă felul în care se măsoară munca noastră și să faci calculul concret, în dolari și în tokeni, pentru fiecare task pe care vrei să-l delegi unui agent. La final vei avea un audit al propriului workflow și primele trei task-uri candidate, alese cu cap, nu din entuziasm.
 
 ::: info 🔑 BYOK: aduci propriul cont
 Kit-ul este **model-agnostic**. Folosești contul pe care îl ai deja: Gemini, Claude, ChatGPT/Codex, Cursor sau altul. Nu îți cerem să cumperi nimic pentru acest modul. Toate exercițiile merg și cu planurile gratuite, doar că vei atinge mai repede limitele de utilizare. Acolo unde dăm prețuri, le dăm ca să poți face calculul pentru **contul tău**, nu ca recomandare de cumpărare.
@@ -21,6 +33,8 @@ Kit-ul este **model-agnostic**. Folosești contul pe care îl ai deja: Gemini, C
 ::: warning 📅 Prețurile se schimbă des
 Toate prețurile, numele de modele și limitele din acest modul au fost verificate pe paginile oficiale ale furnizorilor la **21 decembrie 2026**. Furnizorii își schimbă ofertele de mai multe ori pe an, uneori cu promoții care expiră la o dată fixă. Înainte să iei o decizie de buget, deschide pagina oficială de prețuri (linkurile sunt în calculator și în lista de surse a cursului). Formula de calcul rămâne aceeași; se schimbă doar cifrele pe care le introduci în ea.
 :::
+
+---
 
 ## Capitolul 1: Unde ești acum: cele 4 stagii ale adopției AI 🧭
 
@@ -37,12 +51,12 @@ Toate prețurile, numele de modele și limitele din acest modul au fost verifica
 - **Experimentation (Experimentare).** Alegi deliberat task-uri reale din munca ta și le încerci cu AI-ul. Compari cu felul în care le-ai fi făcut manual, notezi ce a mers și ce nu, ajustezi promptul. Începi să știi ce modele merg pentru ce și unde nu ai încredere în rezultat.
 - **Systematization (Sistematizare).** Ai fluxuri repetabile: prompturi sau instrucțiuni versionate, agenți cu reguli clare, un mod de a verifica ieșirea, un buget și o metrică. Alți colegi pot folosi ce ai construit. AI-ul a devenit parte din procesul echipei, nu un truc personal.
 
-![Cele 4 stagii ale adopției AI: Fear, Curiosity, Experimentation, Systematization, cu semnele tipice ale fiecăruia și pasul următor](/images/sessions/agentic-product-engineering/session-1/01_stagii_adoptie.png)
+![Fig. 1 — Cele 4 stagii ale adopției AI](/images/sessions/agentic-product-engineering/session-1/01_stagii_adoptie.png)
 <span class="image-caption">**Fig. 1** — Cele 4 stagii ale adopției AI și pasul care te mută în stagiul următor:</span>
 
-- Fiecare coloană descrie un stagiu: cum arată în practică și ce întrebare îți pui de obicei acolo.
-- Săgețile de jos arată **pasul de trecere**: din Fear treci în Curiosity printr-un experiment mic și sigur; din Curiosity în Experimentation printr-un task real ales deliberat; din Experimentation în Systematization printr-un flux documentat și măsurat.
-- **Concluzia:** modulul acesta te scoate din Fear sau Curiosity direct în Experimentation. Systematization vine în modulele următoare, când construim harness-ul agentic.
+- **Coloanele:** fiecare descrie un stagiu, cum arată în practică și ce întrebare îți pui de obicei acolo.
+- **Săgețile de jos:** pasul de trecere. Din Fear treci în Curiosity printr-un experiment mic și sigur, din Curiosity în Experimentation printr-un task real ales deliberat, din Experimentation în Systematization printr-un flux documentat și măsurat.
+- **Ținta acestei sesiuni:** te scoate din Fear sau Curiosity direct în Experimentation. Systematization vine în modulele următoare, când construim harness-ul agentic.
 
 ### 1.2 De ce sărim direct în Experimentation
 
@@ -79,6 +93,13 @@ Răspunde sincer la cele 10 afirmații de mai jos. Pentru fiecare, acordă-ți �
 | 8–15 | **Curiosity** | Folosești AI ocazional, fără măsurare și fără prompturi salvate. | Alege **un** task real, repetitiv, și măsoară-l înainte și după (exercițiul ex-01). |
 | 16–23 | **Experimentation** | Testezi deliberat, ai început să știi ce merge. | Documentează fluxul, calculează costul, salvează prompturile ca fișiere versionate. |
 | 24–30 | **Systematization** | Ai fluxuri repetabile, măsurate, partajate. | Treci la harness-ul agentic (M3) și la guardrails de calitate (M4). |
+
+![Fig. 2 — Benzile de scor ale autoevaluării](/images/sessions/agentic-product-engineering/session-1/06_benzi_scor_autoevaluare.png)
+<span class="image-caption">**Fig. 2** — Benzile de scor ale autoevaluării (0–30) și stagiul corespunzător:</span>
+
+- **Axa:** scorul total, adică suma celor 10 afirmații punctate cu 0–3.
+- **Benzile:** 0–7 Fear, 8–15 Curiosity, 16–23 Experimentation, 24–30 Systematization; granițele sunt cele din tabelul de mai sus.
+- **Regula de coborâre:** dacă afirmația 5 (verificare) sau 6 (date sensibile) are 0–1 puncte, cobori un stagiu, indiferent unde cade totalul.
 
 ::: warning 🕵️ Ochiul de Tester: scorul nu e o notă
 Afirmațiile 5 și 6 contează mai mult decât par. Un scor mare obținut cu 0 la verificare (5) sau la date sensibile (6) nu înseamnă Systematization, ci risc sistematizat. Dacă ai 0 sau 1 la oricare dintre ele, consideră-te cu un stagiu mai jos, indiferent de total. Regulile despre date confidențiale, GDPR și EU AI Act le tratăm în detaliu în **Modulul 2**.
@@ -135,12 +156,12 @@ Un **livrabil** are patru proprietăți. Dacă una lipsește, ai o activitate, n
 | „Am scris user stories.” | „5 stories pentru onboarding, fiecare cu criterii de acceptanță testabile, validate în refinement cu QA și dev.” |
 | „Am făcut code review.” | „Review la PR-ul #318: identificat un caz de race condition, propus test de regresie, PR aprobat după fix.” |
 
-![Comparație între munca descrisă în ore pontate și munca descrisă în livrabile: proprietar, Definition of Done, verificabil, valoare](/images/sessions/agentic-product-engineering/session-1/02_ore_vs_livrabile.png)
-<span class="image-caption">**Fig. 2** — Aceeași muncă descrisă în ore și în livrabile:</span>
+![Fig. 3 — Aceeași muncă descrisă în ore și în livrabile](/images/sessions/agentic-product-engineering/session-1/02_ore_vs_livrabile.png)
+<span class="image-caption">**Fig. 3** — Aceeași muncă descrisă în ore și în livrabile:</span>
 
-- În stânga, munca e descrisă prin **timp**: e greu de verificat și greu de comparat.
-- În dreapta, aceeași muncă e descrisă prin **cele patru proprietăți** ale unui livrabil: proprietar, Definition of Done, verificare, valoare.
-- Agenții AI intră în partea de execuție (zona din mijloc). Proprietarul, DoD-ul și verificarea rămân la om.
+- **Stânga:** munca e descrisă prin **timp**, deci e greu de verificat și greu de comparat.
+- **Dreapta:** aceeași muncă, descrisă prin **cele patru proprietăți** ale unui livrabil: proprietar, Definition of Done, verificare, valoare.
+- **Zona din mijloc:** aici intră agenții AI, în execuție. Proprietarul, DoD-ul și verificarea rămân la om.
 - **Concluzia:** cu cât delegi mai mult execuția, cu atât trebuie să fii mai clar la capete: ce ceri și cum verifici.
 
 ### 2.4 Ce înseamnă concret pentru un QA, un dev și un PM
@@ -177,6 +198,11 @@ Pentru textul **în engleză**, OpenAI dă câteva estimări rapide (la data scr
 
 Sunt aproximări, nu reguli. OpenAI însuși subliniază că alte limbi au alte raporturi între caractere, cuvinte și tokeni.
 
+> 📜 Fapt istoric: Metoda pe care se sprijină multe tokenizer-e moderne, **Byte Pair Encoding (BPE)**, a pornit ca algoritm de compresie a datelor, descris de Philip Gage în 1994: perechile de simboluri care apar cel mai des sunt înlocuite, pas cu pas, cu un simbol nou. În 2015–2016, Rico Sennrich, Barry Haddow și Alexandra Birch au adaptat-o pentru traducerea automată neurală, ca să împartă cuvintele rare în **subcuvinte**. De aici vine faptul că un cuvânt frecvent în datele de antrenare devine un singur token, iar unul rar (sau dintr-o limbă mai puțin reprezentată) se sparge în mai multe bucăți.
+
+![Foto 1 — Claude E. Shannon, părintele teoriei informației](/images/sessions/agentic-product-engineering/session-1/photos/foto1_claude_shannon.jpg)
+<span class="image-caption">**Foto 1** — Claude E. Shannon, matematicianul care a publicat în 1948 „A Mathematical Theory of Communication”, lucrarea care a pus bazele teoriei informației și a măsurării informației în biți. Ideea că un text poate fi „numărat” în unități discrete, pe care se bazează astăzi tokenii și facturile AI, pornește de aici. Sursa: Konrad Jacobs, Erlangen (© MFO), Wikimedia Commons, licență CC BY-SA 2.0 de.</span>
+
 ### 3.2 Româna vs. engleza: formulat prudent
 
 Tokenizer-ele populare au fost construite în principal pe text în engleză, așa că un text în altă limbă se împarte, de obicei, în **mai mulți** tokeni pentru același conținut. Pentru română nu am găsit, la data scrierii, o măsurătoare oficială publicată de furnizori. Avem însă un reper apropiat: un studiu publicat pe arXiv în septembrie 2026 a măsurat șapte tokenizer-e de modele folosite larg în 2026 și a găsit că **franceza**, o limbă romanică la fel ca româna, are nevoie de **31% până la 58% mai mulți tokeni** decât engleza pentru același conținut.
@@ -206,6 +232,17 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 # Răspuns de forma: { "input_tokens": <număr> }
 ```
 
+```powershell
+# Windows PowerShell: aceeași cerere, cu Invoke-RestMethod (cheia e citită din variabila de mediu)
+$body = @{
+  model    = "claude-sonnet-5-5"
+  messages = @(@{ role = "user"; content = "Generează cazuri de test pentru formularul de login." })
+} | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Post -Uri "https://api.anthropic.com/v1/messages/count_tokens" `
+  -Headers @{ "x-api-key" = $env:ANTHROPIC_API_KEY; "anthropic-version" = "2026-10-21" } `
+  -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+```
+
 ::: warning 🕵️ Ochiul de Tester: tokenizer nou, numărătoare nouă
 Documentația Anthropic notează că modelele Claude începând cu generația 4.7 folosesc un tokenizer mai nou, care produce **aproximativ 30% mai mulți tokeni** pentru același text decât modelele anterioare (diferența exactă depinde de conținut). Concluzia pentru tine: dacă schimbi modelul, **renumeri** tokenii. Nu refolosi o estimare făcută pe alt model, nici măcar din aceeași familie.
 :::
@@ -221,6 +258,18 @@ Când citești o pagină de prețuri, vei întâlni cel puțin patru categorii. 
 | **Cached input** | Input refolosit prin *prompt caching* (același început de prompt, trimis din nou într-un interval scurt). | Poate fi mult mai ieftin decât inputul normal; regulile (durata, costul scrierii în cache) diferă de la furnizor la furnizor. |
 | **Reasoning** (tokeni de raționament) | Tokenii pe care un model de raționament îi folosește intern înainte de răspunsul vizibil. | Nu îi vezi ca text, dar, conform documentației OpenAI, se **facturează ca output**. Un răspuns scurt poate costa mult. |
 
+![Fig. 4 — Drumul unui apel și cele patru tipuri de tokeni](/images/sessions/agentic-product-engineering/session-1/08_fluxul_tokenilor.png)
+<span class="image-caption">**Fig. 4** — Drumul unui apel și cele patru tipuri de tokeni de pe factură:</span>
+
+- **Input:** tot ce pleacă spre model: instrucțiunile de sistem, descrierea uneltelor, istoricul, fișierele și mesajul tău nou.
+- **Cached input:** partea de la începutul promptului care rămâne identică între apeluri (instrucțiuni, unelte) poate fi citită din cache, la un tarif mult mai mic, acolo unde furnizorul oferă asta.
+- **Reasoning și output:** „gândirea” internă a modelului nu apare ca text, dar se facturează ca output, la fel ca răspunsul vizibil.
+- **Bucla agentică:** la pasul următor, outputul și mesajul nou intră în istoric, deci inputul crește (exact efectul din Fig. 5).
+
+::: warning 🕵️ Ochiul de Tester: tokenii pe care nu-i vezi
+Cele mai multe surprize de pe factură vin din tokenii invizibili: descrierea uneltelor și instrucțiunile de sistem ale unui agent (care pot ajunge la câteva mii de tokeni la fiecare apel) și tokenii de raționament. Când compari două unelte sau două modele, nu compara doar „ce am scris eu” și „ce mi-a răspuns”. Cere cifrele din afișajul de consum al uneltei sau din consola furnizorului și uită-te separat la input, cached, output și raționament.
+:::
+
 ### 3.4 Fereastra de context și efectul istoricului
 
 **Fereastra de context** este numărul maxim de tokeni cu care modelul poate lucra într-o singură cerere: instrucțiuni, istoric, fișiere și răspuns la un loc. Câteva repere verificate la 21 decembrie 2026:
@@ -232,13 +281,21 @@ Când citești o pagină de prețuri, vei întâlni cel puțin patru categorii. 
 
 Cel mai important lucru de reținut e însă **efectul istoricului**. Într-o conversație sau într-o sesiune agentică, la fiecare mesaj nou modelul primește din nou **tot** ce s-a spus până atunci (sau o mare parte din el). Asta înseamnă că al zecelea mesaj dintr-o sesiune costă mult mai mult decât primul, chiar dacă tu ai scris o singură propoziție.
 
-![Creșterea tokenilor de input într-o sesiune de 12 pași, comparată cu două sesiuni scurte de câte 6 pași cu un rezumat între ele](/images/sessions/agentic-product-engineering/session-1/03_crestere_context_sesiune.png)
-<span class="image-caption">**Fig. 3** — Cum crește inputul într-o sesiune lungă (exemplu calculat):</span>
+::: tip 💡 Analogia QualiAdept: „Taxiul care o ia mereu de la capăt”
+Imaginează-ți un taxi care, la fiecare stație nouă pe care i-o spui, se întoarce întâi la punctul de plecare și reface tot traseul de până atunci, cu aparatul de taxat pornit. Prima cursă e ieftină. A zecea costă cât toate cele nouă dinainte, plus bucata nouă. Exact așa plătești istoricul într-o conversație lungă: fiecare mesaj nou „reface drumul” prin tot ce s-a spus. Rezumatul și sesiunea nouă înseamnă să cobori din taxi și să iei altul de la ultima stație.
+:::
 
-- Scenariul: un context de bază de **8.000** de tokeni (instrucțiuni și fișiere), iar la fiecare pas scrii aproximativ **400** de tokeni și modelul răspunde cu aproximativ **800**.
-- În sesiunea lungă (bare albastre), inputul pornește de la **8.400** de tokeni la primul pas și ajunge la **21.600** la pasul 12, adică de peste 2,5 ori mai mult pentru aceeași propoziție scrisă de tine. Total pe sesiune: **180.000** de tokeni de input.
-- În varianta cu două sesiuni scurte (bare verzi), după pasul 6 ceri un rezumat de aproximativ 1.000 de tokeni și pornești o sesiune nouă de la el. Total: **142.800** de tokeni de input, cu aproximativ **21%** mai puțin, pentru aceeași muncă.
+![Fig. 5 — Cum crește inputul într-o sesiune lungă](/images/sessions/agentic-product-engineering/session-1/03_crestere_context_sesiune.png)
+<span class="image-caption">**Fig. 5** — Cum crește inputul într-o sesiune lungă (exemplu calculat):</span>
+
+- **Scenariul:** un context de bază de **8.000** de tokeni (instrucțiuni și fișiere); la fiecare pas scrii aproximativ **400** de tokeni, iar modelul răspunde cu aproximativ **800**.
+- **Sesiunea lungă (bare albastre):** inputul pornește de la **8.400** de tokeni la primul pas și ajunge la **21.600** la pasul 12, de peste 2,5 ori mai mult pentru aceeași propoziție scrisă de tine. Total pe sesiune: **180.000** de tokeni de input.
+- **Două sesiuni scurte (bare verzi):** după pasul 6 ceri un rezumat de aproximativ 1.000 de tokeni și pornești o sesiune nouă de la el. Total: **142.800** de tokeni de input, cu aproximativ **21%** mai puțin, pentru aceeași muncă.
 - **Concluzia:** sesiunile scurte nu sunt doar mai ieftine. Un context mai curat înseamnă, de obicei, și răspunsuri mai precise. Revenim la asta în Capitolul 6.
+
+::: info 🧪 Exercițiu de reflexie
+Ia un email de lucru de trei paragrafe pe care l-ai scris recent (sau o descriere de bug). Numără aproximativ caracterele și împarte la 4: e estimarea „pentru engleză”. Acum gândește-te la promptul pe care îl trimiți cel mai des unui asistent AI: ce parte din el e **mereu aceeași** (rol, reguli, format) și ce parte se **schimbă** de fiecare dată? Cât din total ar putea fi, teoretic, citit din cache?
+:::
 
 ## Capitolul 4: Economia reală: trei moduri de a plăti pentru AI 💶
 
@@ -285,10 +342,21 @@ Tarifele standard de mai jos sunt în **USD per 1 milion de tokeni** (MTok), ver
 | OpenAI | gpt-6.2-sol | $2 | $10 | Tarif „Short” |
 | OpenAI | gpt-6.3-astra | $8 | $40 | Flagship, tarif „Short” |
 
+![Fig. 6 — Prețul standard per 1M tokeni pe niveluri de model](/images/sessions/agentic-product-engineering/session-1/09_pret_per_mtok_modele.png)
+<span class="image-caption">**Fig. 6** — Prețul standard per 1 milion de tokeni, pe niveluri de model (tarife verificate la 21.12.2026):</span>
+
+- **Barele albastre și portocalii:** prețul inputului și al outputului pentru fiecare model din tabelul de mai sus; scara e logaritmică, ca să se vadă și modelele de 10 cenți.
+- **Raportul output / input:** la toate modelele din tabel, outputul e de **5 ori** mai scump decât inputul.
+- **Distanța dintre niveluri:** de la nivelul 1 ($0,10 / $0,50) la vârful nivelului 3 ($8 / $40) prețul crește de **80 de ori**, pe ambele componente.
+
 Ambii furnizori oferă reduceri importante pentru anumite moduri de lucru, la data scrierii:
 
 - **Batch** (procesare asincronă, rezultatele vin mai târziu): Anthropic anunță o reducere de **50%**; în tabelul Batch al OpenAI, tarifele sunt la jumătate față de Standard.
 - **Prompt caching** (refolosirea aceluiași început de prompt): de exemplu, la Sonnet 5.5, Anthropic afișează **$0,10/MTok** pentru citirea din cache, față de $2 pentru inputul normal, iar scrierea în cache are tariful ei. La OpenAI, inputul din cache pentru gpt-6.2-sol este tot **$0,10/MTok**.
+
+::: warning 🕵️ Ochiul de Tester: pragurile și plafoanele sunt cazuri limită
+Un tester bun caută comportamentul la graniță, iar facturile AI au multe granițe: pragul de 100K tokeni la Haiku 5.5, pragul de 272K la tarifele „Long” ale OpenAI, limita de 5 ore și cea săptămânală la abonamente. Un task care trece cu un singur document peste prag își poate multiplica prețul fără ca tu să schimbi nimic în prompt. Iar o **alertă de buget** nu e același lucru cu o **limită de cheltuieli**: alerta te anunță (uneori cu întârziere), limita oprește consumul. Capitolul Bonus arată ce se poate întâmpla când cele două sunt confundate.
+:::
 
 Pentru **Gemini API**, Google publică tarifele pe `ai.google.dev`, cu un nivel gratuit (cu limite și cu condiția ca datele să poată fi folosite pentru îmbunătățirea produselor) și un nivel plătit. La data scrierii, pagina includea și tarife cu dată de schimbare (unele se modifică de la 1 ianuarie 2027), așa că nu le-am inclus în exemplul de mai jos. Folosește calculatorul cu cifrele din ziua în care faci calculul.
 
@@ -311,11 +379,10 @@ Două reguli practice:
 - **Tokenii de raționament intră la output.** Dacă modelul „gândește” 3.000 de tokeni înainte să-ți dea un răspuns de 2.500, plătești 5.500 de tokeni de output.
 - **Iterațiile se adună.** Dacă un task cere în medie 3 runde de corecții, costul real e de cel puțin 3 ori costul unui apel, și de obicei mai mult, pentru că istoricul crește.
 
-![Fluxul de calcul al costului per task: estimezi tokenii de input și output, înmulțești cu prețurile per milion, adaugi iterațiile și rulările lunare](/images/sessions/agentic-product-engineering/session-1/04_formula_cost_task.png)
-<span class="image-caption">**Fig. 4** — Anatomia costului per task:</span>
+![Fig. 7 — Anatomia costului per task](/images/sessions/agentic-product-engineering/session-1/04_formula_cost_task.png)
+<span class="image-caption">**Fig. 7** — Anatomia costului per task:</span>
 
-- **Pasul 1:** estimezi tokenii de **input** (instrucțiuni + fișiere + istoric) și de **output** (răspuns vizibil + raționament).
-- **Pasul 2:** înmulțești fiecare cu prețul lui per milion de tokeni și aduni.
+- **Pașii 1–2:** estimezi tokenii de **input** (instrucțiuni + fișiere + istoric) și de **output** (răspuns vizibil + raționament), apoi înmulțești fiecare cu prețul lui per milion de tokeni și aduni.
 - **Pasul 3:** înmulțești cu numărul de **iterații** (apeluri) din task și cu numărul de **rulări pe lună**.
 - **Pasul 4:** compari rezultatul cu alternativa: timpul tău, abonamentul, un model mai mic.
 - **Concluzia:** cele mai mari diferențe de cost nu vin din alegerea furnizorului, ci din **nivelul modelului** și din **mărimea contextului**.
@@ -344,6 +411,16 @@ Câteva observații pe care le poți face doar cu cifrele în față:
 - Dacă nu ai nevoie de rezultat imediat (de exemplu, generezi peste noapte cazurile pentru 200 de stories din backlog), **Batch** reduce costul pe Sonnet 5.5 de la aproximativ $7,40 la aproximativ **$3,70**.
 - Dacă trimiți un document mare către Haiku 5.5 (de exemplu, 150.000 de tokeni de input și 2.000 de output), treci de pragul de 100K și plătești tariful mai mare: 150.000 × 0,50 / 1M + 2.000 × 2,50 / 1M = **$0,08**. Pragurile contează.
 
+Exemplul de mai sus e un singur apel. În practică, rar obții rezultatul bun din prima: ceri o corectură, modelul răspunde din nou, iar fiecare rundă retrimite tot istoricul. Dacă la fiecare rundă scrii aproximativ 300 de tokeni de corectură și modelul răspunde cu alți 2.500, costul pe Sonnet 5.5 crește de la **$0,037** (1 apel) la **$0,128** (3 iterații) și **$0,62** (10 iterații), nu la $0,111 și $0,37, cât ar ieși dacă ai înmulți simplu cu numărul de apeluri.
+
+![Fig. 8 — Costul per task în funcție de numărul de iterații](/images/sessions/agentic-product-engineering/session-1/10_cost_vs_iteratii.png)
+<span class="image-caption">**Fig. 8** — Costul per task în funcție de numărul de iterații (exemplu calculat):</span>
+
+- **Liniile pline:** costul total al task-ului din 4.4 pe cinci niveluri de preț, de la 1 la 10 iterații, cu istoricul retrimis la fiecare pas.
+- **Linia punctată:** ce ar costa pe Sonnet 5.5 dacă ai înmulți doar costul primului apel cu numărul de iterații; diferența față de linia albastră plină e costul istoricului.
+- **Formula folosită:** input_total = n × B + (p + o) × n × (n − 1) / 2, cu B = 6.000, p = 300, o = 2.500; output_total = n × o. Este varianta formulei din Lab 1.2 în care primul tău mesaj e inclus în B.
+- **Concluzia:** un prompt bun din prima (cu reguli și format clare, vezi 6.3) economisește mai mult decât orice schimbare de furnizor.
+
 ::: tip 💡 Comparația cu abonamentul
 Un abonament de $20 pe lună ar acoperi, la tarife API, aproximativ **540** de rulări ale acestui task pe Sonnet 5.5 ($20 / $0,037). Comparația e doar orientativă: abonamentele nu au un număr fix de mesaje, iar limita depinde de cât de lungi sunt sesiunile. Dar îți dă un ordin de mărime: pentru un singur om care lucrează interactiv, abonamentul e de obicei suficient; pentru un pipeline care rulează automat de sute sau mii de ori, API-ul cu un model ales atent e de obicei mai previzibil.
 :::
@@ -358,7 +435,11 @@ Un model **open-weights** este un model ale cărui ponderi (fișierele cu parame
 - task-ul e **simplu și repetitiv** (clasificare, extragere de câmpuri, reformatare, rezumate scurte) și rulează de foarte multe ori;
 - vrei să **experimentezi offline** sau să înveți cum funcționează un model fără să plătești per apel.
 
-**Cât hardware îți trebuie.** O regulă de calcul utilă pentru memorie: un model cu **N miliarde de parametri** cuantizat pe **b biți** are nevoie de aproximativ **N × b / 8 GB** doar pentru ponderi, plus memorie pentru context. De exemplu, un model de 70 de miliarde de parametri pe 4 biți are nevoie de aproximativ 35 GB pentru ponderi; în documentația Ollama, exemplul de model `llama3:70b` încărcat ocupă **42 GB**. Un model de 8 miliarde pe 4 biți are nevoie de aproximativ 4 GB pentru ponderi și rulează pe multe laptopuri moderne. Ollama îți arată cu `ollama ps` dacă modelul a încăput în placa video (GPU) sau a trecut parțial pe procesor (CPU), caz în care devine mult mai lent.
+**Cât hardware îți trebuie.** O regulă de calcul utilă pentru memorie: un model cu **N miliarde de parametri** cuantizat pe **b biți** are nevoie de aproximativ **N × b / 8 GB** doar pentru ponderi, plus memorie pentru context. De exemplu, un model de 70 de miliarde de parametri pe 4 biți are nevoie de aproximativ 35 GB pentru ponderi; în documentația Ollama, exemplul de model `llama3:70b` încărcat ocupă **42 GB**. Un model de 8 miliarde pe 4 biți are nevoie de aproximativ 4 GB pentru ponderi și rulează pe multe laptopuri moderne. Ollama îți arată dacă modelul a încăput în placa video (GPU) sau a trecut parțial pe procesor (CPU), caz în care devine mult mai lent:
+
+```bash
+ollama ps   # coloana PROCESSOR: „100% GPU” e ideal; un procent pe CPU înseamnă rulare mai lentă
+```
 
 **Cât costă.** Nu îți dăm un preț de hardware, pentru că depinde de ce ai deja și de piață în ziua cumpărării. Calculul corect pentru tine:
 
@@ -367,6 +448,9 @@ cost lunar local ≈ (preț hardware / luni de folosire)
                  + (putere în kW × ore de rulare pe lună × tariful tău la curent, lei/kWh)
                  + (orele tale de configurare și întreținere × costul orei tale)
 ```
+
+![Foto 2 — Rack-uri de servere într-un centru de date](/images/sessions/agentic-product-engineering/session-1/photos/foto2_servere_wikimedia.jpg)
+<span class="image-caption">**Foto 2** — Servere ale Wikimedia Foundation, fotografiate în iulie 2012. Când folosești un model din cloud, plătești per token o fracțiune din astfel de mașini; când rulezi un model local, laptopul sau serverul tău devine „centrul de date”, cu tot cu costul de hardware, curent și întreținere. Sursa: Victor Grigas, Wikimedia Commons, licență CC BY-SA 3.0.</span>
 
 **Limitările pe care trebuie să le știi:**
 
@@ -384,6 +468,10 @@ cost lunar local ≈ (preț hardware / luni de folosire)
 | Date | Depinde de plan și de setări (vezi M2) | Reguli contractuale ale contului | Rămân la tine |
 | Potrivit pentru | Lucru interactiv, o persoană | Pipeline-uri, agenți, volum mare | Date sensibile, task-uri simple, volum mare |
 
+::: info 🧪 Exercițiu de reflexie
+Un coleg rulează de **50 de ori pe lună** un task cu aproximativ **10.000** de tokeni de input și **1.500** de output. Calculează costul lunar pe Haiku 5.5 și pe Sonnet 5.5, cu tarifele din 4.2. Apoi răspunde: în ce situație ar avea sens pentru el un abonament de $20 pe lună și în ce situație un cont API cu limită de cheltuieli? Ce informație îți lipsește ca să decizi?
+:::
+
 ## Capitolul 5: Modelul potrivit pe task 🎯
 
 ::: info 🧠 Perspectivă
@@ -397,6 +485,10 @@ Ca să nu depindem de nume care se schimbă la câteva luni, în kit vorbim desp
 - **Nivelul 1: rapid și ieftin.** Exemple la data scrierii: Haiku 5.5, gpt-6-luna. Bun pentru task-uri clare, cu format fix: reformatare, extragere, clasificare, rezumate scurte, traduceri simple.
 - **Nivelul 2: general.** Exemple: Sonnet 5.5, gpt-6.2-sol, gpt-6.1-terra. Bun pentru majoritatea muncii zilnice: cazuri de test, cod obișnuit, review-uri, documentație, analiză de loguri.
 - **Nivelul 3: frontier.** Exemple: Opus 5.5, Fable 5.2, gpt-6.3-astra. Pentru raționament complex, arhitectură, bug-uri greu de reprodus, sarcini agentice lungi, decizii cu risc mare.
+
+::: tip 💡 Analogia QualiAdept: „Trusa de scule, nu un singur ciocan”
+Un electrician bun nu folosește aceeași sculă pentru orice: o șurubelniță de precizie pentru o priză, un multimetru pentru un defect intermitent, un aparat de măsură de laborator doar când are de certificat o instalație. Ar putea folosi aparatul scump peste tot, dar ar pierde timp și bani fără să câștige nimic. Nivelurile de model sunt trusa ta: nivelul 1 e șurubelnița, nivelul 2 e multimetrul de zi cu zi, nivelul 3 e aparatul de laborator pe care îl scoți doar când miza o cere.
+:::
 
 ### 5.2 Tabelul de decizie
 
@@ -412,14 +504,12 @@ Ca să nu depindem de nume care se schimbă la câteva luni, în kit vorbim desp
 | Propunerea de arhitectură pentru un modul nou sau o migrare | **3** | Decizii cu impact lung; costul unei greșeli e mult mai mare decât costul tokenilor. |
 | Un agent care lucrează autonom o oră pe un task complex | **3**, cu buget | Calitatea fiecărui pas contează; setezi o limită de cost înainte să pornești. |
 
-![Matricea task → model: pe orizontală complexitatea task-ului, pe verticală volumul de rulări; fiecare zonă are nivelul de model recomandat](/images/sessions/agentic-product-engineering/session-1/05_matrice_task_model.png)
-<span class="image-caption">**Fig. 5** — Matricea task → nivel de model:</span>
+![Fig. 9 — Matricea task → nivel de model](/images/sessions/agentic-product-engineering/session-1/05_matrice_task_model.png)
+<span class="image-caption">**Fig. 9** — Matricea task → nivel de model:</span>
 
-- Pe axa orizontală: **complexitatea** task-ului (de la format fix la raționament deschis).
-- Pe axa verticală: **volumul** (de câte ori rulezi task-ul pe lună).
-- Colțul din stânga sus (simplu, volum mare) este teritoriul **nivelului 1** și, uneori, al unui **model local**.
-- Colțul din dreapta jos (complex, rar) este locul **nivelului 3**: plătești mult per apel, dar rar.
-- Colțul din dreapta sus (complex și frecvent) e cel mai scump. Acolo merită să **spargi task-ul**: partea simplă la nivelul 1–2, doar decizia grea la nivelul 3.
+- **Axele:** pe orizontală, **complexitatea** task-ului (de la format fix la raționament deschis); pe verticală, **volumul** (de câte ori rulezi task-ul pe lună).
+- **Stânga sus (simplu, volum mare):** teritoriul **nivelului 1** și, uneori, al unui **model local**.
+- **Dreapta jos (complex, rar):** locul **nivelului 3**: plătești mult per apel, dar rar. **Dreapta sus (complex și frecvent)** e cea mai scumpă zonă: acolo merită să **spargi task-ul**, cu partea simplă la nivelul 1–2 și doar decizia grea la nivelul 3.
 - **Concluzia:** alegerea modelului e o decizie de inginerie, nu de gust. O iei din complexitate, volum și costul unei greșeli.
 
 ### 5.3 Trei reguli de rutare
@@ -428,8 +518,23 @@ Ca să nu depindem de nume care se schimbă la câteva luni, în kit vorbim desp
 2. **Escaladează cu motiv.** Notează de ce ai urcat („nivelul 2 ratează cazurile de concurență”). Motivul devine regulă pentru data viitoare.
 3. **Costul greșelii bate costul tokenilor.** Pentru o decizie de arhitectură, diferența dintre $0,04 și $0,15 e irelevantă. Pentru o reformatare rulată de 10.000 de ori, e totul.
 
+![Fig. 10 — Arborele de decizie pentru nivelul de model](/images/sessions/agentic-product-engineering/session-1/11_arbore_decizie_nivel.png)
+<span class="image-caption">**Fig. 10** — Arborele de decizie: ce nivel de model alegi pentru un task:</span>
+
+- **Prima întrebare e despre date, nu despre model:** dacă datele nu au voie să iasă din rețea, alegerea se mută spre un model local sau un plan enterprise aprobat (detaliile în Modulul 2).
+- **Regulă clară, format fix, verificabil automat:** nivelul 1.
+- **Raționament pe mulți pași, agent autonom lung sau greșeală foarte scumpă:** nivelul 3, cu o limită de buget setată înainte. Restul: nivelul 2.
+- **Bucla de jos:** dacă rezultatul nu trece verificarea, urci un singur nivel și scrii motivul (regulile din 5.3).
+
 ::: warning 🕵️ Ochiul de Tester: verificarea nu se deleagă
 Indiferent de nivelul modelului, ieșirea trebuie verificată de cineva care înțelege domeniul. Un model mai puternic greșește mai rar, dar greșelile lui sunt adesea mai convingătoare. În **Modulul 4** construim guardrails automate (clasificarea riscului unui PR, review adversarial). Până atunci, regula e simplă: dacă nu poți spune cum verifici rezultatul, nu delega task-ul.
+:::
+
+![Foto 3 — Pagina din jurnalul calculatorului Harvard Mark II cu primul „bug” real](/images/sessions/agentic-product-engineering/session-1/photos/foto3_primul_bug_1947.jpg)
+<span class="image-caption">**Foto 3** — Pagina din jurnalul de operare al calculatorului Harvard Mark II din 9 septembrie 1947, cu molia găsită între contactele releului nr. 70 și nota „First actual case of bug being found”. Operatorii nu s-au mulțumit să scoată molia: au documentat-o, cu oră și loc. Verificarea și urma scrisă au rămas, de atunci, meseria testerului. Sursa: U.S. Naval History and Heritage Command (Naval Surface Warfare Center, Dahlgren), Wikimedia Commons, domeniu public.</span>
+
+::: info 🧪 Exercițiu de reflexie
+Alege trei task-uri din săptămâna ta: unul mecanic (reformatare, redenumire, extragere), unul de zi cu zi (cazuri de test, review, documentație) și unul cu miză mare (analiză de cauză, decizie de arhitectură). Treci fiecare prin arborele din Fig. 10. La care dintre ele răspunsul a fost diferit de modelul pe care îl folosești acum? Și pentru fiecare: cum ai verifica rezultatul, concret, în 5 minute?
 :::
 
 ## Capitolul 6: Cum eviți risipa de tokeni ♻️
@@ -447,9 +552,13 @@ Modelul folosește tot ce îi dai, inclusiv ce nu e relevant. Un context încăr
 - Cere **diff-uri** sau doar funcția modificată, nu tot fișierul rescris.
 - Scoate din instrucțiuni ce nu mai e valabil. Un fișier de reguli pentru agent crește în timp; revizuiește-l periodic.
 
+::: warning 🕵️ Ochiul de Tester: „mai bine îi dau tot, să aibă context”
+Un context umflat nu e doar mai scump; e și mai greu de testat. Dacă agentul a primit 40 de fișiere și a greșit, nu mai poți spune ușor **de ce** a greșit: din cauza unui fișier vechi, a unei reguli contradictorii sau a zgomotului? Cu un context minim, o eroare se reproduce și se izolează la fel ca un bug obișnuit: schimbi un singur lucru și rulezi din nou. Modulul 2 arată și de ce informația din mijlocul unui context foarte lung tinde să fie folosită mai slab.
+:::
+
 ### 6.2 Sesiuni scurte
 
-Așa cum ai văzut în Fig. 3, fiecare pas dintr-o sesiune lungă plătește tot istoricul. Regula practică: **un task, o sesiune**. Când sesiunea devine lungă sau schimbi subiectul:
+Așa cum ai văzut în Fig. 5, fiecare pas dintr-o sesiune lungă plătește tot istoricul. Regula practică: **un task, o sesiune**. Când sesiunea devine lungă sau schimbi subiectul:
 
 1. cere un **rezumat** al deciziilor și al stării curente (câteva sute de tokeni);
 2. deschide o **sesiune nouă**;
@@ -462,14 +571,10 @@ Multe unelte agentice au comenzi dedicate pentru asta (golirea contextului, comp
 Un prompt bun, salvat ca fișier, are trei avantaje: nu îl rescrii, îl poți îmbunătăți în timp și poate fi folosit de colegi. În plus, dacă începutul promptului e mereu același, poți beneficia de **prompt caching** acolo unde furnizorul îl oferă. Un șablon minimal pentru task-uri repetitive:
 
 ```markdown
-# Prompt: cazuri de test din user story (v1.2)
+# Prompt: cazuri de test din user story (v1.3)
 
 ## Rol
 Ești un inginer QA senior. Scrii cazuri de test clare, verificabile, fără dubluri.
-
-## Input
-- User story: {{STORY}}
-- Criterii de acceptanță: {{AC}}
 
 ## Reguli
 - Un caz de test acoperă un singur comportament.
@@ -479,9 +584,22 @@ Ești un inginer QA senior. Scrii cazuri de test clare, verificabile, fără dub
 ## Format de ieșire
 Tabel Markdown: ID | Titlu | Precondiții | Pași | Rezultat așteptat | Tip (pozitiv/negativ/limită)
 La final: secțiunea „Întrebări pentru PO” (maximum 5).
+
+## Input
+- User story: {{STORY}}
+- Criterii de acceptanță: {{AC}}
 ```
 
 Observă ce face acest șablon pentru costul tău: partea fixă (rolul, regulile, formatul) e aceeași la fiecare rulare, iar partea variabilă (story-ul) e la final. Secțiunea „Întrebări” reduce numărul de iterații, pentru că modelul nu ghicește ce nu știe.
+
+![Fig. 11 — Anatomia unui prompt refolosibil](/images/sessions/agentic-product-engineering/session-1/12_anatomia_prompt.png)
+<span class="image-caption">**Fig. 11** — Anatomia unui prompt refolosibil (șablonul de mai sus):</span>
+
+- **Titlul cu versiune:** promptul e un artefact, ca un script de test; îl versionezi în Git și știi ce variantă a produs un rezultat.
+- **Rol, Reguli, Format de ieșire:** prefixul fix, identic la fiecare rulare; regulile sunt verificabile („cel puțin 2 cazuri negative”), nu dorințe vagi.
+- **Input la final:** partea variabilă (story-ul, criteriile) stă la sfârșit, ca să nu „strice” prefixul care poate fi citit din cache.
+
+> 💡 Știai că? Prompt caching-ul are o durată de viață scurtă. La Anthropic, de exemplu, citirea din cache pentru Sonnet 5.5 costă **$0,10/MTok** în loc de $2, iar cache-ul standard expiră după aproximativ **5 minute** fără utilizare (verifică regulile actuale pe pagina de prețuri). Avantajul apare deci la rulări dese, una după alta, cu același început de prompt, nu la un prompt folosit o dată pe zi.
 
 ### 6.4 Lista de verificare anti-risipă
 
@@ -499,7 +617,15 @@ Observă ce face acest șablon pentru costul tău: partea fixă (rolul, regulile
 O echipă bună nu ține o ședință care durează toată ziua, în care toată lumea repetă tot ce s-a spus de dimineață. Face un briefing scurt, cu un rezumat clar, iar fiecare pleacă la treaba lui. Când apare ceva nou, face alt briefing scurt. Sesiunile cu un agent funcționează la fel: rezumat, task, rezultat, sesiune nouă.
 :::
 
+::: info 🧪 Exercițiu de reflexie
+Deschide cea mai lungă conversație cu un asistent AI pe care ai avut-o săptămâna aceasta. Câte mesaje are? Unde s-a schimbat subiectul? Scrie, în 5 rânduri, rezumatul pe care l-ai fi cerut la jumătatea ei, ca să pornești o sesiune nouă. Apoi identifică un prompt pe care îl rescrii des și transformă-l într-un șablon cu cele patru secțiuni din Fig. 11.
+:::
+
 ## Capitolul 7: Artefactele modulului 📦
+
+::: info 🧠 Perspectivă
+Un curs bun se vede după ce îți rămâne în mână după ce l-ai închis. Artefactele de mai jos sunt uneltele de lucru ale sesiunii: chestionarul, calculatorul de cost și șablonul exercițiului. Sunt fișiere Markdown și CSV simple, gândite să fie copiate, adaptate și versionate în echipa ta, nu doar citite o dată.
+:::
 
 Toate artefactele de mai jos sunt fișiere Markdown simple, pe care le poți deschide în orice editor, versiona în Git și adapta echipei tale. Le găsești integral și aici, în secțiunile care se deschid la click.
 
@@ -660,7 +786,7 @@ Până acum ai lucrat cu formule, tabele și exemple calculate. Laboratoarele de
 
 ### 8.1 Pregătește repo-ul de practică
 
-Toate laboratoarele din modulele gratuite (și, mai târziu, modulele PRO) folosesc același repository public: **[qualiadept-agentic-lab](https://github.com/gdatcu/qualiadept-agentic-lab)**, cu aplicația **FacturaFlow Lite**, un mini-API de facturare scris în TypeScript pentru o firmă fictivă. Aplicația rulează direct cu Node, fără build și fără dependențe npm, deci nu ai nevoie de `npm install` și poți lucra și offline.
+Toate laboratoarele din modulele gratuite (și, mai târziu, modulele PRO) folosesc același repository public: **[qualiadept-agentic-lab](https://github.com/gdatcu/qualiadept-agentic-lab)**, cu aplicația **FacturaFlow Lite**, un mini-API de facturare scris în TypeScript pentru o firmă fictivă. Aplicația rulează direct cu Node, fără build și fără dependențe npm, deci nu ai nevoie să instalezi pachete npm și poți lucra și offline.
 
 1. **Fă-ți propria copie.** Pe pagina repo-ului apasă **Use this template → Create a new repository** (îți recomandăm un repo **privat**, pentru că în Lab 1.4 vei nota detalii despre munca ta), apoi clonează-l. Alternativ, clonezi direct repo-ul original:
 
@@ -685,11 +811,22 @@ Toate laboratoarele din modulele gratuite (și, mai târziu, modulele PRO) folos
    npm test
    ```
 
-   Scriptul `test` rulează `node --test "tests/**/*.test.ts"`, adică test runner-ul inclus în Node, pe toate fișierele de test. În rezumatul de la final vei vedea `tests 28`, `fail 0` și **`todo 4`**. Cele 4 teste `todo` sunt în `tests/bugs.test.ts` și descriu patru bug-uri plantate intenționat (BUG-1…BUG-4). Fiecare are, ca al doilea argument al lui `test(...)`, o opțiune de forma `{ todo: 'BUG-1: …' }`, cu simptomul scris în română: testul rulează și pică, dar runner-ul îl raportează ca `todo`, nu ca eșec, așa că suita rămâne verde. Când repari un bug, ștergi opțiunea și testul devine unul obișnuit, care trebuie să treacă. Pe BUG-1 îl repari în Lab 1.3; BUG-4 vine în M3-Lite, iar BUG-2 și BUG-3 în modulele următoare.
+   Scriptul `test` din `package.json` rulează test runner-ul inclus în Node, pe toate fișierele de test; comanda echivalentă, dacă vrei s-o rulezi direct, este:
+
+   ```bash
+   node --test "tests/**/*.test.ts"
+   ```
+
+   În rezumatul de la final vei vedea `tests 28`, `fail 0` și **`todo 4`**. Cele 4 teste `todo` sunt în `tests/bugs.test.ts` și descriu patru bug-uri plantate intenționat (BUG-1…BUG-4). Fiecare are, ca al doilea argument al lui `test(...)`, o opțiune de forma `{ todo: 'BUG-1: …' }`, cu simptomul scris în română: testul rulează și pică, dar runner-ul îl raportează ca `todo`, nu ca eșec, așa că suita rămâne verde. Când repari un bug, ștergi opțiunea și testul devine unul obișnuit, care trebuie să treacă. Pe BUG-1 îl repari în Lab 1.3; BUG-4 vine în M3-Lite, iar BUG-2 și BUG-3 în modulele următoare.
 
 4. **Alege-ți unealta (BYOK).** Merge orice unealtă și orice model: Claude Code, Codex, Gemini CLI, Cursor, un chat obișnuit în care lipești fișierele sau un model local prin Ollama. Pentru modele locale, amintește-ți din 4.5 că Ollama pornește implicit cu o fereastră de context de 4.096 de tokeni, prea mică pentru a lucra pe mai multe fișiere; mărește-o din configurare.
 
-5. **Pentru fiecare laborator, pornește de la `main` curat.** `git status` nu trebuie să arate modificări înainte să lași un agent să lucreze.
+5. **Pentru fiecare laborator, pornește de la `main` curat.** Înainte să lași un agent să lucreze, verifică:
+
+   ```bash
+   git switch main
+   git status   # așteptat: „nothing to commit, working tree clean”
+   ```
 
 ::: warning 🧯 Agenții lucrează într-o copie de unică folosință
 - Rulează agenții **doar în copia de practică**, niciodată într-un repo de la serviciu. Dacă ceva o ia razna, ștergi folderul și clonezi din nou.
@@ -753,6 +890,13 @@ Toate laboratoarele din modulele gratuite (și, mai târziu, modulele PRO) folos
 
 **Rezultat așteptat.** Nu îți dăm o cifră „corectă”: tocmai pentru că nu există o măsurătoare oficială pentru română, cifra ta este rezultatul. Pe baza reperului pentru franceză din 3.2, ne așteptăm ca varianta în română să iasă **mai mare** la numărarea exactă, dar mărimea diferenței depinde de model. Observă și un lucru important: cele două estimări offline sunt reguli gândite pentru engleză. Ele reflectă doar lungimea textului, nu felul în care tokenizer-ul taie cuvintele românești. Pe aceste fișiere, foarte probabil vei vedea că estimarea „caractere / 4” aproape nu face diferența între cele două limbi, iar „cuvinte × 1,3” dă româna chiar mai „ieftină”, pentru că are mai puține cuvinte, dar mai lungi. Exact de aceea numărarea exactă contează.
 
+![Fig. 12 — Estimările offline RO vs. EN pe secțiunile din Lab 1.1](/images/sessions/agentic-product-engineering/session-1/07_ro_vs_en_estimari_offline.png)
+<span class="image-caption">**Fig. 12** — Ce arată estimările offline ale scriptului pe cele două fișiere din repo:</span>
+
+- **Stânga, „caractere / 4”:** pe secțiunile `(intro)`, `P1` … `P5`, cele două limbi ies aproape la egalitate (total 855 față de 858, adică −0,3%).
+- **Dreapta, „cuvinte × 1,3”:** româna pare chiar mai „ieftină” (675 față de 736, −8,3%), pentru că are mai puține cuvinte, dar mai lungi.
+- **Ce nu arată:** felul în care tokenizer-ul taie cuvintele românești. Pentru asta ai nevoie de coloana `exact` sau de tokenizer-ul online; graficul e motivul pentru care laboratorul îți cere o cifră exactă.
+
 ::: tip ✅ Verifică-te
 - [ ] Am rulat `npm run tokens` pe ambele fișiere și am notat cele două estimări offline.
 - [ ] Am cel puțin o cifră **exactă** (API sau tokenizer online), cu numele modelului și data.
@@ -791,7 +935,7 @@ Ai nevoie de `labs/m1/cost-tasks.md` din repo și de calculatorul lecției, [`mo
    Fișierele de cod nu au titluri `## `, deci pentru ele vei vedea doar liniile `(intro)` și `TOTAL`. Aduni valorile `~tok (chars/4)` de pe liniile `TOTAL` (sau din `# Summary`). Dacă ai setat cheia din Lab 1.1, folosește coloana `exact`.
 
 4. **Adaugă instrucțiunile.** Peste fișiere vin promptul tău și instrucțiunile de sistem ale uneltei (la uneltele agentice pot fi câteva mii de tokeni). Dacă unealta ta afișează consumul unei sesiuni, folosește cifra ei; dacă nu, notează o presupunere explicită. Suma e **contextul de bază (B)** pe apel.
-5. **Estimează iterațiile și outputul.** Câți pași crezi că îi trebuie agentului (citește, modifică, rulează testele, corectează)? Cât output produce la fiecare pas (un diff mic, un fișier de teste, o secțiune de README)? Pentru inputul total folosește același model de calcul ca în Fig. 3, unde fiecare pas retrimite istoricul:
+5. **Estimează iterațiile și outputul.** Câți pași crezi că îi trebuie agentului (citește, modifică, rulează testele, corectează)? Cât output produce la fiecare pas (un diff mic, un fișier de teste, o secțiune de README)? Pentru inputul total folosește același model de calcul ca în Fig. 5, unde fiecare pas retrimite istoricul:
 
    ```text
    n = număr de pași, B = context de bază, p = tokenii scriși de tine pe pas, o = output pe pas
@@ -799,7 +943,7 @@ Ai nevoie de `labs/m1/cost-tasks.md` din repo și de calculatorul lecției, [`mo
    output_total = n × o          (+ tokenii de raționament, dacă modelul îi folosește)
    ```
 
-   Verificare rapidă: cu B = 8.000, p = 400, o = 800 și n = 12 obții exact cei 180.000 de tokeni din Fig. 3.
+   Verificare rapidă: cu B = 8.000, p = 400, o = 800 și n = 12 obții exact cei 180.000 de tokeni din Fig. 5.
 6. **Calculează costul** pe 2–3 modele: adaugă în CSV câte un rând pe combinație task × model, cu tarifele din 4.2 sau, mai bine, cu cele din ziua în care faci laboratorul (notează data în coloana `tarife_verificate_la`).
 7. **Alege nivelul** pentru fiecare task, cu tabelul de decizie din 5.2 și regula „începe de jos”. Scrie motivul într-o propoziție.
 
@@ -828,6 +972,14 @@ Ai nevoie de `labs/m1/cost-tasks.md` din repo și de calculatorul lecției, [`mo
 
 Este testul practic al regulii „începe de jos” din 5.3. Pornești ambele încercări din **exact același punct**, cu **exact același prompt**, ca să compari modelele, nu norocul.
 
+![Fig. 13 — Structura de branch-uri din Lab 1.3](/images/sessions/agentic-product-engineering/session-1/13_lab13_branchuri.png)
+<span class="image-caption">**Fig. 13** — Lab 1.3: aceeași pornire, același prompt, două modele:</span>
+
+- **`lab-1-3-baseline`:** singurul punct comun, cu testul BUG-1 activat (`fail 1`, `todo 3`).
+- **`lab-1-3-tier1` și `lab-1-3-tier3`:** câte un branch și câte o sesiune nouă pentru fiecare model; niciunul nu pornește din celălalt.
+- **Comparația:** diff-ul dintre cele două reparații pe `src/`, plus tokeni, timp, cost, corecturi și calitatea diff-ului.
+- **Regula de aur:** dacă agentul a atins `tests/`, încercarea e nereușită, chiar dacă testele sunt verzi.
+
 **Pași**
 
 1. **Pregătește punctul de plecare comun.** Pornește de la `main` curat și creează un branch de bază:
@@ -847,10 +999,11 @@ Este testul practic al regulii „începe de jos” din 5.3. Pornești ambele î
    test('BUG-1: applyVat rounds VAT to the nearest ban', () => {
    ```
 
-   Rulează suita: acum trebuie să vezi **un test roșu**. Asta e Definition of Done-ul: testul trece, iar celelalte rămân verzi. Dacă vrei să rulezi doar fișierul cu bug-uri, merge și `node --test tests/bugs.test.ts`.
+   Rulează suita: acum trebuie să vezi **un test roșu**. Asta e Definition of Done-ul: testul trece, iar celelalte rămân verzi. Dacă vrei să rulezi doar fișierul cu bug-uri, folosește a doua linie din blocul de mai jos.
 
    ```bash
    npm test                           # așteptat: fail 1 (BUG-1), todo 3
+   node --test tests/bugs.test.ts     # opțional: rulezi doar fișierul cu bug-uri
    git commit -am "test: activez testul pentru BUG-1"
    ```
 
@@ -951,7 +1104,7 @@ Este testul practic al regulii „începe de jos” din 5.3. Pornești ambele î
 Chiar dacă descrierile sunt generice, jurnalul spune ce faci la serviciu. Păstrează-l într-un repo **privat** sau doar local (nu face push într-un repo public) și nu trece niciodată în el prompturi întregi, nume de clienți sau fragmente de cod de la serviciu.
 :::
 
-**Rezultat așteptat.** Cel puțin 10 rânduri în 5 zile și o imagine clară despre unde se duc tokenii. La mulți cursanți, cele mai scumpe intrări nu sunt task-urile grele, ci sesiunile lungi, deschise de dimineață până seara (efectul istoricului din Fig. 3).
+**Rezultat așteptat.** Cel puțin 10 rânduri în 5 zile și o imagine clară despre unde se duc tokenii. La mulți cursanți, cele mai scumpe intrări nu sunt task-urile grele, ci sesiunile lungi, deschise de dimineață până seara (efectul istoricului din Fig. 5).
 
 ::: tip ✅ Verifică-te
 - [ ] Am cel puțin 10 rânduri, din cel puțin 5 zile diferite, fără date confidențiale.
@@ -982,6 +1135,10 @@ Laboratoarele te antrenează pe un proiect comun și fictiv; exercițiul ex-01 a
 - **Lab 1.4 → secțiunile 4 și 5:** bugetul lunar pornește de la consumul observat, iar primul experiment poate ținti cea mai scumpă intrare din jurnal.
 
 ## Capitolul 9: Exercițiul modulului (ex-01): auditul propriului workflow 🛠️
+
+::: info 🧠 Perspectivă
+Laboratoarele te-au antrenat pe un proiect comun și fictiv. Exercițiul mută aceeași metodă pe săptămâna ta reală de lucru: ce faci, cât durează, ce poate fi delegat, cu ce cost și cum verifici. Rezultatul nu e o notă, ci primul tău plan de lucru cu agenți, construit pe cifre, nu pe impresii.
+:::
 
 ### 9.1 Enunț
 
@@ -1085,7 +1242,110 @@ Exercițiul se verifică în doi pași. Mai întâi, o **verificare automată** 
 - **Date sensibile:** Da — măsura: înlocuiesc numele clientului și datele reale cu valori fictive înainte de trimitere.
 :::
 
-## Capitolul 10: Recapitulare ✅
+## Capitolul 10: Provocări interactive 🎮
+
+::: info 🧠 Perspectivă
+Zece provocări scurte, câte una pentru fiecare idee importantă a sesiunii: stagii, calcul de cost, ordinea pașilor, obiceiuri anti-risipă, alegerea modelului, modele locale, livrabile, tokenii de raționament, diferența RO/EN și comparația corectă între două modele. Rezolvă-le fără să te uiți înapoi în text; acolo unde greșești, ai găsit secțiunea pe care merită s-o recitești.
+:::
+
+### 10.1 În ce stagiu de adopție este colegul tău?
+
+<InteractiveChallenge id="ape-s1-1" />
+
+### 10.2 Calculează costul unui apel API
+
+<InteractiveChallenge id="ape-s1-2" />
+
+### 10.3 Ordinea corectă a calculului de cost per task
+
+<InteractiveChallenge id="ape-s1-3" />
+
+### 10.4 Ce obiceiuri reduc risipa de tokeni?
+
+<InteractiveChallenge id="ape-s1-4" />
+
+### 10.5 Găsește rândul greșit din tabelul de decizie
+
+<InteractiveChallenge id="ape-s1-5" />
+
+### 10.6 Când are sens un model local?
+
+<InteractiveChallenge id="ape-s1-6" />
+
+### 10.7 Activitate sau livrabil?
+
+<InteractiveChallenge id="ape-s1-7" />
+
+### 10.8 Cum se facturează tokenii de raționament?
+
+<InteractiveChallenge id="ape-s1-8" />
+
+### 10.9 Cu cât e mai lung promptul în română?
+
+<InteractiveChallenge id="ape-s1-9" />
+
+### 10.10 Comparația corectă între două modele
+
+<InteractiveChallenge id="ape-s1-10" />
+
+## Capitolul 11: Recapitulare, Concluzii și Misiunea Practică 🎯
+
+::: info 🧠 Perspectivă
+În această sesiune ai pus bazele pe care se sprijină tot kitul: știi de unde pornești, cum descrii munca în livrabile și cât costă, în tokeni și în bani, fiecare task pe care vrei să-l delegi. Înainte de Modulul 2, fixează ideile principale. Fiecare rând din tabel are un link către secțiunea în care noțiunea e explicată pe larg.
+:::
+
+### 11.1 Rezumat: noțiunile-cheie
+
+| Noțiune | Ce trebuie să reții | Capcana clasică | Detalii |
+|---|---|---|---|
+| Stagiile adopției AI | Fear → Curiosity → Experimentation → Systematization; o hartă, nu o notă | a te crede în Systematization cu 0 la verificare sau la date sensibile | [§1.1](#_1-1-modelul-qualiadept-in-patru-stagii) |
+| Autoevaluarea | 10 afirmații × 0–3 puncte; benzi 0–7 / 8–15 / 16–23 / 24–30 | a ignora regula de coborâre (afirmațiile 5 și 6) | [§1.3](#_1-3-autoevaluarea-unde-esti-cu-un-scor) |
+| Livrabil vs. activitate | proprietar, Definition of Done, verificabil de altcineva, valoare | a raporta ore („am testat toată ziua”) în loc de rezultate | [§2.3](#_2-3-ce-este-un-livrabil-si-ce-nu-este) |
+| Product Ownership | execuția se deleagă; judecata, verificarea și răspunderea rămân la tine | a crede că „a generat agentul” înseamnă „e gata” | [§2.4](#_2-4-ce-inseamna-concret-pentru-un-qa-un-dev-si-un-pm) |
+| Tokenul | bucată de text a tokenizer-ului; ≈ 4 caractere doar în engleză | a număra cuvinte sau caractere și a le numi tokeni | [§3.1](#_3-1-definitia-pe-scurt) |
+| Română vs. engleză | de regulă mai mulți tokeni în română; cifra corectă se măsoară | a folosi estimarea „caractere / 4” ca măsurătoare | [§3.2](#_3-2-romana-vs-engleza-formulat-prudent) |
+| Cele 4 tipuri de tokeni | input, output, cached, raționament; raționamentul se plătește ca output | a uita tokenii invizibili (unelte, sistem, gândire) | [§3.3](#_3-3-patru-tipuri-de-tokeni-pe-factura) |
+| Efectul istoricului | fiecare mesaj nou retrimite tot ce s-a spus | sesiuni ținute deschise zile întregi | [§3.4](#_3-4-fereastra-de-context-si-efectul-istoricului) |
+| Abonamentele | preț fix, limite elastice (5 ore + săptămânal), bazin comun chat + cod | a crede că există un număr fix de mesaje | [§4.1](#_4-1-abonamentele-consumer-pret-fix-limite-elastice) |
+| API-ul per token | prețuri per 1M tokeni, Batch −50%, cache mult mai ieftin | a lucra fără limită de cheltuieli | [§4.2](#_4-2-api-ul-platesti-exact-ce-consumi) |
+| Formula costului | in × preț_in / 1M + out × preț_out / 1M, apoi × iterații × rulări | a uita împărțirea la 1.000.000 sau iterațiile | [§4.3](#_4-3-formula-costului-per-task) |
+| Modelele locale | au sens pentru date care nu ies din rețea și task-uri simple la volum mare | context implicit mic (4.096 la Ollama) și hardware subestimat | [§4.5](#_4-5-modele-locale-si-open-weights-cand-au-sens) |
+| Nivelul de model | 1 rapid și ieftin, 2 general, 3 frontier; alegi după complexitate, volum, risc | „cel mai bun model” pentru orice | [§5.2](#_5-2-tabelul-de-decizie) |
+| Regulile de rutare | începe de jos, escaladează cu motiv, costul greșelii bate costul tokenilor | a urca un nivel fără să notezi de ce | [§5.3](#_5-3-trei-reguli-de-rutare) |
+| Context curat | doar fișierele relevante, fragmente de log, diff-uri | „îi dau tot proiectul, să aibă context” | [§6.1](#_6-1-context-curat) |
+| Sesiuni scurte | un task, o sesiune; rezumat la schimbarea subiectului | a continua aceeași conversație pentru alt task | [§6.2](#_6-2-sesiuni-scurte) |
+| Prompturi refolosibile | șablon versionat: rol, reguli, format, input la final | prompt rescris de la zero de fiecare dată | [§6.3](#_6-3-prompturi-refolosibile) |
+| Măsurarea RO/EN | procentul se calculează cu engleza ca bază | a împărți la tokenii RO (procent prea mic) | [§8.2](#_8-2-lab-1-1-masoara-ti-tokenii-ro-vs-en) |
+
+### 11.2 Cheatsheet
+
+Cheatsheet-ul complet, pe o pagină, îl descarci ca PDF de la butonul de sus. Esențialul, pe scurt:
+
+- **Cost per apel** = tokeni_in × preț_in / 1.000.000 + tokeni_out × preț_out / 1.000.000; raționamentul intră la output.
+- **Cost per task** = suma apelurilor; la agenți, inputul crește cu istoricul (Fig. 8).
+- **Cost lunar** = cost per task × rulări pe lună; compară-l cu abonamentul și cu timpul tău.
+- **Niveluri:** 1 pentru format fix și volum mare, 2 pentru munca de zi cu zi, 3 doar pentru raționament lung sau miză mare, cu buget.
+- **Reguli de rutare:** începe de jos, escaladează cu motiv scris, costul greșelii bate costul tokenilor.
+- **Anti-risipă:** context minim, un task pe sesiune, șabloane versionate, Batch pentru ce poate aștepta, limite de cheltuieli pe API.
+- **RO vs. EN:** măsori cu tokenizer-ul modelului tău; diferența procentuală se calculează cu engleza ca bază.
+- **Date:** nimic confidențial într-un cont personal; regulile complete vin în Modulul 2.
+
+### 11.3 Misiunea practică
+
+1. **Rulează Lab 1.1–1.3** pe copia ta a repo-ului `qualiadept-agentic-lab` și notează cifrele (model + dată) în tabelele din Capitolul 8.
+2. **Pornește jurnalul de tokeni (Lab 1.4)** chiar de mâine: cel puțin 2 rânduri pe zi, timp de 5 zile lucrătoare.
+3. **Completează `ex-01-audit.md`** după șablonul din 9.3 și verifică-l cu Definition of Done din 9.4.
+4. **Transformă promptul pe care îl rescrii cel mai des** într-un șablon versionat, cu cele patru secțiuni din Fig. 11.
+5. **Urmează planul pe 30 de zile** din Fig. 14 și refă autoevaluarea la final; notează scorul nou lângă cel vechi.
+
+![Fig. 14 — Planul pe 30 de zile după Modulul 1](/images/sessions/agentic-product-engineering/session-1/14_plan_30_zile.png)
+<span class="image-caption">**Fig. 14** — Planul pe 30 de zile după Modulul 1:</span>
+
+- **Ziua 0:** auditul ex-01, scorul și cele 3 task-uri candidate; pornești jurnalul de tokeni.
+- **Săptămânile 1–3:** un task delegat și măsurat, promptul salvat ca fișier versionat, costul calculat și comparat cu planul tău.
+- **Săptămâna 4:** refaci autoevaluarea; diferența de scor îți arată dacă ai trecut, cu adevărat, în Experimentation.
+
+### 11.4 Lista de verificare finală
 
 - [ ] Îmi cunosc **stagiul de adopție AI** și scorul, și știu ce pas mă mută în stagiul următor.
 - [ ] Pot explica diferența dintre o **activitate pontată** și un **livrabil** (proprietar, DoD, verificare, valoare).
@@ -1100,48 +1360,79 @@ Exercițiul se verifică în doi pași. Mai întâi, o **verificare automată** 
 - [ ] Am pregătit repo-ul de practică (`npm test` verde), am parcurs **Lab 1.1–1.3** și am pornit **jurnalul de tokeni** din Lab 1.4.
 - [ ] Am completat `ex-01-audit.md` și am ales **3 task-uri** de delegat, fiecare cu cost și verificare.
 
-## Capitolul 11: Provocări interactive 🎮
+## Capitolul Bonus: Trei incidente reale despre costuri și răspunderi scăpate de sub control 📰
 
-### 11.1 În ce stagiu de adopție este colegul tău?
+::: info 🧠 Perspectivă
+Formulele din această sesiune par simple pe hârtie. Incidentele de mai jos arată ce se întâmplă când lipsește una dintre piesele lor: o limită de cheltuieli, o verificare umană sau asumarea răspunderii pentru ce spune un sistem automat. Niciunul nu a fost provocat de un model „prea slab”. Toate au fost provocate de un proces fără plasă de siguranță, exact zona în care un tester atent face diferența.
+:::
 
-<InteractiveChallenge id="ape-s1-1" />
+### B.1 Factura de aproape 72.000 de dolari dintr-un test uitat (martie 2020)
 
-### 11.2 Calculează costul unui apel API
+În martie 2020, o echipă mică de la startup-ul Milkie Way testa intern un serviciu de colectare automată a conținutului pe Google Cloud Run, cu baza de date Firebase. Pentru test au creat un proiect nou, cu o **alertă de buget de 7 dolari**, iar proiectul Firebase era pe planul gratuit. Codul trimitea cereri către alte instanțe ale aceluiași serviciu, dar nu avea o condiție clară de oprire, iar serviciul păstra setările implicite, care permiteau până la **1.000 de instanțe** în paralel.
 
-<InteractiveChallenge id="ape-s1-2" />
+Rezultatul, descris de fondator în decembrie 2020: în câteva ore, testul a făcut aproximativ **116 miliarde de citiri** și **33 de milioane de scrieri** în baza de date. Vineri, 27 martie 2020, echipa a primit în câteva minute trei emailuri: proiectul Firebase fusese trecut automat pe un plan plătit, bugetul fusese depășit, iar plata cu cardul (care avea o limită de 100 de dolari) fusese refuzată. În consola de facturare, suma a crescut de la aproximativ 5.000 la puțin sub **72.000 de dolari** în circa două ore, iar toate proiectele companiei legate de același card au fost suspendate. Datele de facturare veneau cu o întârziere de aproximativ o zi, așa că alerta nu avea cum să oprească nimic la timp.
 
-### 11.3 Ordinea corectă a calculului de cost per task
+După aproximativ zece zile de discuții, Google a anulat factura, ca gest unic. Echipa și-a amânat lansarea produsului cu câteva luni și și-a refăcut arhitectura.
 
-<InteractiveChallenge id="ape-s1-3" />
+**Lecția pentru tester:** o **alertă** de buget nu este o **limită** de cheltuieli. Pentru orice automatizare care consumă resurse plătite (inclusiv un agent AI care poate intra în buclă), testează cu limite explicite și mici: număr maxim de pași sau de instanțe, plafon de cost setat în consola furnizorului, oprire automată. Un caz de test bun pentru un agent este chiar „ce se întâmplă dacă nu se mai oprește?”.
 
-### 11.4 Ce obiceiuri reduc risipa de tokeni?
+### B.2 Raportul de 440.000 de dolari australieni cu referințe inventate (2025)
 
-<InteractiveChallenge id="ape-s1-4" />
+În decembrie 2024, Departamentul pentru Ocuparea Forței de Muncă și Relații de Muncă din Australia (DEWR) a contractat Deloitte Australia pentru o analiză independentă a sistemului care aplica automat penalități în programele de ajutor social. Contractul valora aproximativ **440.000 de dolari australieni**. Raportul a fost publicat pe 4 iulie 2025.
 
-### 11.5 Găsește rândul greșit din tabelul de decizie
+În august 2025, un cercetător de la Universitatea din Sydney, dr. Christopher Rudge, a semnalat că raportul conținea referințe la lucrări care nu existau și un citat inventat dintr-o hotărâre judecătorească, iar Australian Financial Review a publicat erorile. În versiunea revizuită, Deloitte a adăugat în anexă că o parte din lucrare a folosit un lanț de unelte bazat pe un model de limbaj (Azure OpenAI GPT-4o), licențiat de departament. Deloitte nu a spus că AI-ul a produs erorile și a susținut că recomandările raportului rămân valabile; departamentul a confirmat că recomandările nu s-au schimbat.
 
-<InteractiveChallenge id="ape-s1-5" />
+Deloitte a returnat ultima tranșă a contractului: aproape **98.000 de dolari australieni**, potrivit Australian Financial Review.
 
-### 11.6 Când are sens un model local?
+**Lecția pentru tester:** costul tokenilor a fost, cu siguranță, neglijabil față de costul erorii. Orice livrabil produs cu ajutorul AI care conține afirmații verificabile (referințe, citate, cifre, linkuri) are nevoie de o verificare sistematică: fiecare sursă deschisă și citită, nu doar „arată plauzibil”. Este exact regula din 5.3: costul greșelii bate costul tokenilor.
 
-<InteractiveChallenge id="ape-s1-6" />
+### B.3 Chatbotul Air Canada și politica pe care n-o avea nimeni (decizia din 14 februarie 2024)
 
-### 11.7 Activitate sau livrabil?
+În noiembrie 2022, după moartea bunicii sale, Jake Moffatt a întrebat chatbotul de pe site-ul Air Canada despre tarifele reduse pentru deces în familie. Chatbotul i-a spus că poate cumpăra biletul la preț întreg și că poate cere diferența în termen de 90 de zile. Moffatt a cumpărat biletele, a cerut apoi diferența, iar compania a refuzat, invocând o altă pagină a site-ului, care spunea că reducerea nu se aplică retroactiv.
 
-<InteractiveChallenge id="ape-s1-7" />
+În fața Tribunalului pentru soluționarea litigiilor civile din British Columbia, Air Canada a argumentat, printre altele, că chatbotul ar fi o entitate juridică separată, responsabilă pentru propriile acțiuni. Tribunalul a respins argumentul: chatbotul face parte din site-ul companiei, iar compania răspunde pentru toate informațiile de pe site. Decizia (Moffatt v. Air Canada, 2024 BCCRT 149) a constatat o declarație eronată din neglijență și a obligat compania la **650,88 de dolari canadieni** despăgubiri, plus dobândă și taxe, în total **812,02 dolari canadieni**.
 
-### 11.8 Cum se facturează tokenii de raționament?
+Suma e mică. Precedentul nu este: a fost una dintre primele decizii publice care spun clar că o companie răspunde pentru ce spune asistentul ei AI.
 
-<InteractiveChallenge id="ape-s1-8" />
+**Lecția pentru tester:** un asistent AI pus în fața clienților trebuie testat ca orice altă funcționalitate, cu cazuri de test derivate din politicile reale ale companiei: întrebări la care răspunsul corect este „nu”, excepții, termene, situații sensibile. Dacă botul poate inventa o regulă, compania poate fi obligată să o respecte.
 
-### 11.9 Cu cât e mai lung promptul în română?
+## Anexă: Soluții și indicații 🔑
 
-<InteractiveChallenge id="ape-s1-9" />
+::: info 🧠 Perspectivă
+Exercițiile de reflexie nu au un singur răspuns corect; mai jos găsești reperele după care îți poți verifica raționamentul. Pentru laboratoare primești indicii, nu soluții: cifrele tale, măsurate pe contul tău, sunt rezultatul. Răspunsurile provocărilor interactive le afli direct în provocări.
+:::
 
-### 11.10 Comparația corectă între două modele
+### A.1 Exercițiul de reflexie din Capitolul 1 (ultima folosire a AI)
 
-<InteractiveChallenge id="ape-s1-10" />
+Un răspuns bun are trei cifre: timpul cu AI **inclusiv verificarea**, timpul estimat fără AI și numărul de corecturi cerute. Dacă nu ai niciuna dintre ele, nu e o problemă: e semnul că ești în Curiosity și că ex-01 (și jurnalul din Lab 1.4) îți vor da exact aceste cifre. Dacă ai timpul cu AI, dar fără verificare, adaugă-l: de cele mai multe ori verificarea schimbă concluzia.
+
+### A.2 Exercițiul de reflexie din Capitolul 2 (activități → livrabile)
+
+Verifică fiecare rescriere cu cele patru întrebări: cine răspunde, ce înseamnă „gata”, cine poate verifica fără să te întrebe pe tine și ce valoare are. Exemplu: „Am lucrat la regresie” devine „Suita de regresie pentru checkout rulează în CI la fiecare PR, sub 6 minute, cu 0 teste instabile în ultimele 2 săptămâni; responsabil: eu”. Dacă nu poți completa partea de verificare, ai găsit o muncă invizibilă: notează-o în secțiunea 2 a șablonului `career-audit-template.md`.
+
+### A.3 Exercițiul de reflexie din Capitolul 3 (caractere, tokeni, prefix fix)
+
+Un email de trei paragrafe are, de obicei, între 1.000 și 1.500 de caractere, adică aproximativ 250–375 de tokeni după regula „caractere / 4”, care e gândită pentru engleză; în română, numărarea exactă iese de regulă mai mare (3.2). Pentru a doua parte, uită-te la exemplul din 4.4: din cei 6.000 de tokeni de input, regulile echipei (2.000) și exemplul de caz bun (2.000) sunt identice la fiecare rulare, deci aproximativ **două treimi** din input ar putea fi citite din cache, dacă rulezi des și păstrezi partea fixă la început (6.3).
+
+### A.4 Exercițiul de reflexie din Capitolul 4 (abonament sau API)
+
+Pe apel: Haiku 5.5 = 10.000 × 0,10 / 1M + 1.500 × 0,50 / 1M = 0,001 + 0,00075 = **$0,00175**; Sonnet 5.5 = 10.000 × 2 / 1M + 1.500 × 10 / 1M = 0,02 + 0,015 = **$0,035**. Pe lună (50 de rulări): **$0,0875** pe Haiku 5.5 și **$1,75** pe Sonnet 5.5, pentru un singur apel per rulare. Abonamentul de $20 are sens dacă lucrează interactiv, cu multe alte task-uri în afară de acesta; API-ul cu limită de cheltuieli are sens dacă task-ul rulează automat, într-un pipeline. Ce îți lipsește: numărul de iterații per rulare, dacă datele au voie să plece spre furnizor (Modulul 2) și ce altceva mai folosește colegul pe același cont.
+
+### A.5 Exercițiul de reflexie din Capitolul 5 (trei task-uri prin arbore)
+
+Reperul: task-ul mecanic ar trebui să iasă la nivelul 1, cel de zi cu zi la nivelul 2, iar cel cu miză mare la nivelul 3, cu buget. Dacă ai ajuns la același nivel pentru toate trei, verifică întrebarea „regulă clară, format fix, verificabil automat?”: de obicei, acolo se ascunde un task care poate coborî un nivel. Verificarea în 5 minute trebuie să fie concretă: „rulez testele”, „compar cu checklist-ul de risc”, „deschid fiecare link”, nu „mă uit peste”.
+
+### A.6 Exercițiul de reflexie din Capitolul 6 (sesiunea lungă și șablonul)
+
+Un rezumat bun pentru o sesiune nouă are: scopul task-ului, deciziile deja luate, fișierele relevante, ce a rămas de făcut și restricțiile („nu modifica testele”). Dacă rezumatul tău are peste 15–20 de rânduri, probabil conține istoric, nu stare. Pentru șablon, verifică ordinea: rol, reguli, format de ieșire și abia la final inputul variabil (Fig. 11).
+
+### A.7 Indicii pentru laboratoare
+
+- **Lab 1.1:** procentul se calculează cu engleza ca bază: (RO − EN) / EN × 100. Notează modelul și data lângă orice cifră exactă; fără ele, cifra nu poate fi comparată cu a colegilor.
+- **Lab 1.2:** dacă îți iese un cost de dolari pe task, verifică împărțirea la 1.000.000 și numărul de pași. Nu uita instrucțiunile de sistem ale uneltei în contextul de bază B.
+- **Lab 1.3:** pornește ambele încercări din `lab-1-3-baseline`, în sesiuni noi, cu același prompt. Înainte să citești diff-ul, verifică lista fișierelor atinse: dacă apare ceva din `tests/`, încercarea e nereușită.
+- **Lab 1.4:** folosește punct zecimal în CSV (`0.036`, nu `0,036`) și marchează la `observatii` dacă tokenii sunt măsurați sau estimați.
 
 ## Ce urmează ➡️
 
-Acum știi unde ești, cum se măsoară munca într-o echipă care folosește agenți și cât costă, în tokeni și în bani, fiecare task pe care vrei să-l delegi. Ai și primele trei task-uri candidate. Următoarea întrebare firească este: **ce se întâmplă cu informația pe care i-o dai modelului?** În **Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise** vedem cum „gândește” un model, de ce uită sau inventează, cum îi construiești contextul ca să răspundă corect și ce reguli de GDPR și EU AI Act trebuie să respecți atunci când lucrezi cu date reale. Păstrează fișierul `ex-01-audit.md` la îndemână: îl vom folosi ca punct de plecare. Păstrează și copia ta a repo-ului `qualiadept-agentic-lab`: laboratoarele din Modulul 2 continuă pe același proiect, FacturaFlow Lite.
+Acum știi unde ești, cum se măsoară munca într-o echipă care folosește agenți și cât costă, în tokeni și în bani, fiecare task pe care vrei să-l delegi. Ai și primele trei task-uri candidate. Următoarea întrebare firească este: **ce se întâmplă cu informația pe care i-o dai modelului?** În **Sesiunea 2 (Modulul 2): „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise** vedem cum „gândește” un model, de ce uită sau inventează, cum îi construiești contextul ca să răspundă corect și ce reguli de GDPR și EU AI Act trebuie să respecți atunci când lucrezi cu date reale. Păstrează fișierul `ex-01-audit.md` la îndemână: îl vom folosi ca punct de plecare. Păstrează și copia ta a repo-ului `qualiadept-agentic-lab`: laboratoarele din Modulul 2 continuă pe același proiect, FacturaFlow Lite.

@@ -451,11 +451,11 @@ export default defineConfig({
               items: [{ text: 'Syllabus Curs', link: '/ro/sessions/agentic-product-engineering/syllabus' }]
             },
             {
-              text: 'Modulele gratuite',
+              text: 'Sesiunile gratuite',
               items: [
-                { text: "Modulul 1: Resetarea & Economia Tokenilor", link: '/ro/sessions/agentic-product-engineering/session-1' },
-                { text: "Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise", link: '/ro/sessions/agentic-product-engineering/session-2' },
-                { text: "Modulul 3-Lite: Agentic Harness — primul tău AGENTS.md", link: '/ro/sessions/agentic-product-engineering/session-3-lite' }
+                { text: "Sesiunea 1: Resetarea & Economia Tokenilor", link: '/ro/sessions/agentic-product-engineering/session-1' },
+                { text: "Sesiunea 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise", link: '/ro/sessions/agentic-product-engineering/session-2' },
+                { text: "Sesiunea 3: Agentic Harness — primul tău AGENTS.md (3-Lite)", link: '/ro/sessions/agentic-product-engineering/session-3-lite' }
               ]
             },
             {
@@ -475,11 +475,11 @@ export default defineConfig({
               items: [{ text: 'Syllabus Curs', link: '/ro/sessions/agentic-product-engineering/syllabus' }]
             },
             {
-              text: 'Modulele gratuite',
+              text: 'Sesiunile gratuite',
               items: [
-                { text: "Modulul 1: Resetarea & Economia Tokenilor", link: '/ro/sessions/agentic-product-engineering/session-1' },
-                { text: "Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise", link: '/ro/sessions/agentic-product-engineering/session-2' },
-                { text: "Modulul 3-Lite: Agentic Harness — primul tău AGENTS.md", link: '/ro/sessions/agentic-product-engineering/session-3-lite' }
+                { text: "Sesiunea 1: Resetarea & Economia Tokenilor", link: '/ro/sessions/agentic-product-engineering/session-1' },
+                { text: "Sesiunea 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise", link: '/ro/sessions/agentic-product-engineering/session-2' },
+                { text: "Sesiunea 3: Agentic Harness — primul tău AGENTS.md (3-Lite)", link: '/ro/sessions/agentic-product-engineering/session-3-lite' }
               ]
             },
             {
