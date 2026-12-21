@@ -551,7 +551,7 @@ onUnmounted(() => {
 .cert-exam-shell { margin: 18px 0 8px; font-family: var(--qa-font-body, inherit); color: var(--qa-ink); }
 .cert-card { background: var(--qa-surface); border: 1px solid var(--qa-line); border-radius: var(--qa-radius-lg, 16px); padding: 26px 28px; }
 .cert-center { text-align: center; }
-.cert-narrow { max-width: 560px; margin-left: auto !important; margin-right: auto !important; }
+.cert-card .cert-narrow { max-width: 560px; margin-left: auto !important; margin-right: auto !important; }
 .cert-h { margin: 0 0 8px !important; font-family: var(--qa-font-display, inherit); font-size: 21px; font-weight: 800; color: var(--qa-ink); }
 .cert-muted { color: var(--qa-ink-2); font-size: 15px; line-height: 1.6; margin: 0 0 14px !important; }
 .cert-small { font-size: 14px; }
