@@ -629,10 +629,10 @@ Un curs bun se vede după ce îți rămâne în mână după ce l-ai închis. Ar
 
 Toate artefactele de mai jos sunt fișiere Markdown simple, pe care le poți deschide în orice editor, versiona în Git și adapta echipei tale. Le găsești integral și aici, în secțiunile care se deschid la click.
 
-- [Descarcă `career-audit-template.md`](/downloads/agentic-product-engineering/session-1/career-audit-template.md): autoevaluarea pe cele 4 stagii, inventarul de activități și planul pe 30 de zile.
-- [Descarcă `model-cost-calculator.md`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.md): tabelul de decizie, formula de cost, tarifele de referință cu data și exemplul completat.
+- <a href="/downloads/agentic-product-engineering/session-1/career-audit-template.md" download>Descarcă <code>career-audit-template.md</code></a>: autoevaluarea pe cele 4 stagii, inventarul de activități și planul pe 30 de zile.
+- <a href="/downloads/agentic-product-engineering/session-1/model-cost-calculator.md" download>Descarcă <code>model-cost-calculator.md</code></a>: tabelul de decizie, formula de cost, tarifele de referință cu data și exemplul completat.
 - [Descarcă `model-cost-calculator.csv`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.csv): același exemplu în format tabelar, pentru Excel sau Google Sheets.
-- [Descarcă `ex-01-audit-template.md`](/downloads/agentic-product-engineering/session-1/ex-01-audit-template.md): șablonul de răspuns pentru exercițiul modulului.
+- <a href="/downloads/agentic-product-engineering/session-1/ex-01-audit-template.md" download>Descarcă <code>ex-01-audit-template.md</code></a>: șablonul de răspuns pentru exercițiul modulului.
 
 ::: details career-audit-template.md (conținut integral)
 ```markdown
@@ -918,7 +918,7 @@ Toate laboratoarele din modulele gratuite (și, mai târziu, modulele PRO) folos
 
 **⏱ Timp:** ~30 min · **🎯 Obiectiv:** estimezi tokenii de input și de output pentru trei task-uri reale pe FacturaFlow Lite, calculezi costul pe 2–3 modele și alegi nivelul de model pentru fiecare, cu motiv scris.
 
-Ai nevoie de `labs/m1/cost-tasks.md` din repo și de calculatorul lecției, [`model-cost-calculator.csv`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.csv) (sau varianta [`model-cost-calculator.md`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.md)). În acest laborator **nu** rulezi încă niciun agent: doar estimezi, ca un inginer care face un deviz înainte de lucrare.
+Ai nevoie de `labs/m1/cost-tasks.md` din repo și de calculatorul lecției, [`model-cost-calculator.csv`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.csv) (sau varianta <a href="/downloads/agentic-product-engineering/session-1/model-cost-calculator.md" download><code>model-cost-calculator.md</code></a>). În acest laborator **nu** rulezi încă niciun agent: doar estimezi, ca un inginer care face un deviz înainte de lucrare.
 
 **Pași**
 
@@ -1164,7 +1164,7 @@ Dacă ai parcurs Capitolul 8, ai deja metoda și o parte din cifre: diferența R
 
 ### 9.3 Șablonul de răspuns
 
-Descarcă [`ex-01-audit-template.md`](/downloads/agentic-product-engineering/session-1/ex-01-audit-template.md), salvează-l ca `ex-01-audit.md` și completează-l. Titlurile secțiunilor și numele câmpurilor trebuie păstrate exact, pentru că verificarea automată le caută.
+Descarcă <a href="/downloads/agentic-product-engineering/session-1/ex-01-audit-template.md" download><code>ex-01-audit-template.md</code></a>, salvează-l ca `ex-01-audit.md` și completează-l. Titlurile secțiunilor și numele câmpurilor trebuie păstrate exact, pentru că verificarea automată le caută.
 
 ::: details ex-01-audit-template.md (conținut integral)
 ```markdown

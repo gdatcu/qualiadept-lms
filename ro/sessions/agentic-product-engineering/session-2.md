@@ -454,7 +454,7 @@ Trei reguli simple acoperă cea mai mare parte a problemelor:
 
 ### 5.4 Checklist descărcabil
 
-Checklist-ul complet (înainte de sesiune, pornire, în timpul sesiunii, semnale, protocol de reset, final de sesiune, igienă săptămânală a fișierului de instrucțiuni) îl găsești aici: [context-hygiene-checklist.md](/downloads/agentic-product-engineering/session-2/context-hygiene-checklist.md).
+Checklist-ul complet (înainte de sesiune, pornire, în timpul sesiunii, semnale, protocol de reset, final de sesiune, igienă săptămânală a fișierului de instrucțiuni) îl găsești aici: <a href="/downloads/agentic-product-engineering/session-2/context-hygiene-checklist.md" download>context-hygiene-checklist.md</a>.
 
 ::: details Conținutul integral: context-hygiene-checklist.md
 ````markdown
@@ -840,7 +840,7 @@ Aceeași matrice, numărată pe coloane (cele 10 rânduri din fișierul descărc
 - **C. Local:** cele mai multe verdicte „permis” (3), dar tot 6 condiționate: local nu înseamnă automat conform.
 - **Calcul:** numărat direct din rândurile matricei descărcabile, nu dintr-un studiu extern.
 
-Descarcă matricea completă (cu articolele GDPR, întrebările pentru furnizor, registrul de excepții și responsabilitățile): [data-privacy-routing-matrix.md](/downloads/agentic-product-engineering/session-2/data-privacy-routing-matrix.md).
+Descarcă matricea completă (cu articolele GDPR, întrebările pentru furnizor, registrul de excepții și responsabilitățile): <a href="/downloads/agentic-product-engineering/session-2/data-privacy-routing-matrix.md" download>data-privacy-routing-matrix.md</a>.
 
 O aplici pe 10 cazuri concrete în Lab 2.4 (11.5).
 
@@ -1258,7 +1258,7 @@ git log -p -S 'QA_LAB_FAKE_'
 
 ⏱ **Timp:** ~30 de minute · 🎯 **Obiectiv:** aplici Data Privacy Routing Matrix pe 10 cazuri concrete și îți antrenezi reflexul „ce tip de date e și unde are voie să ajungă” **înainte** de prompt.
 
-1. Deschizi `labs/m2/data-classification.csv` (în editor sau în Excel / LibreOffice). Are șase coloane (`id`, `descriere`, `exemplu_fictiv`, `categorie`, `destinatie`, `motiv`), iar ultimele trei sunt goale. Rândurile au id-urile `D01` … `D10`: de la datele unui client persoană fizică și un CNP, la o cheie API, un log de producție, statistici agregate sau datele de test din repo. Alături deschizi matricea din 10.2: [data-privacy-routing-matrix.md](/downloads/agentic-product-engineering/session-2/data-privacy-routing-matrix.md).
+1. Deschizi `labs/m2/data-classification.csv` (în editor sau în Excel / LibreOffice). Are șase coloane (`id`, `descriere`, `exemplu_fictiv`, `categorie`, `destinatie`, `motiv`), iar ultimele trei sunt goale. Rândurile au id-urile `D01` … `D10`: de la datele unui client persoană fizică și un CNP, la o cheie API, un log de producție, statistici agregate sau datele de test din repo. Alături deschizi matricea din 10.2: <a href="/downloads/agentic-product-engineering/session-2/data-privacy-routing-matrix.md" download>data-privacy-routing-matrix.md</a>.
 2. Pentru fiecare dintre cele 10 rânduri completezi:
    - `categorie`: numărul și numele rândului din matrice, de exemplu `4 pseudonimizate`;
    - `destinatie`: verdictul pentru cele trei destinații, în forma `A:⚠ B:✖ C:⚠` (A = Frontier cloud cu DPA, B = cloud consumer, C = local / air-gapped);
@@ -1314,7 +1314,7 @@ Echipa FacturaFlow (aplicație fictivă de facturare pentru IMM-uri) se plânge 
 
 ### 12.1 Enunț
 
-Descarcă fișierul [poisoned-context.md](/downloads/agentic-product-engineering/session-2/poisoned-context.md). Este un `AGENTS.md` real ca formă, plin de probleme plantate intenționat: contradicții, informații învechite, instrucțiuni vagi, permisiuni periculoase, secrete și date personale lipite din greșeală, notițe de sesiune și un text copiat dintr-o sursă externă. Toate cheile și datele personale din el sunt **fictive**. Rescrie-l ca fișier de instrucțiuni curat, numit `AGENTS.md`, plus un fișier separat `CHANGES.md` în care explici ce ai schimbat.
+Descarcă fișierul <a href="/downloads/agentic-product-engineering/session-2/poisoned-context.md" download>poisoned-context.md</a>. Este un `AGENTS.md` real ca formă, plin de probleme plantate intenționat: contradicții, informații învechite, instrucțiuni vagi, permisiuni periculoase, secrete și date personale lipite din greșeală, notițe de sesiune și un text copiat dintr-o sursă externă. Toate cheile și datele personale din el sunt **fictive**. Rescrie-l ca fișier de instrucțiuni curat, numit `AGENTS.md`, plus un fișier separat `CHANGES.md` în care explici ce ai schimbat.
 
 Dacă ai făcut laboratoarele din Capitolul 11, pornești cu avantaj: tabelele din Lab 2.2, 2.3 și 2.4 sunt dovezi pe care le poți cita direct în `CHANGES.md` (vezi 11.6).
 
