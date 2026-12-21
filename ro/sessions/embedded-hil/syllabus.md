@@ -10,7 +10,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
   <a href="/downloads/embedded-hil/Modulul_0_Fundamente.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 0 (Word)</a>
-  <a href="/downloads/embedded-hil/Inventar_Laborator_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Inventarul laboratorului (Excel)</a>
+  <a href="/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Lista de pregătire pentru laborator (Excel)</a>
 </div>
 
 ---
@@ -234,7 +234,7 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 
 ## **🧰 Ce îți trebuie**
 
-Cursul e construit în jurul unui laborator mic și ieftin. Lista completă, cu ce ai, ce e de identificat și ce e de cumpărat, e în **inventarul în Excel** de mai sus.
+Cursul e construit în jurul unui laborator mic și ieftin. Lista completă e în **lista de pregătire în Excel** de mai sus: o completezi cu ce ai, ce îți lipsește și cât costă.
 
 | Instrument / piesă | Unde îl înveți |
 |---|---|

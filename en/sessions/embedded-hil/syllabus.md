@@ -116,4 +116,4 @@ The course has been written and checked against datasheets and manuals, and its 
 | 8-channel, 24 MHz logic analyser | Module 7 |
 | VS Code + ESP-IDF, PulseView, Python with pytest and pyserial | Modules 4–8 |
 
-The full lab inventory is available as an [Excel workbook](/downloads/embedded-hil/Inventar_Laborator_Embedded_HIL.xlsx) (in Romanian).
+A preparation checklist (what you have, what you need, budget) is available as an [Excel workbook](/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx) (in Romanian).
