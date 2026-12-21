@@ -41,10 +41,11 @@ describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
     expect(routerGo).toHaveBeenCalledWith('/en/auth?mode=register&src=home_hero_cta')
   })
 
-  it('lists all 10 courses with links to their syllabus pages', () => {
+  it('lists all 11 courses with links to their syllabus pages', () => {
     const wrapper = mount(AcademyHome, { props: { lang: 'ro' } })
     const cards = wrapper.findAll('#catalog .course-card')
-    expect(cards.length).toBe(10)
+    expect(cards.length).toBe(11)
+    expect(cards.map((c) => c.attributes('href'))).toContain('/ro/sessions/embedded-hil/syllabus')
     const freemium = cards.filter((c) => c.find('.tag-freemium').exists())
     expect(freemium.length).toBe(1)
     expect(freemium[0].attributes('href')).toBe('/ro/sessions/agentic-product-engineering/syllabus')
@@ -60,7 +61,8 @@ describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
   it('English course cards link to the English syllabus pages', () => {
     const wrapper = mount(AcademyHome, { props: { lang: 'en' } })
     const hrefs = wrapper.findAll('#catalog .course-card').map((c) => c.attributes('href'))
-    expect(hrefs.length).toBe(10)
+    expect(hrefs.length).toBe(11)
+    expect(hrefs).toContain('/en/sessions/embedded-hil/syllabus')
     expect(hrefs.every((h) => h.startsWith('/en/'))).toBe(true)
   })
 
