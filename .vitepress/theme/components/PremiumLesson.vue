@@ -5,6 +5,7 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
 import { fetchPremiumLesson, fetchPremiumFileUrl, waitForAuthToken, premiumPdfFromHref } from '../premiumContent.mjs'
 import { showToast } from '../utils.mjs'
+import { COURSES_CATALOG } from '../coursesCatalog.mjs'
 
 const props = defineProps({
   course: { type: String, required: true },
@@ -61,7 +62,11 @@ const toc = ref([])
 const bodyEl = ref(null)
 const loginHref = computed(() => `/${lang.value}/auth.html`)
 const registerHref = computed(() => `/${lang.value}/auth.html?mode=register&src=premium_lesson`)
-const syllabusHref = computed(() => `/${lang.value}/sessions/premium/${props.course}/syllabus`)
+// Faza 2: the syllabus link comes from the catalog (freemium courses keep their syllabus outside /premium/)
+const catalogCourse = COURSES_CATALOG.find((c) => c.slug === props.course)
+const syllabusHref = computed(() =>
+  (lang.value === 'en' ? catalogCourse?.syllabusEn : catalogCourse?.syllabusRo) || `/${lang.value}/sessions/premium/${props.course}/syllabus`
+)
 let alive = true
 
 const STATUS_STATE = { 401: 'login', 403: 'locked', 404: 'missing' }

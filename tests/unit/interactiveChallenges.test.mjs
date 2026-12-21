@@ -52,7 +52,8 @@ describe('Interactive Challenges Registry (QA Manual & IT Made Easy)', () => {
       'ro/sessions/it-made-easy',
       'en/sessions/it-made-easy',
       'ro/sessions/security-testing-owasp',
-      'en/sessions/security-testing-owasp'
+      'en/sessions/security-testing-owasp',
+      'ro/sessions/agentic-product-engineering'
     ]
     let totalRefs = 0
     for (const dir of dirs) {

@@ -19,6 +19,10 @@ const COURSE_META = {
     ro: 'AI-Powered Automation (n8n & OpenAI RAG) — Automatizare avansată de workflow-uri, integrare LLM, baze de date vectoriale și agenți autonomi RAG.',
     en: 'AI-Powered Automation (n8n & OpenAI RAG) — Advanced workflow automation, OpenAI integration, vector databases, and autonomous RAG agents.'
   },
+  'agentic-product-engineering': {
+    ro: 'Agentic Product Engineering Kit (Ediția 2027) — Lucrul cu agenți AI sub control: AGENTS.md, Agentic Harness, EU AI Act & GDPR, PR Risk Classifier. 3 module gratuite + PRO.',
+    en: 'Agentic Product Engineering Kit (2027 Edition) — Working with AI agents under control: AGENTS.md, Agentic Harness, EU AI Act & GDPR, PR Risk Classifier. 3 free modules + PRO.'
+  },
   'typescript-playwright': {
     ro: 'TypeScript & Playwright Automation — Curs Premium de testare automată End-to-End modernă: DOM, CSS, JavaScript asincron, TypeScript și arhitecturi Playwright.',
     en: 'TypeScript & Playwright Automation — Premium modern End-to-End automated testing course: DOM, CSS, async JavaScript, TypeScript, and Playwright frameworks.'
@@ -314,6 +318,7 @@ export default defineConfig({
               { text: 'Java vs. Kotlin pentru Testare <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/java-kotlin-for-testing/syllabus' },
               { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/n8n-openai-rag/syllabus' },
               { text: 'Security Testing (OWASP Top 10) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/security-testing-owasp/syllabus' },
+              { text: 'Agentic Product Engineering Kit <span class="nav-tier-badge nav-tier-free">3 gratuite</span> <span class="nav-tier-badge nav-tier-premium">PRO</span>', link: '/ro/sessions/agentic-product-engineering/syllabus' },
               { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
@@ -432,6 +437,54 @@ export default defineConfig({
                 { text: 'Sesiunea 15: Pregătire ISTQB Foundation Level (CTFL v4.0)', link: '/ro/sessions/masterclass-qa-manual/session-15' },
                 { text: 'Simulator Examen ISTQB CTFL v4.0 (Live)', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' },
                 { text: 'Proiectul Final: Testarea cap-la-cap a unei aplicații reale', link: '/ro/sessions/masterclass-qa-manual/final-project' }
+              ]
+            }
+          ],
+          '/ro/sessions/agentic-product-engineering/': [
+            {
+              text: 'Agentic Product Engineering Kit',
+              items: [{ text: 'Syllabus Curs', link: '/ro/sessions/agentic-product-engineering/syllabus' }]
+            },
+            {
+              text: 'Modulele gratuite',
+              items: [
+                { text: "Modulul 1: Resetarea & Economia Tokenilor", link: '/ro/sessions/agentic-product-engineering/session-1' },
+                { text: "Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise", link: '/ro/sessions/agentic-product-engineering/session-2' },
+                { text: "Modulul 3-Lite: Agentic Harness — primul tău AGENTS.md", link: '/ro/sessions/agentic-product-engineering/session-3-lite' }
+              ]
+            },
+            {
+              text: 'Modulele PRO',
+              items: [
+                { text: "Modulul 3: Agentic Harness complet (model-agnostic) 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Modulul 4: Controlul calității la viteză 5x — Adversarial Review & PR Risk Classifier 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-4' },
+                { text: "Modulul 5: Vibe Fixing, Sandbox pentru non-tehnici & Migrări „la firul ierbii” 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-5' },
+                { text: "Modulul 6: Pod-ul de 3, Coherence Engineering & Human Skills 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-6' },
+                { text: "Modulul 7: Învățare 10x, System Design & Provocarea „Primii 500 RON” 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-7' }
+              ]
+            }
+          ],
+          '/ro/sessions/premium/agentic-product-engineering/': [
+            {
+              text: 'Agentic Product Engineering Kit',
+              items: [{ text: 'Syllabus Curs', link: '/ro/sessions/agentic-product-engineering/syllabus' }]
+            },
+            {
+              text: 'Modulele gratuite',
+              items: [
+                { text: "Modulul 1: Resetarea & Economia Tokenilor", link: '/ro/sessions/agentic-product-engineering/session-1' },
+                { text: "Modulul 2: „Psihologia” LLM-urilor, Contextul & Securitatea Enterprise", link: '/ro/sessions/agentic-product-engineering/session-2' },
+                { text: "Modulul 3-Lite: Agentic Harness — primul tău AGENTS.md", link: '/ro/sessions/agentic-product-engineering/session-3-lite' }
+              ]
+            },
+            {
+              text: 'Modulele PRO',
+              items: [
+                { text: "Modulul 3: Agentic Harness complet (model-agnostic) 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Modulul 4: Controlul calității la viteză 5x — Adversarial Review & PR Risk Classifier 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-4' },
+                { text: "Modulul 5: Vibe Fixing, Sandbox pentru non-tehnici & Migrări „la firul ierbii” 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-5' },
+                { text: "Modulul 6: Pod-ul de 3, Coherence Engineering & Human Skills 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-6' },
+                { text: "Modulul 7: Învățare 10x, System Design & Provocarea „Primii 500 RON” 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-7' }
               ]
             }
           ],
@@ -645,6 +698,7 @@ export default defineConfig({
               { text: 'Java vs. Kotlin for Testing <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/java-kotlin-for-testing/syllabus' },
               { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/n8n-openai-rag/syllabus' },
               { text: 'Security Testing (OWASP Top 10) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/security-testing-owasp/syllabus' },
+              { text: 'Agentic Product Engineering Kit <span class="nav-tier-badge nav-tier-free">3 free</span> <span class="nav-tier-badge nav-tier-premium">PRO</span>', link: '/en/sessions/agentic-product-engineering/syllabus' },
               { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
             ]
           },
@@ -763,6 +817,54 @@ export default defineConfig({
                 { text: 'Session 15: ISTQB Foundation Level Preparation (CTFL v4.0)', link: '/en/sessions/masterclass-qa-manual/session-15' },
                 { text: 'ISTQB CTFL v4.0 Exam Simulator (Live)', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' },
                 { text: 'Final Project: End-to-End Testing of a Real Application', link: '/en/sessions/masterclass-qa-manual/final-project' }
+              ]
+            }
+          ],
+          '/en/sessions/agentic-product-engineering/': [
+            {
+              text: 'Agentic Product Engineering Kit',
+              items: [{ text: 'Syllabus', link: '/en/sessions/agentic-product-engineering/syllabus' }]
+            },
+            {
+              text: 'Free modules',
+              items: [
+                { text: "Module 1: The Reset & Token Economics", link: '/en/sessions/agentic-product-engineering/session-1' },
+                { text: "Module 2: LLM “Psychology”, Context & Enterprise Security", link: '/en/sessions/agentic-product-engineering/session-2' },
+                { text: "Module 3-Lite: Agentic Harness — Your First AGENTS.md", link: '/en/sessions/agentic-product-engineering/session-3-lite' }
+              ]
+            },
+            {
+              text: 'PRO modules',
+              items: [
+                { text: "Module 3: The Full Agentic Harness (Model-Agnostic) 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Module 4: Quality Control at 5x Speed — Adversarial Review & PR Risk Classifier 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-4' },
+                { text: "Module 5: Vibe Fixing, Sandboxes for Non-Technical Teams & Ground-Level Migrations 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-5' },
+                { text: "Module 6: The Pod of 3, Coherence Engineering & Human Skills 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-6' },
+                { text: "Module 7: 10x Learning, System Design & the “First 500 RON” Challenge 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-7' }
+              ]
+            }
+          ],
+          '/en/sessions/premium/agentic-product-engineering/': [
+            {
+              text: 'Agentic Product Engineering Kit',
+              items: [{ text: 'Syllabus', link: '/en/sessions/agentic-product-engineering/syllabus' }]
+            },
+            {
+              text: 'Free modules',
+              items: [
+                { text: "Module 1: The Reset & Token Economics", link: '/en/sessions/agentic-product-engineering/session-1' },
+                { text: "Module 2: LLM “Psychology”, Context & Enterprise Security", link: '/en/sessions/agentic-product-engineering/session-2' },
+                { text: "Module 3-Lite: Agentic Harness — Your First AGENTS.md", link: '/en/sessions/agentic-product-engineering/session-3-lite' }
+              ]
+            },
+            {
+              text: 'PRO modules',
+              items: [
+                { text: "Module 3: The Full Agentic Harness (Model-Agnostic) 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Module 4: Quality Control at 5x Speed — Adversarial Review & PR Risk Classifier 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-4' },
+                { text: "Module 5: Vibe Fixing, Sandboxes for Non-Technical Teams & Ground-Level Migrations 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-5' },
+                { text: "Module 6: The Pod of 3, Coherence Engineering & Human Skills 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-6' },
+                { text: "Module 7: 10x Learning, System Design & the “First 500 RON” Challenge 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-7' }
               ]
             }
           ],
