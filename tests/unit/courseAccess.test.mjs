@@ -54,11 +54,14 @@ describe('hasPremiumAccess — exact match per course', () => {
 })
 
 describe('handleRouteGuard uses exact per-course access', () => {
-    it('blocks a premium lesson for a user whose code only contains "ts"', async () => {
+    it('Faza 1: does not block client-side on a near-miss code; the server checks access exactly', async () => {
+        // hasPremiumAccess('agents', TS_LESSON) stays false (exact match, tested above), but the lesson body
+        // is only served by premium-content after its own exact check, so the guard lets signed-in users through.
+        expect(hasPremiumAccess('agents', TS_LESSON)).toBe(false)
         const toast = vi.fn()
         const result = await handleRouteGuard({ to: TS_LESSON, isAuth: true, cursuriPermise: 'agents', pathname: '/ro/', showToastFn: toast })
-        expect(result).toBe(false)
-        expect(toast).toHaveBeenCalledWith('Acces Interzis! Nu ai achiziționat acest modul.', 'error')
+        expect(result).toBe(true)
+        expect(toast).not.toHaveBeenCalled()
     })
     it('allows the premium lesson for a real TS owner', async () => {
         expect(await handleRouteGuard({ to: TS_LESSON, isAuth: true, cursuriPermise: 'ts', pathname: '/ro/' })).toBe(true)
