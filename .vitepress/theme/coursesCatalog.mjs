@@ -336,6 +336,8 @@ export const COURSES_CATALOG = [
     syllabusEn: '/en/sessions/agentic-product-engineering/syllabus',
     firstLessonRo: '/ro/sessions/agentic-product-engineering/session-1',
     firstLessonEn: '/en/sessions/agentic-product-engineering/session-1',
+    // Buy Me a Coffee: produsul 613805 (acces timpuriu) → premium_products → entitlements (webhook)
+    shopUrl: 'https://buymeacoffee.com/qualiadept/e/613805',
     // Cod exact din Kinde / entitlements (premium_courses.access_codes) pentru Modulele PRO
     accessCodes: ['agentic']
   }
