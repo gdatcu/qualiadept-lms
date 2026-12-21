@@ -73,6 +73,7 @@ const COURSE_ORDER = [
   'python-for-testing',
   'java-kotlin-for-testing',
   'linux-for-testing',
+  'embedded-hil',
   'seminar-selenium-webdriver-vs-selenide',
   'typescript-playwright',
   'n8n-openai-rag'
@@ -106,6 +107,10 @@ const SHORT = {
   'linux-for-testing': {
     ro: 'Terminal, log-uri cu grep și tail, Bash pentru QA.',
     en: 'The terminal, logs with grep and tail, Bash for QA.'
+  },
+  'embedded-hil': {
+    ro: 'Multimetru, ESP32-S3, analizor logic și un banc HIL cu pytest. Beta.',
+    en: 'Multimeter, ESP32-S3, logic analyser and a pytest HIL bench (in Romanian). Beta.'
   },
   'seminar-selenium-webdriver-vs-selenide': {
     ro: 'Teste UI stabile, fără sleep-uri.',
