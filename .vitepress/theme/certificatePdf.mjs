@@ -27,29 +27,43 @@ const BRAND_WORDMARK_SVG = "<svg class=\"brand-wm\" role=\"img\" aria-label=\"Qu
 /**
  * Build print-ready A4 landscape HTML for a verified QualiAdept certificate.
  * Uses zero Supabase Storage egress; verification truth always lives at /verify?id=...
+ * P1-7 (21 Dec 2026): new layout (site fonts, issuer line, signature, same labels as the site).
+ * options.fontCss: @font-face rules copied from the page, so the print uses the site fonts.
  */
-export function buildCertificatePrintHtml(cert, lang = 'ro') {
+export function buildCertificatePrintHtml(cert, lang = 'ro', options = {}) {
   const isEn = lang === 'en'
   const title = isEn ? (cert.course_title_en || cert.course_title_ro) : (cert.course_title_ro || cert.course_title_en)
   const skills = isEn ? (cert.skills_en || []) : (cert.skills_ro || [])
   const disclaimer = isEn ? (cert.disclaimer_en || '') : (cert.disclaimer_ro || '')
   const verifyUrl = buildVerifyUrl(cert.certificate_code, lang)
+  const verifyShort = verifyUrl.replace(/^https?:\/\//, '').replace(/\?.*$/, '')
   const qrSvg = buildQrSvg(verifyUrl)
   const issuedDate = cert.issued_at
-    ? new Date(cert.issued_at).toLocaleDateString(isEn ? 'en-US' : 'ro-RO', {
+    ? new Date(cert.issued_at).toLocaleDateString(isEn ? 'en-GB' : 'ro-RO', {
         year: 'numeric',
         month: 'long',
         day: 'numeric'
       })
     : ''
+  const of = isEn ? 'of' : 'din'
 
-  const tierLabel = cert.tier === 'pro'
-    ? (isEn ? 'VERIFIED PRACTICAL CERTIFICATION · PRO' : 'CERTIFICARE PRACTICĂ VERIFICATĂ · PRO')
-    : (isEn ? 'CERTIFICATE OF COMPLETION & SKILL ASSESSMENT' : 'CERTIFICAT DE ABSOLVIRE ȘI EVALUARE COMPETENȚE')
+  const kicker = cert.tier === 'pro'
+    ? (isEn ? 'Verified practical certification · PRO' : 'Certificare practică verificată · PRO')
+    : (isEn ? 'Certificate of completion and skills assessment' : 'Certificat de absolvire și evaluare a competențelor')
 
-  const skillsHtml = skills
-    .map((s) => `<span class="skill-pill">${escapeHtml(s)}</span>`)
-    .join('')
+  const facts = [
+    `<div><b>${escapeHtml(cert.hours_invested)} h</b>${isEn ? 'verified study' : 'studiu verificat'}</div>`,
+    `<div><b>${escapeHtml(cert.exam_score_pct)}%</b>${isEn ? 'exam score' : 'scor la examen'}</div>`
+  ]
+  if (cert.practical_total_count > 0) {
+    facts.push(`<div><b>${escapeHtml(cert.practical_passed_count)} ${of} ${escapeHtml(cert.practical_total_count)}</b>${isEn ? 'practical challenges' : 'provocări practice'}</div>`)
+  }
+  if (cert.labs_completed > 0) {
+    facts.push(`<div><b>${escapeHtml(cert.labs_completed)}</b>${isEn ? 'labs' : 'laboratoare'}</div>`)
+  }
+
+  const skillsHtml = skills.map((s) => `<li>${escapeHtml(s)}</li>`).join('')
+  const fontCss = typeof options.fontCss === 'string' ? options.fontCss.replace(/<\/style/gi, '') : ''
 
   return `<!DOCTYPE html>
 <html lang="${isEn ? 'en' : 'ro'}">
@@ -57,153 +71,111 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
   <meta charset="utf-8" />
   <title>${escapeHtml(cert.certificate_code)} — QualiAdept</title>
   <style>
-    @page { size: A4 landscape; margin: 12mm; }
+    ${fontCss}
+    @page { size: A4 landscape; margin: 0; }
     * { box-sizing: border-box; }
+    html, body { margin: 0; }
     body {
-      margin: 0;
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background: #f4f7fb;
-      color: #0f172a;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, Roboto, sans-serif;
+      color: #14213D;
+      background: #EEF2F7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
-    .cert-sheet {
-      width: 273mm;
-      min-height: 186mm;
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      margin: 0 auto;
       background: #ffffff;
-      border: 2px solid #0b6bb8;
-      border-radius: 14px;
-      padding: 16mm 18mm;
+      padding: 16mm 19mm 13mm;
       position: relative;
-      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      overflow: hidden;
     }
-    .cert-sheet::before {
+    .sheet::before {
       content: "";
       position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(11, 107, 184, 0.25);
-      border-radius: 10px;
+      inset: 6mm;
+      border: 1px solid #D6DEEA;
+      border-radius: 4mm;
       pointer-events: none;
     }
-    .header { display: flex; justify-content: space-between; align-items: center; }
-    .brand { line-height: 0; }
-    .brand-wm { height: 26px; width: auto; display: block; }
-    .tier-badge {
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-    .main { text-align: center; margin: 8mm 0; }
-    .subtitle { font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: #64748b; margin-bottom: 6px; }
-    .holder { font-size: 36px; font-weight: 800; color: #0f172a; margin: 6px 0 10px; }
-    .course { font-size: 20px; font-weight: 700; color: #0b6bb8; margin: 4px 0 14px; }
-    .metrics {
-      display: inline-flex;
-      gap: 20px;
-      padding: 8px 20px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 13px;
-      color: #334155;
-      margin-bottom: 14px;
-    }
-    .metrics strong { color: #0f172a; }
-    .skills-wrap { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; max-width: 220mm; margin: 0 auto; }
-    .skill-pill {
-      font-size: 11.5px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
-      font-weight: 600;
-    }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
-      font-size: 11.5px;
-      color: #475569;
-    }
-    .verify-box { display: flex; align-items: center; gap: 12px; text-align: left; }
-    .qr-frame {
-      width: 66px;
-      height: 66px;
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      flex-shrink: 0;
-    }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; }
+    .brand-wm { height: 30px; width: auto; display: block; }
+    .idbox { display: flex; gap: 12px; align-items: center; text-align: right; font-size: 11px; color: #5B6676; line-height: 1.5; }
+    .qr-frame { width: 64px; height: 64px; padding: 3px; border: 1px solid #CBD3DF; border-radius: 6px; background: #fff; flex: none; }
     .qr-frame svg { width: 100%; height: 100%; display: block; }
-    .verify-code { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; color: #0f172a; }
-    .verify-url { font-size: 10.5px; color: #0b6bb8; word-break: break-all; }
-    .sig-box { text-align: right; }
-    .sig-name { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .disclaimer { font-size: 9.5px; color: #64748b; text-align: center; margin-top: 8px; }
+    .code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12.5px; font-weight: 700; color: #14213D; }
+    .kicker { margin-top: 13mm; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #1262DC; }
+    .lead { margin-top: 10px; font-size: 14px; color: #4A5568; }
+    .holder {
+      margin: 4px 0 8px;
+      font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 50px; line-height: 1.05; letter-spacing: -0.025em; color: #14213D;
+    }
+    .course {
+      margin-top: 4px; max-width: 82%;
+      font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 23px; line-height: 1.25; color: #14213D;
+    }
+    .facts { display: flex; gap: 34px; margin: 18px 0 12px; font-size: 12px; color: #5B6676; }
+    .facts b { display: block; font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif; font-size: 21px; color: #14213D; }
+    .skills { columns: 2; column-gap: 28px; max-width: 78%; margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; color: #4A5568; }
+    .foot { margin-top: auto; display: grid; grid-template-columns: 1.25fr 0.9fr 1.15fr; gap: 26px; align-items: end; font-size: 11px; color: #5B6676; line-height: 1.5; }
+    .sig { border-top: 1px solid #14213D; padding-top: 6px; }
+    .sig b, .foot b { display: block; font-size: 14px; color: #14213D; }
+    .disclaimer { margin-top: 10px; font-size: 9.5px; color: #5B6676; }
     @media print {
       body { background: #fff; }
-      .cert-sheet { box-shadow: none; }
+      .sheet { margin: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="cert-sheet">
-    <div class="header">
+  <div class="sheet">
+    <div class="head">
       <div class="brand">${BRAND_WORDMARK_SVG}</div>
-      <div class="tier-badge">${escapeHtml(tierLabel)}</div>
-    </div>
-
-    <div class="main">
-      <div class="subtitle">${isEn ? 'This certifies that' : 'Se certifică faptul că'}</div>
-      <div class="holder">${escapeHtml(cert.holder_name)}</div>
-      <div class="subtitle">${isEn ? 'has successfully completed the curriculum and passed the verified assessment for' : 'a parcurs programa și a promovat evaluarea verificată pentru cursul'}</div>
-      <div class="course">${escapeHtml(title)}</div>
-
-      <div class="metrics">
-        <span><strong>${escapeHtml(cert.hours_invested)}h</strong> ${isEn ? 'Verified Curriculum' : 'Ore Curriculă Verificată'}</span>
-        <span>•</span>
-        <span><strong>${escapeHtml(cert.exam_score_pct)}%</strong> ${isEn ? 'Exam Score' : 'Scor Examen'}</span>
-        ${cert.practical_total_count > 0 ? `<span>•</span><span><strong>${escapeHtml(cert.practical_passed_count)}/${escapeHtml(cert.practical_total_count)}</strong> ${isEn ? 'Practical Challenges' : 'Provocări Practice'}</span>` : ''}
-        ${cert.labs_completed > 0 ? `<span>•</span><span><strong>${escapeHtml(cert.labs_completed)}</strong> ${isEn ? 'Course Labs' : 'Lab-uri Curs'}</span>` : ''}
-        <span>•</span>
-        <span>${isEn ? 'Issued' : 'Emis la'}: <strong>${escapeHtml(issuedDate)}</strong></span>
+      <div class="idbox">
+        <div>${isEn ? 'Certificate ID' : 'ID certificat'}<br /><span class="code">${escapeHtml(cert.certificate_code)}</span><br />${escapeHtml(verifyShort)}</div>
+        ${qrSvg ? `<div class="qr-frame" aria-label="QR Verification Code">${qrSvg}</div>` : ''}
       </div>
-
-      <div class="skills-wrap">${skillsHtml}</div>
     </div>
 
-    <div>
-      <div class="footer">
-        <div class="verify-box">
-          ${qrSvg ? `<div class="qr-frame" aria-label="QR Verification Code">${qrSvg}</div>` : ''}
-          <div>
-            <div>${isEn ? 'Certificate ID' : 'ID Certificat'}: <span class="verify-code">${escapeHtml(cert.certificate_code)}</span></div>
-            <div class="verify-url">${isEn ? 'Verify authenticity at:' : 'Verifică autenticitatea la:'} ${escapeHtml(verifyUrl)}</div>
-          </div>
-        </div>
-        <div class="sig-box">
-          <div class="sig-name">George Datcu</div>
-          <div>${isEn ? 'Founder & Lead QA Architect · QualiAdept' : 'Fondator & Lead QA Architect · QualiAdept'}</div>
-        </div>
-      </div>
-      <div class="disclaimer">${escapeHtml(disclaimer)}</div>
+    <div class="kicker">${escapeHtml(kicker)}</div>
+    <div class="lead">${isEn ? 'This certifies that' : 'Se certifică faptul că'}</div>
+    <div class="holder">${escapeHtml(cert.holder_name)}</div>
+    <div class="lead">${isEn ? 'completed the curriculum and passed the verified assessment for the course' : 'a parcurs programa și a promovat evaluarea verificată pentru cursul'}</div>
+    <div class="course">${escapeHtml(title)}</div>
+    <div class="facts">${facts.join('')}</div>
+    ${skillsHtml ? `<ul class="skills">${skillsHtml}</ul>` : ''}
+
+    <div class="foot">
+      <div class="sig"><b>George Datcu</b>${isEn ? 'Founder & Lead QA Architect · QualiAdept' : 'Fondator & Lead QA Architect · QualiAdept'}</div>
+      <div>${isEn ? 'Date of issue' : 'Data emiterii'}<b>${escapeHtml(issuedDate)}</b></div>
+      <div>${isEn ? 'Issued by QualiAdept' : 'Emis de QualiAdept'}<br />DATCU GEORGE-CRISTIAN PFA · CUI 53430793</div>
     </div>
+    <div class="disclaimer">${escapeHtml(disclaimer)} ${isEn ? 'Verify authenticity at' : 'Autenticitatea se verifică la'} ${escapeHtml(verifyUrl)}</div>
   </div>
 </body>
 </html>`
+}
+
+// P1-7: copy the site's @font-face rules so the printed certificate uses the same fonts
+function collectSiteFontCss() {
+  if (typeof document === 'undefined') return ''
+  const out = []
+  try {
+    for (const sheet of Array.from(document.styleSheets || [])) {
+      let rules
+      try { rules = sheet.cssRules } catch { continue }
+      for (const rule of Array.from(rules || [])) {
+        const family = rule.style && rule.style.getPropertyValue ? rule.style.getPropertyValue('font-family') : ''
+        if (rule.type === 5 && /Bricolage|Plus Jakarta|JetBrains/i.test(family)) out.push(rule.cssText)
+      }
+    }
+  } catch {}
+  return out.join('\n')
 }
 
 // P1-7 (20 Dec 2026): print from a hidden frame on the same page.
@@ -212,7 +184,7 @@ export function buildCertificatePrintHtml(cert, lang = 'ro') {
 // A frame needs no pop-up permission; the browser's print window offers "Save as PDF".
 export function openPrintableCertificate(cert, lang = 'ro') {
   if (typeof window === 'undefined' || typeof document === 'undefined' || !cert) return false
-  const html = buildCertificatePrintHtml(cert, lang)
+  const html = buildCertificatePrintHtml(cert, lang, { fontCss: collectSiteFontCss() })
   document.querySelectorAll('iframe[data-qa-print-frame]').forEach((old) => old.remove())
   const frame = document.createElement('iframe')
   frame.setAttribute('data-qa-print-frame', '')
@@ -221,12 +193,23 @@ export function openPrintableCertificate(cert, lang = 'ro') {
   frame.title = cert.certificate_code || 'QualiAdept'
   frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;'
   frame.addEventListener('load', () => {
-    setTimeout(() => {
+    const print = () => {
       try {
         frame.contentWindow.focus()
         frame.contentWindow.print()
       } catch {}
-    }, 250)
+    }
+    const fonts = frame.contentDocument && frame.contentDocument.fonts
+    if (fonts && typeof fonts.load === 'function') {
+      // wait for the site fonts (at most 1.5 s) so the certificate is not printed with fallbacks
+      const loaded = Promise.all([
+        fonts.load('800 50px "Bricolage Grotesque"'),
+        fonts.load('400 14px "Plus Jakarta Sans"')
+      ]).then(() => fonts.ready).catch(() => {})
+      Promise.race([loaded, new Promise((r) => setTimeout(r, 1500))]).then(() => setTimeout(print, 100))
+    } else {
+      setTimeout(print, 250)
+    }
   }, { once: true })
   frame.srcdoc = html
   document.body.appendChild(frame)
