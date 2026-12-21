@@ -1,11 +1,11 @@
 ---
-title: Verificare Certificat QualiAdept
-description: Verifică autenticitatea unui certificat QualiAdept după ID-ul unic.
+title: Verifică un certificat QualiAdept
+description: Verifică dacă un certificat QualiAdept este valid, după ID-ul de pe certificat sau codul QR.
 aside: false
 ---
 
-# 🛡️ Verificare Certificat QualiAdept
+# Verifică un certificat QualiAdept
 
-Introdu ID-ul unic de pe certificat (de exemplu `QA-2026-SEC-7K3M9P`) sau accesează linkul / codul QR de pe diplomă pentru a confirma autenticitatea, orele verificate și competențele evaluate.
+Introdu ID-ul de pe certificat sau deschide linkul din codul QR.
 
 <CertificateVerify />
