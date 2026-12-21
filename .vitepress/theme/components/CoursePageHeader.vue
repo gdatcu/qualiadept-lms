@@ -138,13 +138,15 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
-import { useRoute, useRouter } from 'vitepress'
+import { useRoute, useRouter, useData } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
 import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 import { trackEvent } from '../analytics.mjs'
 
 const STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 const route = useRoute()
+// P1-8: page data carries the reading time counted at build time (qaReading); tests mock useData without it
+const vpData = useData()
 const router = useRouter()
 
 const completedMap = ref({})
@@ -270,23 +272,37 @@ function scheduleSyllabusSetup() {
 
 
 // P1-6: lesson pages: reading time + chapter count, html.qa-lesson class, sync with the end-of-lesson box
-const readingInfo = ref('')
 const isLessonPage = computed(() => Boolean(course.value) && !isSyllabusPage.value && !isSimulatorPage.value && !isCertificationPage.value)
+
+function formatReadingInfo(words, chapters) {
+  if (!words || words < 80) return ''
+  const minutes = Math.max(1, Math.round(words / 200))
+  const en = isEn.value
+  const parts = [en ? `≈ ${minutes} min read` : `≈ ${minutes} min de citit`]
+  if (chapters > 1) parts.push(en ? `${chapters} chapters` : `${chapters} capitole`)
+  return parts.join(' · ')
+}
+
+function buildTimeReadingInfo() {
+  const stats = vpData?.page?.value?.qaReading
+  if (!stats || !isLessonPage.value) return ''
+  return formatReadingInfo(stats.words, stats.chapters)
+}
+
+// P1-8: rendered on the server when the build counted it, so the lesson bar never changes after load
+const readingInfo = ref(buildTimeReadingInfo())
 
 function setupLessonMeta() {
   if (typeof document === 'undefined') return
   document.documentElement.classList.toggle('qa-lesson', isLessonPage.value)
   if (!isLessonPage.value) { readingInfo.value = ''; return }
+  const fromBuild = buildTimeReadingInfo()
+  if (fromBuild) { readingInfo.value = fromBuild; return }
   const doc = document.querySelector('.vp-doc')
   if (!doc) return
   const words = (doc.innerText || '').split(/\s+/).filter(Boolean).length
   if (words < 80) return
-  const minutes = Math.max(1, Math.round(words / 200))
-  const chapters = doc.querySelectorAll('h2').length
-  const en = isEn.value
-  const parts = [en ? `≈ ${minutes} min read` : `≈ ${minutes} min de citit`]
-  if (chapters > 1) parts.push(en ? `${chapters} chapters` : `${chapters} capitole`)
-  readingInfo.value = parts.join(' · ')
+  readingInfo.value = formatReadingInfo(words, doc.querySelectorAll('h2').length)
 }
 
 function scheduleLessonMeta() {

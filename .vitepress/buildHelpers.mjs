@@ -6,7 +6,17 @@ import { fileURLToPath } from 'node:url'
 import { COURSES_CATALOG } from './theme/coursesCatalog.mjs'
 
 // 1. Lesson images get width/height at build time, so the page keeps their place while they load (no layout shift).
-const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url))
+// import.meta.url is not a file: URL under some test environments (jsdom); fall back to the repo root.
+function resolvePublicDir() {
+  try {
+    const url = new URL('../public/', import.meta.url)
+    if (url.protocol === 'file:') return fileURLToPath(url)
+  } catch {
+    // fall through
+  }
+  return path.resolve(process.cwd(), 'public') + path.sep
+}
+const PUBLIC_DIR = resolvePublicDir()
 const imageSizeCache = new Map()
 
 export function sniffImageSize(b) {
@@ -69,3 +79,35 @@ export const EARLY_PAGE_CLASS_SCRIPT = `;(function(){try{var p=location.pathname
 
 // 3. Preload the body font (Latin + Romanian diacritics), so text doesn't reflow when it arrives.
 export const PRELOAD_FONTS = /\/plus-jakarta-sans-latin(-ext)?\.[\w-]+\.woff2$/
+
+// 4. Reading time for lesson pages, counted at build time so the lesson bar has its text in the
+//    first HTML (it used to appear ~2 s after load and nudge the bar). Same rule as the old
+//    in-browser count: words of the page text (code included), chapters = level-2 headings.
+const readingCache = new Map()
+
+export function readingStatsFromMarkdown(md) {
+  if (typeof md !== 'string') return null
+  let text = md.replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+  const chapters = (text.match(/^##[ \t]+\S/gm) || []).length
+  text = text
+    .replace(/^(```|~~~)[^\n]*$/gm, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  return { words, chapters }
+}
+
+export function lessonReadingStats(srcDir, relativePath) {
+  if (!srcDir || !relativePath || !/\.md$/.test(relativePath)) return null
+  const key = path.join(srcDir, relativePath)
+  if (readingCache.has(key)) return readingCache.get(key)
+  let stats = null
+  try {
+    stats = readingStatsFromMarkdown(fs.readFileSync(key, 'utf8'))
+  } catch {
+    stats = null
+  }
+  readingCache.set(key, stats)
+  return stats
+}

@@ -2297,6 +2297,10 @@ html[lang="ro"] {
 html:not(.dark) .vp-code span[style*='--shiki-light:#6A737D'] {
   color: #57606A !important;
 }
+/* Keywords (#D73A49) are 4.1-4.3:1 on the light code background. */
+html:not(.dark) .vp-code span[style*='--shiki-light:#D73A49'] {
+  color: #CB2431 !important;
+}
 .dark .vp-code span[style*='--shiki-dark:#6A737D'] {
   color: #8B949E !important;
 }

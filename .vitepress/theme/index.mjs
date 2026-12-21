@@ -1,4 +1,6 @@
-import DefaultTheme from 'vitepress/theme'
+// P1-8: without the bundled Inter font. The site uses its own fonts (custom.css); Inter was still
+// preloaded on every page (66 KB at high priority) and slowed the first paint on phones.
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import { inBrowser, useRoute } from 'vitepress'
 import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
 import { h, onMounted, watch, nextTick, defineAsyncComponent } from 'vue'

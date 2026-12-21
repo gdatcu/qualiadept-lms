@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { sniffImageSize, publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS } from '../../.vitepress/buildHelpers.mjs'
+import { sniffImageSize, publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS, readingStatsFromMarkdown, lessonReadingStats } from '../../.vitepress/buildHelpers.mjs'
 
 const ROOT = process.cwd()
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
@@ -91,6 +91,7 @@ describe('P1-8 fonts, redirects and lazy widgets', () => {
     expect(PRELOAD_FONTS.test('/assets/plus-jakarta-sans-latin.eXO_dkmS.woff2')).toBe(true)
     expect(PRELOAD_FONTS.test('/assets/plus-jakarta-sans-latin-ext.DmpS2jIq.woff2')).toBe(true)
     expect(PRELOAD_FONTS.test('/assets/bricolage-grotesque-latin.X4zQ_P2z.woff2')).toBe(false)
+    expect(PRELOAD_FONTS.test('/assets/jetbrains-mono-latin.6fWv1k7M.woff2')).toBe(false)
     const config = read('.vitepress/config.mjs')
     expect(config).toContain("rel: 'preload'")
     expect(config).toContain("as: 'font'")
@@ -108,5 +109,51 @@ describe('P1-8 fonts, redirects and lazy widgets', () => {
       expect(theme).toContain(`const ${name} = defineAsyncComponent(() => import('./components/${name}.vue'))`)
       expect(theme).not.toContain(`import ${name} from './components/${name}.vue'`)
     }
+  })
+})
+
+describe('P1-8 wrap-up: reading time at build time, footer without emoji', () => {
+  it('counts words and level-2 chapters from markdown, ignoring front matter, HTML and image links', () => {
+    const md = ['---', 'title: Test lesson with many words in it', '---', '', '# Title', '', '## One', 'alpha beta gamma', '', '<div class="x">delta</div>', '', '![Fig. 1](/images/a.png)', '', '## Two', '```js', 'const x = 1', '```', '### Sub'].join('\n')
+    expect(readingStatsFromMarkdown(md)).toEqual({ words: 11, chapters: 2 })
+    expect(readingStatsFromMarkdown(null)).toBeNull()
+  })
+
+  it('gives the audited OWASP lesson a reading time of several minutes and several chapters', () => {
+    const stats = lessonReadingStats(process.cwd(), 'ro/sessions/security-testing-owasp/session-1.md')
+    expect(stats.words).toBeGreaterThan(2000)
+    expect(stats.chapters).toBeGreaterThan(1)
+    expect(lessonReadingStats(process.cwd(), 'ro/does-not-exist.md')).toBeNull()
+  })
+
+  it('wires the build-time count into the page data and the lesson bar', () => {
+    expect(read('.vitepress/config.mjs')).toContain('pageData.qaReading = stats')
+    expect(read('.vitepress/theme/components/CoursePageHeader.vue')).toContain('vpData?.page?.value?.qaReading')
+  })
+
+  it('shows the certificate links in the footer as plain text', () => {
+    const config = read('.vitepress/config.mjs')
+    expect(config).toContain('>Certificatele mele</a>')
+    expect(config).toContain('>Verify a certificate</a>')
+    expect(config).not.toContain('🎓 Certificatele Mele')
+    expect(config).not.toContain('🛡️ Verify Certificate')
+  })
+})
+
+describe('P1-8 wrap-up: no unused Inter font, a11y leftovers from audit #3', () => {
+  it('uses the VitePress theme without its bundled Inter font (the site never shows Inter)', () => {
+    const theme = read('.vitepress/theme/index.mjs')
+    expect(theme).toContain("from 'vitepress/theme-without-fonts'")
+    expect(theme).not.toMatch(/from 'vitepress\/theme'\s*$/m)
+    expect(read('.vitepress/theme/components/SidebarToggle.vue')).toContain("from 'vitepress/theme-without-fonts'")
+    const css = read('.vitepress/theme/custom.css')
+    expect(css).toMatch(/--vp-font-family-base:\s*'Plus Jakarta Sans'/)
+  })
+
+  it('names the Study Hub button by its visible text and keeps the progress title out of the heading outline', () => {
+    const hub = read('.vitepress/theme/components/CharacterCompanion.vue')
+    expect(hub).not.toContain('Deschide QA Study Hub (Alt+Q)')
+    const progress = read('.vitepress/theme/components/CourseProgress.vue')
+    expect(progress).not.toMatch(/qa-progress-title" role="heading"/)
   })
 })

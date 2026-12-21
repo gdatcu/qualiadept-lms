@@ -21,7 +21,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { useSidebar } from 'vitepress/theme'
+import { useSidebar } from 'vitepress/theme-without-fonts'
 
 const { hasSidebar } = useSidebar()
 const isMounted = ref(false)

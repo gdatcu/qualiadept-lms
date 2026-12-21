@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS } from './buildHelpers.mjs'
+import { publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS, lessonReadingStats } from './buildHelpers.mjs'
 
 const SITE_URL = 'https://qualiadept.eu'
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview-v2.jpg`
@@ -246,6 +246,12 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'QualiAdept' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
+  // P1-8: reading time of course pages, counted from the markdown at build time (CoursePageHeader shows it)
+  transformPageData(pageData, { siteConfig }) {
+    if (!/(^|\/)sessions\//.test(pageData.relativePath || '')) return
+    const stats = lessonReadingStats(siteConfig.srcDir, pageData.relativePath)
+    if (stats) pageData.qaReading = stats
+  },
   transformHead({ pageData, assets }) {
     const seo = resolvePageSeo(pageData)
     const fontPreloads = (assets || [])
@@ -598,7 +604,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">🎓 Certificatele Mele</a> · <a href="/ro/verify.html">🛡️ Verificare Certificat</a> · <a href="/ro/privacy.html">Confidențialitate</a> · <a href="/ro/terms.html">Termeni și condiții</a>',
+          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">Certificatele mele</a> · <a href="/ro/verify.html">Verificare certificat</a> · <a href="/ro/privacy.html">Confidențialitate</a> · <a href="/ro/terms.html">Termeni și condiții</a>',
           copyright: '© 2026 QualiAdept · DATCU GEORGE-CRISTIAN PFA · CUI 53430793. Toate drepturile rezervate.'
         }
       }
@@ -929,7 +935,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">🎓 My Certificates</a> · <a href="/en/verify.html">🛡️ Verify Certificate</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a>',
+          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">My certificates</a> · <a href="/en/verify.html">Verify a certificate</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a>',
           copyright: '© 2026 QualiAdept · DATCU GEORGE-CRISTIAN PFA · CUI 53430793. All rights reserved.'
         }
       }

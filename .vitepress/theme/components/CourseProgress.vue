@@ -101,9 +101,9 @@ onUnmounted(() => {
           </svg>
         </span>
         <div>
-          <div class="qa-progress-title" role="heading" aria-level="3">
+          <p class="qa-progress-title">
             {{ isEn ? 'Your Course Progress' : 'Progresul Tău în Curs' }}
-          </div>
+          </p>
           <p class="qa-progress-subtitle">
             {{ isEn 
               ? `${stats.completed} of ${stats.total} challenges completed (${stats.percentage}%)` 
