@@ -1,5 +1,5 @@
 ---
-title: "Applied Security Testing for QA Engineers (OWASP Top 10)"
+title: "Applied Security Testing for QA (OWASP Top 10)"
 ---
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.5rem 0 0.5rem 0;">

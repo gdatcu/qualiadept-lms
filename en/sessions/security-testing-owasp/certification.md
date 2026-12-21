@@ -1,11 +1,11 @@
 ---
-title: Certification Exam — Applied Security Testing (OWASP Top 10)
-description: Take the timed server-graded certification exam for Applied Security Testing (OWASP Top 10) and earn a verifiable QualiAdept certificate.
+title: Certification exam — Applied Security Testing for QA (OWASP Top 10)
+description: Take the timed exam for Applied Security Testing for QA (OWASP Top 10) and earn a verifiable QualiAdept certificate.
 aside: false
 ---
 
-# 🎓 Certification Exam — Applied Security Testing (OWASP Top 10)
+# Certification exam: Security Testing (OWASP Top 10)
 
-This assessment is timed and graded exclusively server-side (using randomized scenario questions from a private question bank and a signed Student Honor Code). Upon passing, you receive a **publicly verifiable certificate** (`/en/verify?id=...`) showing your verified hours, practical labs, and assessed skills.
+The exam is timed and graded on the server. When you pass, you get a certificate that anyone can verify by its ID or QR code.
 
 <CertificationExam course-slug="security-testing-owasp" />
