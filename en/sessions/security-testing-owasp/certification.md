@@ -4,7 +4,7 @@ description: Take the timed exam for Applied Security Testing for QA (OWASP Top 
 aside: false
 ---
 
-# Certification exam: Security Testing (OWASP Top 10)
+# Certification exam: Applied Security Testing for QA (OWASP Top 10)
 
 The exam is timed and graded on the server. When you pass, you get a certificate that anyone can verify by its ID or QR code.
 
