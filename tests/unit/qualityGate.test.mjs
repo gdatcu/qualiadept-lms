@@ -1,3 +1,4 @@
+// @vitest-environment node
 // P1-8 (21 Dec 2026): quality gate fixes from the Lighthouse audit.
 // - images get width/height at build time, early page classes stop the lesson/course layout shift,
 //   the body font is preloaded, extensionless URLs are served without a redirect,
