@@ -249,7 +249,8 @@ export default defineConfig({
   // P1-8: reading time of course pages, counted from the markdown at build time (CoursePageHeader shows it)
   transformPageData(pageData, { siteConfig }) {
     if (!/(^|\/)sessions\//.test(pageData.relativePath || '')) return
-    const stats = lessonReadingStats(siteConfig.srcDir, pageData.relativePath)
+    // Faza 1: premium shells carry the reading stats of the full lesson in their front matter
+    const stats = pageData.frontmatter?.qaReading || lessonReadingStats(siteConfig.srcDir, pageData.relativePath)
     if (stats) pageData.qaReading = stats
   },
   transformHead({ pageData, assets }) {

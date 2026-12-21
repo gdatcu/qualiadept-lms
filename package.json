@@ -18,6 +18,7 @@
     "test:all": "npm run test && npm run test:security && npm run docs:build && npm run test:e2e",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
+    "postdocs:build": "node scripts/premium-leak-check.mjs",
     "docs:preview": "vitepress preview",
     "mobile:prepare": "node scripts/prepare-mobile-dist.mjs",
     "mobile:sync": "npm run mobile:prepare && npx cap sync android"

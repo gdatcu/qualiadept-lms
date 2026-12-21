@@ -39,6 +39,8 @@ const SecurityLab = defineAsyncComponent(() => import('./components/SecurityLab.
 const CertificationExam = defineAsyncComponent(() => import('./components/CertificationExam.vue'))
 const CertificateVerify = defineAsyncComponent(() => import('./components/CertificateVerify.vue'))
 const MyCertificates = defineAsyncComponent(() => import('./components/MyCertificates.vue'))
+// Faza 1: paid lesson body, loaded from the premium-content server function
+const PremiumLesson = defineAsyncComponent(() => import('./components/PremiumLesson.vue'))
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
 
@@ -143,6 +145,7 @@ export default {
         app.component('CertificationExam', CertificationExam)
         app.component('CertificateVerify', CertificateVerify)
         app.component('MyCertificates', MyCertificates)
+        app.component('PremiumLesson', PremiumLesson)
 
         if (inBrowser) {
             if (window.Capacitor?.isNativePlatform?.()) {

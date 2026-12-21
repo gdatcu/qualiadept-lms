@@ -123,6 +123,8 @@ for (const file of mdFiles) {
     const assetPath = decodeURIComponent(m[1] || m[2])
     stats.assetLinksChecked++
     const diskPath = path.join(PUBLIC_DIR, assetPath.replace(/^\/+/, ''))
+    // Faza 1: premium PDFs are served by the premium-content function, not from public/
+    if (assetPath.startsWith('/pdfs/sessions/premium/')) continue
     if (!fs.existsSync(diskPath)) {
       errors.push(`[Missing Asset] ${rel}: referenced "${assetPath}" not found in public/`)
     }
