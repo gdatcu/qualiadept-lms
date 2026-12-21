@@ -149,6 +149,8 @@ export async function toggleReactionDb(articleId, reactionId, userIdentifier = g
 /**
  * Fetch all comments for an article
  */
+export const COMMENT_PUBLIC_COLUMNS = 'id, article_id, author, author_sub, text, is_verified, likes, created_at'
+
 export async function fetchComments(articleId) {
   const client = getSupabaseClient()
   if (!client) {
@@ -158,9 +160,10 @@ export async function fetchComments(articleId) {
   }
 
   try {
+    // Faza 0C: author_email is no longer readable through the public API (GDPR)
     const { data, error } = await client
       .from('article_comments')
-      .select('*')
+      .select(COMMENT_PUBLIC_COLUMNS)
       .eq('article_id', articleId)
       .order('created_at', { ascending: false })
 
@@ -169,7 +172,7 @@ export async function fetchComments(articleId) {
     return (data || []).map(row => ({
       id: row.id,
       author: row.author,
-      authorEmail: row.author_email,
+      authorSub: row.author_sub || null,
       text: row.text,
       isVerified: row.is_verified,
       likes: row.likes || 0,
@@ -184,22 +187,21 @@ export async function fetchComments(articleId) {
 /**
  * Post a new comment
  */
-export async function postCommentDb({ articleId, author, authorEmail, text, isVerified }) {
+export async function postCommentDb({ articleId, author, text }) {
   const client = getSupabaseClient()
   if (!client) return null
 
   try {
+    // Faza 0C: the database sets author_sub / is_verified from the verified Kinde token,
+    // and forces likes = 0 and author_email = '' (trigger article_comments_set_identity).
     const { data, error } = await client
       .from('article_comments')
       .insert([{
         article_id: articleId,
         author,
-        author_email: authorEmail || '',
-        text,
-        is_verified: isVerified || false,
-        likes: 0
+        text
       }])
-      .select()
+      .select(COMMENT_PUBLIC_COLUMNS)
       .single()
 
     if (error) throw error
@@ -207,7 +209,7 @@ export async function postCommentDb({ articleId, author, authorEmail, text, isVe
     return {
       id: data.id,
       author: data.author,
-      authorEmail: data.author_email,
+      authorSub: data.author_sub || null,
       text: data.text,
       isVerified: data.is_verified,
       likes: data.likes,
@@ -220,24 +222,26 @@ export async function postCommentDb({ articleId, author, authorEmail, text, isVe
 }
 
 /**
- * Like a comment in Supabase
+ * Like / unlike a comment. Faza 0C: likes change only by +1 / -1 through an RPC;
+ * direct UPDATE on article_comments is no longer allowed for the public API.
  */
-export async function updateCommentLikesDb(commentId, newLikesCount) {
+export async function updateCommentLikesDb(commentId, delta) {
   const client = getSupabaseClient()
   if (!client) return
 
   try {
-    await client
-      .from('article_comments')
-      .update({ likes: newLikesCount })
-      .eq('id', commentId)
+    await client.rpc('change_comment_likes', {
+      p_comment_id: commentId,
+      p_delta: delta < 0 ? -1 : 1
+    })
   } catch (err) {
     console.error('[Supabase] Error updating comment likes:', err)
   }
 }
 
 /**
- * Delete comment
+ * Delete own comment. Faza 0C: RLS only lets a signed-in Kinde user delete rows
+ * where author_sub = their verified token sub.
  */
 export async function deleteCommentDb(commentId) {
   const client = getSupabaseClient()
