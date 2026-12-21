@@ -343,11 +343,10 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
             return false;
         }
 
-        if (!hasPremiumAccess(cursuriPermise, to)) {
-            const isEn = pathname.startsWith('/en/');
-            showToastFn(isEn ? 'Access Denied! Module not purchased.' : 'Acces Interzis! Nu ai achiziționat acest modul.', 'error');
-            return false;
-        }
+        // Faza 1: signed-in users always reach the lesson page. Its paid body comes from the
+        // premium-content server function, which checks BOTH the Kinde course code and Buy Me a Coffee
+        // purchases (entitlements table). Users without access get the PRO panel from <PremiumLesson>.
+        // The Kinde code alone cannot decide here: buyers via Buy Me a Coffee do not have it.
     }
 
     return true;
