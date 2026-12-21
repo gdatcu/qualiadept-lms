@@ -69,6 +69,7 @@ jobs:
             const key = r.requestedUrl + ' | ' + r.configSettings.formFactor;
             (groups[key] ||= []).push(r);
           }
+          const items = a => Array.isArray(a?.details?.items) ? a.details.items : [];
           const median = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
           const out = [];
           for (const [key, runs] of Object.entries(groups)) {
@@ -82,15 +83,15 @@ jobs:
             const failing = Object.values(A)
               .filter(a => a.score !== null && a.score < 0.9 && !['informative', 'notApplicable', 'manual'].includes(a.scoreDisplayMode))
               .map(a => ({ id: a.id, value: a.displayValue || a.score, a11y: a11yIds.has(a.id),
-                nodes: (a.details?.items || []).slice(0, 3).map(i => (i.node?.snippet || i.node?.selector || i.url || '').slice(0, 140)) }));
-            const shifts = (A['layout-shifts']?.details?.items || []).slice(0, 5)
-              .map(i => ({ el: (i.node?.selector || i.node?.snippet || '').slice(0, 140), score: Math.round((i.score || 0) * 1000) / 1000 }));
+                nodes: items(a).slice(0, 3).map(i => String(i.node?.snippet || i.node?.selector || i.url || '').slice(0, 140)) }));
+            const shifts = items(A['layout-shifts']).slice(0, 5)
+              .map(i => ({ el: String(i.node?.selector || i.node?.snippet || '').slice(0, 140), score: Math.round((i.score || 0) * 1000) / 1000 }));
             out.push({
               key, runs: runs.length, title: mid.audits['document-title']?.score === 1 ? undefined : 'no-title',
               finalUrl: mid.finalDisplayedUrl, cat,
               lcp_ms: Math.round(num('largest-contentful-paint')), cls: Math.round(num('cumulative-layout-shift') * 1000) / 1000,
               tbt_ms: Math.round(num('total-blocking-time')), fcp_ms: Math.round(num('first-contentful-paint')),
-              lcpEl: (A['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet || '').slice(0, 160),
+              lcpEl: String(items(A['largest-contentful-paint-element'])[0]?.items?.[0]?.node?.snippet || '').slice(0, 160),
               shifts, failing,
             });
           }
