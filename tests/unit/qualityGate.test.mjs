@@ -152,7 +152,8 @@ describe('P1-8 wrap-up: no unused Inter font, a11y leftovers from audit #3', () 
 
   it('names the Study Hub button by its visible text and keeps the progress title out of the heading outline', () => {
     const hub = read('.vitepress/theme/components/CharacterCompanion.vue')
-    expect(hub).not.toContain('Deschide QA Study Hub (Alt+Q)')
+    expect(hub).not.toContain(":aria-label=\"isOpen ? (isEn ? 'Close Hub")
+    expect(hub).not.toMatch(/class="qa-hub-fab"[\s\S]{0,200}:aria-label=/)
     const progress = read('.vitepress/theme/components/CourseProgress.vue')
     expect(progress).not.toMatch(/qa-progress-title" role="heading"/)
   })
