@@ -15,11 +15,34 @@ export const SUPABASE_CONFIG = {
 
 let supabaseInstance = null
 
+/**
+ * Faza 0 — strict RLS: every request carries the signed-in user's Kinde access token.
+ * Supabase verifies it (Third-Party Auth, Custom OIDC issuer https://qualiadeptlms.kinde.com)
+ * and RLS compares auth.jwt()->>'sub' with user_learning_state.user_id.
+ * Guests (provider returns null) keep using the publishable key as the `anon` role.
+ */
+let accessTokenProvider = null
+
+export function setSupabaseAccessTokenProvider(fn) {
+  accessTokenProvider = typeof fn === 'function' ? fn : null
+}
+
+export async function getSupabaseAccessToken() {
+  if (!accessTokenProvider) return null
+  try {
+    return (await accessTokenProvider()) || null
+  } catch {
+    return null
+  }
+}
+
 export function getSupabaseClient() {
   if (supabaseInstance) return supabaseInstance
   if (SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
     try {
-      supabaseInstance = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+      supabaseInstance = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {
+        accessToken: getSupabaseAccessToken
+      })
       return supabaseInstance
     } catch (e) {
       console.warn('[Supabase] Client initialization failed, falling back to local storage:', e)

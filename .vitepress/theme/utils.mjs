@@ -1,4 +1,5 @@
 import { trackEvent, getSignupSource, KINDE_SOURCE_KEY } from './analytics.mjs';
+import { hasPremiumAccess } from './courseAccess.mjs';
 
 /**
  * JWT Token Parser
@@ -146,7 +147,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
     const premiumLinks = doc.querySelectorAll('a[href*="/premium/"]');
     premiumLinks.forEach((link) => {
         const href = link.getAttribute('href') || '';
-        if (cursuriPermise.includes('ts')) {
+        if (hasPremiumAccess(cursuriPermise, href)) {
             link.style.opacity = '1';
             link.style.color = 'var(--vp-c-brand-1)';
             link.style.fontWeight = 'bold';
@@ -342,7 +343,7 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
             return false;
         }
 
-        if (!cursuriPermise.includes('ts')) {
+        if (!hasPremiumAccess(cursuriPermise, to)) {
             const isEn = pathname.startsWith('/en/');
             showToastFn(isEn ? 'Access Denied! Module not purchased.' : 'Acces Interzis! Nu ai achiziționat acest modul.', 'error');
             return false;
