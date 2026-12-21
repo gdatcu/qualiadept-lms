@@ -129,29 +129,17 @@ export async function syncProgressToSupabase({ challengeId, passed, code, title,
 
   try {
     const visitorId = getVisitorIdentifier()
-    let userEmail = null
 
-    try {
-      const authUserRaw = sessionStorage.getItem('qualiadept_user')
-      if (authUserRaw) {
-        const u = JSON.parse(authUserRaw)
-        userEmail = u?.email || null
-      }
-    } catch (_) {}
-
-    // Upsert into challenge_progress table
-    await client
-      .from('challenge_progress')
-      .upsert({
-        challenge_id: challengeId,
-        visitor_id: visitorId,
-        user_email: userEmail,
-        status: passed ? 'completed' : 'in_progress',
-        code_snippet: code ? code.slice(0, 4000) : null,
-        title: title || challengeId,
-        duration_ms: durationMs || 0,
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'visitor_id,challenge_id' })
+    // Faza 0C: write through an RPC; the table itself is no longer readable/writable
+    // by the public API. The database links the Kinde user (sub) from the verified token.
+    await client.rpc('record_challenge_progress', {
+      p_challenge_id: challengeId,
+      p_visitor_id: visitorId,
+      p_status: passed ? 'completed' : 'in_progress',
+      p_code: code ? code.slice(0, 4000) : null,
+      p_title: title || challengeId,
+      p_duration_ms: durationMs || 0
+    })
   } catch (err) {
     // Graceful silent fallback to keep offline / zero-network fully functional
   }
