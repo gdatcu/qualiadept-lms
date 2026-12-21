@@ -33,6 +33,7 @@ import CertificateVerify from './components/CertificateVerify.vue'
 import MyCertificates from './components/MyCertificates.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
+import { setSupabaseAccessTokenProvider } from './supabase.mjs'
 import './custom.css'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
@@ -201,6 +202,13 @@ export default {
                         if (source) trackEvent('signup_completed', { source, page: appState.kindeOriginUrl })
                     },
                     is_dangerously_use_local_storage: isNativeApp
+                })
+
+                // Faza 0: Supabase requests carry the Kinde ACCESS token (role=authenticated claim) for strict RLS
+                setSupabaseAccessTokenProvider(async () => {
+                    if (window.localStorage.getItem('e2e_mock_auth')) return null
+                    if (!(await kinde.isAuthenticated())) return null
+                    return typeof kinde.getToken === 'function' ? await kinde.getToken() : null
                 })
 
                 window.__qualiadeptKindeLogin = () => kinde.login(kindeAuthOptions('', window.location.pathname))
