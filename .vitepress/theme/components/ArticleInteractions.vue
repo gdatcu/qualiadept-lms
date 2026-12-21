@@ -254,16 +254,15 @@ const submitComment = async () => {
   if (!text) return
 
   isSubmitting.value = true
-  const authorName = user.value?.name || user.value?.email || guestName.value.trim() || (isEn.value ? 'Anonymous Reader' : 'Cititor Anonim')
-  const authorEmail = user.value?.email || ''
+  // Never publish an e-mail address as the author name (Faza 0C)
+  const emailName = (user.value?.email || '').split('@')[0]
+  const authorName = user.value?.name || emailName || guestName.value.trim() || (isEn.value ? 'Anonymous Reader' : 'Cititor Anonim')
   const isVerified = !!user.value
 
   const payload = {
     articleId: currentArticleKey.value,
     author: authorName,
-    authorEmail,
-    text,
-    isVerified
+    text
   }
 
   // Try Supabase insert
@@ -272,7 +271,7 @@ const submitComment = async () => {
   const newComment = savedRemote || {
     id: 'c_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
     author: authorName,
-    authorEmail,
+    authorSub: user.value?.id || null,
     text,
     createdAt: new Date().toISOString(),
     isVerified,
@@ -290,6 +289,7 @@ const toggleCommentLike = async (commentId) => {
   if (!target) return
 
   let likesList = [...commentLikes.value]
+  const delta = likesList.includes(commentId) ? -1 : 1
   if (likesList.includes(commentId)) {
     likesList = likesList.filter(id => id !== commentId)
     target.likes = Math.max(0, (target.likes || 1) - 1)
@@ -302,12 +302,14 @@ const toggleCommentLike = async (commentId) => {
   localStorage.setItem(getStorageKey('user_comment_likes'), JSON.stringify(likesList))
   saveLocalComments()
 
-  await updateCommentLikesDb(commentId, target.likes)
+  await updateCommentLikesDb(commentId, delta)
 }
 
 const canDelete = (comment) => {
   if (!user.value) return false
-  return user.value.email && comment.authorEmail === user.value.email
+  // Faza 0C: ownership = Kinde user id (sub). Legacy local-only comments keep the e-mail match.
+  if (comment.authorSub && user.value.id) return comment.authorSub === user.value.id
+  return !!(user.value.email && comment.authorEmail && comment.authorEmail === user.value.email)
 }
 
 const deleteComment = async (commentId) => {
