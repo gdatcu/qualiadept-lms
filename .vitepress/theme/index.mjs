@@ -1,40 +1,42 @@
 import DefaultTheme from 'vitepress/theme'
 import { inBrowser, useRoute } from 'vitepress'
 import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
-import { h, onMounted, watch, nextTick } from 'vue'
+import { h, onMounted, watch, nextTick, defineAsyncComponent } from 'vue'
 import mediumZoom from 'medium-zoom'
 import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions, getPostAuthRedirect } from './utils.mjs'
 import { trackEvent, KINDE_SOURCE_KEY } from './analytics.mjs'
 import ArticleInteractions from './components/ArticleInteractions.vue'
-import ArticlesHub from './components/ArticlesHub.vue'
-import PythonCompiler from './components/PythonCompiler.vue'
-import LinuxTerminal from './components/LinuxTerminal.vue'
-import JavaKotlinCompiler from './components/JavaKotlinCompiler.vue'
 import SidebarToggle from './components/SidebarToggle.vue'
 import MobileLanguageSwitcher from './components/MobileLanguageSwitcher.vue'
 import MobileSignupLink from './components/MobileSignupLink.vue'
 import CourseProgress from './components/CourseProgress.vue'
 import SessionBadge from './components/SessionBadge.vue'
-import GitHubSyncModal from './components/GitHubSyncModal.vue'
 import AcademyHome from './components/AcademyHome.vue'
 import CourseCoverArt from './components/CourseCoverArt.vue'
 import CoursePageHeader from './components/CoursePageHeader.vue'
 import LessonEnd from './components/LessonEnd.vue'
 import CharacterCompanion from './components/CharacterCompanion.vue'
-import IstqbExamSimulator from './components/IstqbExamSimulator.vue'
 import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
-import InteractiveChallenge from './components/InteractiveChallenge.vue'
-import SecurityLab from './components/SecurityLab.vue'
 import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
-import CertificationExam from './components/CertificationExam.vue'
-import CertificateVerify from './components/CertificateVerify.vue'
-import MyCertificates from './components/MyCertificates.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import { setSupabaseAccessTokenProvider } from './supabase.mjs'
 import './custom.css'
+
+// P1-8: heavy, page-specific widgets load in their own files, only on the pages that use them
+const ArticlesHub = defineAsyncComponent(() => import('./components/ArticlesHub.vue'))
+const PythonCompiler = defineAsyncComponent(() => import('./components/PythonCompiler.vue'))
+const LinuxTerminal = defineAsyncComponent(() => import('./components/LinuxTerminal.vue'))
+const JavaKotlinCompiler = defineAsyncComponent(() => import('./components/JavaKotlinCompiler.vue'))
+const GitHubSyncModal = defineAsyncComponent(() => import('./components/GitHubSyncModal.vue'))
+const IstqbExamSimulator = defineAsyncComponent(() => import('./components/IstqbExamSimulator.vue'))
+const InteractiveChallenge = defineAsyncComponent(() => import('./components/InteractiveChallenge.vue'))
+const SecurityLab = defineAsyncComponent(() => import('./components/SecurityLab.vue'))
+const CertificationExam = defineAsyncComponent(() => import('./components/CertificationExam.vue'))
+const CertificateVerify = defineAsyncComponent(() => import('./components/CertificateVerify.vue'))
+const MyCertificates = defineAsyncComponent(() => import('./components/MyCertificates.vue'))
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
 

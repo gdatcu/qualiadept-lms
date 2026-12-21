@@ -12,7 +12,7 @@
       :class="{ 'is-open': isOpen }"
       @click="toggleOpen"
       :aria-expanded="isOpen"
-      :aria-label="isEn ? 'Open QA Study Hub (Alt+Q)' : 'Deschide QA Study Hub (Alt+Q)'"
+      :aria-label="isOpen ? (isEn ? 'Close Hub (QA Study Hub)' : 'Închide QA Study Hub') : (isEn ? 'QA Study Hub Alt+Q, open the panel' : 'QA Study Hub Alt+Q, deschide panoul')"
     >
       <span class="fab-icon" aria-hidden="true">
         <svg v-if="!isOpen" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">

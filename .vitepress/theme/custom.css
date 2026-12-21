@@ -2284,3 +2284,29 @@ html[lang="ro"] {
 .VPDoc:has(.verify-shell, .my-certs-shell, .cert-exam-shell) [data-testid='android-apk-compact'] {
   display: none !important;
 }
+
+/* ==========================================================================
+   P1-8 (21 Dec 2026): quality gate (Lighthouse + axe)
+   ========================================================================== */
+/* Inline code in callouts: VitePress colours it with the callout accent on a tinted
+   background (4.1-4.3:1). Body ink keeps it readable in every callout (AA). */
+.vp-doc .custom-block code {
+  color: var(--qa-ink) !important;
+}
+/* Code comments (#6A737D) are 4.48:1 on the light code background and 3.8:1 on dark. */
+html:not(.dark) .vp-code span[style*='--shiki-light:#6A737D'] {
+  color: #57606A !important;
+}
+.dark .vp-code span[style*='--shiki-dark:#6A737D'] {
+  color: #8B949E !important;
+}
+/* Lesson images now carry width/height from the build: keep their aspect ratio. */
+.vp-doc img[width][height] {
+  height: auto;
+}
+/* Lesson bar: on phones the reading time has its own line, so it can't push the page when it appears. */
+@media (max-width: 640px) {
+  .lesson-context-bar .lesson-meta {
+    flex-basis: 100%;
+  }
+}

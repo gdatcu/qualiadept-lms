@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS } from './buildHelpers.mjs'
 
 const SITE_URL = 'https://qualiadept.eu'
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview-v2.jpg`
@@ -206,6 +207,7 @@ function resolvePageSeo(pageData) {
   }
 }
 
+
 export default defineConfig({
   appearance: true, // P1-2: follow the device setting (light for most visitors); theme toggle kept
   ignoreDeadLinks: true,
@@ -217,9 +219,24 @@ export default defineConfig({
         tokens[idx].attrSet('v-pre', '')
         return defaultCodeInline(tokens, idx, options, env, self)
       }
+      // P1-8: width/height from the file in public/, lazy loading for every lesson image
+      const defaultImage = md.renderer.rules.image
+      md.renderer.rules.image = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        const size = publicImageSize(token.attrGet('src'))
+        if (size && !token.attrGet('width') && !token.attrGet('height')) {
+          token.attrSet('width', String(size.w))
+          token.attrSet('height', String(size.h))
+        }
+        if (!token.attrGet('loading')) token.attrSet('loading', 'lazy')
+        if (!token.attrGet('decoding')) token.attrSet('decoding', 'async')
+        return defaultImage ? defaultImage(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
+      }
     }
   },
   head: [
+    // P1-8: page-type classes before the first paint (no layout shift on lessons and course pages)
+    ['script', {}, EARLY_PAGE_CLASS_SCRIPT],
     // P1-2b logo "QA": SVG favicon, ICO fallback, Apple touch icon
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -229,9 +246,13 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'QualiAdept' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
   ],
-  transformHead({ pageData }) {
+  transformHead({ pageData, assets }) {
     const seo = resolvePageSeo(pageData)
+    const fontPreloads = (assets || [])
+      .filter((file) => PRELOAD_FONTS.test(file))
+      .map((href) => ['link', { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' }])
     return [
+      ...fontPreloads,
       ['link', { rel: 'canonical', href: seo.canonicalUrl }],
       ['meta', { property: 'og:type', content: seo.ogType }],
       ['meta', { property: 'og:locale', content: seo.locale }],

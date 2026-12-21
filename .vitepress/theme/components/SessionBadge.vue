@@ -132,7 +132,7 @@ onUnmounted(() => {
 
 .session-badge.completed {
   background-color: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  color: #047857; /* P1-8: AA contrast */
   border: 1px solid rgba(16, 185, 129, 0.35);
   box-shadow: 0 1px 3px rgba(16, 185, 129, 0.1);
 }
@@ -145,7 +145,7 @@ onUnmounted(() => {
 
 .session-badge.in-progress {
   background-color: rgba(245, 158, 11, 0.12);
-  color: #d97706;
+  color: #92400e; /* P1-8: AA contrast */
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
@@ -157,7 +157,7 @@ onUnmounted(() => {
 
 .session-badge.pending {
   background-color: rgba(100, 116, 139, 0.08);
-  color: #64748b;
+  color: #475569; /* P1-8: AA contrast */
   border: 1px solid rgba(100, 116, 139, 0.2);
 }
 

@@ -89,7 +89,7 @@
     <div v-else class="lesson-context-bar" data-testid="lesson-bar">
       <div class="lesson-bar-top">
         <a :href="isEn ? course.syllabusEn : course.syllabusRo" class="lesson-back-link">← {{ courseTitle }}</a>
-        <span v-if="readingInfo" class="lesson-meta" data-testid="lesson-meta">{{ readingInfo }}</span>
+        <span class="lesson-meta" data-testid="lesson-meta">{{ readingInfo || '\u00a0' }}</span>
       </div>
       <div class="lesson-bar-row">
         <div class="lesson-progress">

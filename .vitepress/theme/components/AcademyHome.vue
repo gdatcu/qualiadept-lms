@@ -443,7 +443,7 @@ function pickAnswer(idx) {
         </div>
         <div class="cert-paper" aria-hidden="true">
           <div class="cp-top">
-            <span class="cp-brand"><img class="cp-wm cp-wm-light" src="/logo-wordmark.svg" alt="QualiAdept" height="20" /><img class="cp-wm cp-wm-dark" src="/logo-wordmark-dark.svg" alt="QualiAdept" height="20" /></span>
+            <span class="cp-brand"><img class="cp-wm cp-wm-light" src="/logo-wordmark.svg" alt="QualiAdept" width="105" height="20" /><img class="cp-wm cp-wm-dark" src="/logo-wordmark-dark.svg" alt="QualiAdept" width="105" height="20" /></span>
             <span class="cp-valid">✓ VALID</span>
           </div>
           <small>{{ t.sample.to }}</small>

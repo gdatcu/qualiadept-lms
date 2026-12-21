@@ -84,7 +84,7 @@
 
     <!-- Title, Prompt & Mission Objectives -->
     <div class="sl-intro">
-      <h4 class="sl-title">{{ loc.title }}</h4>
+      <div class="sl-title" role="heading" aria-level="3">{{ loc.title }}</div>
       <p class="sl-prompt">{{ loc.prompt }}</p>
 
       <div v-if="showHint && loc.hint" class="sl-hint-box">
@@ -814,7 +814,7 @@ watch(() => props.id, () => initFromLab())
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: rgba(239, 68, 68, 0.14);
-  color: #dc2626;
+  color: #b91c1c; /* P1-8: AA contrast */
 }
 
 .dark .sl-badge-owasp {
@@ -853,7 +853,7 @@ watch(() => props.id, () => initFromLab())
 
 .sl-seg-btn.is-vuln {
   background: rgba(239, 68, 68, 0.16);
-  color: #dc2626;
+  color: #b91c1c;
 }
 
 .dark .sl-seg-btn.is-vuln {
@@ -862,7 +862,7 @@ watch(() => props.id, () => initFromLab())
 
 .sl-seg-btn.is-sec {
   background: rgba(16, 185, 129, 0.16);
-  color: #059669;
+  color: #065f46;
 }
 
 .dark .sl-seg-btn.is-sec {

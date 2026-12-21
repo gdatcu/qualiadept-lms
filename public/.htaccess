@@ -55,10 +55,12 @@ ErrorDocument 404 /404.html
 
     # Extensionless page URLs (e.g. /en/articles/<slug>) -> canonical .html page.
     # Fixes old shared links and redirects that dropped the .html extension.
+    # P1-8: served directly (internal rewrite, no 301): saves a round trip, up to 1 s on phones.
+    # Search engines still get one address: every page carries rel=canonical.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.html -f
-    RewriteRule ^(.+)$ /$1.html [R=301,L,QSA]
+    RewriteRule ^(.+)$ /$1.html [L,QSA]
 </IfModule>
 
 # 4. Android APK MIME Type & Download Header

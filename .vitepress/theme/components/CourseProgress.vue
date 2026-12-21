@@ -101,9 +101,9 @@ onUnmounted(() => {
           </svg>
         </span>
         <div>
-          <h4 class="qa-progress-title">
+          <div class="qa-progress-title" role="heading" aria-level="3">
             {{ isEn ? 'Your Course Progress' : 'Progresul Tău în Curs' }}
-          </h4>
+          </div>
           <p class="qa-progress-subtitle">
             {{ isEn 
               ? `${stats.completed} of ${stats.total} challenges completed (${stats.percentage}%)` 
@@ -325,7 +325,7 @@ onUnmounted(() => {
 .qa-bar-label {
   font-size: 13px;
   font-weight: 700;
-  color: #10b981;
+  color: var(--qa-success, #0E7A43); /* P1-8: was #10b981, 2.5:1 */
   min-width: 38px;
   text-align: right;
 }

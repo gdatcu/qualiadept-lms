@@ -15,6 +15,8 @@
       <polyline v-else points="12 9 15 12 12 15" />
     </svg>
   </button>
+  <!-- P1-8: same-size placeholder until mounted, so the navbar items don't jump when the button appears -->
+  <span v-else-if="hasSidebar" class="sidebar-nav-toggle-btn" aria-hidden="true"></span>
 </template>
 
 <script setup>

@@ -1,0 +1,111 @@
+// P1-8 (21 Dec 2026): quality gate fixes from the Lighthouse audit.
+// - images get width/height at build time, early page classes stop the lesson/course layout shift,
+//   the body font is preloaded, extensionless URLs are served without a redirect,
+//   lesson widgets load on demand.
+import { describe, it, expect } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
+import { sniffImageSize, publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS } from '../../.vitepress/buildHelpers.mjs'
+
+const ROOT = process.cwd()
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
+
+function runEarlyScript(pathname, storedCollapsed = null) {
+  const classes = new Set()
+  const document = { documentElement: { classList: { add: (c) => classes.add(c) } } }
+  const localStorage = { getItem: (k) => (k === 'qualiadept_sidebar_collapsed' ? storedCollapsed : null) }
+  const window = { localStorage }
+  // eslint-disable-next-line no-new-func
+  new Function('location', 'document', 'window', 'localStorage', EARLY_PAGE_CLASS_SCRIPT)({ pathname }, document, window, localStorage)
+  return [...classes].sort()
+}
+
+describe('P1-8 image sizes', () => {
+  it('reads width and height from PNG, GIF, JPEG and WebP headers', () => {
+    const png = Buffer.alloc(33)
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0)
+    png.write('IHDR', 12, 'ascii')
+    png.writeUInt32BE(640, 16)
+    png.writeUInt32BE(360, 20)
+    expect(sniffImageSize(png)).toEqual({ w: 640, h: 360 })
+
+    const gif = Buffer.alloc(24)
+    gif.write('GIF89a', 0, 'ascii')
+    gif.writeUInt16LE(120, 6)
+    gif.writeUInt16LE(80, 8)
+    expect(sniffImageSize(gif)).toEqual({ w: 120, h: 80 })
+
+    const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, ...Array(14).fill(0), 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x2c, 0x01, 0x90, 0x03, ...Array(12).fill(0)])
+    expect(sniffImageSize(jpg)).toEqual({ w: 400, h: 300 })
+
+    const webp = Buffer.alloc(40)
+    webp.write('RIFF', 0, 'ascii')
+    webp.write('WEBP', 8, 'ascii')
+    webp.write('VP8X', 12, 'ascii')
+    webp.writeUIntLE(799, 24, 3)
+    webp.writeUIntLE(532, 27, 3)
+    expect(sniffImageSize(webp)).toEqual({ w: 800, h: 533 })
+
+    expect(sniffImageSize(Buffer.alloc(30))).toBeNull()
+    expect(sniffImageSize(null)).toBeNull()
+  })
+
+  it('finds the size of every image in the audited OWASP lesson and refuses paths outside public/', () => {
+    const md = read('ro/sessions/security-testing-owasp/session-1.md')
+    const srcs = [...md.matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map((m) => m[1])
+    expect(srcs.length).toBeGreaterThan(5)
+    for (const src of srcs) {
+      const size = publicImageSize(src)
+      expect(size, src).not.toBeNull()
+      expect(size.w).toBeGreaterThan(0)
+      expect(size.h).toBeGreaterThan(0)
+    }
+    expect(publicImageSize('https://example.com/a.png')).toBeNull()
+    expect(publicImageSize('/../package.json')).toBeNull()
+    expect(publicImageSize('/images/does-not-exist.png')).toBeNull()
+  })
+})
+
+describe('P1-8 early page classes (no layout shift)', () => {
+  it('marks lessons, course pages and the saved collapsed sidebar before the first paint', () => {
+    expect(runEarlyScript('/ro/sessions/security-testing-owasp/session-1.html')).toEqual(['qa-lesson'])
+    expect(runEarlyScript('/EN/sessions/security-testing-owasp/Session-2')).toEqual(['qa-lesson'])
+    expect(runEarlyScript('/ro/sessions/security-testing-owasp/syllabus')).toEqual(['qa-syllabus'])
+    expect(runEarlyScript('/ro/sessions/security-testing-owasp/certification')).toEqual([])
+    expect(runEarlyScript('/ro/sessions/security-testing-owasp/certification.html')).toEqual([])
+    expect(runEarlyScript('/ro/sessions/masterclass-qa-manual/istqb-simulator.html')).toEqual([])
+    expect(runEarlyScript('/ro/')).toEqual([])
+    expect(runEarlyScript('/ro/verify.html', 'true')).toEqual(['sidebar-collapsed'])
+    expect(runEarlyScript('/ro/sessions/security-testing-owasp/session-1', 'false')).toEqual(['qa-lesson'])
+  })
+
+  it('is injected in the <head> of every page', () => {
+    const config = read('.vitepress/config.mjs')
+    expect(config).toContain("['script', {}, EARLY_PAGE_CLASS_SCRIPT]")
+  })
+})
+
+describe('P1-8 fonts, redirects and lazy widgets', () => {
+  it('preloads only the body font files', () => {
+    expect(PRELOAD_FONTS.test('/assets/plus-jakarta-sans-latin.eXO_dkmS.woff2')).toBe(true)
+    expect(PRELOAD_FONTS.test('/assets/plus-jakarta-sans-latin-ext.DmpS2jIq.woff2')).toBe(true)
+    expect(PRELOAD_FONTS.test('/assets/bricolage-grotesque-latin.X4zQ_P2z.woff2')).toBe(false)
+    const config = read('.vitepress/config.mjs')
+    expect(config).toContain("rel: 'preload'")
+    expect(config).toContain("as: 'font'")
+  })
+
+  it('serves extensionless page URLs without a 301 redirect', () => {
+    const htaccess = read('public/.htaccess')
+    expect(htaccess).toContain('RewriteRule ^(.+)$ /$1.html [L,QSA]')
+    expect(htaccess).not.toContain('RewriteRule ^(.+)$ /$1.html [R=301,L,QSA]')
+  })
+
+  it('loads the heavy lesson widgets on demand', () => {
+    const theme = read('.vitepress/theme/index.mjs')
+    for (const name of ['SecurityLab', 'InteractiveChallenge', 'IstqbExamSimulator', 'PythonCompiler', 'JavaKotlinCompiler', 'LinuxTerminal', 'CertificationExam']) {
+      expect(theme).toContain(`const ${name} = defineAsyncComponent(() => import('./components/${name}.vue'))`)
+      expect(theme).not.toContain(`import ${name} from './components/${name}.vue'`)
+    }
+  })
+})

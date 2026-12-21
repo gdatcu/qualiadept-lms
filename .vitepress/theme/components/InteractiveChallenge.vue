@@ -425,14 +425,14 @@ onUnmounted(() => {
   padding: 3px 8px;
   border-radius: 6px;
   background: rgba(20, 110, 245, 0.14);
-  color: #146EF5;
+  color: #0F57C4; /* P1-8: AA contrast (was #146EF5) */
 }
 
-.ic-mode-badge.badge-spot { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
+.ic-mode-badge.badge-spot { background: rgba(239, 68, 68, 0.14); color: #B91C1C; }
 .dark .ic-mode-badge.badge-spot { color: #F87171; }
-.ic-mode-badge.badge-input { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.ic-mode-badge.badge-input { background: rgba(16, 185, 129, 0.15); color: #065F46; }
 .dark .ic-mode-badge.badge-input { color: #34D399; }
-.ic-mode-badge.badge-order { background: rgba(139, 92, 246, 0.15); color: #7C3AED; }
+.ic-mode-badge.badge-order { background: rgba(139, 92, 246, 0.15); color: #6D28D9; }
 .dark .ic-mode-badge.badge-order { color: #A78BFA; }
 
 .ic-tag {
