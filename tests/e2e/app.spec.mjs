@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Layer 3 — Core App Journeys & Persistence E2E', () => {
-  test('loads Romanian homepage with the 9 courses and the latest Android APK download', async ({ page }) => {
+  test('loads Romanian homepage with the 10 courses and the latest Android APK download', async ({ page }) => {
     await page.goto('/ro/')
     await expect(page).toHaveTitle(/QualiAdept/)
 
     // P1-4: new hero in George's voice
     await expect(page.getByTestId('home-hero-title')).toContainText('Știu ce se cere la un interviu de QA')
-    await expect(page.locator('#catalog .course-card')).toHaveCount(9)
+    await expect(page.locator('#catalog .course-card')).toHaveCount(10)
 
     // Verify Android APK download section is visible and links to latest APK
     const apkBtn = page.getByTestId('android-apk-download-btn')
