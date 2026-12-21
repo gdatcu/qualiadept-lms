@@ -1,11 +1,11 @@
 ---
-title: Examen de Certificare — Testare de Securitate (OWASP Top 10)
-description: Susține examenul cronometrat de certificare pentru cursul de Testare de Securitate Aplicată și obține un certificat verificabil QualiAdept.
+title: Examen de certificare — Security Testing Aplicat pentru QA (OWASP Top 10)
+description: Susține examenul cronometrat pentru cursul Security Testing Aplicat pentru QA (OWASP Top 10) și obține un certificat QualiAdept verificabil.
 aside: false
 ---
 
-# 🎓 Examen de Certificare — Testare de Securitate (OWASP Top 10)
+# Examen de certificare: Security Testing (OWASP Top 10)
 
-Evaluarea este cronometrată și notată exclusiv pe server (cu întrebări randomizate din banca privată și acord de onestitate semnat). După promovare primești un **certificat verificabil public** (`/ro/verify?id=...`) cu orele investite, laboratoarele parcurse și competențele acoperite.
+Examenul e cronometrat și se notează pe server. După promovare primești un certificat pe care oricine îl poate verifica după ID sau cod QR.
 
 <CertificationExam course-slug="security-testing-owasp" />
