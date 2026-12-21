@@ -4,7 +4,7 @@ const MOCK_CERT = {
   certificate_code: 'QA-2026-SEC-7K3M9P',
   holder_name: 'Elena Popescu',
   course_slug: 'security-testing-owasp',
-  course_title_ro: 'Testare de Securitate Aplicată pentru QA (OWASP Top 10)',
+  course_title_ro: 'Security Testing Aplicat pentru QA (OWASP Top 10)',
   course_title_en: 'Applied Security Testing for QA (OWASP Top 10)',
   tier: 'standard',
   hours_invested: 24,
@@ -34,11 +34,12 @@ test.describe('Certification Exam, Public Verify & My Certificates E2E', () => {
 
     await page.goto('/ro/verify?id=QA-2026-SEC-7K3M9P')
 
-    await expect(page.locator('.verify-pill-ok')).toContainText('AUTENTIC ȘI VALID')
+    await expect(page.locator('.verify-pill-ok')).toContainText('Certificat valid')
     await expect(page.locator('.verify-card h2')).toHaveText('Elena Popescu')
-    await expect(page.locator('.verify-metrics')).toContainText('24h')
+    await expect(page.locator('.verify-metrics')).toContainText('24 h')
     await expect(page.locator('.verify-metrics')).toContainText('95%')
-    await expect(page.locator('.verify-metrics')).toContainText('3/3')
+    await expect(page.locator('.verify-metrics')).toContainText('3 din 3')
+    await expect(page.locator('.verify-issuer')).toContainText('CUI 53430793')
   })
 
   test('public /en/verify renders NOT FOUND for unknown certificate ID', async ({ page }) => {
@@ -51,7 +52,7 @@ test.describe('Certification Exam, Public Verify & My Certificates E2E', () => {
     })
 
     await page.goto('/en/verify?id=QA-2026-SEC-000000')
-    await expect(page.locator('.verify-pill-bad')).toContainText('NOT FOUND')
+    await expect(page.locator('.verify-pill-bad')).toContainText('No certificate found')
   })
 
   test('authenticated student completes Honor Code + Hybrid Exam (Part A & Part B) and earns certificate', async ({ page }) => {
@@ -149,18 +150,18 @@ test.describe('Certification Exam, Public Verify & My Certificates E2E', () => {
     // Sign Honor Code & start exam
     const honorCheckboxes = page.locator('.cert-honor-box input[type="checkbox"]')
     await honorCheckboxes.nth(0).check()
-    await page.getByRole('button', { name: /Accept Acordul/i }).click()
+    await page.getByRole('button', { name: /Încep examenul/i }).click()
 
     // Answer Part A MCQ
     await page.locator('.cert-option').first().click()
-    await page.getByRole('button', { name: /Mergi la Partea B/i }).click()
+    await page.getByRole('button', { name: /Mergi la partea B/i }).click()
 
     // Solve Part B practical challenge
     await page.locator('.cert-code-textarea').fill('GET /api/v1/accounts/1043/statement HTTP/1.1\nAuthorization: Bearer tok')
-    await page.getByRole('button', { name: /Trimite Examenul Complet/i }).click()
+    await page.getByRole('button', { name: /Trimite examenul complet/i }).click()
 
     // Certificate issued screen
-    await expect(page.locator('.cert-status-valid')).toContainText('Certificat Verificat Emis')
+    await expect(page.locator('.cert-status-valid')).toContainText('Certificat emis')
     await expect(page.locator('.cert-code-chip')).toHaveText('QA-2026-SEC-7K3M9P')
     await expect(page.locator('.cert-btn-linkedin')).toBeVisible()
   })
