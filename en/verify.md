@@ -1,11 +1,11 @@
 ---
-title: Verify QualiAdept Certificate
-description: Verify the authenticity of a QualiAdept certificate by its unique ID.
+title: Verify a QualiAdept certificate
+description: Check whether a QualiAdept certificate is valid, using the ID on the certificate or its QR code.
 aside: false
 ---
 
-# 🛡️ Verify QualiAdept Certificate
+# Verify a QualiAdept certificate
 
-Enter the unique Certificate ID (for example `QA-2026-SEC-7K3M9P`) or open the verification link / QR code from the certificate to confirm its authenticity, verified hours, and assessed skills.
+Enter the ID on the certificate or open the link from its QR code.
 
 <CertificateVerify />
