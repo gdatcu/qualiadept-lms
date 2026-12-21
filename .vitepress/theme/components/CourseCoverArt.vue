@@ -104,6 +104,21 @@
       </div>
     </div>
 
+    <!-- 10. Embedded & HIL Lab: pytest bench run on an ESP32-S3 -->
+    <div v-else-if="art === 'embedded'" class="ui-scene scene-embedded">
+      <div class="mini-win win-term">
+        <div class="mini-bar">
+          <span class="mini-mono">banc@esp32-s3</span>
+          <span class="mini-tag tag-green">HIL BENCH</span>
+        </div>
+        <div class="mini-code">
+          <div><span class="c-grn">$</span> pytest banc_complet <span class="c-str">-q</span></div>
+          <div class="c-dim">UART 115200 · analizor 24 MHz · UT139C</div>
+          <div><span class="c-grn">✓</span> placa acceptată · Lab Note generat</div>
+        </div>
+      </div>
+    </div>
+
     <!-- 6. AI Automation: n8n Visual Workflow Nodes -->
     <div v-else-if="art === 'ai-rag'" class="ui-scene scene-rag">
       <div class="rag-flow">
@@ -230,6 +245,7 @@ defineProps({
 .art-jvm { background: linear-gradient(135deg, #1C1917 0%, #431407 48%, #1E3A8A 100%); }
 .art-selenide { background: linear-gradient(135deg, #042F2E 0%, #0F5E59 58%, #0D9488 100%); }
 .art-security { background: linear-gradient(135deg, #1E0A14 0%, #6D1025 55%, #B91C1C 100%); }
+.art-embedded { background: linear-gradient(135deg, #0B1F2A 0%, #0F3D4A 55%, #0EA5A4 100%); }
 
 /* Crisp Swiss Drafting Grid inside Cover */
 .cover-grid-lines {

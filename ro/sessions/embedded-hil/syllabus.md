@@ -1,0 +1,291 @@
+---
+title: "Laboratorul Embedded & HIL: de la instrument la bancul de test automat"
+description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, ESP32-S3, convertorul de nivel, MOSFET-ul, analizorul logic și un banc HIL cu pytest, cu toată matematica și fizica explicate de la zero."
+---
+
+- 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
+- 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
+- ⏱️ **Durată:** 9 module · 41 de capitole · 504 întrebări de verificare
+- 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
+  <a href="/downloads/embedded-hil/Modulul_0_Fundamente.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 0 (Word)</a>
+  <a href="/downloads/embedded-hil/Inventar_Laborator_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Inventarul laboratorului (Excel)</a>
+</div>
+
+---
+
+## **🎯 Obiectivele programului**
+
+Un tester de software lucrează cu rezultate pe care le poate verifica. Pe hardware, verificarea trece printr-un instrument: un multimetru, un analizor logic, o a doua placă. Dacă nu știi cum lucrează instrumentul, nu știi când te minte.
+
+Cursul pornește de la **legea lui Ohm** și ajunge la un **banc HIL (hardware-in-the-loop)**: o placă ESP32-S3 testată automat cu pytest, cu stimuli de la o a doua placă, măsurători independente cu analizorul logic și un raport care spune dacă placa e acceptată sau respinsă.
+
+Regula cursului: **niciun concept fără definiție**. Fiecare noțiune de matematică sau fizică primește o analogie, o figură, formula citită cu voce tare și un exemplu cu numere, înainte de prima folosire. Formulele sunt scrise ca text simplu, ca să le poți copia corect.
+
+## **🧪 Ediție beta: ce înseamnă** {#editie-beta}
+
+Cursul e scris și verificat pe documentație (fișe tehnice, manuale), iar codul a fost verificat pe simulări. **Nu a fost încă rulat integral pe hardware.** Concret:
+
+- valorile marcate **„ilustrativ”** sau **„de verificat”** în text sunt estimări, nu măsurători;
+- firmware-ul din modulele 4–8 urmează să fie compilat și rulat pe placă;
+- unele piese (modulul ESP32 exact, convertoarele de nivel, modulele MOSFET) se identifică pe banc, în capitolele respective.
+
+Pe măsură ce montajele sunt rulate pe banc, valorile ilustrative sunt înlocuite cu măsurători, iar eticheta de beta dispare.
+
+## **🧭 Cum se citește cursul**
+
+| Pas | Ce conține |
+|---|---|
+| 💡 Analogia | imaginea mentală, plus **unde se strică analogia**, ca să nu te încurce mai târziu |
+| ⚛️ Fizica din spate | ce se întâmplă de fapt, la nivel de electroni, câmpuri și căldură |
+| 📐 Matematica | formula: cum se citește → ce înseamnă fiecare simbol → ce spune în cuvinte → verificarea unităților → exemplu cu numere |
+| 🔧 Pe banc | același fenomen, măsurat cu instrumentele tale |
+| 🧪 Unghiul QA | rezultatul așteptat, toleranța acceptată, dovada pe care o păstrezi |
+| ✅ Verifică-te | 3–6 întrebări la finalul fiecărui capitol; răspunsul se deschide cu un click |
+
+Fiecare tip de casetă are aceeași culoare în tot cursul:
+
+::: tip 💡 Analogia
+
+O imagine din viața de zi cu zi care face intuitiv un fenomen, plus unde se strică analogia.
+
+:::
+
+::: info 🧠 Perspectivă
+
+O idee care schimbă felul în care privești restul materiei.
+
+:::
+
+::: danger ⚠️ Capcană
+
+O greșeală frecventă de calcul, de citire sau de măsurare.
+
+:::
+
+::: warning 🧪 Unghiul QA
+
+Legătura cu testarea: cum devine măsurătoarea un test verificabil.
+
+:::
+
+> **🔧 Pe banc**
+>
+> Experimente cu instrumentele tale, cu predicția scrisă înainte de măsurare.
+
+::: details 🔬 Pentru curioși
+
+Detalii suplimentare. Poți sări peste ele la prima lectură.
+
+:::
+
+## **📅 Structura curriculei**
+
+### **Modulul 0: Fundamente**
+*Matematica și fizica de care ai nevoie în tot cursul, explicate de la zero: funcție, pantă, derivată, integrală, legea lui Ohm, Kirchhoff, prefixe și decibeli, semnale și RMS, ESD.*
+
+> * **[Capitolul 0.0: Trusa de matematică](/ro/sessions/embedded-hil/session-0-0)**  
+>   * Variabilă și funcție  
+>   * Graficul  
+>   * Panta: cât de repede se schimbă  
+>   * Medie și instantaneu  
+>   * Derivata  
+>   * Aria de sub grafic  
+>   * Integrala  
+>   * Derivata și integrala sunt operații inverse  
+>   * Valoarea medie  
+>   * Forța și câmpul electric  
+>
+> * **[Capitolul 0.1: Ce se mișcă de fapt printr-un fir](/ro/sessions/embedded-hil/session-0-1)**  
+>   * Analogia: instalația de apă  
+>   * Sarcina electrică și electronul  
+>   * Curentul: I = ΔQ / Δt  
+>   * Tensiunea: U = W / Q  
+>   * Rezistența: R = ρ · L / A  
+>   * Legea lui Ohm: U = I · R  
+>   * Puterea: P = U · I = I² · R = U² / R  
+>   * Exemplul complet: un LED pe un GPIO al ESP32-S3  
+>
+> * **[Capitolul 0.2: Scheme, Kirchhoff și divizorul de tensiune](/ro/sessions/embedded-hil/session-0-2)**  
+>   * Schema electrică: harta circuitului  
+>   * Potențial și tensiune: altitudine și diferență de altitudine  
+>   * Vocabularul circuitului: nod, ramură, buclă  
+>   * Conservarea: ideea din spatele ambelor legi  
+>   * Legea I a lui Kirchhoff (KCL): curentul dintr-un nod  
+>   * Legea a II-a a lui Kirchhoff (KVL): tura muntelui  
+>   * Serie și paralel  
+>   * Raport, proporție și procent  
+>   * Divizorul de tensiune  
+>   * Loading effect: aparatul devine parte din circuit  
+>   * Pe banc și unghiul QA  
+>
+> * **[Capitolul 0.3: Unități, prefixe, ordine de mărime, logaritmi și decibeli](/ro/sessions/embedded-hil/session-0-3)**  
+>   * Valoarea poziției: de ce „mutarea virgulei” înseamnă ×10  
+>   * Puterea: o înmulțire repetată, scrisă pe scurt  
+>   * Regulile puterilor: fiecare demonstrată, nimic memorat  
+>   * Notația științifică și notația inginerească  
+>   * Sistemul Internațional (SI): mărime = număr × unitate  
+>   * Prefixele: nume scurte pentru puterile lui 10  
+>   * Conversiile: metoda „înmulțesc cu 1”  
+>   * Prefixele binare: când „kilo” nu înseamnă 1000  
+>   * Ordinul de mărime și estimarea  
+>   * Scala logaritmică: furnica și elefantul pe același grafic  
+>   * Logaritmul: întrebarea inversă puterii  
+>   * Decibelul: logaritmul unui raport  
+>   * ppm: procente pentru lucruri foarte precise  
+>   * Pe banc și unghiul QA  
+>
+> * **[Capitolul 0.4: Semnale: sinus, frecvență, fază, RMS și factorul de creastă](/ro/sessions/embedded-hil/session-0-4)**  
+>   * Cercul și numărul π  
+>   * Unghiul: grade și radiani  
+>   * Sinusul: înălțimea unui punct care se rotește  
+>   * Semnalul periodic: amplitudine, perioadă, frecvență  
+>   * Faza: același semnal, pornit mai devreme sau mai târziu  
+>   * Factorul de umplere și PWM  
+>   * Rădăcina pătrată  
+>   * RMS: valoarea care încălzește la fel  
+>   * Componenta DC și componenta AC  
+>   * Factorul de creastă și formele de undă  
+>   * Aparat „average-responding” vs „True RMS”  
+>   * Pe banc și unghiul QA  
+>
+> * **[Capitolul 0.5: ESD și siguranța la banc](/ro/sessions/embedded-hil/session-0-5)**  
+>   * De unde vine sarcina: efectul triboelectric  
+>   * Cât de tare te încarci: umiditatea contează enorm  
+>   * Capacitatea: câtă sarcină „ține” un obiect la o anumită tensiune  
+>   * Energia stocată: aria unui triunghi (integrala din 0.0)  
+>   * Descărcarea: modelul corpului uman (HBM) și constanta de timp  
+>   * Ce se strică de fapt în cip: câmpul electric pe câțiva nanometri  
+>   * Cum te protejezi: un singur principiu, echipotențialitatea  
+>   * ESD vs EOS: celălalt mod de a strica o placă  
+>   * Siguranța ta la banc  
+>   * Pe banc și unghiul QA  
+>
+
+### **Modulul 1: Multimetrul UNI-T UT139C** · *în curând*
+*Aparatul pe dinăuntru și cum îl folosești fără să te mintă: convertorul, bornele, siguranțele, tensiune, curent, rezistență, capacitate, frecvență, incertitudine și categorii CAT.*
+
+> * Capitolul 1.1: Arhitectura internă, bornele și siguranța  
+> * Capitolul 1.2: Tensiune: DCV, ACV, mV, impedanța de intrare și cuplajul AC  
+> * Capitolul 1.3: Curent: șuntul, burden voltage, siguranțele și consumul ESP32  
+> * Capitolul 1.4: Rezistență, continuitate și diode  
+> * Capitolul 1.5: Capacitate, frecvență, factor de umplere, REL, HOLD și MIN/MAX  
+> * Capitolul 1.6: Incertitudine, categorii CAT și mentenanță  
+
+### **Modulul 2: Lipirea** · *în curând*
+*De la fizica lipiturii la procedură: letconul FNIRSI HS-02A, aliajul și fluxul, vârfurile și masa termică, dezlipirea cu tresă, bancul și sculele, barele de pini pe ESP32-S3.*
+
+> * Capitolul 2.1: Letconul smart FNIRSI HS-02A  
+> * Capitolul 2.2: Fizica lipiturii: aliajul, umezirea și fluxul  
+> * Capitolul 2.3: Vârfuri, temperatură și masă termică  
+> * Capitolul 2.4: Dezlipirea cu tresă și flux; reparația pad-urilor  
+> * Capitolul 2.5: Bancul de lucru și sculele; igiena plumbului și a fumului  
+> * Capitolul 2.6: Practic: barele de pini pe ESP32-S3 și inspecția  
+
+### **Modulul 3: Prototipare și pasive** · *în curând*
+*Breadboard-ul, cablurile și rezistorii ca piese reale: contacte, toleranțe, putere, pull-up și pull-down, divizorul pentru ADC, decuplarea și primul montaj măsurat.*
+
+> * Capitolul 3.1: Breadboard-ul, cablurile DuPont și clemele crocodil  
+> * Capitolul 3.2: Rezistorul ca piesă  
+> * Capitolul 3.3: Rezistorii la lucru: limitarea curentului, pull-up și pull-down, divizorul pentru ADC  
+> * Capitolul 3.4: Parazitii la prototip: decuplarea, masa comună, buclele de curent, viteza fronturilor  
+> * Capitolul 3.5: Practic: ESP32-S3 pe breadboard, alimentarea și primul circuit măsurat  
+
+### **Modulul 4: ESP32-S3 N16R8** · *în curând*
+*Placa, ESP-IDF și primul test automat: GPIO, buton și întreruperi, ADC și calibrare, protocol serial, pytest + pyserial și un raport generat automat.*
+
+> * Capitolul 4.1: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8  
+> * Capitolul 4.2: Uneltele: ESP-IDF în VS Code și primul program  
+> * Capitolul 4.3: GPIO din firmware: butonul, pull-up-ul intern, vibrația contactelor și întreruperile  
+> * Capitolul 4.4: ADC din firmware: citirea TP4, zgomotul, medierea și calibrarea  
+> * Capitolul 4.5: Comunicarea serială și primul test automat: pytest + pyserial  
+> * Capitolul 4.6: Practic: montajul condus de firmware, verificat automat, cu raport  
+
+### **Modulul 5: Convertorul de nivel** · *în curând*
+*De ce 3,3 V și 5 V nu se înțeleg direct, cum lucrează convertorul bidirecțional cu MOSFET, unde îi sunt limitele de viteză și cum le măsori automat.*
+
+> * Capitolul 5.1: Problema nivelurilor și convertorul bidirecțional cu MOSFET  
+> * Capitolul 5.2: Dinamica și limitele convertorului; comparația cu alte tipuri  
+> * Capitolul 5.3: Practic: bucla prin convertor, condusă de firmware și verificată automat  
+
+### **Modulul 6: Modulele MOSFET** · *în curând*
+*MOSFET-ul ca întrerupător pentru sarcini reale: pragul la 3,3 V, rezistența, căldura, PWM, sarcini inductive, dioda flyback și verificarea automată a sarcinii.*
+
+> * Capitolul 6.1: MOSFET-ul ca întrerupător: pragul la 3,3 V, rezistența, căldura și poarta  
+> * Capitolul 6.2: Sarcini reale: PWM, comutare, sarcini inductive și sursa separată  
+> * Capitolul 6.3: Practic: sarcina comandată de firmware și verificată automat  
+
+### **Modulul 7: Analizorul logic** · *în curând*
+*Eșantionare și Nyquist, praguri și masă, capturi automate cu sigrok-cli din Python și analizorul folosit ca oracol independent în pytest.*
+
+> * Capitolul 7.1: Analizorul logic: eșantionarea, Nyquist, pragurile, masa și prima captură  
+> * Capitolul 7.2: Capturi automate: sigrok-cli din Python, decodoare și timpi cu incertitudine  
+> * Capitolul 7.3: Practic: analizorul ca oracol automat în pytest  
+
+### **Modulul 8: Bancul HIL** · *în curând*
+*A doua placă ca generator de stimuli, o singură suită pentru tot bancul, raportul care compară rulări, sesiunea de test, Lab Note-ul și decizia.*
+
+> * Capitolul 8.1: A doua placă: generatorul de stimuli și testul bancului  
+> * Capitolul 8.2: Orchestrarea: o singură suită pentru tot bancul și raportul care compară rulări  
+> * Capitolul 8.3: Practic: sesiunea de banc, Lab Note-ul și decizia  
+
+---
+
+## **🧰 Ce îți trebuie**
+
+Cursul e construit în jurul unui laborator mic și ieftin. Lista completă, cu ce ai, ce e de identificat și ce e de cumpărat, e în **inventarul în Excel** de mai sus.
+
+| Instrument / piesă | Unde îl înveți |
+|---|---|
+| Multimetru UNI-T UT139C | Modulul 1 |
+| Letcon FNIRSI HS-02A, fludor Sn60/Pb40, flux, tresă | Modulul 2 |
+| Breadboard, cabluri DuPont, rezistori | Modulul 3 |
+| 2 × ESP32-S3 N16R8 | Modulul 4 și Modulul 8 |
+| Convertor de nivel bidirecțional | Modulul 5 |
+| Modul MOSFET | Modulul 6 |
+| Analizor logic 8 canale, 24 MHz | Modulul 7 |
+| VS Code + ESP-IDF, PulseView, Python cu pytest și pyserial | Modulele 4–8 |
+
+Pentru Modulul 0 nu îți trebuie nimic în afară de hârtie, creion și, opțional, un calculator.
+
+## **📖 Dicționar de notații**
+
+::: details Deschide dicționarul (semn, cum se citește, ce înseamnă)
+
+
+| Semn | Cum se citește | Ce înseamnă |
+|---|---|---|
+| Δ | „delta” | diferență, schimbare: valoarea finală minus valoarea inițială |
+| / sau linia de fracție | „supra”, „împărțit la”, „pe” | împărțire; „pe” ca în „km pe oră” |
+| · sau × | „ori” | înmulțire |
+| = | „egal” | cele două părți au aceeași valoare |
+| ≈ | „aproximativ egal” | am rotunjit |
+| 10¹⁸ | „zece la puterea 18” | 1 urmat de 18 zerouri |
+| 10⁻¹⁹ | „zece la minus 19” | 0,000…01, cu cifra 1 pe a 19-a zecimală |
+| x² | „x la pătrat” | x · x |
+| ρ | „ro” | rezistivitatea, o proprietate a materialului |
+| [ ] | „unitatea de măsură a…” | [I] = A: curentul se măsoară în amperi |
+| ∈ | „aparține” | valoarea se află în intervalul dat |
+| R₁, U_in | „R unu”, „U in” | indicele e o etichetă, nu o putere și nu o înmulțire |
+| V(t) | „V de t” | V în funcție de t; NU înseamnă „V ori t” |
+| → | „tinde la” | se apropie de o valoare |
+| lim | „limita” | valoarea spre care se apropie un rezultat |
+| d (în dQ/dt) | „de” | un Δ infinit de mic |
+| Σ | „sigma” | sumă: adună toți termenii de felul ăsta |
+| ∫ | „integrala” | suma unor felii infinit de subțiri, adică aria |
+| ‖ | „în paralel cu” | R₁ ‖ R₂ |
+| ∞ | „infinit” | mai mare decât orice număr |
+| log | „logaritm” | exponentul la care ridici 10 ca să obții numărul (0.3) |
+| dB, dBm | „decibel” | logaritmul unui raport; dBm = față de 1 mW (0.3) |
+| 4.7e3 | „patru virgulă șapte e trei” | notația din cod: 4,7 × 10³ (0.3) |
+| π | „pi” | circumferința / diametrul ≈ 3,14159 (0.4) |
+| θ, φ, ω | „teta”, „fi”, „omega” | unghi; fază; frecvență unghiulară ω = 2πf (0.4) |
+| sin θ, cos θ | „sinus de teta” | înălțimea / poziția orizontală a unui punct pe cercul cu raza 1 (0.4) |
+| √x | „radical din x” | numărul pozitiv care, înmulțit cu el însuși, dă x (0.4) |
+| U_p, U_pp, U_rms | „U vârf”, „vârf la vârf”, „U RMS” | amplitudine; maxim − minim; rădăcina mediei pătratului (0.4) |
+| C, F | „capacitate”, „farad” | C = Q / U: câtă sarcină pentru 1 V (0.5); atenție, C e și simbolul coulombului |
+| τ | „tau” | constanta de timp τ = R · C, în secunde (0.5) |
+| HBM, CDM, EOS | — | modelul corpului uman; modelul componentei încărcate; suprasolicitare electrică (0.5) |
+
+:::

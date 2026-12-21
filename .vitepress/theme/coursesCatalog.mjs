@@ -340,6 +340,60 @@ export const COURSES_CATALOG = [
     shopUrl: 'https://buymeacoffee.com/qualiadept/e/613805',
     // Cod exact din Kinde / entitlements (premium_courses.access_codes) pentru Modulele PRO
     accessCodes: ['agentic']
+  },
+  {
+    id: 'embedded-hil',
+    slug: 'embedded-hil',
+    art: 'embedded',
+    category: 'labs',
+    track: 'wizard',
+    featured: false,
+    isPro: false,
+    // Ediție beta: Modulul 0 publicat; Modulele 1–8 urmează (lecțiile sunt doar în română)
+    accent: '#0EA5A4',
+    accentBg: 'linear-gradient(135deg, #0B1F2A 0%, #0F3D4A 55%, #0EA5A4 100%)',
+    sessionsCount: 41,
+    modulesCount: 9,
+    levelNum: 2,
+    levelRo: 'Începător → Intermediar',
+    levelEn: 'Beginner → Intermediate',
+    formatRo: '9 Module · 41 Capitole · Beta',
+    formatEn: '9 Modules · 41 Chapters · Beta',
+    badgeRo: 'Hardware · HIL · Beta',
+    badgeEn: 'Hardware · HIL · Beta',
+    titleRo: 'Laboratorul Embedded & HIL',
+    titleEn: 'Embedded & HIL Lab',
+    subtitleRo: 'De la instrument la bancul de test automat',
+    subtitleEn: 'From the instrument to an automated test bench',
+    descRo: 'Multimetrul, letconul, ESP32-S3, convertorul de nivel, MOSFET-ul și analizorul logic, înțelese pe dinăuntru, apoi legate într-un banc HIL testat cu pytest. Toată matematica și fizica, explicate de la zero.',
+    descEn: 'The multimeter, soldering iron, ESP32-S3, level shifter, MOSFET and logic analyser understood from the inside, then combined into a HIL bench tested with pytest. All the maths and physics explained from scratch (lessons in Romanian).',
+    tags: ['ESP32-S3', 'HIL', 'pytest + pyserial', 'Analizor logic'],
+    syllabusRo: '/ro/sessions/embedded-hil/syllabus',
+    syllabusEn: '/en/sessions/embedded-hil/syllabus',
+    firstLessonRo: '/ro/sessions/embedded-hil/session-0-0',
+    firstLessonEn: '/en/sessions/embedded-hil/session-0-0',
+    modulesRo: [
+      { num: 'M0', title: 'Fundamente', sessions: '0.0 – 0.5' },
+      { num: 'M1', title: 'Multimetrul UNI-T UT139C', sessions: '1.1 – 1.6' },
+      { num: 'M2', title: 'Lipirea', sessions: '2.1 – 2.6' },
+      { num: 'M3', title: 'Prototipare și pasive', sessions: '3.1 – 3.5' },
+      { num: 'M4', title: 'ESP32-S3 N16R8', sessions: '4.1 – 4.6' },
+      { num: 'M5', title: 'Convertorul de nivel', sessions: '5.1 – 5.3' },
+      { num: 'M6', title: 'Modulele MOSFET', sessions: '6.1 – 6.3' },
+      { num: 'M7', title: 'Analizorul logic', sessions: '7.1 – 7.3' },
+      { num: 'M8', title: 'Bancul HIL', sessions: '8.1 – 8.3' }
+    ],
+    modulesEn: [
+      { num: 'M0', title: 'Foundations', sessions: '0.0 – 0.5' },
+      { num: 'M1', title: 'The UNI-T UT139C multimeter', sessions: '1.1 – 1.6' },
+      { num: 'M2', title: 'Soldering', sessions: '2.1 – 2.6' },
+      { num: 'M3', title: 'Prototyping and passives', sessions: '3.1 – 3.5' },
+      { num: 'M4', title: 'ESP32-S3 N16R8', sessions: '4.1 – 4.6' },
+      { num: 'M5', title: 'The level shifter', sessions: '5.1 – 5.3' },
+      { num: 'M6', title: 'MOSFET modules', sessions: '6.1 – 6.3' },
+      { num: 'M7', title: 'The logic analyser', sessions: '7.1 – 7.3' },
+      { num: 'M8', title: 'The HIL bench', sessions: '8.1 – 8.3' }
+    ]
   }
 ]
 

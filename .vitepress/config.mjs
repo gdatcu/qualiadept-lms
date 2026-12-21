@@ -31,6 +31,10 @@ const COURSE_META = {
     ro: 'Python for Test Automation 🐍 — Învață Python, OOP, pytest, requests și Selenium/Selene cu compilator interactiv direct în browser pe QualiAdept.',
     en: 'Python for Test Automation 🐍 — Master Python, OOP, pytest, requests, and Selenium/Selene with an interactive in-browser compiler on QualiAdept.'
   },
+  'embedded-hil': {
+    ro: 'Laboratorul Embedded & HIL 🔬 — Multimetrul, letconul, ESP32-S3, convertorul de nivel, MOSFET-ul și analizorul logic, apoi un banc HIL testat cu pytest. Toată matematica și fizica, de la zero.',
+    en: 'Embedded & HIL Lab 🔬 — The multimeter, soldering iron, ESP32-S3, level shifter, MOSFET and logic analyser, then a HIL bench tested with pytest. All the maths and physics from scratch.'
+  },
   'linux-for-testing': {
     ro: 'Linux pentru Testare 🐧 — Navigare în linia de comandă, analiză de log-uri cu grep, permisiuni, Bash scripting și CI/CD cu terminal virtual în browser.',
     en: 'Linux for Testing 🐧 — Command-line navigation, server log analysis with grep, permissions, Bash scripting, and CI/CD with an in-browser virtual terminal.'
@@ -319,7 +323,8 @@ export default defineConfig({
               { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/n8n-openai-rag/syllabus' },
               { text: 'Security Testing (OWASP Top 10) <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/security-testing-owasp/syllabus' },
               { text: 'Agentic Product Engineering Kit <span class="nav-tier-badge nav-tier-free">3 gratuite</span> <span class="nav-tier-badge nav-tier-premium">PRO</span>', link: '/ro/sessions/agentic-product-engineering/syllabus' },
-              { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Gratuit</span>', link: '/ro/sessions/seminar-selenium-webdriver-vs-selenide/seminar' },
+              { text: 'Laboratorul Embedded & HIL <span class="nav-tier-badge nav-tier-free">Gratuit</span> <span class="nav-tier-badge nav-tier-free">Beta</span>', link: '/ro/sessions/embedded-hil/syllabus' }
             ]
           },
           { text: 'Simulator ISTQB', link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' },
@@ -545,6 +550,23 @@ export default defineConfig({
               ]
             }
           ],
+          '/ro/sessions/embedded-hil/': [
+            {
+              text: 'Laboratorul Embedded & HIL',
+              items: [{ text: 'Syllabus Curs', link: '/ro/sessions/embedded-hil/syllabus' }]
+            },
+            {
+              text: 'Modulul 0: Fundamente',
+              items: [
+                { text: 'Capitolul 0.0: Trusa de matematică', link: '/ro/sessions/embedded-hil/session-0-0' },
+                { text: 'Capitolul 0.1: Sarcină, curent, tensiune & Ohm', link: '/ro/sessions/embedded-hil/session-0-1' },
+                { text: 'Capitolul 0.2: Scheme, Kirchhoff & divizorul', link: '/ro/sessions/embedded-hil/session-0-2' },
+                { text: 'Capitolul 0.3: Unități, prefixe, logaritmi & dB', link: '/ro/sessions/embedded-hil/session-0-3' },
+                { text: 'Capitolul 0.4: Semnale, RMS & True RMS', link: '/ro/sessions/embedded-hil/session-0-4' },
+                { text: 'Capitolul 0.5: ESD și siguranța la banc', link: '/ro/sessions/embedded-hil/session-0-5' }
+              ]
+            }
+          ],
           '/ro/sessions/linux-for-testing/': [
             {
               text: 'Linux pentru Testare',
@@ -699,7 +721,8 @@ export default defineConfig({
               { text: 'AI Automation (n8n & RAG) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/n8n-openai-rag/syllabus' },
               { text: 'Security Testing (OWASP Top 10) <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/security-testing-owasp/syllabus' },
               { text: 'Agentic Product Engineering Kit <span class="nav-tier-badge nav-tier-free">3 free</span> <span class="nav-tier-badge nav-tier-premium">PRO</span>', link: '/en/sessions/agentic-product-engineering/syllabus' },
-              { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' }
+              { text: 'Seminar Selenide vs. Selenium <span class="nav-tier-badge nav-tier-free">Free</span>', link: '/en/sessions/seminar-selenium-webdriver-vs-selenide/seminar' },
+              { text: 'Embedded & HIL Lab <span class="nav-tier-badge nav-tier-free">Free</span> <span class="nav-tier-badge nav-tier-free">Beta</span>', link: '/en/sessions/embedded-hil/syllabus' }
             ]
           },
           { text: 'ISTQB Simulator', link: '/en/sessions/masterclass-qa-manual/istqb-simulator' },
@@ -922,6 +945,23 @@ export default defineConfig({
                 { text: 'Session 8: Selenium WebDriver & Locator Strategies', link: '/en/sessions/python-for-testing/session-8' },
                 { text: 'Session 9: Explicit Waits & Advanced Interactions', link: '/en/sessions/python-for-testing/session-9' },
                 { text: 'Session 10: Selene, POM, Allure & GitHub Actions', link: '/en/sessions/python-for-testing/session-10' }
+              ]
+            }
+          ],
+          '/en/sessions/embedded-hil/': [
+            {
+              text: 'Embedded & HIL Lab',
+              items: [{ text: 'Syllabus', link: '/en/sessions/embedded-hil/syllabus' }]
+            },
+            {
+              text: 'Module 0: Foundations',
+              items: [
+                { text: 'Chapter 0.0: The maths toolkit', link: '/en/sessions/embedded-hil/session-0-0' },
+                { text: 'Chapter 0.1: Charge, current, voltage & Ohm', link: '/en/sessions/embedded-hil/session-0-1' },
+                { text: 'Chapter 0.2: Schematics, Kirchhoff & dividers', link: '/en/sessions/embedded-hil/session-0-2' },
+                { text: 'Chapter 0.3: Units, prefixes, logs & dB', link: '/en/sessions/embedded-hil/session-0-3' },
+                { text: 'Chapter 0.4: Signals, RMS & True RMS', link: '/en/sessions/embedded-hil/session-0-4' },
+                { text: 'Chapter 0.5: ESD and bench safety', link: '/en/sessions/embedded-hil/session-0-5' }
               ]
             }
           ],

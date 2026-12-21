@@ -6,7 +6,7 @@ test.describe('Navigation and UI E2E Tests', () => {
     await expect(page).toHaveTitle(/QualiAdept/)
 
     await expect(page.getByTestId('home-hero-title')).toContainText('interviu de QA')
-    await expect(page.locator('#catalog .course-card')).toHaveCount(10)
+    await expect(page.locator('#catalog .course-card')).toHaveCount(11)
   })
 
   test('loads English homepage correctly', async ({ page }) => {
