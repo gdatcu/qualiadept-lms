@@ -2279,3 +2279,8 @@ html.qa-lesson [data-testid='android-apk-compact'] {
 html[lang="ro"] {
   --vp-code-copy-copied-text-content: 'Copiat';
 }
+
+/* P1-7: no Android banner under the verify, exam and My certificates pages */
+.VPDoc:has(.verify-shell, .my-certs-shell, .cert-exam-shell) [data-testid='android-apk-compact'] {
+  display: none !important;
+}
