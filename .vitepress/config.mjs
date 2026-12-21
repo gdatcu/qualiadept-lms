@@ -215,7 +215,7 @@ function resolvePageSeo(pageData) {
 export default defineConfig({
   appearance: true, // P1-2: follow the device setting (light for most visitors); theme toggle kept
   ignoreDeadLinks: true,
-  srcExclude: ['**/playwright-report/**', '**/test-results/**', '**/coverage/**', '**/backups/**', '**/android/**', '**/artifacts/**', '**/.vitepress/mobile-dist/**'],
+  srcExclude: ['**/playwright-report/**', '**/test-results/**', '**/coverage/**', '**/backups/**', '**/android/**', '**/artifacts/**', '**/.vitepress/mobile-dist/**', '**/public/**'],  // public/ = fișiere statice (ex. .md de descărcat), nu pagini
   markdown: {
     config(md) {
       const defaultCodeInline = md.renderer.rules.code_inline
