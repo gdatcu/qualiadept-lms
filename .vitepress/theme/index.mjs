@@ -25,10 +25,11 @@ import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import { setSupabaseAccessTokenProvider } from './supabase.mjs'
+// P1-8: the Articles hub stays in the main bundle: its search must work as soon as the page shows
+import ArticlesHub from './components/ArticlesHub.vue'
 import './custom.css'
 
 // P1-8: heavy, page-specific widgets load in their own files, only on the pages that use them
-const ArticlesHub = defineAsyncComponent(() => import('./components/ArticlesHub.vue'))
 const PythonCompiler = defineAsyncComponent(() => import('./components/PythonCompiler.vue'))
 const LinuxTerminal = defineAsyncComponent(() => import('./components/LinuxTerminal.vue'))
 const JavaKotlinCompiler = defineAsyncComponent(() => import('./components/JavaKotlinCompiler.vue'))

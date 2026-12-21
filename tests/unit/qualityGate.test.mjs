@@ -144,6 +144,7 @@ describe('P1-8 wrap-up: no unused Inter font, a11y leftovers from audit #3', () 
   it('uses the VitePress theme without its bundled Inter font (the site never shows Inter)', () => {
     const theme = read('.vitepress/theme/index.mjs')
     expect(theme).toContain("from 'vitepress/theme-without-fonts'")
+    expect(theme).toContain("import ArticlesHub from './components/ArticlesHub.vue'")
     expect(theme).not.toMatch(/from 'vitepress\/theme'\s*$/m)
     expect(read('.vitepress/theme/components/SidebarToggle.vue')).toContain("from 'vitepress/theme-without-fonts'")
     const css = read('.vitepress/theme/custom.css')
