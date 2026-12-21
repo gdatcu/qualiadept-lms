@@ -17,13 +17,17 @@ async function signedIn(page) {
 }
 
 test.describe('Premium lesson served by the server (Faza 1)', () => {
-  test('guest sees the public header and a sign-in panel, never the lesson body', async ({ page }) => {
-    await page.route(FN, (route) => route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"LOGIN_REQUIRED"}' }))
+  test('guest is sent to free sign-up (P1-7 guard) and never receives the lesson body', async ({ page }) => {
+    let lessonCalls = 0
+    await page.route(FN, (route) => {
+      lessonCalls++
+      return route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"LOGIN_REQUIRED"}' })
+    })
     await page.goto(LESSON)
-    await expect(page.locator('h1')).toContainText('Sesiunea 3')
-    await expect(page.locator('a.download-btn[href*=".pdf"]')).toBeVisible()
-    await expect(page.locator('[data-testid="premium-lesson-login"]')).toBeVisible({ timeout: 20000 })
+    // The route guard redirects guests opening a premium lesson to Kinde sign-up before the page renders.
+    await page.waitForURL(/qualiadeptlms\.kinde\.com/, { timeout: 20000 })
     await expect(page.locator('[data-testid="premium-lesson-body"]')).toHaveCount(0)
+    expect(lessonCalls).toBe(0)
   })
 
   test('signed-in user without the course sees the buy panel', async ({ page }) => {
