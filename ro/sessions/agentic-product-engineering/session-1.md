@@ -599,7 +599,7 @@ Observă ce face acest șablon pentru costul tău: partea fixă (rolul, regulile
 - **Rol, Reguli, Format de ieșire:** prefixul fix, identic la fiecare rulare; regulile sunt verificabile („cel puțin 2 cazuri negative”), nu dorințe vagi.
 - **Input la final:** partea variabilă (story-ul, criteriile) stă la sfârșit, ca să nu „strice” prefixul care poate fi citit din cache.
 
-> 💡 Știai că? Prompt caching-ul are o durată de viață scurtă. La Anthropic, de exemplu, citirea din cache pentru Sonnet 5.5 costă **$0,10/MTok** în loc de $2, iar cache-ul standard expiră după aproximativ **5 minute** fără utilizare (verifică regulile actuale pe pagina de prețuri). Avantajul apare deci la rulări dese, una după alta, cu același început de prompt, nu la un prompt folosit o dată pe zi.
+> 💡 Știai că? Prompt caching-ul are o durată de viață scurtă. La Anthropic, de exemplu, citirea din cache pentru Sonnet 5.5 costă **$0,10/MTok** în loc de $2, iar cache-ul standard expiră după aproximativ **5 minute** fără utilizare (verifică regulile actuale pe pagina de prețuri). Atenție la cum se numără: cele 5 minute pornesc de la **începutul** cererii care scrie sau citește cache-ul, nu de la finalul răspunsului. Dacă un răspuns lung durează 4 minute, următoarea cerere trebuie trimisă în aproximativ un minut ca să mai găsească cache-ul. Fiecare folosire repornește ceasul fără cost suplimentar, iar pentru pauze mai lungi există și o variantă de 1 oră, cu scriere mai scumpă. Avantajul apare deci la rulări dese, una după alta, cu același început de prompt, nu la un prompt folosit o dată pe zi.
 
 ### 6.4 Lista de verificare anti-risipă
 

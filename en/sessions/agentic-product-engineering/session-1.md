@@ -599,7 +599,7 @@ Notice what this template does for your cost: the fixed part (the role, the rule
 - **Role, Rules, Output format:** the fixed prefix, identical on every run; the rules are verifiable ("at least 2 negative cases"), not vague wishes.
 - **Input at the end:** the variable part (the story, the criteria) sits at the end, so it doesn't "break" the prefix that can be read from the cache.
 
-> 💡 Did you know? Prompt caching has a short lifetime. At Anthropic, for example, reading from the cache for Sonnet 5.5 costs **$0.10/MTok** instead of $2, and the standard cache expires after about **5 minutes** without use (check the current rules on the pricing page). So the advantage shows up with frequent runs, one after another, with the same beginning of the prompt, not with a prompt used once a day.
+> 💡 Did you know? Prompt caching has a short lifetime. At Anthropic, for example, reading from the cache for Sonnet 5.5 costs **$0.10/MTok** instead of $2, and the standard cache expires after about **5 minutes** without use (check the current rules on the pricing page). Watch how the time is counted: the 5 minutes start at the **beginning** of the request that writes or reads the cache, not at the end of the response. If a long response takes 4 minutes, the next request has to go out within about a minute to still find the cache. Each use restarts the clock at no extra cost, and for longer breaks there is also a 1-hour option, with a more expensive write. So the advantage shows up with frequent runs, one after another, with the same beginning of the prompt, not with a prompt used once a day.
 
 ### 6.4 The anti-waste checklist
 
