@@ -115,6 +115,10 @@ jobs:
     name: Layer 5 — Android APK Build & Appium E2E
     needs: unit-integration-security
     runs-on: ubuntu-latest
+    env:
+      # Gradle retries transient repository errors (HTTP 429/5xx, timeouts) itself, but the default
+      # backoff (125 ms) is too short for a rate limit: 5 retries starting at 2 s (doubling)
+      GRADLE_RETRY_ARGS: -Dorg.gradle.internal.repository.max.retries=5 -Dorg.gradle.internal.repository.initial.backoff=2000
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -130,6 +134,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Cache Gradle deps between runs: fewer requests to Maven Central (avoids HTTP 429 rate limits)
+          cache: gradle
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -147,7 +153,16 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          # Up to 3 attempts with growing pauses: a dependency download refused by Maven Central (429) should not fail the release
+          for attempt in 1 2 3; do
+            if ./gradlew assembleDebug --no-daemon $GRADLE_RETRY_ARGS; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::assembleDebug failed (attempt $attempt/3), retrying in $((attempt * 60)) s"
+              sleep $((attempt * 60))
+            fi
+          done
+          echo "::error::assembleDebug failed after 3 attempts"
+          exit 1
 
       - name: Build Signed Release APK (for Hostico distribution)
         working-directory: android
@@ -178,12 +193,23 @@ jobs:
               -dname "CN=QualiAdept LMS, OU=Engineering, O=QualiAdept, C=RO"
           fi
 
-          ./gradlew assembleRelease --no-daemon \
-            -PappVersionCode="${GITHUB_RUN_NUMBER:-1}" \
-            -Pandroid.injected.signing.store.file="${KEYSTORE_FILE}" \
-            -Pandroid.injected.signing.store.password="${STORE_PASS}" \
-            -Pandroid.injected.signing.key.alias="${KEY_ALIAS}" \
-            -Pandroid.injected.signing.key.password="${KEY_PASS}"
+          # Up to 3 attempts with growing pauses (same reason as the debug build)
+          for attempt in 1 2 3; do
+            if ./gradlew assembleRelease --no-daemon $GRADLE_RETRY_ARGS \
+              -PappVersionCode="${GITHUB_RUN_NUMBER:-1}" \
+              -Pandroid.injected.signing.store.file="${KEYSTORE_FILE}" \
+              -Pandroid.injected.signing.store.password="${STORE_PASS}" \
+              -Pandroid.injected.signing.key.alias="${KEY_ALIAS}" \
+              -Pandroid.injected.signing.key.password="${KEY_PASS}"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::assembleRelease failed (attempt $attempt/3), retrying in $((attempt * 60)) s"
+              sleep $((attempt * 60))
+            fi
+          done
+          echo "::error::assembleRelease failed after 3 attempts"
+          exit 1
 
       - name: Install Appium & UiAutomator2 driver
         run: |
@@ -256,7 +282,12 @@ jobs:
           name: android-release-apk
           path: artifacts/apk
 
+      # The Hostico FTP server sometimes does not answer in time (ETIMEDOUT on port 21).
+      # A uses: step cannot loop, so the upload is tried up to 3 times; the sync state file
+      # on the server makes a retry upload only what is still missing.
       - name: Deploy Web/PWA files to Hostico (FTP)
+        id: ftp_try1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -264,6 +295,53 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: .vitepress/dist/
           server-dir: /
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+
+      - name: Wait before FTP retry (attempt 2/3)
+        if: steps.ftp_try1.outcome == 'failure'
+        run: |
+          echo "::warning::FTP deploy failed (attempt 1/3), retrying in 60 s"
+          sleep 60
+
+      - name: Deploy Web/PWA files to Hostico (FTP, attempt 2/3)
+        id: ftp_try2
+        if: steps.ftp_try1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: .vitepress/dist/
+          server-dir: /
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+
+      - name: Wait before FTP retry (attempt 3/3)
+        if: steps.ftp_try1.outcome == 'failure' && steps.ftp_try2.outcome == 'failure'
+        run: |
+          echo "::warning::FTP deploy failed (attempt 2/3), retrying in 120 s"
+          sleep 120
+
+      - name: Deploy Web/PWA files to Hostico (FTP, attempt 3/3)
+        if: steps.ftp_try1.outcome == 'failure' && steps.ftp_try2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: .vitepress/dist/
+          server-dir: /
+          timeout: 120000
           exclude: |
             **/.git*
             **/.git*/**
@@ -275,4 +353,14 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: node scripts/deploy-apk-hostico.mjs
+        run: |
+          # Up to 3 attempts: the script removes old APKs and uploads the latest one, so a rerun is safe
+          for attempt in 1 2 3; do
+            if node scripts/deploy-apk-hostico.mjs; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::APK upload failed (attempt $attempt/3), retrying in $((attempt * 60)) s"
+              sleep $((attempt * 60))
+            fi
+          done
+          echo "::error::APK upload failed after 3 attempts"
+          exit 1
