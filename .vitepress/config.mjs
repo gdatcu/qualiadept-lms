@@ -576,6 +576,17 @@ export default defineConfig({
                 { text: 'Sesiunea 11: Capacitate, Hz, REL/HOLD/MINMAX', link: '/ro/sessions/embedded-hil/session-11' },
                 { text: 'Sesiunea 12: Incertitudine, CAT & mentenanță', link: '/ro/sessions/embedded-hil/session-12' }
               ]
+            },
+            {
+              text: 'Modulul 2: Lipirea',
+              items: [
+                { text: 'Sesiunea 13: Letconul smart FNIRSI HS-02A', link: '/ro/sessions/embedded-hil/session-13' },
+                { text: 'Sesiunea 14: Fizica lipiturii: aliaj, umezire & flux', link: '/ro/sessions/embedded-hil/session-14' },
+                { text: 'Sesiunea 15: Vârfuri, temperatură & masă termică', link: '/ro/sessions/embedded-hil/session-15' },
+                { text: 'Sesiunea 16: Dezlipirea cu tresă & reparații', link: '/ro/sessions/embedded-hil/session-16' },
+                { text: 'Sesiunea 17: Bancul, sculele & igiena', link: '/ro/sessions/embedded-hil/session-17' },
+                { text: 'Sesiunea 18: Practic: barele de pini & inspecția', link: '/ro/sessions/embedded-hil/session-18' }
+              ]
             }
           ],
           '/ro/sessions/linux-for-testing/': [
@@ -984,6 +995,17 @@ export default defineConfig({
                 { text: 'Session 10: Resistance, continuity & diodes', link: '/en/sessions/embedded-hil/session-10' },
                 { text: 'Session 11: Capacitance, Hz, REL/HOLD/MINMAX', link: '/en/sessions/embedded-hil/session-11' },
                 { text: 'Session 12: Uncertainty, CAT & maintenance', link: '/en/sessions/embedded-hil/session-12' }
+              ]
+            },
+            {
+              text: 'Module 2: Soldering',
+              items: [
+                { text: 'Session 13: The FNIRSI HS-02A smart iron', link: '/en/sessions/embedded-hil/session-13' },
+                { text: 'Session 14: Joint physics: alloy, wetting & flux', link: '/en/sessions/embedded-hil/session-14' },
+                { text: 'Session 15: Tips, temperature & thermal mass', link: '/en/sessions/embedded-hil/session-15' },
+                { text: 'Session 16: Desoldering with wick & repairs', link: '/en/sessions/embedded-hil/session-16' },
+                { text: 'Session 17: Bench, tools & hygiene', link: '/en/sessions/embedded-hil/session-17' },
+                { text: 'Session 18: Hands-on: pin headers & inspection', link: '/en/sessions/embedded-hil/session-18' }
               ]
             }
           ],

@@ -23,4 +23,4 @@ How far you can trust the display: systematic and random error, mean and standar
 
 ---
 
-- ➡️ **Next:** Module 2, soldering (Session 13, coming soon). See the [syllabus](/en/sessions/embedded-hil/syllabus).
+- ➡️ **Next:** [Session 13: The FNIRSI HS-02A smart iron](/en/sessions/embedded-hil/session-13)

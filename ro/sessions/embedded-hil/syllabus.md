@@ -5,12 +5,13 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 - 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
 - 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
-- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 12 publicate) · 504 întrebări de verificare
+- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 18 publicate) · 504 întrebări de verificare
 - 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
   <a href="/downloads/embedded-hil/Modulul_0_Fundamente.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 0 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_1_UT139C.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 1 (Word)</a>
+  <a href="/downloads/embedded-hil/Modulul_2_Lipirea.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 2 (Word)</a>
   <a href="/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Lista de pregătire pentru laborator (Excel)</a>
 </div>
 
@@ -279,15 +280,84 @@ Fiecare sesiune are aceeași structură ca restul cursurilor QualiAdept: **supor
 >   * Pe banc și unghiul QA  
 >
 
-### **Modulul 2: Lipirea** · *în curând*
+### **Modulul 2: Lipirea**
 *De la fizica lipiturii la procedură: letconul FNIRSI HS-02A, aliajul și fluxul, vârfurile și masa termică, dezlipirea cu tresă, bancul și sculele, barele de pini pe ESP32-S3.*
 
-> * Sesiunea 13: Letconul smart FNIRSI HS-02A · Capitolul 2.1  
-> * Sesiunea 14: Fizica lipiturii: aliajul, umezirea și fluxul · Capitolul 2.2  
-> * Sesiunea 15: Vârfuri, temperatură și masă termică · Capitolul 2.3  
-> * Sesiunea 16: Dezlipirea cu tresă și flux; reparația pad-urilor · Capitolul 2.4  
-> * Sesiunea 17: Bancul de lucru și sculele; igiena plumbului și a fumului · Capitolul 2.5  
-> * Sesiunea 18: Practic: barele de pini pe ESP32-S3 și inspecția · Capitolul 2.6  
+> * **[Sesiunea 13: Letconul smart FNIRSI HS-02A](/ro/sessions/embedded-hil/session-13)** · Capitolul 2.1 din volum  
+>   * Temperatura și căldura nu sunt același lucru  
+>   * Câtă energie trebuie ca să încălzești vârful  
+>   * Pe unde pleacă căldura  
+>   * Modelul termic de ordinul 1: același RC din Sesiunea 11  
+>   * Efectul Seebeck și termocuplul  
+>   * Bucla deschisă și bucla închisă  
+>   * Reglajul pornit/oprit cu histerezis  
+>   * Regulatorul PID: proporțional, integral, derivativ  
+>   * Puterea pe încălzitor: P = U²/R și PWM  
+>   * De ce 20 V și cum se ajunge acolo  
+>   * Resetul sub sarcină: brownout-ul din Sesiunea 9, la letcon  
+>   * Setările și vârfurile  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 14: Fizica lipiturii: aliajul, umezirea și fluxul](/ro/sessions/embedded-hil/session-14)** · Capitolul 2.2 din volum  
+>   * Legătura metalică și aliajul  
+>   * Faza, topirea și căldura latentă  
+>   * Diagrama de fază Sn–Pb  
+>   * Energia de suprafață și tensiunea superficială  
+>   * Umezirea și unghiul de contact  
+>   * Capilaritatea: aliajul care urcă singur  
+>   * De ce fără flux nu merge  
+>   * Difuzia și compușii intermetalici  
+>   * Rezistența electrică a unei lipituri  
+>   * Defectele, explicate prin fizică  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 15: Vârfuri, temperatură și masă termică](/ro/sessions/embedded-hil/session-15)** · Capitolul 2.3 din volum  
+>   * Ce trebuie încălzit, de fapt  
+>   * Bilanțul de energie: cât scade vârful la contact  
+>   * Rezistența termică de contact  
+>   * Fereastra de proces  
+>   * Reguli practice de alegere  
+>   * Din ce e făcut un vârf  
+>   * Oxidarea vârfului  
+>   * Cositorirea vârfului  
+>   * Două metode, două fizici  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 16: Dezlipirea cu tresă și flux; reparația pad-urilor](/ro/sessions/embedded-hil/session-16)** · Capitolul 2.4 din volum  
+>   * Tresa: sute de capilare împletite  
+>   * Presiunea capilară: de ce aliajul curge spre tresă  
+>   * Tresa e și o masă termică  
+>   * Pașii, cu motivul fiecăruia  
+>   * Cazuri tipice  
+>   * Ce ține pad-ul pe placă  
+>   * Cum recunoști un pad sau o pistă deteriorată  
+>   * Reparațiile de bază  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 17: Bancul de lucru și sculele; igiena plumbului și a fumului](/ro/sessions/embedded-hil/session-17)** · Capitolul 2.5 din volum  
+>   * Organizarea în zone  
+>   * Covorul Velleman AS12  
+>   * Penseta ca pârghie care reduce forța  
+>   * Ce face o pensetă „ESD”  
+>   * Pârghia care multiplică forța  
+>   * Cuplul  
+>   * Profilul corect: ieșirea din cap (cam-out)  
+>   * Fumul de flux: ventilația ca bilanț  
+>   * Plumbul: calea reală e ingestia  
+>   * Deșeurile  
+>   * Rutina de început și de sfârșit de sesiune  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 18: Practic: barele de pini pe ESP32-S3 și inspecția](/ro/sessions/embedded-hil/session-18)** · Capitolul 2.6 din volum  
+>   * Precondiții (setup)  
+>   * Montajul: breadboard-ul ca dispozitiv de fixare  
+>   * Ordinea de lipire  
+>   * Lipirea unui pin, pas cu pas  
+>   * Inspecția: șase oracole, de la ieftin la riscant  
+>   * Regula de decizie  
+>   * Procedura ca document și a doua placă  
+>   * Unghiul QA  
+>
 
 ### **Modulul 3: Prototipare și pasive** · *în curând*
 *Breadboard-ul, cablurile și rezistorii ca piese reale: contacte, toleranțe, putere, pull-up și pull-down, divizorul pentru ADC, decuplarea și primul montaj măsurat.*

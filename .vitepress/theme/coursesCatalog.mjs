@@ -349,7 +349,7 @@ export const COURSES_CATALOG = [
     track: 'wizard',
     featured: false,
     isPro: false,
-    // Ediție beta: Sesiunile 1–12 (Modulele 0 și 1) publicate; Sesiunile 13–41 urmează (lecțiile sunt doar în română)
+    // Ediție beta: Sesiunile 1–18 (Modulele 0, 1 și 2) publicate; Sesiunile 19–41 urmează (lecțiile sunt doar în română)
     accent: '#0EA5A4',
     accentBg: 'linear-gradient(135deg, #0B1F2A 0%, #0F3D4A 55%, #0EA5A4 100%)',
     sessionsCount: 41,
