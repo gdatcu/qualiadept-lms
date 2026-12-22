@@ -973,7 +973,7 @@ git clone https://github.com/gdatcu/qualiadept-agentic-lab.git
 cd qualiadept-agentic-lab
 ```
 
-2. **Verifică Node 24 LTS.** Proiectul e scris în TypeScript rulat direct de Node 24 (*type stripping*), fără build și cu **zero dependențe npm**. Nu ai nevoie de `npm install`, iar totul merge și offline.
+2. **Verifică Node 24 LTS.** Proiectul e scris în TypeScript rulat direct de Node 24 (*type stripping*), fără build și cu **zero dependențe npm**. Nu ai nevoie de `npm install`, iar totul merge și offline. Pe Windows rulezi comenzile din **Git Bash** (vine cu Git for Windows) sau din **WSL**: blocurile de cod din laboratoare sunt scrise pentru bash, iar unele comenzi (`grep`, `head`, `od`, `cp`, `mkdir -p`) nu există în PowerShell. Indiciile „în PowerShell” din comentarii sunt doar pentru cazul în care rămâi totuși în PowerShell.
 
 ```bash
 node --version    # trebuie să înceapă cu v24

@@ -973,7 +973,7 @@ git clone https://github.com/gdatcu/qualiadept-agentic-lab.git
 cd qualiadept-agentic-lab
 ```
 
-2. **Check Node 24 LTS.** The project is written in TypeScript run directly by Node 24 (*type stripping*), without a build and with **zero npm dependencies**. You don't need `npm install`, and everything works offline too.
+2. **Check Node 24 LTS.** The project is written in TypeScript run directly by Node 24 (*type stripping*), without a build and with **zero npm dependencies**. You don't need `npm install`, and everything works offline too. On Windows, run the commands from **Git Bash** (it comes with Git for Windows) or from **WSL**: the code blocks in the labs are written for bash, and some commands (`grep`, `head`, `od`, `cp`, `mkdir -p`) don't exist in PowerShell. The “in PowerShell” hints in the comments are only for when you stay in PowerShell anyway.
 
 ```bash
 node --version    # must start with v24
