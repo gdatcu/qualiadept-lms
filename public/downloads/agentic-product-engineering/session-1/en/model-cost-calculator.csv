@@ -1,0 +1,8 @@
+task,model,tier,price_input_usd_per_mtok,price_output_usd_per_mtok,tokens_input,tokens_output,iterations,runs_per_month,cost_per_call_usd,cost_per_task_usd,cost_monthly_usd,rates_verified_on
+Test cases from a user story,Haiku 5.5 / gpt-6-luna,1,0.1,0.5,6000,2500,1,200,0.00185,0.00185,0.37,2026-12-21
+Test cases from a user story,gpt-6.1-terra,2,1,5,6000,2500,1,200,0.0185,0.0185,3.7,2026-12-21
+Test cases from a user story,Sonnet 5.5 / gpt-6.2-sol,2,2,10,6000,2500,1,200,0.037,0.037,7.4,2026-12-21
+Test cases from a user story,Opus 5.5,3,4,20,6000,2500,1,200,0.074,0.074,14.8,2026-12-21
+Test cases from a user story,Fable 5.2 / gpt-6.3-astra,3,8,40,6000,2500,1,200,0.148,0.148,29.6,2026-12-21
+Test cases from a user story (Batch -50%),Sonnet 5.5,2,1,5,6000,2500,1,200,0.0185,0.0185,3.7,2026-12-21
+YOUR TASK (fill in),,,,,,,,,"tokens_input*price_input/1e6 + tokens_output*price_output/1e6","cost_per_call*iterations","cost_per_task*runs_per_month",YYYY-MM-DD

@@ -849,11 +849,11 @@ export default defineConfig({
               items: [{ text: 'Syllabus', link: '/en/sessions/agentic-product-engineering/syllabus' }]
             },
             {
-              text: 'Free modules',
+              text: 'Free sessions',
               items: [
-                { text: "Module 1: The Reset & Token Economics", link: '/en/sessions/agentic-product-engineering/session-1' },
-                { text: "Module 2: LLM “Psychology”, Context & Enterprise Security", link: '/en/sessions/agentic-product-engineering/session-2' },
-                { text: "Module 3-Lite: Agentic Harness — Your First AGENTS.md", link: '/en/sessions/agentic-product-engineering/session-3-lite' }
+                { text: "Session 1: The Reset & Token Economics", link: '/en/sessions/agentic-product-engineering/session-1' },
+                { text: "Session 2: LLM “Psychology”, Context & Enterprise Security", link: '/en/sessions/agentic-product-engineering/session-2' },
+                { text: "Session 3: Agentic Harness — Your First AGENTS.md (3-Lite)", link: '/en/sessions/agentic-product-engineering/session-3-lite' }
               ]
             },
             {
@@ -873,11 +873,11 @@ export default defineConfig({
               items: [{ text: 'Syllabus', link: '/en/sessions/agentic-product-engineering/syllabus' }]
             },
             {
-              text: 'Free modules',
+              text: 'Free sessions',
               items: [
-                { text: "Module 1: The Reset & Token Economics", link: '/en/sessions/agentic-product-engineering/session-1' },
-                { text: "Module 2: LLM “Psychology”, Context & Enterprise Security", link: '/en/sessions/agentic-product-engineering/session-2' },
-                { text: "Module 3-Lite: Agentic Harness — Your First AGENTS.md", link: '/en/sessions/agentic-product-engineering/session-3-lite' }
+                { text: "Session 1: The Reset & Token Economics", link: '/en/sessions/agentic-product-engineering/session-1' },
+                { text: "Session 2: LLM “Psychology”, Context & Enterprise Security", link: '/en/sessions/agentic-product-engineering/session-2' },
+                { text: "Session 3: Agentic Harness — Your First AGENTS.md (3-Lite)", link: '/en/sessions/agentic-product-engineering/session-3-lite' }
               ]
             },
             {
