@@ -18,6 +18,29 @@ The course starts from **Ohm's law** and ends with a **hardware-in-the-loop (HIL
 
 The rule of the course: **no concept without a definition**. Every maths or physics idea gets an analogy, a figure, the formula read aloud and a worked example before it is first used.
 
+::: info 💬 Why this course exists
+While building [IT Made Easy for Everyone](/en/sessions/it-made-easy/syllabus), I realised something: **hardware matters more today than ever**. The software we test no longer lives only in a browser or on a server. It runs on boards, sensors and chips, from phones to cars to the devices in our homes.
+
+The Embedded & HIL Lab is the next step. There I explained how a transistor, memory or an interrupt works; here you put them on the bench, with a multimeter, an ESP32-S3 and a logic analyser. I believe a tester who can combine software with the hardware it runs on, with the same QA mindset, becomes **more resilient**: they find defects others miss and stay relevant however the technology changes.
+
+— George Datcu
+:::
+
+### How it connects to “IT Made Easy for Everyone”
+
+You don't have to take the other course first, but it helps: there you learn **what** each component does, here you **measure and test** it.
+
+| In IT Made Easy | Continue here, on the bench |
+|---|---|
+| [Session 1: The processor and the transistor](/en/sessions/it-made-easy/session-1) | [Session 2: current, voltage and Ohm's law](/en/sessions/embedded-hil/session-2) · Session 33: the MOSFET as a switch · Session 24: the ESP32-S3 chip, module and board |
+| [Session 2: Memory, Flash and BIOS](/en/sessions/it-made-easy/session-2) | [Session 4: binary prefixes (KiB, MiB)](/en/sessions/embedded-hil/session-4) · Session 24: Flash and PSRAM on the ESP32-S3 |
+| [Session 3: Binary, logic gates and sampling](/en/sessions/it-made-easy/session-3) | [Session 5: signals, frequency and PWM](/en/sessions/embedded-hil/session-5) · Session 30: 3.3 V / 5 V logic levels · Session 36: sampling and Nyquist with the logic analyser |
+| [Session 4: Drivers and interrupts](/en/sessions/it-made-easy/session-4) | Session 26: GPIO, buttons and interrupts in firmware |
+| [Session 5: Compilation and execution](/en/sessions/it-made-easy/session-5) | Session 25: ESP-IDF, building and flashing the first program |
+| [Session 6: Peripherals and digital audio](/en/sessions/it-made-easy/session-6) | Session 27: the analogue-to-digital converter (ADC) and calibration |
+
+Sessions without a link are still being prepared and appear as they are published. The lab lessons are in Romanian.
+
 ## **🧪 Beta edition** {#beta-edition}
 
 The course has been written and checked against datasheets and manuals, and its code has been checked in simulation. **It has not yet been run end to end on hardware.** Values marked "illustrative" or "to be verified" are estimates; they are replaced by measurements as each circuit is run on the bench.

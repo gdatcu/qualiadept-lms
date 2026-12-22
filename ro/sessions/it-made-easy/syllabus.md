@@ -98,6 +98,14 @@ Acest curs transformă conceptele abstracte în cunoștințe tehnice solide, exp
 * **Capitolul 6:** Imaginea de Ansamblu — Ce se întâmplă în milisecunda în care apeși Enter în browser.
 * **Capitolul Bonus:** Când datele, cheile și inteligența mașinilor au dat greș.
 
+## Pasul următor: din teorie, pe banc 🔬
+
+::: tip 💡 Laboratorul Embedded & HIL
+Când am construit acest curs, am realizat că **hardware-ul contează astăzi mai mult ca oricând**. Aici afli cum funcționează tranzistorul, memoria, porțile logice și întreruperile. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) le pui pe banc: le măsori cu un multimetru și un analizor logic, le comanzi dintr-un ESP32-S3 și le testezi automat cu pytest. A combina software-ul cu hardware-ul, cu mentalitatea de QA, ne face mai rezilienți.
+
+Cursul este gratuit. Programa arată, pentru fiecare sesiune de aici, unde continui pe banc.
+:::
+
 ## Resurse
 
 * [Descarcă varianta PDF a programei](/pdfs/sessions/it-made-easy/syllabus.pdf)
