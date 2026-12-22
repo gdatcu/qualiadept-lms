@@ -23,7 +23,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Proiectele din această sesiune (`adc_gpio4`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-27) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-27.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Proiectele din această sesiune (`adc_gpio4`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-27) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-27.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 În [Sesiunea 21](/ro/sessions/embedded-hil/session-21) ai proiectat divizorul 56 kΩ / 47 kΩ ca să aduci cei 5 V de la USB în domeniul convertorului analog-numeric (ADC), iar în [Sesiunea 23](/ro/sessions/embedded-hil/session-23) ai măsurat cu UT139C tensiunea de pe nodul lui, TP4. Acum închizi jumperul J3 și lași placa să măsoare singură același nod pe GPIO4. Capitolul răspunde la patru întrebări, în ordine: cum transformă ADC-ul o tensiune într-un număr, de ce același număr nu iese de două ori la rând, cum transformi numărul în volți fără să te păcălești și cât de mult poți avea încredere în rezultat, comparat cu UT139C.

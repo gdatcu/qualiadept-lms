@@ -24,7 +24,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Proiectele din această sesiune (`porturi_seriale.py`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-24) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-24.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Proiectele din această sesiune (`porturi_seriale.py`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-24) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-24.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 Până acum, placa ESP32-S3 a fost pentru tine o piesă care trebuie lipită ([Sesiunea 18](/ro/sessions/embedded-hil/session-18)) și o sursă de 3,3 V și 5 V ([Sesiunea 23](/ro/sessions/embedded-hil/session-23)). Înainte să-i scrii primul program, merită să știi ce ai în mână: un **cip** închis într-un **modul**, montat pe o **placă de dezvoltare**. Fiecare nivel adaugă ceva și fiecare îți ia ceva: unii pini sunt ocupați de memorie, alții decid cum pornește placa, iar regulatorul și USB-ul au limitele lor. Capitolul se termină cu verificări la banc făcute **fără program scris de tine**, doar cu UT139C și cu laptopul.

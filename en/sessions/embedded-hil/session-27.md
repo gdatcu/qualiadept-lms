@@ -22,7 +22,7 @@ The ADC from firmware: successive approximation, the reference and attenuation, 
 **Topics:** SAR conversion · reference and attenuation · resolution · noise and averaging · factory calibration · error through a divider · error budget · two-point calibration.
 
 ::: tip 💾 Code for this session
-The projects of this session (`adc_gpio4`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-27) or [a ZIP archive](/downloads/embedded-hil/cod/embedded-hil-sesiunea-27.zip). Comments and identifiers are in Romanian.
+The projects of this session (`adc_gpio4`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-27) or [a ZIP archive](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-27.zip). Comments and identifiers are in Romanian.
 :::
 
 ---

@@ -10,7 +10,7 @@ description: "A free lab course for testers: the multimeter, the soldering iron,
 
 
 ::: tip 💾 Course code
-The ESP-IDF firmware, Python scripts and pytest suites for Sessions 23–41 are on GitHub, organised by module and session: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab), or as a [complete ZIP archive](/downloads/embedded-hil/cod/embedded-hil-cod-complet.zip). Comments and identifiers are in Romanian.
+The ESP-IDF firmware, Python scripts and pytest suites for Sessions 23–41 are on GitHub, organised by module and session: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab), or as a [complete ZIP archive](https://github.com/gdatcu/embedded-hil-lab/archive/refs/heads/main.zip). Comments and identifiers are in Romanian.
 :::
 
 ---
