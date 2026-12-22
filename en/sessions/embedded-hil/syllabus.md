@@ -5,7 +5,7 @@ description: "A free lab course for testers: the multimeter, the soldering iron,
 
 - 🔬 **Format:** written Lab Notes with analogies, figures, formulas read step by step and bench experiments
 - 🎯 **Level:** Beginner → intermediate (manual QA, QA automation, anyone who wants to test hardware)
-- ⏱️ **Length:** 9 modules · 41 sessions (first 18 published) · 504 self-check questions
+- ⏱️ **Length:** 9 modules · 41 sessions (first 23 published) · 504 self-check questions
 - 🌐 **Language:** the lessons are in **Romanian**; this syllabus and the chapter summaries are in English
 
 ---
@@ -77,14 +77,14 @@ The course has been written and checked against datasheets and manuals, and its 
 > * **[Session 17: The workbench and tools; lead and fume hygiene](/en/sessions/embedded-hil/session-17)** · [Romanian lesson](/ro/sessions/embedded-hil/session-17)  
 > * **[Session 18: Hands-on: pin headers on the ESP32-S3 and inspection](/en/sessions/embedded-hil/session-18)** · [Romanian lesson](/ro/sessions/embedded-hil/session-18)  
 
-### **Module 3: Prototyping and passives** · *coming soon*
+### **Module 3: Prototyping and passives**
 *The breadboard, wires and resistors as real parts: contacts, tolerances, power, pull-ups and pull-downs, the ADC divider, decoupling and the first measured circuit.*
 
-> * Session 19: The breadboard, DuPont wires and crocodile clips  
-> * Session 20: The resistor as a part  
-> * Session 21: Resistors at work: current limiting, pull-ups and pull-downs, the ADC divider  
-> * Session 22: Parasitics in a prototype: decoupling, common ground, current loops, edge speed  
-> * Session 23: Hands-on: the ESP32-S3 on a breadboard, power and the first measured circuit  
+> * **[Session 19: The breadboard, DuPont wires and crocodile clips](/en/sessions/embedded-hil/session-19)** · [Romanian lesson](/ro/sessions/embedded-hil/session-19)  
+> * **[Session 20: The resistor as a component](/en/sessions/embedded-hil/session-20)** · [Romanian lesson](/ro/sessions/embedded-hil/session-20)  
+> * **[Session 21: Resistors at work: current limiting, pull-up/pull-down and the ADC divider](/en/sessions/embedded-hil/session-21)** · [Romanian lesson](/ro/sessions/embedded-hil/session-21)  
+> * **[Session 22: Prototype parasitics: decoupling, ground, current loops and edge speed](/en/sessions/embedded-hil/session-22)** · [Romanian lesson](/ro/sessions/embedded-hil/session-22)  
+> * **[Session 23: Hands-on: the ESP32-S3 on a breadboard and the first measured circuit](/en/sessions/embedded-hil/session-23)** · [Romanian lesson](/ro/sessions/embedded-hil/session-23)  
 
 ### **Module 4: ESP32-S3 N16R8** · *coming soon*
 *The board, ESP-IDF and the first automated test: GPIO, buttons and interrupts, ADC and calibration, a serial protocol, pytest + pyserial and an auto-generated report.*

@@ -587,6 +587,16 @@ export default defineConfig({
                 { text: 'Sesiunea 17: Bancul, sculele & igiena', link: '/ro/sessions/embedded-hil/session-17' },
                 { text: 'Sesiunea 18: Practic: barele de pini & inspecția', link: '/ro/sessions/embedded-hil/session-18' }
               ]
+            },
+            {
+              text: 'Modulul 3: Prototipare și pasive',
+              items: [
+                { text: 'Sesiunea 19: Breadboard, DuPont & crocodili', link: '/ro/sessions/embedded-hil/session-19' },
+                { text: 'Sesiunea 20: Rezistorul ca piesă', link: '/ro/sessions/embedded-hil/session-20' },
+                { text: 'Sesiunea 21: Limitare, pull-up & divizor', link: '/ro/sessions/embedded-hil/session-21' },
+                { text: 'Sesiunea 22: Parazitii: decuplare, masă & bucle', link: '/ro/sessions/embedded-hil/session-22' },
+                { text: 'Sesiunea 23: Practic: ESP32-S3 pe breadboard', link: '/ro/sessions/embedded-hil/session-23' }
+              ]
             }
           ],
           '/ro/sessions/linux-for-testing/': [
@@ -1006,6 +1016,16 @@ export default defineConfig({
                 { text: 'Session 16: Desoldering with wick & repairs', link: '/en/sessions/embedded-hil/session-16' },
                 { text: 'Session 17: Bench, tools & hygiene', link: '/en/sessions/embedded-hil/session-17' },
                 { text: 'Session 18: Hands-on: pin headers & inspection', link: '/en/sessions/embedded-hil/session-18' }
+              ]
+            },
+            {
+              text: 'Module 3: Prototyping and passives',
+              items: [
+                { text: 'Session 19: Breadboard, DuPont & clips', link: '/en/sessions/embedded-hil/session-19' },
+                { text: 'Session 20: The resistor as a component', link: '/en/sessions/embedded-hil/session-20' },
+                { text: 'Session 21: Current limiting, pull-ups & dividers', link: '/en/sessions/embedded-hil/session-21' },
+                { text: 'Session 22: Parasitics: decoupling, ground & loops', link: '/en/sessions/embedded-hil/session-22' },
+                { text: 'Session 23: Hands-on: ESP32-S3 on a breadboard', link: '/en/sessions/embedded-hil/session-23' }
               ]
             }
           ],

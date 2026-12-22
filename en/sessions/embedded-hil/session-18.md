@@ -23,4 +23,4 @@ Hands-on: soldering pin headers on the ESP32-S3 using the breadboard as a jig, c
 
 ---
 
-- ➡️ **Next:** Module 3, prototyping and passives (Session 19, coming soon). See the [syllabus](/en/sessions/embedded-hil/syllabus).
+- ➡️ **Next:** [Session 19: The breadboard, DuPont wires and crocodile clips](/en/sessions/embedded-hil/session-19)

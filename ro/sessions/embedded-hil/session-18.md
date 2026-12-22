@@ -298,7 +298,7 @@ Cu această sesiune se încheie Modulul 2. Tabelul de mai jos strânge tot modul
 
 Cu barele de pini lipite și inspectate, plăcile pot intra în breadboard. **Modulul 3 — Prototipare și pasive** pornește de acolo: interiorul breadboard-ului, rezistorii și rolurile lor (pull-up, pull-down, limitare, divizor) și cablurile DuPont, cu tot ce știi deja despre contacte, rezistență și capacitate parazită.
 
-Urmează Modulul 3, prototiparea și pasivele (Sesiunea 19, în curând); [programa](/ro/sessions/embedded-hil/syllabus) arată ce vine.
+Urmează Modulul 3, prototiparea și pasivele: în [Sesiunea 19: Breadboard-ul, cablurile DuPont și clemele crocodil](/ro/sessions/embedded-hil/session-19) deschidem breadboard-ul și vedem ce e un contact.
 
 ## Capitolul Bonus: Inspecția care nu a văzut și verificarea care a lipsit 🕰️ {#capitolul-bonus}
 
@@ -409,4 +409,4 @@ Reproductibilitatea procedurii: dacă documentul dă același rezultat la a doua
 ---
 
 - ⬅️ [Sesiunea 17: Bancul de lucru și sculele; igiena plumbului și a fumului](/ro/sessions/embedded-hil/session-17)
-- ➡️ **Urmează:** Modulul 3, prototiparea și pasivele (în curând). [Programa cursului](/ro/sessions/embedded-hil/syllabus)
+- ➡️ **Sesiunea următoare:** [Sesiunea 19: Breadboard-ul, cablurile DuPont și clemele crocodil](/ro/sessions/embedded-hil/session-19)
