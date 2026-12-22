@@ -58,6 +58,21 @@ describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
     expect(cert.map((c) => c.attributes('data-course'))).toEqual(['security-testing-owasp'])
   })
 
+  it('every course count on the home page matches the cards (RO and EN)', () => {
+    for (const lang of ['ro', 'en']) {
+      const wrapper = mount(AcademyHome, { props: { lang } })
+      const cards = wrapper.findAll('#catalog .course-card')
+      const n = String(cards.length)
+      const free = String(cards.filter((c) => !c.find('.tag-pro').exists() && !c.find('.tag-freemium').exists()).length)
+      const facts = wrapper.findAll('.facts dt').map((d) => d.text())
+      expect(facts[facts.length - 1], lang + ' stat strip').toBe(n)
+      expect(wrapper.find('.hero-cta-row .txt-link').text(), lang + ' hero link').toContain(n)
+      expect(wrapper.find('#catalog h2').text(), lang + ' section title').toContain(n)
+      expect(wrapper.find('.hero-note').text(), lang + ' guest note').toContain(lang === 'ro' ? free + ' din ' + n : free + ' of the ' + n)
+      expect(wrapper.html()).not.toMatch(/\{(n|free)\}/)
+    }
+  })
+
   it('English course cards link to the English syllabus pages', () => {
     const wrapper = mount(AcademyHome, { props: { lang: 'en' } })
     const hrefs = wrapper.findAll('#catalog .course-card').map((c) => c.attributes('href'))

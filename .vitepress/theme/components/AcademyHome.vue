@@ -1,6 +1,6 @@
 <script setup>
 // P1-4 (19 Dec 2026): home page in direction "A · Instructorul".
-// One main action, the instructor up front, paths, the 9 courses, the certificate, the ISTQB simulator.
+// One main action, the instructor up front, paths, all the courses, the certificate, the ISTQB simulator.
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vitepress'
 import { COURSES_CATALOG } from '../coursesCatalog.mjs'
@@ -159,11 +159,11 @@ const COPY = {
     lead: 'Sunt George Datcu. Lucrez de 7 ani în QA automation, am intervievat în jur de 200 de candidați și am predat la peste 250 de cursanți. Pe QualiAdept înveți testare manuală, ISTQB, API, SQL și automatizare, în română și engleză.',
     startFree: 'Începe gratuit',
     continue: 'Continuă să înveți',
-    seeCourses: 'Vezi cele 11 cursuri →',
-    noteGuest: 'Cont gratuit, fără card. 9 din 11 cursuri sunt complet gratuite.',
+    seeCourses: 'Vezi cele {n} cursuri →',
+    noteGuest: 'Cont gratuit, fără card. {free} din {n} cursuri sunt complet gratuite.',
     noteUser: 'Ești conectat: progresul tău se salvează automat.',
     capRole: 'QA Automation Engineer · Trainer',
-    facts: [['7 ani', 'în QA automation'], ['250+', 'cursanți'], ['~200', 'interviuri tehnice'], ['9', 'cursuri, RO și EN']],
+    facts: [['7 ani', 'în QA automation'], ['250+', 'cursanți'], ['~200', 'interviuri tehnice'], ['{n}', 'cursuri, RO și EN']],
     pathsEyebrow: 'De unde pornești',
     pathsTitle: 'Alege un traseu. Fiecare pas are lecții și exerciții.',
     paths: [
@@ -191,7 +191,7 @@ const COPY = {
       }
     ],
     coursesEyebrow: 'Cursuri',
-    coursesTitle: 'Cele 11 cursuri',
+    coursesTitle: 'Cele {n} cursuri',
     coursesLead: 'Lecții scrise, exerciții interactive și laboratoare în browser. Nu instalezi nimic.',
     certEyebrow: 'Certificat',
     certTitle: 'Un certificat pe care oricine îl poate verifica',
@@ -244,11 +244,11 @@ const COPY = {
     lead: "I'm George Datcu. I've worked in QA automation for 7 years, interviewed about 200 candidates and taught more than 250 students. On QualiAdept you learn manual testing, ISTQB, API, SQL and automation, in English and Romanian.",
     startFree: 'Start free',
     continue: 'Continue learning',
-    seeCourses: 'See all 11 courses →',
-    noteGuest: 'Free account, no card. 9 of the 11 courses are completely free.',
+    seeCourses: 'See all {n} courses →',
+    noteGuest: 'Free account, no card. {free} of the {n} courses are completely free.',
     noteUser: "You're signed in: your progress is saved automatically.",
     capRole: 'QA Automation Engineer · Trainer',
-    facts: [['7 years', 'in QA automation'], ['250+', 'students'], ['~200', 'technical interviews'], ['9', 'courses, EN and RO']],
+    facts: [['7 years', 'in QA automation'], ['250+', 'students'], ['~200', 'technical interviews'], ['{n}', 'courses, EN and RO']],
     pathsEyebrow: 'Where to start',
     pathsTitle: 'Pick a path. Every step has lessons and exercises.',
     paths: [
@@ -276,7 +276,7 @@ const COPY = {
       }
     ],
     coursesEyebrow: 'Courses',
-    coursesTitle: 'All 11 courses',
+    coursesTitle: 'All {n} courses',
     coursesLead: 'Written lessons, interactive exercises and labs in your browser. Nothing to install.',
     certEyebrow: 'Certificate',
     certTitle: 'A certificate anyone can verify',
@@ -326,7 +326,19 @@ const COPY = {
   }
 }
 
-const t = computed(() => COPY[L.value])
+// Course counts in the copy ({n}, {free}) come from the catalog, so the hero button,
+// the stat strip, the guest note and the section title always agree with the cards.
+const COUNTS = computed(() => {
+  const list = COURSE_ORDER.map((id) => COURSES_CATALOG.find((c) => c.id === id)).filter(Boolean)
+  return { n: list.length, free: list.filter((c) => !c.isPro && !c.freemium).length }
+})
+function fillCounts(v, k) {
+  if (typeof v === 'string') return v.replace(/\{(n|free)\}/g, (_, key) => String(k[key]))
+  if (Array.isArray(v)) return v.map((x) => fillCounts(x, k))
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([key, x]) => [key, fillCounts(x, k)]))
+  return v
+}
+const t = computed(() => fillCounts(COPY[L.value], COUNTS.value))
 
 const QUIZ_OPTIONS = ['18, 30, 50, 65', '17, 18, 65, 66', '0, 18, 65, 100', '16, 19, 64, 67']
 const QUIZ_CORRECT = 1
@@ -408,7 +420,7 @@ function pickAnswer(idx) {
       </div>
     </section>
 
-    <!-- 3. The 9 courses -->
+    <!-- 3. All the courses (count comes from the catalog) -->
     <section id="catalog" class="home-sec soft catalog-section">
       <div class="hw">
         <div class="sec-head">
