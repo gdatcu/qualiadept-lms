@@ -23,4 +23,4 @@ Hands-on: an ESP32-S3 test fixture on the breadboard with test points and jumper
 
 ---
 
-- ➡️ **Next:** Module 4, the ESP32-S3 N16R8 board (Session 24, coming soon). See the [syllabus](/en/sessions/embedded-hil/syllabus).
+- ➡️ **Next:** [Session 24: The chip, the module and the board: what is physically on the ESP32-S3 N16R8](/en/sessions/embedded-hil/session-24)

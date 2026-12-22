@@ -22,6 +22,10 @@ La finalul acestei sesiuni vei putea să:
 - compari două plăci ca să separi ce ține de placă de ce ține de montaj și completezi fișa montajului (Lab Note).
 :::
 
+::: tip 💾 Codul sesiunii
+Scriptul de predicții din această sesiune (`predictii_montaj.py`) este în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-3-prototipare/sesiunea-23) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-23.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+:::
+
 Tot Modulul 3 se adună aici într-un singur montaj: placa ESP32-S3 lipită în [Sesiunea 18](/ro/sessions/embedded-hil/session-18), pusă pe breadboard-ul din [Sesiunea 19](/ro/sessions/embedded-hil/session-19), cu trei ramuri din [Sesiunea 21](/ro/sessions/embedded-hil/session-21) (un LED cu rezistor, un buton cu pull-up și un divizor pentru ADC), cablate după regulile din [Sesiunea 22](/ro/sessions/embedded-hil/session-22). Montajul se construiește și se măsoară **fără firmware**: placa e deocamdată doar sursa de 3,3 V și 5 V. Rezultatul nu e un circuit „care merge”, ci un **montaj de test măsurat**, cu valori cunoscute în fiecare punct. În Modulul 4, când scrii primul program, aceste valori vor fi răspunsurile corecte cu care compari ce citește placa.
 
 > **📋 Sursa datelor**
@@ -471,7 +475,7 @@ Cu această sesiune se încheie Modulul 3. Tabelul de mai jos strânge tot modul
 
 Cu montajul măsurat și documentat, placa e gata să primească primul program. **Modulul 4 — ESP32-S3** pornește de aici: ce e în interiorul cipului și al modulului N16R8, schema plăcii de dezvoltare, mediul ESP-IDF, primul program care aprinde LED-ul pe GPIO5, apoi citirea butonului și a ADC-ului, comparate cu valorile din fișa montajului.
 
-Urmează Modulul 4, placa ESP32-S3 N16R8 (Sesiunea 24, în curând); [programa](/ro/sessions/embedded-hil/syllabus) arată ce vine.
+Urmează Modulul 4, placa ESP32-S3 N16R8: în [Sesiunea 24: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8](/ro/sessions/embedded-hil/session-24) vezi ce e fizic pe placă înainte de primul program.
 
 ## Capitolul Bonus: Montajul de test care nu era pregătit 🕰️ {#capitolul-bonus}
 
@@ -586,4 +590,4 @@ Ca TP4 să fie măsurat fără influența pinului GPIO4 (posibile pull-uri impli
 ---
 
 - ⬅️ [Sesiunea 22: Parazitii la prototip: decuplarea, masa comună, buclele de curent, viteza fronturilor](/ro/sessions/embedded-hil/session-22)
-- ➡️ **Urmează:** Modulul 4, placa ESP32-S3 N16R8 (în curând). [Programa cursului](/ro/sessions/embedded-hil/syllabus)
+- ➡️ **Sesiunea următoare:** [Sesiunea 24: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8](/ro/sessions/embedded-hil/session-24)
