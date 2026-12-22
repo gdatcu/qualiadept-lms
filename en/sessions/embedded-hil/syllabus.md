@@ -5,8 +5,13 @@ description: "A free lab course for testers: the multimeter, the soldering iron,
 
 - 🔬 **Format:** written Lab Notes with analogies, figures, formulas read step by step and bench experiments
 - 🎯 **Level:** Beginner → intermediate (manual QA, QA automation, anyone who wants to test hardware)
-- ⏱️ **Length:** 9 modules · 41 sessions (first 23 published) · 504 self-check questions
+- ⏱️ **Length:** 9 modules · 41 sessions (first 29 published) · 504 self-check questions
 - 🌐 **Language:** the lessons are in **Romanian**; this syllabus and the chapter summaries are in English
+
+
+::: tip 💾 Course code
+The ESP-IDF firmware, Python scripts and pytest suites for Sessions 23–41 are on GitHub, organised by module and session: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab), or as a [complete ZIP archive](/downloads/embedded-hil/cod/embedded-hil-cod-complet.zip). Comments and identifiers are in Romanian.
+:::
 
 ---
 
@@ -86,15 +91,15 @@ The course has been written and checked against datasheets and manuals, and its 
 > * **[Session 22: Prototype parasitics: decoupling, ground, current loops and edge speed](/en/sessions/embedded-hil/session-22)** · [Romanian lesson](/ro/sessions/embedded-hil/session-22)  
 > * **[Session 23: Hands-on: the ESP32-S3 on a breadboard and the first measured circuit](/en/sessions/embedded-hil/session-23)** · [Romanian lesson](/ro/sessions/embedded-hil/session-23)  
 
-### **Module 4: ESP32-S3 N16R8** · *coming soon*
+### **Module 4: ESP32-S3 N16R8**
 *The board, ESP-IDF and the first automated test: GPIO, buttons and interrupts, ADC and calibration, a serial protocol, pytest + pyserial and an auto-generated report.*
 
-> * Session 24: Chip, module and board: what is physically on the ESP32-S3 N16R8  
-> * Session 25: The tools: ESP-IDF in VS Code and the first program  
-> * Session 26: GPIO from firmware: buttons, internal pull-ups, contact bounce and interrupts  
-> * Session 27: ADC from firmware: reading TP4, noise, averaging and calibration  
-> * Session 28: Serial communication and the first automated test: pytest + pyserial  
-> * Session 29: Hands-on: a firmware-driven circuit, checked automatically, with a report  
+> * **[Session 24: The chip, the module and the board: what is physically on the ESP32-S3 N16R8](/en/sessions/embedded-hil/session-24)** · [Romanian lesson](/ro/sessions/embedded-hil/session-24)  
+> * **[Session 25: The tools: ESP-IDF in VS Code and the first program](/en/sessions/embedded-hil/session-25)** · [Romanian lesson](/ro/sessions/embedded-hil/session-25)  
+> * **[Session 26: GPIO from firmware: the button, the internal pull-up, contact bounce and interrupts](/en/sessions/embedded-hil/session-26)** · [Romanian lesson](/ro/sessions/embedded-hil/session-26)  
+> * **[Session 27: The ADC from firmware: reading TP4, noise, averaging and calibration](/en/sessions/embedded-hil/session-27)** · [Romanian lesson](/ro/sessions/embedded-hil/session-27)  
+> * **[Session 28: Serial communication and the first automated test: pytest + pyserial](/en/sessions/embedded-hil/session-28)** · [Romanian lesson](/ro/sessions/embedded-hil/session-28)  
+> * **[Session 29: Hands-on: a firmware-driven fixture, verified automatically, with a report](/en/sessions/embedded-hil/session-29)** · [Romanian lesson](/ro/sessions/embedded-hil/session-29)  
 
 ### **Module 5: The level shifter** · *coming soon*
 *Why 3.3 V and 5 V do not talk directly, how the bidirectional MOSFET shifter works, where its speed limits are and how to measure them automatically.*

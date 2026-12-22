@@ -597,6 +597,17 @@ export default defineConfig({
                 { text: 'Sesiunea 22: Parazitii: decuplare, masă & bucle', link: '/ro/sessions/embedded-hil/session-22' },
                 { text: 'Sesiunea 23: Practic: ESP32-S3 pe breadboard', link: '/ro/sessions/embedded-hil/session-23' }
               ]
+            },
+            {
+              text: 'Modulul 4: ESP32-S3 N16R8',
+              items: [
+                { text: 'Sesiunea 24: Cipul, modulul și placa', link: '/ro/sessions/embedded-hil/session-24' },
+                { text: 'Sesiunea 25: ESP-IDF și primul program', link: '/ro/sessions/embedded-hil/session-25' },
+                { text: 'Sesiunea 26: GPIO: butonul și întreruperile', link: '/ro/sessions/embedded-hil/session-26' },
+                { text: 'Sesiunea 27: ADC: zgomot, mediere, calibrare', link: '/ro/sessions/embedded-hil/session-27' },
+                { text: 'Sesiunea 28: Serial și primul test pytest', link: '/ro/sessions/embedded-hil/session-28' },
+                { text: 'Sesiunea 29: Practic: montaj verificat automat', link: '/ro/sessions/embedded-hil/session-29' }
+              ]
             }
           ],
           '/ro/sessions/linux-for-testing/': [
@@ -1026,6 +1037,17 @@ export default defineConfig({
                 { text: 'Session 21: Current limiting, pull-ups & dividers', link: '/en/sessions/embedded-hil/session-21' },
                 { text: 'Session 22: Parasitics: decoupling, ground & loops', link: '/en/sessions/embedded-hil/session-22' },
                 { text: 'Session 23: Hands-on: ESP32-S3 on a breadboard', link: '/en/sessions/embedded-hil/session-23' }
+              ]
+            },
+            {
+              text: 'Module 4: ESP32-S3 N16R8',
+              items: [
+                { text: 'Session 24: Chip, module and board', link: '/en/sessions/embedded-hil/session-24' },
+                { text: 'Session 25: ESP-IDF and the first program', link: '/en/sessions/embedded-hil/session-25' },
+                { text: 'Session 26: GPIO: button and interrupts', link: '/en/sessions/embedded-hil/session-26' },
+                { text: 'Session 27: ADC: noise, averaging, calibration', link: '/en/sessions/embedded-hil/session-27' },
+                { text: 'Session 28: Serial and the first pytest', link: '/en/sessions/embedded-hil/session-28' },
+                { text: 'Session 29: Hands-on: automated fixture', link: '/en/sessions/embedded-hil/session-29' }
               ]
             }
           ],

@@ -5,7 +5,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 - 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
 - 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
-- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 23 publicate) · 504 întrebări de verificare
+- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 29 publicate) · 504 întrebări de verificare
 - 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
@@ -13,8 +13,13 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
   <a href="/downloads/embedded-hil/Modulul_1_UT139C.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 1 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_2_Lipirea.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 2 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_3_Prototipare.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 3 (Word)</a>
+  <a href="/downloads/embedded-hil/Modulul_4_ESP32S3.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 4 (Word)</a>
   <a href="/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Lista de pregătire pentru laborator (Excel)</a>
 </div>
+
+::: tip 💾 Codul cursului
+Firmware-ul ESP-IDF, scripturile Python și suitele pytest din Sesiunile 23–41 sunt pe GitHub, organizate pe module și sesiuni: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab). Le poți descărca și ca [arhivă ZIP completă](/downloads/embedded-hil/cod/embedded-hil-cod-complet.zip); fiecare sesiune cu cod are și arhiva ei, legată din lecție. Ediția beta: logica testelor e verificată pe plăci simulate, dar firmware-ul nu a fost încă compilat și rulat integral pe hardware. Dacă găsești o problemă, deschide un issue în depozit.
+:::
 
 ---
 
@@ -433,15 +438,87 @@ Fiecare sesiune are aceeași structură ca restul cursurilor QualiAdept: **supor
 >   * Unghiul QA  
 >
 
-### **Modulul 4: ESP32-S3 N16R8** · *în curând*
+### **Modulul 4: ESP32-S3 N16R8**
 *Placa, ESP-IDF și primul test automat: GPIO, buton și întreruperi, ADC și calibrare, protocol serial, pytest + pyserial și un raport generat automat.*
 
-> * Sesiunea 24: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8 · Capitolul 4.1  
-> * Sesiunea 25: Uneltele: ESP-IDF în VS Code și primul program · Capitolul 4.2  
-> * Sesiunea 26: GPIO din firmware: butonul, pull-up-ul intern, vibrația contactelor și întreruperile · Capitolul 4.3  
-> * Sesiunea 27: ADC din firmware: citirea TP4, zgomotul, medierea și calibrarea · Capitolul 4.4  
-> * Sesiunea 28: Comunicarea serială și primul test automat: pytest + pyserial · Capitolul 4.5  
-> * Sesiunea 29: Practic: montajul condus de firmware, verificat automat, cu raport · Capitolul 4.6  
+> * **[Sesiunea 24: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8](/ro/sessions/embedded-hil/session-24)** · Capitolul 4.1 din volum  
+>   * Cipul (SoC)  
+>   * Memoriile: de ce sunt cinci feluri  
+>   * Perifericele și matricea GPIO  
+>   * Harta pinilor: 49 de numere, 45 de pini, mult mai puțini liberi  
+>   * Alimentarea: regulatorul liniar (LDO)  
+>   * Cele două porturi USB  
+>   * Butoanele RST și BOOT  
+>   * Secvența de pornire  
+>   * Pe banc: verificări fără program scris de tine  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 25: Uneltele: ESP-IDF în VS Code și primul program](/ro/sessions/embedded-hil/session-25)** · Capitolul 4.2 din volum  
+>   * ESP-IDF: cadrul de dezvoltare  
+>   * Lanțul de compilare  
+>   * Instalarea  
+>   * Proiectul  
+>   * Programul, rând cu rând  
+>   * FreeRTOS: cine împarte timpul procesorului  
+>   * Ieșirea push-pull  
+>   * Scrierea în flash  
+>   * Monitorul serial  
+>   * Pe banc: trei oracole pentru același LED  
+>   * Scriptul de verificare  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 26: GPIO din firmware: butonul, pull-up-ul intern, vibrația contactelor și întreruperile](/ro/sessions/embedded-hil/session-26)** · Capitolul 4.3 din volum  
+>   * Montajul: J2 se închide  
+>   * Configurarea completă: gpio_config  
+>   * O apăsare, mai multe fronturi  
+>   * Interogarea periodică (polling)  
+>   * Filtrul prin numărare (debouncing)  
+>   * Întreruperea: hardware-ul te anunță  
+>   * Programul  
+>   * Predicții  
+>   * Scriptul de verificare  
+>   * Pe banc  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 27: ADC din firmware: citirea TP4, zgomotul, medierea și calibrarea](/ro/sessions/embedded-hil/session-27)** · Capitolul 4.4 din volum  
+>   * Aproximările succesive (SAR)  
+>   * Referința: rigla cu care măsoară ADC-ul  
+>   * Rezoluția: treptele  
+>   * Același nod, alt număr la fiecare citire  
+>   * Calibrarea din fabrică  
+>   * Prin divizor, eroarea crește  
+>   * Bugetul de eroare  
+>   * Calibrarea în două puncte, pe placă  
+>   * Programul  
+>   * Scriptul de verificare  
+>   * Pe banc  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 28: Comunicarea serială și primul test automat: pytest + pyserial](/ro/sessions/embedded-hil/session-28)** · Capitolul 4.5 din volum  
+>   * Cerere și răspuns  
+>   * Fluxul de octeți și încadrarea  
+>   * Termenul limită  
+>   * Linia READY și resetul din test  
+>   * Programul de comenzi  
+>   * Structura suitei  
+>   * Fixture-urile  
+>   * Testele  
+>   * Testele testelor: placa simulată  
+>   * Pe banc  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 29: Practic: montajul condus de firmware, verificat automat, cu raport](/ro/sessions/embedded-hil/session-29)** · Capitolul 4.6 din volum  
+>   * Sesiunea de test, ca procedură  
+>   * Configurația, pe placă  
+>   * Testele împotriva fișei  
+>   * Raportul  
+>   * Trasabilitatea: ce verifică fiecare oracol  
+>   * A doua placă: reproductibilitatea  
+>   * Regula de decizie a sesiunii  
+>   * Raportul ca Lab Note  
+>   * Pe banc  
+>   * Unghiul QA  
+>
 
 ### **Modulul 5: Convertorul de nivel** · *în curând*
 *De ce 3,3 V și 5 V nu se înțeleg direct, cum lucrează convertorul bidirecțional cu MOSFET, unde îi sunt limitele de viteză și cum le măsori automat.*
