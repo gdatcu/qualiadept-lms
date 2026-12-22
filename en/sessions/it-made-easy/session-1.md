@@ -506,3 +506,12 @@ Think back to a laptop from 10 years ago. It was thick, heavy, and the battery l
 
 
 <InteractiveChallenge id="it-s1-3" />
+
+::: tip 🔬 Continue on the bench: the Embedded & HIL Lab
+Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you measure and test the same things on a real board (lessons in Romanian):
+
+- [Session 2: current, voltage and Ohm's law](/en/sessions/embedded-hil/session-2)
+- Session 33: the MOSFET as a switch *(coming soon)*
+- Session 24: the ESP32-S3 chip, module and board *(coming soon)*
+:::
+

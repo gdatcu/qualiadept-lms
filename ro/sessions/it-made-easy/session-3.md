@@ -490,6 +490,14 @@ Dacă transformăm asta în Algebră Booleană, ce poartă logică este de fapt 
 
 ---
 
+::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
+Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
+
+- [Sesiunea 5: semnale, frecvență și PWM](/ro/sessions/embedded-hil/session-5)
+- Sesiunea 30: nivelurile logice 3,3 V / 5 V *(în curând)*
+- Sesiunea 36: eșantionarea și Nyquist la analizorul logic *(în curând)*
+:::
+
 ## Capitolul Bonus: Când matematica binară distruge lumea - Cele mai faimoase bug-uri din istorie 🐛
 
 ::: info 🧠 Perspectivă

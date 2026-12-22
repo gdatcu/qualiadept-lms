@@ -413,6 +413,13 @@ For a hardware performance tester, buses often explain why an ultra-expensive sy
 
 ---
 
+::: tip 🔬 Continue on the bench: the Embedded & HIL Lab
+Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you measure and test the same things on a real board (lessons in Romanian):
+
+- [Session 4: binary prefixes (KiB, MiB)](/en/sessions/embedded-hil/session-4)
+- Session 24: Flash and PSRAM on the ESP32-S3 *(coming soon)*
+:::
+
 ## Bonus Chapter: Marketing vs. Reality - How to Read PC Specs Correctly (Without Getting Fooled) 🕵️‍♂️
 
 ::: info 🧠 Perspective

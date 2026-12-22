@@ -578,6 +578,12 @@ Deschide pe telefon setările unei aplicații pe care o folosești zilnic (Whats
 
 ---
 
+::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
+Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
+
+- Sesiunea 25: ESP-IDF, compilarea și încărcarea primului program *(în curând)*
+:::
+
 ## Capitolul Bonus: Când compilarea și execuția distrug lumea — Bug-uri celebre din istoria software-ului 🐛
 
 ### 1. Racheta care a ascultat un singur caracter (Mariner 1 — 1962)
