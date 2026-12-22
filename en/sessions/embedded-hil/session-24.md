@@ -22,7 +22,7 @@ The ESP32-S3 N16R8 as physical hardware: chip, module and development board, the
 **Topics:** chip, module and board · the five memories · GPIO matrix and pin map · the LDO regulator · the two USB ports · RST and BOOT · boot sequence · bench checks.
 
 ::: tip 💾 Code for this session
-The projects of this session (`porturi_seriale.py`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-24) or [a ZIP archive](/downloads/embedded-hil/cod/embedded-hil-sesiunea-24.zip). Comments and identifiers are in Romanian.
+The projects of this session (`porturi_seriale.py`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-24) or [a ZIP archive](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-24.zip). Comments and identifiers are in Romanian.
 :::
 
 ---

@@ -22,7 +22,7 @@ The tools: what ESP-IDF and its VS Code extension do, the build chain from sourc
 **Topics:** ESP-IDF · the build chain · installation · project and sdkconfig · the first program · FreeRTOS · flashing and the flash map · serial monitor · verification script.
 
 ::: tip 💾 Code for this session
-The projects of this session (`blink_gpio5`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-25) or [a ZIP archive](/downloads/embedded-hil/cod/embedded-hil-sesiunea-25.zip). Comments and identifiers are in Romanian.
+The projects of this session (`blink_gpio5`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-25) or [a ZIP archive](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-25.zip). Comments and identifiers are in Romanian.
 :::
 
 ---

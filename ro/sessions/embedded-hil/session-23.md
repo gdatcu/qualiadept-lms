@@ -23,7 +23,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Scriptul de predicții din această sesiune (`predictii_montaj.py`) este în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-3-prototipare/sesiunea-23) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-23.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Scriptul de predicții din această sesiune (`predictii_montaj.py`) este în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-3-prototipare/sesiunea-23) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-23.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 Tot Modulul 3 se adună aici într-un singur montaj: placa ESP32-S3 lipită în [Sesiunea 18](/ro/sessions/embedded-hil/session-18), pusă pe breadboard-ul din [Sesiunea 19](/ro/sessions/embedded-hil/session-19), cu trei ramuri din [Sesiunea 21](/ro/sessions/embedded-hil/session-21) (un LED cu rezistor, un buton cu pull-up și un divizor pentru ADC), cablate după regulile din [Sesiunea 22](/ro/sessions/embedded-hil/session-22). Montajul se construiește și se măsoară **fără firmware**: placa e deocamdată doar sursa de 3,3 V și 5 V. Rezultatul nu e un circuit „care merge”, ci un **montaj de test măsurat**, cu valori cunoscute în fiecare punct. În Modulul 4, când scrii primul program, aceste valori vor fi răspunsurile corecte cu care compari ce citește placa.

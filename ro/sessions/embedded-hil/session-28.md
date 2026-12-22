@@ -24,7 +24,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Proiectele din această sesiune (`banc_cmd`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-28) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-28.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Proiectele din această sesiune (`banc_cmd`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-28) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-28.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 În capitolele [Sesiunea 25](/ro/sessions/embedded-hil/session-25)–[Sesiunea 27](/ro/sessions/embedded-hil/session-27), placa a vorbit singură: scria linii pe consolă, iar un script le asculta. Testele erau de fapt „ascultă și verifică”. Aici placa devine un **dispozitiv care primește comenzi**: laptopul îi trimite „LED 1”, „ADC?” sau „BTN?”, iar ea răspunde cu o linie. Peste acest protocol construiești primul set de teste automate cu **pytest** și **pyserial**, cu fixture-uri pentru port și pentru resetul plăcii, cu teste parametrizate, cu toleranțe justificate și cu o placă simulată care îți permite să testezi testele fără hardware. E punctul în care bancul de laborator începe să semene cu un proiect de automatizare obișnuit.

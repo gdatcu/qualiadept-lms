@@ -22,7 +22,7 @@ Hands-on: a firmware-driven fixture verified automatically, run as a test sessio
 **Topics:** test session · per-board configuration · tests against the sheet · the report · traceability · second board · decision rule · Lab Note.
 
 ::: tip 💾 Code for this session
-The projects of this session (`teste`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-29) or [a ZIP archive](/downloads/embedded-hil/cod/embedded-hil-sesiunea-29.zip). Comments and identifiers are in Romanian.
+The projects of this session (`teste`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-29) or [a ZIP archive](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-29.zip). Comments and identifiers are in Romanian.
 :::
 
 ---

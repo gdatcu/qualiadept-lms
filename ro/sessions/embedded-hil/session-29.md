@@ -24,7 +24,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Proiectele din această sesiune (`teste`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-29) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-29.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Proiectele din această sesiune (`teste`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-29) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-29.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 Capitolul închide Modulul 4 așa cum [Sesiunea 18](/ro/sessions/embedded-hil/session-18) a închis Modulul 2 și [Sesiunea 23](/ro/sessions/embedded-hil/session-23) Modulul 3: cu o **sesiune de test completă**, scrisă ca procedură. Montajul din [Sesiunea 23](/ro/sessions/embedded-hil/session-23) e acum condus de firmware-ul din [Sesiunea 28](/ro/sessions/embedded-hil/session-28). Rulezi suita automată, dar îi adaugi ce lipsea: o comparație directă cu **fișa montajului** (valorile măsurate cu UT139C), un **raport** pe care îl poate citi altcineva, o **matrice de trasabilitate** care arată ce verifică fiecare oracol și, ca la placa golden din [Sesiunea 18](/ro/sessions/embedded-hil/session-18), **a doua placă**, care dovedește că procedura e reproductibilă.

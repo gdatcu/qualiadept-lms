@@ -22,7 +22,7 @@ Serial communication and the first automated test: a line-based request-response
 **Topics:** request and response · framing · timeouts · READY and reset · command firmware · pytest fixtures · the tests · simulated board.
 
 ::: tip 💾 Code for this session
-The projects of this session (`banc_cmd`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-28) or [a ZIP archive](/downloads/embedded-hil/cod/embedded-hil-sesiunea-28.zip). Comments and identifiers are in Romanian.
+The projects of this session (`banc_cmd`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-28) or [a ZIP archive](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-28.zip). Comments and identifiers are in Romanian.
 :::
 
 ---

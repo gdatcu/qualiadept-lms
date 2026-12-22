@@ -24,7 +24,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Proiectele din această sesiune (`blink_gpio5`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-25) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-25.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Proiectele din această sesiune (`blink_gpio5`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-25) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-25.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 Până acum ai lucrat cu fizica: tensiuni, curenți, contacte. De aici înainte, o parte din comportamentul plăcii vine dintr-un **program** scris de tine. Capitolul are două părți. Prima explică ce se întâmplă între textul din editor și octeții din memoria flash: compilarea, legarea, scrierea, monitorul serial. A doua e primul program: LED-ul din ramura A a montajului din [Sesiunea 23](/ro/sessions/embedded-hil/session-23) se aprinde și se stinge pe GPIO5, iar placa raportează pe consolă fiecare schimbare. Verificarea se face cu trei oracole: ochiul, UT139C și un script Python care citește consola.

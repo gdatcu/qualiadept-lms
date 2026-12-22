@@ -22,7 +22,7 @@ GPIO from firmware: full pin configuration with gpio_config, internal versus ext
 **Topics:** gpio_config · pull-ups · contact bounce · polling · debouncing · interrupts · the program · verification script.
 
 ::: tip 💾 Code for this session
-The projects of this session (`buton_gpio6`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-26) or [a ZIP archive](/downloads/embedded-hil/cod/embedded-hil-sesiunea-26.zip). Comments and identifiers are in Romanian.
+The projects of this session (`buton_gpio6`) are in the course code repository: [the folder on GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-26) or [a ZIP archive](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-26.zip). Comments and identifiers are in Romanian.
 :::
 
 ---

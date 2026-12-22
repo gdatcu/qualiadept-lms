@@ -18,7 +18,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 </div>
 
 ::: tip 💾 Codul cursului
-Firmware-ul ESP-IDF, scripturile Python și suitele pytest din Sesiunile 23–41 sunt pe GitHub, organizate pe module și sesiuni: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab). Le poți descărca și ca [arhivă ZIP completă](/downloads/embedded-hil/cod/embedded-hil-cod-complet.zip); fiecare sesiune cu cod are și arhiva ei, legată din lecție. Ediția beta: logica testelor e verificată pe plăci simulate, dar firmware-ul nu a fost încă compilat și rulat integral pe hardware. Dacă găsești o problemă, deschide un issue în depozit.
+Firmware-ul ESP-IDF, scripturile Python și suitele pytest din Sesiunile 23–41 sunt pe GitHub, organizate pe module și sesiuni: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab). Le poți descărca și ca [arhivă ZIP completă](https://github.com/gdatcu/embedded-hil-lab/archive/refs/heads/main.zip); fiecare sesiune cu cod are și arhiva ei, legată din lecție. Ediția beta: logica testelor e verificată pe plăci simulate, dar firmware-ul nu a fost încă compilat și rulat integral pe hardware. Dacă găsești o problemă, deschide un issue în depozit.
 :::
 
 ---

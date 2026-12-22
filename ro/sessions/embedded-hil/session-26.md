@@ -23,7 +23,7 @@ La finalul acestei sesiuni vei putea să:
 :::
 
 ::: tip 💾 Codul sesiunii
-Proiectele din această sesiune (`buton_gpio6`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-26) sau [arhiva ZIP](/downloads/embedded-hil/cod/embedded-hil-sesiunea-26.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
+Proiectele din această sesiune (`buton_gpio6`) sunt în depozitul de cod al cursului: [folderul pe GitHub](https://github.com/gdatcu/embedded-hil-lab/tree/main/modul-4-esp32-s3/sesiunea-26) sau [arhiva ZIP](https://github.com/gdatcu/embedded-hil-lab/raw/main/arhive/embedded-hil-sesiunea-26.zip). Tot codul cursului: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab).
 :::
 
 În [Sesiunea 25](/ro/sessions/embedded-hil/session-25), placa a **scris** pe un pin (LED-ul pe GPIO5). Aici **citește** un pin: butonul din ramura B a montajului din [Sesiunea 23](/ro/sessions/embedded-hil/session-23), legat la GPIO6 prin jumperul J2. Pare mai simplu decât să aprinzi un LED, dar un buton real ascunde trei probleme: intrarea trebuie ținută într-o stare cunoscută (pull-up, [Sesiunea 21](/ro/sessions/embedded-hil/session-21)), contactul mecanic **vibrează** și produce mai multe fronturi la o singură apăsare, iar programul trebuie să afle de apăsare fie întrebând des, fie fiind anunțat. Capitolul le ia pe rând, cu un singur program care le arată pe toate.
