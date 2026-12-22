@@ -18,7 +18,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 </div>
 
 ::: tip 💾 Codul cursului
-Firmware-ul ESP-IDF, scripturile Python și suitele pytest din Sesiunile 23–41 sunt pe GitHub, organizate pe module și sesiuni: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab). Le poți descărca și ca [arhivă ZIP completă](https://github.com/gdatcu/embedded-hil-lab/archive/refs/heads/main.zip); fiecare sesiune cu cod are și arhiva ei, legată din lecție. Ediția beta: logica testelor e verificată pe plăci simulate, dar firmware-ul nu a fost încă compilat și rulat integral pe hardware. Dacă găsești o problemă, deschide un issue în depozit.
+Firmware-ul ESP-IDF, scripturile Python și suitele pytest din Sesiunile 23–41 sunt pe GitHub, organizate pe module și sesiuni: [github.com/gdatcu/embedded-hil-lab](https://github.com/gdatcu/embedded-hil-lab). Le poți descărca și ca [arhivă ZIP completă](https://github.com/gdatcu/embedded-hil-lab/archive/refs/heads/main.zip); fiecare sesiune cu cod are și arhiva ei, legată din lecție. Ediția beta: logica testelor e verificată pe plăci simulate, iar firmware-ul se compilează fără erori cu ESP-IDF v6.1.1, verificat automat la fiecare modificare pe [GitHub Actions](https://github.com/gdatcu/embedded-hil-lab/actions/workflows/firmware.yml); pe hardware nu a fost încă rulat integral. Dacă găsești o problemă, deschide un issue în depozit.
 :::
 
 ---
@@ -59,7 +59,7 @@ Sesiunile fără link sunt încă în pregătire; apar pe măsură ce sunt publi
 Cursul e scris și verificat pe documentație (fișe tehnice, manuale), iar codul a fost verificat pe simulări. **Nu a fost încă rulat integral pe hardware.** Concret:
 
 - valorile marcate **„ilustrativ”** sau **„de verificat”** în text sunt estimări, nu măsurători;
-- firmware-ul din modulele 4–8 urmează să fie compilat și rulat pe placă;
+- firmware-ul din modulele 4–8 se compilează fără erori cu ESP-IDF v6.1.1 (verificat automat pe [GitHub Actions](https://github.com/gdatcu/embedded-hil-lab/actions/workflows/firmware.yml)) și urmează să fie rulat pe placă;
 - unele piese (modulul ESP32 exact, convertoarele de nivel, modulele MOSFET) se identifică pe banc, în capitolele respective.
 
 Pe măsură ce montajele sunt rulate pe banc, valorile ilustrative sunt înlocuite cu măsurători, iar eticheta de beta dispare.

@@ -48,7 +48,7 @@ Sessions without a link are still being prepared and appear as they are publishe
 
 ## **🧪 Beta edition** {#beta-edition}
 
-The course has been written and checked against datasheets and manuals, and its code has been checked in simulation. **It has not yet been run end to end on hardware.** Values marked "illustrative" or "to be verified" are estimates; they are replaced by measurements as each circuit is run on the bench.
+The course has been written and checked against datasheets and manuals, and its code has been checked in simulation; the firmware compiles without errors with ESP-IDF v6.1.1, checked automatically on every change ([GitHub Actions](https://github.com/gdatcu/embedded-hil-lab/actions/workflows/firmware.yml)). **It has not yet been run end to end on hardware.** Values marked "illustrative" or "to be verified" are estimates; they are replaced by measurements as each circuit is run on the bench.
 
 ## **📅 Curriculum**
 
