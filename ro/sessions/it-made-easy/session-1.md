@@ -506,3 +506,12 @@ Gândește-te la un laptop de acum 10 ani. Era gros, greu și bateria ținea 2 o
 
 
 <InteractiveChallenge id="it-s1-3" />
+
+::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
+Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
+
+- [Sesiunea 2: curent, tensiune și legea lui Ohm](/ro/sessions/embedded-hil/session-2)
+- Sesiunea 33: MOSFET-ul ca întrerupător *(în curând)*
+- Sesiunea 24: cipul, modulul și placa ESP32-S3 *(în curând)*
+:::
+

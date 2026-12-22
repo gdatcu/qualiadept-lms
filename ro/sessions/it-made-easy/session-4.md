@@ -549,6 +549,12 @@ Pe Windows, dă click dreapta pe butonul Start → *Device Manager* (Manager dis
 
 ---
 
+::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
+Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
+
+- Sesiunea 26: GPIO, butonul și întreruperile din firmware *(în curând)*
+:::
+
 ## Capitolul Bonus: Când Sistemul de Operare salvează (sau oprește) lumea — Momente istorice 🌍
 
 ### 1. Alarmele 1202 de pe Lună (Apollo 11 — 1969)

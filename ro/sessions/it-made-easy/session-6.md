@@ -475,6 +475,12 @@ Caută pe internet un „online tone generator” și pornește un ton de 440 Hz
 
 ---
 
+::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
+Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
+
+- Sesiunea 27: convertorul analog-digital (ADC) și calibrarea *(în curând)*
+:::
+
 ## Capitolul Bonus: Pixeli, taste și cadre care au intrat în istorie 🕹️
 
 ### 1. Numărul magic din Quake III Arena (1999)

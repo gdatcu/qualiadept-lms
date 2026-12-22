@@ -413,6 +413,13 @@ Pentru un tester de performanță hardware, magistralele explică adesea de ce u
 
 ---
 
+::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
+Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
+
+- [Sesiunea 4: prefixele binare (KiB, MiB)](/ro/sessions/embedded-hil/session-4)
+- Sesiunea 24: Flash-ul și PSRAM-ul de pe ESP32-S3 *(în curând)*
+:::
+
 ## Capitolul Bonus: Marketing vs. Realitate - Cum să „citești” corect specificațiile unui PC (și să nu te lași păcălit) 🕵️‍♂️
 
 ::: info 🧠 Perspectivă

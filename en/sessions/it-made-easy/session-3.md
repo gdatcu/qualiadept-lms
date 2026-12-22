@@ -488,6 +488,14 @@ If we translate this into Boolean Algebra, which logic gate/condition is actuall
 
 ---
 
+::: tip 🔬 Continue on the bench: the Embedded & HIL Lab
+Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you measure and test the same things on a real board (lessons in Romanian):
+
+- [Session 5: signals, frequency and PWM](/en/sessions/embedded-hil/session-5)
+- Session 30: 3.3 V / 5 V logic levels *(coming soon)*
+- Session 36: sampling and Nyquist with the logic analyser *(coming soon)*
+:::
+
 ## Bonus Chapter: When Binary Math Breaks the World - History's Most Famous Bugs 🐛
 
 ::: info 🧠 Perspective
