@@ -428,7 +428,7 @@ Cu această sesiune se încheie Modulul 1. Tabelul de mai jos strânge tot modul
 
 Cu Modulul 0 (matematica și fizica) și Modulul 1 (instrumentul de măsură) ai baza pentru tot ce urmează. **Modulul 2 — Lipirea** pornește de la ce știi deja: căldura ca I²R și ca integrală ([Sesiunea 1](/ro/sessions/embedded-hil/session-1), [Sesiunea 2](/ro/sessions/embedded-hil/session-2)), constanta de timp termică ([Sesiunea 11](/ro/sessions/embedded-hil/session-11)), ESD-ul ([Sesiunea 6](/ro/sessions/embedded-hil/session-6)) și continuitatea ca test de calitate a lipiturii ([Sesiunea 10](/ro/sessions/embedded-hil/session-10)).
 
-Urmează Modulul 2, lipirea (Sesiunea 13, în curând); [programa](/ro/sessions/embedded-hil/syllabus) arată ce vine.
+Urmează Modulul 2, lipirea: în [Sesiunea 13: Letconul smart FNIRSI HS-02A](/ro/sessions/embedded-hil/session-13) vezi letconul ca pe un sistem cu buclă închisă.
 
 ## Capitolul Bonus: Etalonul care avea dreptate și decizia luată în afara datelor 🕰️ {#capitolul-bonus}
 
@@ -543,4 +543,4 @@ Exact ca originalul: **FF** (foarte rapidă), **0,6 A**, **H** (capacitate mare 
 ---
 
 - ⬅️ [Sesiunea 11: Capacitate, frecvență, factor de umplere, REL, HOLD și MIN/MAX](/ro/sessions/embedded-hil/session-11)
-- ➡️ **Urmează:** Modulul 2, lipirea (în curând). [Programa cursului](/ro/sessions/embedded-hil/syllabus)
+- ➡️ **Sesiunea următoare:** [Sesiunea 13: Letconul smart FNIRSI HS-02A](/ro/sessions/embedded-hil/session-13)

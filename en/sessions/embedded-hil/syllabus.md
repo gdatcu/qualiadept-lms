@@ -5,7 +5,7 @@ description: "A free lab course for testers: the multimeter, the soldering iron,
 
 - 🔬 **Format:** written Lab Notes with analogies, figures, formulas read step by step and bench experiments
 - 🎯 **Level:** Beginner → intermediate (manual QA, QA automation, anyone who wants to test hardware)
-- ⏱️ **Length:** 9 modules · 41 sessions (first 12 published) · 504 self-check questions
+- ⏱️ **Length:** 9 modules · 41 sessions (first 18 published) · 504 self-check questions
 - 🌐 **Language:** the lessons are in **Romanian**; this syllabus and the chapter summaries are in English
 
 ---
@@ -67,15 +67,15 @@ The course has been written and checked against datasheets and manuals, and its 
 > * **[Session 11: Capacitance, frequency, duty cycle, REL, HOLD and MIN/MAX](/en/sessions/embedded-hil/session-11)** · [Romanian lesson](/ro/sessions/embedded-hil/session-11)  
 > * **[Session 12: Uncertainty, CAT categories and maintenance](/en/sessions/embedded-hil/session-12)** · [Romanian lesson](/ro/sessions/embedded-hil/session-12)  
 
-### **Module 2: Soldering** · *coming soon*
+### **Module 2: Soldering**
 *From the physics of a joint to a procedure: the FNIRSI HS-02A iron, alloy and flux, tips and thermal mass, desoldering with wick, the bench and tools, pin headers on the ESP32-S3.*
 
-> * Session 13: The FNIRSI HS-02A smart iron  
-> * Session 14: The physics of a joint: alloy, wetting and flux  
-> * Session 15: Tips, temperature and thermal mass  
-> * Session 16: Desoldering with wick and flux; pad repair  
-> * Session 17: The workbench and tools; lead and fume hygiene  
-> * Session 18: Hands-on: pin headers on the ESP32-S3 and inspection  
+> * **[Session 13: The FNIRSI HS-02A smart iron](/en/sessions/embedded-hil/session-13)** · [Romanian lesson](/ro/sessions/embedded-hil/session-13)  
+> * **[Session 14: The physics of a joint: alloy, wetting and flux](/en/sessions/embedded-hil/session-14)** · [Romanian lesson](/ro/sessions/embedded-hil/session-14)  
+> * **[Session 15: Tips, temperature and thermal mass](/en/sessions/embedded-hil/session-15)** · [Romanian lesson](/ro/sessions/embedded-hil/session-15)  
+> * **[Session 16: Desoldering with wick and flux; pad repair](/en/sessions/embedded-hil/session-16)** · [Romanian lesson](/ro/sessions/embedded-hil/session-16)  
+> * **[Session 17: The workbench and tools; lead and fume hygiene](/en/sessions/embedded-hil/session-17)** · [Romanian lesson](/ro/sessions/embedded-hil/session-17)  
+> * **[Session 18: Hands-on: pin headers on the ESP32-S3 and inspection](/en/sessions/embedded-hil/session-18)** · [Romanian lesson](/ro/sessions/embedded-hil/session-18)  
 
 ### **Module 3: Prototyping and passives** · *coming soon*
 *The breadboard, wires and resistors as real parts: contacts, tolerances, power, pull-ups and pull-downs, the ADC divider, decoupling and the first measured circuit.*
