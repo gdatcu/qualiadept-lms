@@ -5,7 +5,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 - 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
 - 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
-- ⏱️ **Durată:** 9 module · 41 de capitole · 504 întrebări de verificare
+- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 6 publicate) · 504 întrebări de verificare
 - 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
@@ -80,12 +80,14 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 
 :::
 
+Fiecare sesiune are aceeași structură ca restul cursurilor QualiAdept: **suport de curs în PDF** și **cheatsheet** de o pagină, caseta **Obiective de Învățare**, capitolele cu analogii, figuri și formule, o **recapitulare** cu trimiteri la capitolele în care e explicat fiecare concept, întrebările **Verifică-te**, un **Capitol Bonus** cu incidente reale documentate și o **Anexă** cu răspunsurile.
+
 ## **📅 Structura curriculei**
 
 ### **Modulul 0: Fundamente**
 *Matematica și fizica de care ai nevoie în tot cursul, explicate de la zero: funcție, pantă, derivată, integrală, legea lui Ohm, Kirchhoff, prefixe și decibeli, semnale și RMS, ESD.*
 
-> * **[Capitolul 0.0: Trusa de matematică](/ro/sessions/embedded-hil/session-0-0)**  
+> * **[Sesiunea 1: Trusa de matematică](/ro/sessions/embedded-hil/session-1)** · Capitolul 0.0 din volum  
 >   * Variabilă și funcție  
 >   * Graficul  
 >   * Panta: cât de repede se schimbă  
@@ -97,7 +99,7 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 >   * Valoarea medie  
 >   * Forța și câmpul electric  
 >
-> * **[Capitolul 0.1: Ce se mișcă de fapt printr-un fir](/ro/sessions/embedded-hil/session-0-1)**  
+> * **[Sesiunea 2: Ce se mișcă de fapt printr-un fir](/ro/sessions/embedded-hil/session-2)** · Capitolul 0.1 din volum  
 >   * Analogia: instalația de apă  
 >   * Sarcina electrică și electronul  
 >   * Curentul: I = ΔQ / Δt  
@@ -107,7 +109,7 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 >   * Puterea: P = U · I = I² · R = U² / R  
 >   * Exemplul complet: un LED pe un GPIO al ESP32-S3  
 >
-> * **[Capitolul 0.2: Scheme, Kirchhoff și divizorul de tensiune](/ro/sessions/embedded-hil/session-0-2)**  
+> * **[Sesiunea 3: Scheme, Kirchhoff și divizorul de tensiune](/ro/sessions/embedded-hil/session-3)** · Capitolul 0.2 din volum  
 >   * Schema electrică: harta circuitului  
 >   * Potențial și tensiune: altitudine și diferență de altitudine  
 >   * Vocabularul circuitului: nod, ramură, buclă  
@@ -120,7 +122,7 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 >   * Loading effect: aparatul devine parte din circuit  
 >   * Pe banc și unghiul QA  
 >
-> * **[Capitolul 0.3: Unități, prefixe, ordine de mărime, logaritmi și decibeli](/ro/sessions/embedded-hil/session-0-3)**  
+> * **[Sesiunea 4: Unități, prefixe, ordine de mărime, logaritmi și decibeli](/ro/sessions/embedded-hil/session-4)** · Capitolul 0.3 din volum  
 >   * Valoarea poziției: de ce „mutarea virgulei” înseamnă ×10  
 >   * Puterea: o înmulțire repetată, scrisă pe scurt  
 >   * Regulile puterilor: fiecare demonstrată, nimic memorat  
@@ -136,7 +138,7 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 >   * ppm: procente pentru lucruri foarte precise  
 >   * Pe banc și unghiul QA  
 >
-> * **[Capitolul 0.4: Semnale: sinus, frecvență, fază, RMS și factorul de creastă](/ro/sessions/embedded-hil/session-0-4)**  
+> * **[Sesiunea 5: Semnale: sinus, frecvență, fază, RMS și factorul de creastă](/ro/sessions/embedded-hil/session-5)** · Capitolul 0.4 din volum  
 >   * Cercul și numărul π  
 >   * Unghiul: grade și radiani  
 >   * Sinusul: înălțimea unui punct care se rotește  
@@ -150,7 +152,7 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 >   * Aparat „average-responding” vs „True RMS”  
 >   * Pe banc și unghiul QA  
 >
-> * **[Capitolul 0.5: ESD și siguranța la banc](/ro/sessions/embedded-hil/session-0-5)**  
+> * **[Sesiunea 6: ESD și siguranța la banc](/ro/sessions/embedded-hil/session-6)** · Capitolul 0.5 din volum  
 >   * De unde vine sarcina: efectul triboelectric  
 >   * Cât de tare te încarci: umiditatea contează enorm  
 >   * Capacitatea: câtă sarcină „ține” un obiect la o anumită tensiune  
@@ -166,69 +168,69 @@ Detalii suplimentare. Poți sări peste ele la prima lectură.
 ### **Modulul 1: Multimetrul UNI-T UT139C** · *în curând*
 *Aparatul pe dinăuntru și cum îl folosești fără să te mintă: convertorul, bornele, siguranțele, tensiune, curent, rezistență, capacitate, frecvență, incertitudine și categorii CAT.*
 
-> * Capitolul 1.1: Arhitectura internă, bornele și siguranța  
-> * Capitolul 1.2: Tensiune: DCV, ACV, mV, impedanța de intrare și cuplajul AC  
-> * Capitolul 1.3: Curent: șuntul, burden voltage, siguranțele și consumul ESP32  
-> * Capitolul 1.4: Rezistență, continuitate și diode  
-> * Capitolul 1.5: Capacitate, frecvență, factor de umplere, REL, HOLD și MIN/MAX  
-> * Capitolul 1.6: Incertitudine, categorii CAT și mentenanță  
+> * Sesiunea 7: Arhitectura internă, bornele și siguranța · Capitolul 1.1  
+> * Sesiunea 8: Tensiune: DCV, ACV, mV, impedanța de intrare și cuplajul AC · Capitolul 1.2  
+> * Sesiunea 9: Curent: șuntul, burden voltage, siguranțele și consumul ESP32 · Capitolul 1.3  
+> * Sesiunea 10: Rezistență, continuitate și diode · Capitolul 1.4  
+> * Sesiunea 11: Capacitate, frecvență, factor de umplere, REL, HOLD și MIN/MAX · Capitolul 1.5  
+> * Sesiunea 12: Incertitudine, categorii CAT și mentenanță · Capitolul 1.6  
 
 ### **Modulul 2: Lipirea** · *în curând*
 *De la fizica lipiturii la procedură: letconul FNIRSI HS-02A, aliajul și fluxul, vârfurile și masa termică, dezlipirea cu tresă, bancul și sculele, barele de pini pe ESP32-S3.*
 
-> * Capitolul 2.1: Letconul smart FNIRSI HS-02A  
-> * Capitolul 2.2: Fizica lipiturii: aliajul, umezirea și fluxul  
-> * Capitolul 2.3: Vârfuri, temperatură și masă termică  
-> * Capitolul 2.4: Dezlipirea cu tresă și flux; reparația pad-urilor  
-> * Capitolul 2.5: Bancul de lucru și sculele; igiena plumbului și a fumului  
-> * Capitolul 2.6: Practic: barele de pini pe ESP32-S3 și inspecția  
+> * Sesiunea 13: Letconul smart FNIRSI HS-02A · Capitolul 2.1  
+> * Sesiunea 14: Fizica lipiturii: aliajul, umezirea și fluxul · Capitolul 2.2  
+> * Sesiunea 15: Vârfuri, temperatură și masă termică · Capitolul 2.3  
+> * Sesiunea 16: Dezlipirea cu tresă și flux; reparația pad-urilor · Capitolul 2.4  
+> * Sesiunea 17: Bancul de lucru și sculele; igiena plumbului și a fumului · Capitolul 2.5  
+> * Sesiunea 18: Practic: barele de pini pe ESP32-S3 și inspecția · Capitolul 2.6  
 
 ### **Modulul 3: Prototipare și pasive** · *în curând*
 *Breadboard-ul, cablurile și rezistorii ca piese reale: contacte, toleranțe, putere, pull-up și pull-down, divizorul pentru ADC, decuplarea și primul montaj măsurat.*
 
-> * Capitolul 3.1: Breadboard-ul, cablurile DuPont și clemele crocodil  
-> * Capitolul 3.2: Rezistorul ca piesă  
-> * Capitolul 3.3: Rezistorii la lucru: limitarea curentului, pull-up și pull-down, divizorul pentru ADC  
-> * Capitolul 3.4: Parazitii la prototip: decuplarea, masa comună, buclele de curent, viteza fronturilor  
-> * Capitolul 3.5: Practic: ESP32-S3 pe breadboard, alimentarea și primul circuit măsurat  
+> * Sesiunea 19: Breadboard-ul, cablurile DuPont și clemele crocodil · Capitolul 3.1  
+> * Sesiunea 20: Rezistorul ca piesă · Capitolul 3.2  
+> * Sesiunea 21: Rezistorii la lucru: limitarea curentului, pull-up și pull-down, divizorul pentru ADC · Capitolul 3.3  
+> * Sesiunea 22: Parazitii la prototip: decuplarea, masa comună, buclele de curent, viteza fronturilor · Capitolul 3.4  
+> * Sesiunea 23: Practic: ESP32-S3 pe breadboard, alimentarea și primul circuit măsurat · Capitolul 3.5  
 
 ### **Modulul 4: ESP32-S3 N16R8** · *în curând*
 *Placa, ESP-IDF și primul test automat: GPIO, buton și întreruperi, ADC și calibrare, protocol serial, pytest + pyserial și un raport generat automat.*
 
-> * Capitolul 4.1: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8  
-> * Capitolul 4.2: Uneltele: ESP-IDF în VS Code și primul program  
-> * Capitolul 4.3: GPIO din firmware: butonul, pull-up-ul intern, vibrația contactelor și întreruperile  
-> * Capitolul 4.4: ADC din firmware: citirea TP4, zgomotul, medierea și calibrarea  
-> * Capitolul 4.5: Comunicarea serială și primul test automat: pytest + pyserial  
-> * Capitolul 4.6: Practic: montajul condus de firmware, verificat automat, cu raport  
+> * Sesiunea 24: Cipul, modulul și placa: ce e fizic pe ESP32-S3 N16R8 · Capitolul 4.1  
+> * Sesiunea 25: Uneltele: ESP-IDF în VS Code și primul program · Capitolul 4.2  
+> * Sesiunea 26: GPIO din firmware: butonul, pull-up-ul intern, vibrația contactelor și întreruperile · Capitolul 4.3  
+> * Sesiunea 27: ADC din firmware: citirea TP4, zgomotul, medierea și calibrarea · Capitolul 4.4  
+> * Sesiunea 28: Comunicarea serială și primul test automat: pytest + pyserial · Capitolul 4.5  
+> * Sesiunea 29: Practic: montajul condus de firmware, verificat automat, cu raport · Capitolul 4.6  
 
 ### **Modulul 5: Convertorul de nivel** · *în curând*
 *De ce 3,3 V și 5 V nu se înțeleg direct, cum lucrează convertorul bidirecțional cu MOSFET, unde îi sunt limitele de viteză și cum le măsori automat.*
 
-> * Capitolul 5.1: Problema nivelurilor și convertorul bidirecțional cu MOSFET  
-> * Capitolul 5.2: Dinamica și limitele convertorului; comparația cu alte tipuri  
-> * Capitolul 5.3: Practic: bucla prin convertor, condusă de firmware și verificată automat  
+> * Sesiunea 30: Problema nivelurilor și convertorul bidirecțional cu MOSFET · Capitolul 5.1  
+> * Sesiunea 31: Dinamica și limitele convertorului; comparația cu alte tipuri · Capitolul 5.2  
+> * Sesiunea 32: Practic: bucla prin convertor, condusă de firmware și verificată automat · Capitolul 5.3  
 
 ### **Modulul 6: Modulele MOSFET** · *în curând*
 *MOSFET-ul ca întrerupător pentru sarcini reale: pragul la 3,3 V, rezistența, căldura, PWM, sarcini inductive, dioda flyback și verificarea automată a sarcinii.*
 
-> * Capitolul 6.1: MOSFET-ul ca întrerupător: pragul la 3,3 V, rezistența, căldura și poarta  
-> * Capitolul 6.2: Sarcini reale: PWM, comutare, sarcini inductive și sursa separată  
-> * Capitolul 6.3: Practic: sarcina comandată de firmware și verificată automat  
+> * Sesiunea 33: MOSFET-ul ca întrerupător: pragul la 3,3 V, rezistența, căldura și poarta · Capitolul 6.1  
+> * Sesiunea 34: Sarcini reale: PWM, comutare, sarcini inductive și sursa separată · Capitolul 6.2  
+> * Sesiunea 35: Practic: sarcina comandată de firmware și verificată automat · Capitolul 6.3  
 
 ### **Modulul 7: Analizorul logic** · *în curând*
 *Eșantionare și Nyquist, praguri și masă, capturi automate cu sigrok-cli din Python și analizorul folosit ca oracol independent în pytest.*
 
-> * Capitolul 7.1: Analizorul logic: eșantionarea, Nyquist, pragurile, masa și prima captură  
-> * Capitolul 7.2: Capturi automate: sigrok-cli din Python, decodoare și timpi cu incertitudine  
-> * Capitolul 7.3: Practic: analizorul ca oracol automat în pytest  
+> * Sesiunea 36: Analizorul logic: eșantionarea, Nyquist, pragurile, masa și prima captură · Capitolul 7.1  
+> * Sesiunea 37: Capturi automate: sigrok-cli din Python, decodoare și timpi cu incertitudine · Capitolul 7.2  
+> * Sesiunea 38: Practic: analizorul ca oracol automat în pytest · Capitolul 7.3  
 
 ### **Modulul 8: Bancul HIL** · *în curând*
 *A doua placă ca generator de stimuli, o singură suită pentru tot bancul, raportul care compară rulări, sesiunea de test, Lab Note-ul și decizia.*
 
-> * Capitolul 8.1: A doua placă: generatorul de stimuli și testul bancului  
-> * Capitolul 8.2: Orchestrarea: o singură suită pentru tot bancul și raportul care compară rulări  
-> * Capitolul 8.3: Practic: sesiunea de banc, Lab Note-ul și decizia  
+> * Sesiunea 39: A doua placă: generatorul de stimuli și testul bancului · Capitolul 8.1  
+> * Sesiunea 40: Orchestrarea: o singură suită pentru tot bancul și raportul care compară rulări · Capitolul 8.2  
+> * Sesiunea 41: Practic: sesiunea de banc, Lab Note-ul și decizia · Capitolul 8.3  
 
 ---
 

@@ -349,7 +349,7 @@ export const COURSES_CATALOG = [
     track: 'wizard',
     featured: false,
     isPro: false,
-    // Ediție beta: Modulul 0 publicat; Modulele 1–8 urmează (lecțiile sunt doar în română)
+    // Ediție beta: Sesiunile 1–6 (Modulul 0) publicate; Sesiunile 7–41 urmează (lecțiile sunt doar în română)
     accent: '#0EA5A4',
     accentBg: 'linear-gradient(135deg, #0B1F2A 0%, #0F3D4A 55%, #0EA5A4 100%)',
     sessionsCount: 41,
@@ -357,8 +357,8 @@ export const COURSES_CATALOG = [
     levelNum: 2,
     levelRo: 'Începător → Intermediar',
     levelEn: 'Beginner → Intermediate',
-    formatRo: '9 Module · 41 Capitole · Beta',
-    formatEn: '9 Modules · 41 Chapters · Beta',
+    formatRo: '9 Module · 41 Sesiuni · Beta',
+    formatEn: '9 Modules · 41 Sessions · Beta',
     badgeRo: 'Hardware · HIL · Beta',
     badgeEn: 'Hardware · HIL · Beta',
     titleRo: 'Laboratorul Embedded & HIL',
@@ -370,29 +370,29 @@ export const COURSES_CATALOG = [
     tags: ['ESP32-S3', 'HIL', 'pytest + pyserial', 'Analizor logic'],
     syllabusRo: '/ro/sessions/embedded-hil/syllabus',
     syllabusEn: '/en/sessions/embedded-hil/syllabus',
-    firstLessonRo: '/ro/sessions/embedded-hil/session-0-0',
-    firstLessonEn: '/en/sessions/embedded-hil/session-0-0',
+    firstLessonRo: '/ro/sessions/embedded-hil/session-1',
+    firstLessonEn: '/en/sessions/embedded-hil/session-1',
     modulesRo: [
-      { num: 'M0', title: 'Fundamente', sessions: '0.0 – 0.5' },
-      { num: 'M1', title: 'Multimetrul UNI-T UT139C', sessions: '1.1 – 1.6' },
-      { num: 'M2', title: 'Lipirea', sessions: '2.1 – 2.6' },
-      { num: 'M3', title: 'Prototipare și pasive', sessions: '3.1 – 3.5' },
-      { num: 'M4', title: 'ESP32-S3 N16R8', sessions: '4.1 – 4.6' },
-      { num: 'M5', title: 'Convertorul de nivel', sessions: '5.1 – 5.3' },
-      { num: 'M6', title: 'Modulele MOSFET', sessions: '6.1 – 6.3' },
-      { num: 'M7', title: 'Analizorul logic', sessions: '7.1 – 7.3' },
-      { num: 'M8', title: 'Bancul HIL', sessions: '8.1 – 8.3' }
+      { num: 'M0', title: 'Fundamente', sessions: 'S1 – S6' },
+      { num: 'M1', title: 'Multimetrul UNI-T UT139C', sessions: 'S7 – S12' },
+      { num: 'M2', title: 'Lipirea', sessions: 'S13 – S18' },
+      { num: 'M3', title: 'Prototipare și pasive', sessions: 'S19 – S23' },
+      { num: 'M4', title: 'ESP32-S3 N16R8', sessions: 'S24 – S29' },
+      { num: 'M5', title: 'Convertorul de nivel', sessions: 'S30 – S32' },
+      { num: 'M6', title: 'Modulele MOSFET', sessions: 'S33 – S35' },
+      { num: 'M7', title: 'Analizorul logic', sessions: 'S36 – S38' },
+      { num: 'M8', title: 'Bancul HIL', sessions: 'S39 – S41' }
     ],
     modulesEn: [
-      { num: 'M0', title: 'Foundations', sessions: '0.0 – 0.5' },
-      { num: 'M1', title: 'The UNI-T UT139C multimeter', sessions: '1.1 – 1.6' },
-      { num: 'M2', title: 'Soldering', sessions: '2.1 – 2.6' },
-      { num: 'M3', title: 'Prototyping and passives', sessions: '3.1 – 3.5' },
-      { num: 'M4', title: 'ESP32-S3 N16R8', sessions: '4.1 – 4.6' },
-      { num: 'M5', title: 'The level shifter', sessions: '5.1 – 5.3' },
-      { num: 'M6', title: 'MOSFET modules', sessions: '6.1 – 6.3' },
-      { num: 'M7', title: 'The logic analyser', sessions: '7.1 – 7.3' },
-      { num: 'M8', title: 'The HIL bench', sessions: '8.1 – 8.3' }
+      { num: 'M0', title: 'Foundations', sessions: 'S1 – S6' },
+      { num: 'M1', title: 'The UNI-T UT139C multimeter', sessions: 'S7 – S12' },
+      { num: 'M2', title: 'Soldering', sessions: 'S13 – S18' },
+      { num: 'M3', title: 'Prototyping and passives', sessions: 'S19 – S23' },
+      { num: 'M4', title: 'ESP32-S3 N16R8', sessions: 'S24 – S29' },
+      { num: 'M5', title: 'The level shifter', sessions: 'S30 – S32' },
+      { num: 'M6', title: 'MOSFET modules', sessions: 'S33 – S35' },
+      { num: 'M7', title: 'The logic analyser', sessions: 'S36 – S38' },
+      { num: 'M8', title: 'The HIL bench', sessions: 'S39 – S41' }
     ]
   }
 ]
