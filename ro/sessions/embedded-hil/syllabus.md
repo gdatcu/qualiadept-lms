@@ -5,13 +5,14 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 - 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
 - 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
-- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 18 publicate) · 504 întrebări de verificare
+- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 23 publicate) · 504 întrebări de verificare
 - 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
   <a href="/downloads/embedded-hil/Modulul_0_Fundamente.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 0 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_1_UT139C.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 1 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_2_Lipirea.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 2 (Word)</a>
+  <a href="/downloads/embedded-hil/Modulul_3_Prototipare.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 3 (Word)</a>
   <a href="/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Lista de pregătire pentru laborator (Excel)</a>
 </div>
 
@@ -359,14 +360,78 @@ Fiecare sesiune are aceeași structură ca restul cursurilor QualiAdept: **supor
 >   * Unghiul QA  
 >
 
-### **Modulul 3: Prototipare și pasive** · *în curând*
+### **Modulul 3: Prototipare și pasive**
 *Breadboard-ul, cablurile și rezistorii ca piese reale: contacte, toleranțe, putere, pull-up și pull-down, divizorul pentru ADC, decuplarea și primul montaj măsurat.*
 
-> * Sesiunea 19: Breadboard-ul, cablurile DuPont și clemele crocodil · Capitolul 3.1  
-> * Sesiunea 20: Rezistorul ca piesă · Capitolul 3.2  
-> * Sesiunea 21: Rezistorii la lucru: limitarea curentului, pull-up și pull-down, divizorul pentru ADC · Capitolul 3.3  
-> * Sesiunea 22: Parazitii la prototip: decuplarea, masa comună, buclele de curent, viteza fronturilor · Capitolul 3.4  
-> * Sesiunea 23: Practic: ESP32-S3 pe breadboard, alimentarea și primul circuit măsurat · Capitolul 3.5  
+> * **[Sesiunea 19: Breadboard-ul, cablurile DuPont și clemele crocodil](/ro/sessions/embedded-hil/session-19)** · Capitolul 3.1 din volum  
+>   * Harta internă  
+>   * Contactul: un arc care strânge pinul  
+>   * Ce e un cablu DuPont  
+>   * Grosimea firului: AWG  
+>   * Bugetul de rezistență și căderea de tensiune  
+>   * Capacitatea dintre rânduri și inductanța firelor  
+>   * Clemele crocodil  
+>   * Organizarea: codul de culori  
+>   * Pe banc: verificările breadboard-ului și ale cablurilor  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 20: Rezistorul ca piesă](/ro/sessions/embedded-hil/session-20)** · Capitolul 3.2 din volum  
+>   * Tipurile de rezistori  
+>   * Codul culorilor  
+>   * Toleranța: valoarea e un interval  
+>   * De ce valorile sunt 1,0 – 2,2 – 4,7: seriile E  
+>   * Puterea nominală  
+>   * Autoîncălzirea: rezistența termică a corpului  
+>   * Coeficientul de temperatură (TCR)  
+>   * Ce poți verifica și ce nu  
+>   * Pe banc: verificările setului de rezistori  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 21: Rezistorii la lucru: limitarea curentului, pull-up și pull-down, divizorul pentru ADC](/ro/sessions/embedded-hil/session-21)** · Capitolul 3.3 din volum  
+>   * Pinul GPIO ca sursă de tensiune  
+>   * LED-ul ca prag  
+>   * De ce trebuie un rezistor  
+>   * Intrarea digitală: un observator care nu consumă  
+>   * Intrarea flotantă  
+>   * Pull-up și pull-down: arcul care ține starea  
+>   * Cât de mare poate fi pull-up-ul: fereastra  
+>   * Pull-up-ul intern al ESP32-S3  
+>   * De ce un divizor  
+>   * Pe banc: cele trei roluri, cu predicții  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 22: Parazitii la prototip: decuplarea, masa comună, buclele de curent, viteza fronturilor](/ro/sessions/embedded-hil/session-22)** · Capitolul 3.4 din volum  
+>   * Un cip nu consumă constant, ci în rafale  
+>   * De ce sursa îndepărtată nu poate servi rafala  
+>   * Condensatorul de decuplare: rezervorul de lângă consumator  
+>   * Condensatorul real: ESR, ESL și rezonanța proprie  
+>   * Unde pui condensatorul și ce fel  
+>   * Masa e referința față de care măsori  
+>   * Deplasarea masei: firul de masă e un fir ca oricare altul  
+>   * Masa în stea  
+>   * Curentul circulă mereu în buclă  
+>   * Aria buclei: inductanță și antenă  
+>   * Drumul curentului de întoarcere  
+>   * Frontul și timpul de urcare  
+>   * Oscilațiile (ringing) și amortizarea  
+>   * Ce semnale „suportă” breadboard-ul  
+>   * Regulile de montaj, într-o singură imagine  
+>   * Pe banc: ce poți măsura fără osciloscop  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 23: Practic: ESP32-S3 pe breadboard, alimentarea și primul circuit măsurat](/ro/sessions/embedded-hil/session-23)** · Capitolul 3.5 din volum  
+>   * Ce construim: un montaj de test, nu un produs  
+>   * Precondiții  
+>   * Planul de montaj și lista de legături  
+>   * Piesele care au sens  
+>   * O singură sursă: placa  
+>   * Inspecția înainte de alimentare  
+>   * Pornirea incrementală  
+>   * Predicții și măsurători  
+>   * A doua placă: ce depinde de placă și ce de montaj  
+>   * Fișa montajului (Lab Note)  
+>   * Unghiul QA  
+>
 
 ### **Modulul 4: ESP32-S3 N16R8** · *în curând*
 *Placa, ESP-IDF și primul test automat: GPIO, buton și întreruperi, ADC și calibrare, protocol serial, pytest + pyserial și un raport generat automat.*
