@@ -105,6 +105,18 @@ export function isPublicPremiumSyllabus(url = '') {
     return /\/premium\/[^/]+\/syllabus(?:\.html)?(?:[?#]|$)/.test(String(url || ''));
 }
 
+/** P2-3: "signed in" flag (no personal data) read by the early head script, and the page to return to after signing out. */
+export const SIGNED_IN_FLAG = 'qa_signed_in'
+export const POST_LOGOUT_KEY = 'qa_post_logout_path'
+
+/** P2-3: same-site /ro or /en page to go back to once Kinde's logout lands on "/", else null. */
+export function getPostLogoutRedirect(stored) {
+    if (typeof stored !== 'string') return null
+    const path = stored.split(/[?#]/)[0]
+    if (!/^\/(ro|en)(\/[\w\-./]*)?$/.test(path) || path.includes('..') || /\/auth(\.html)?$/.test(path)) return null
+    return path
+}
+
 /**
  * Update UI Auth Elements, Navigation Badges, and Premium Link Styling
  */
@@ -314,6 +326,14 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
                 );
                 return false;
             }
+            // P2-3: forget the signed-in flag and remember this page, so Kinde's logout brings the visitor back here
+            try {
+                if (typeof window !== 'undefined' && window.localStorage) {
+                    window.localStorage.removeItem(SIGNED_IN_FLAG)
+                    window.localStorage.setItem(POST_LOGOUT_KEY, pathname)
+                }
+                if (typeof document !== 'undefined') document.documentElement.classList.remove('qa-signed-in')
+            } catch {}
             if (kindeClient?.logout) await kindeClient.logout();
         } else {
             const authOptions = kindeAuthOptions(to, pathname);

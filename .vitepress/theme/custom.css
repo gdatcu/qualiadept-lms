@@ -2318,3 +2318,21 @@ html:not(.dark) .vp-code span[style*='--shiki-light:#E36209'] {
     flex-basis: 100%;
   }
 }
+
+/* P2-3 (22 Dec 2026): signed-in visitors never see guest-only buttons, not even for the 1-3 s
+   before Kinde answers. html.qa-signed-in and html.qa-auth-pending come from the early head
+   script (buildHelpers.mjs) and are corrected by index.mjs once Kinde has answered. */
+html.qa-signed-in a[href*="mode=register"],
+html.qa-signed-in .qa-mobile-signup,
+html.qa-signed-in .btn-start-free,
+html.qa-signed-in .btn-free-account,
+html.qa-signed-in .lesson-sync-btn {
+  display: none !important;
+}
+html.qa-auth-pending .VPNavBar a[href*="/auth"],
+html.qa-auth-pending .VPNavScreen a[href*="/auth"],
+html.qa-auth-pending .hero-note,
+html.qa-auth-pending .ch-note,
+html.qa-auth-pending .le-text {
+  visibility: hidden;
+}

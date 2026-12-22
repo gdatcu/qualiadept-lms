@@ -6,6 +6,7 @@ import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
 import { h, onMounted, watch, nextTick, defineAsyncComponent } from 'vue'
 import mediumZoom from 'medium-zoom'
 import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions, getPostAuthRedirect } from './utils.mjs'
+import { SIGNED_IN_FLAG, POST_LOGOUT_KEY, getPostLogoutRedirect } from './utils.mjs'
 import { trackEvent, KINDE_SOURCE_KEY } from './analytics.mjs'
 import ArticleInteractions from './components/ArticleInteractions.vue'
 import SidebarToggle from './components/SidebarToggle.vue'
@@ -299,9 +300,22 @@ export default {
                     window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
                 }
 
+                // P2-3: keep the signed-in flag (no personal data) in step with Kinde, for the early head script
+                try {
+                    if (isAuth) window.localStorage.setItem(SIGNED_IN_FLAG, '1')
+                    else window.localStorage.removeItem(SIGNED_IN_FLAG)
+                } catch {}
+                document.documentElement.classList.toggle('qa-signed-in', Boolean(isAuth))
+
                 // After OAuth callback on root (/), go back to the page and language the visitor started from (P1-3), else /ro/
                 if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
-                    const target = postAuthTarget || '/ro/'
+                    // P2-3: after signing out, back to the page the visitor signed out from
+                    let afterLogout = null
+                    try {
+                        afterLogout = isAuth ? null : getPostLogoutRedirect(window.localStorage.getItem(POST_LOGOUT_KEY))
+                        window.localStorage.removeItem(POST_LOGOUT_KEY)
+                    } catch {}
+                    const target = postAuthTarget || afterLogout || '/ro/'
                     if (router?.go) {
                         router.go(target)
                     } else {
@@ -322,6 +336,7 @@ export default {
                         doc: document
                     })
                     window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
+                    document.documentElement.classList.remove('qa-auth-pending')
                 }
 
                 setTimeout(applyUI, 100)
@@ -347,6 +362,7 @@ export default {
                 }
             } catch (error) {
                 console.error("Eroare la paznicul Kinde:", error)
+                document.documentElement.classList.remove('qa-auth-pending')
             }
         }
     }
