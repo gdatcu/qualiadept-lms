@@ -213,6 +213,8 @@ Ce putem spune cu prudență:
 - diferența exactă **depinde de model** și de tipul textului (diacriticele, termenii tehnici, codul și JSON-ul se tokenizează diferit);
 - singura cifră corectă pentru contul tău e cea **măsurată** cu tokenizer-ul modelului pe care îl folosești.
 
+**Un reper măsurat de noi.** Pe cele 5 prompturi din Lab 1.1 (`labs/m1/prompts.ro.md` față de `prompts.en.md`), la 22 decembrie 2026, tokenizer-ul OpenAI pentru modelele GPT-6.x a numărat **1.027** de tokeni în română față de **816** în engleză (**+26%**), iar API-ul Gemini **1.058** față de **866** (**+22%**). Pe tokenizer-ul OpenAI mai vechi (GPT-4) diferența era **+39%**, iar estimarea „caractere / 4” dădea aproape egalitate (855 față de 858). E o singură măsurătoare, pe circa 1.000 de tokeni: îți arată ordinul de mărime, nu înlocuiește cifra măsurată de tine pe modelul tău.
+
 Practic: nu e nevoie să scrii totul în engleză. Pentru conversații scurte, diferența e de cenți sau mai puțin. Pentru instrucțiuni lungi, refolosite de sute de ori (fișiere de reguli pentru agenți, system prompts, șabloane), merită să măsori ambele variante și să alegi informat.
 
 ::: tip 💡 Cum măsori, nu ghicești

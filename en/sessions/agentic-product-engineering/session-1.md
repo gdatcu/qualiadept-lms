@@ -213,6 +213,8 @@ What we can say with caution:
 - the exact difference **depends on the model** and on the type of text (diacritics, technical terms, code and JSON tokenize differently);
 - the only correct number for your account is the one **measured** with the tokenizer of the model you use.
 
+**A reference point we measured.** On the 5 prompts from Lab 1.1 (`labs/m1/prompts.ro.md` versus `prompts.en.md`), on 22 December 2026, OpenAI's tokenizer for the GPT-6.x models counted **1,027** tokens in Romanian versus **816** in English (**+26%**), and the Gemini API **1,058** versus **866** (**+22%**). On OpenAI's older tokenizer (GPT-4) the difference was **+39%**, while the "characters / 4" estimate showed almost a tie (855 versus 858). It is a single measurement, on about 1,000 tokens: it shows the order of magnitude, it doesn't replace the number you measure on your own model.
+
 In practice: there's no need to write everything in English. For short conversations, the difference is a few cents or less. For long instructions reused hundreds of times (rule files for agents, system prompts, templates), it's worth measuring both versions and choosing in an informed way.
 
 ::: tip 💡 Measure, don't guess
