@@ -565,6 +565,17 @@ export default defineConfig({
                 { text: 'Sesiunea 5: Semnale, RMS & True RMS', link: '/ro/sessions/embedded-hil/session-5' },
                 { text: 'Sesiunea 6: ESD și siguranța la banc', link: '/ro/sessions/embedded-hil/session-6' }
               ]
+            },
+            {
+              text: 'Modulul 1: Multimetrul UNI-T UT139C',
+              items: [
+                { text: 'Sesiunea 7: Arhitectura, bornele & siguranța', link: '/ro/sessions/embedded-hil/session-7' },
+                { text: 'Sesiunea 8: Tensiune: DCV, ACV & impedanța', link: '/ro/sessions/embedded-hil/session-8' },
+                { text: 'Sesiunea 9: Curent: șunt, burden & ESP32', link: '/ro/sessions/embedded-hil/session-9' },
+                { text: 'Sesiunea 10: Rezistență, continuitate & diode', link: '/ro/sessions/embedded-hil/session-10' },
+                { text: 'Sesiunea 11: Capacitate, Hz, REL/HOLD/MINMAX', link: '/ro/sessions/embedded-hil/session-11' },
+                { text: 'Sesiunea 12: Incertitudine, CAT & mentenanță', link: '/ro/sessions/embedded-hil/session-12' }
+              ]
             }
           ],
           '/ro/sessions/linux-for-testing/': [
@@ -962,6 +973,17 @@ export default defineConfig({
                 { text: 'Session 4: Units, prefixes, logs & dB', link: '/en/sessions/embedded-hil/session-4' },
                 { text: 'Session 5: Signals, RMS & True RMS', link: '/en/sessions/embedded-hil/session-5' },
                 { text: 'Session 6: ESD and bench safety', link: '/en/sessions/embedded-hil/session-6' }
+              ]
+            },
+            {
+              text: 'Module 1: The UNI-T UT139C multimeter',
+              items: [
+                { text: 'Session 7: Architecture, jacks & safety', link: '/en/sessions/embedded-hil/session-7' },
+                { text: 'Session 8: Voltage: DCV, ACV & impedance', link: '/en/sessions/embedded-hil/session-8' },
+                { text: 'Session 9: Current: shunt, burden & ESP32', link: '/en/sessions/embedded-hil/session-9' },
+                { text: 'Session 10: Resistance, continuity & diodes', link: '/en/sessions/embedded-hil/session-10' },
+                { text: 'Session 11: Capacitance, Hz, REL/HOLD/MINMAX', link: '/en/sessions/embedded-hil/session-11' },
+                { text: 'Session 12: Uncertainty, CAT & maintenance', link: '/en/sessions/embedded-hil/session-12' }
               ]
             }
           ],

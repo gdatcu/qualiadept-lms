@@ -416,7 +416,7 @@ Când tai pinii cu **cleștele sfic**, capetele zboară cu viteză. **Ochelari d
 
 ### 11.3 Ce urmează
 
-Cu această sesiune se încheie Modulul 0. Urmează Modulul 1, multimetrul UNI-T UT139C (Sesiunea 7, în curând); [programa](/ro/sessions/embedded-hil/syllabus) arată ce vine.
+Cu această sesiune se încheie Modulul 0. Urmează Modulul 1, multimetrul UNI-T UT139C: în [Sesiunea 7: Arhitectura internă, bornele și siguranța](/ro/sessions/embedded-hil/session-7) deschidem aparatul (pe hârtie) și vedem ce e în spatele fiecărei borne.
 
 ## Capitolul Bonus: O scânteie și un mediu favorabil 🕰️ {#capitolul-bonus}
 
@@ -517,4 +517,4 @@ U = E · d = 10⁹ × 3 × 10⁻⁹ = **3 V**.
 ---
 
 - ⬅️ [Sesiunea 5: Semnale: sinus, frecvență, fază, RMS și factorul de creastă](/ro/sessions/embedded-hil/session-5)
-- ➡️ **Urmează:** Modulul 1, multimetrul UNI-T UT139C (în curând). [Programa cursului](/ro/sessions/embedded-hil/syllabus)
+- ➡️ **Sesiunea următoare:** [Sesiunea 7: Arhitectura internă, bornele și siguranța](/ro/sessions/embedded-hil/session-7)

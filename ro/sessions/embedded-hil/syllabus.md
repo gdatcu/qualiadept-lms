@@ -5,11 +5,12 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 - 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
 - 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
-- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 6 publicate) · 504 întrebări de verificare
+- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 12 publicate) · 504 întrebări de verificare
 - 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
   <a href="/downloads/embedded-hil/Modulul_0_Fundamente.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 0 (Word)</a>
+  <a href="/downloads/embedded-hil/Modulul_1_UT139C.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 1 (Word)</a>
   <a href="/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Lista de pregătire pentru laborator (Excel)</a>
 </div>
 
@@ -188,15 +189,95 @@ Fiecare sesiune are aceeași structură ca restul cursurilor QualiAdept: **supor
 >   * Pe banc și unghiul QA  
 >
 
-### **Modulul 1: Multimetrul UNI-T UT139C** · *în curând*
+### **Modulul 1: Multimetrul UNI-T UT139C**
 *Aparatul pe dinăuntru și cum îl folosești fără să te mintă: convertorul, bornele, siguranțele, tensiune, curent, rezistență, capacitate, frecvență, incertitudine și categorii CAT.*
 
-> * Sesiunea 7: Arhitectura internă, bornele și siguranța · Capitolul 1.1  
-> * Sesiunea 8: Tensiune: DCV, ACV, mV, impedanța de intrare și cuplajul AC · Capitolul 1.2  
-> * Sesiunea 9: Curent: șuntul, burden voltage, siguranțele și consumul ESP32 · Capitolul 1.3  
-> * Sesiunea 10: Rezistență, continuitate și diode · Capitolul 1.4  
-> * Sesiunea 11: Capacitate, frecvență, factor de umplere, REL, HOLD și MIN/MAX · Capitolul 1.5  
-> * Sesiunea 12: Incertitudine, categorii CAT și mentenanță · Capitolul 1.6  
+> * **[Sesiunea 7: Arhitectura internă, bornele și siguranța](/ro/sessions/embedded-hil/session-7)** · Capitolul 1.1 din volum  
+>   * Ce face, de fapt, un instrument de măsură  
+>   * Schema-bloc: drumul semnalului prin aparat  
+>   * Convertorul analog-digital: cum devine o tensiune un număr  
+>   * Count, cifre și rezoluție  
+>   * Bornele: patru intrări, patru drumuri  
+>   * Siguranțele fuzibile: un punct slab, construit intenționat  
+>   * Protecția PTC pe borna V/Ω  
+>   * Categoriile de măsurare (CAT)  
+>   * Alimentarea, autotestul și obiceiurile de folosire  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 8: Tensiune: DCV, ACV, mV, impedanța de intrare și cuplajul AC](/ro/sessions/embedded-hil/session-8)** · Capitolul 1.2 din volum  
+>   * Ce înseamnă „a măsura tensiune”  
+>   * Domeniile UT139C și divizorul de intrare  
+>   * Impedanța de intrare  
+>   * Echivalentul Thévenin: orice circuit, văzut din două puncte  
+>   * Loading effect, în forma generală  
+>   * Intrarea flotantă: de ce aparatul „vede” tensiuni unde nu e nimic  
+>   * Domeniul de mV: când măsori căderi mici  
+>   * ACV: ce adaugă aparatul față de Sesiunea 5  
+>   * Cuplajul AC: condensatorul care blochează DC-ul  
+>   * Citirea liniei de precizie (pe scurt; detaliile în Sesiunea 12)  
+>   * Procedura corectă de măsurare a tensiunii  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 9: Curent: șuntul, burden voltage, siguranțele și consumul ESP32](/ro/sessions/embedded-hil/session-9)** · Capitolul 1.3 din volum  
+>   * De ce în serie: curentul e „prin”, nu „între”  
+>   * Șuntul: cum devine curentul o tensiune  
+>   * Burden voltage: ampermetrul „fură” tensiune  
+>   * Alegerea poziției: rezoluție contra burden  
+>   * Siguranțele în practică și limita de timp la curenți mari  
+>   * Curentul AC (pe scurt)  
+>   * Consumul ESP32-S3: ce spune datasheet-ul  
+>   * Șuntul extern: curent măsurat ca tensiune  
+>   * Procedura corectă de măsurare a curentului  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 10: Rezistență, continuitate și diode](/ro/sessions/embedded-hil/session-10)** · Capitolul 1.4 din volum  
+>   * Cum măsoară aparatul rezistența  
+>   * Domeniile și precizia (UT139C)  
+>   * Erorile de sondă și de degete  
+>   * Măsurarea în circuit  
+>   * Funcția de continuitate: un ohmmetru cu sonerie  
+>   * Conductori, izolatori și semiconductori  
+>   * Doparea: electroni în plus și goluri  
+>   * Joncțiunea PN  
+>   * Caracteristica I–U și tensiunea directă  
+>   * Ce face aparatul  
+>   * Semnătura de diodă a unui pin de microcontroler  
+>   * Procedura corectă  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 11: Capacitate, frecvență, factor de umplere, REL, HOLD și MIN/MAX](/ro/sessions/embedded-hil/session-11)** · Capitolul 1.5 din volum  
+>   * Creșterea exponențială: când schimbarea e proporțională cu ce ai deja  
+>   * Numărul e  
+>   * Funcția exponențială eˣ și de ce e specială  
+>   * Logaritmul natural ln  
+>   * Încărcarea RC: de unde vine formula  
+>   * Formula exactă a diodei (datoria din Sesiunea 10)  
+>   * Condensatorul  
+>   * Cum măsoară aparatul capacitatea  
+>   * Frecvențmetrul  
+>   * Factorul de umplere (%)  
+>   * REL: măsurarea relativă  
+>   * HOLD: îngheață afișajul  
+>   * MIN/MAX: extremele citirilor  
+>   * Pe banc și unghiul QA  
+>
+> * **[Sesiunea 12: Incertitudine, categorii CAT și mentenanță](/ro/sessions/embedded-hil/session-12)** · Capitolul 1.6 din volum  
+>   * Eroarea: sistematică și aleatorie  
+>   * Media și abaterea standard  
+>   * Eroarea standard a mediei: de ce ajută să repeți măsurarea  
+>   * Ce e incertitudinea  
+>   * Combinarea incertitudinilor: în cuadratură  
+>   * Bugetul de incertitudine  
+>   * Termenul în digiți: de ce contează unde ești pe domeniu  
+>   * Regula de decizie: banda de gardă și TUR  
+>   * Calibrare, verificare și etalonul de control  
+>   * Condițiile de lucru (manual UT139C)  
+>   * Ce testează de fapt o categorie  
+>   * Arcul electric și de ce aparatul trebuie să-l suporte  
+>   * Rutina de îngrijire (din manual)  
+>   * Obiceiuri de păstrare (recomandări generale)  
+>   * Pe banc și unghiul QA  
+>
 
 ### **Modulul 2: Lipirea** · *în curând*
 *De la fizica lipiturii la procedură: letconul FNIRSI HS-02A, aliajul și fluxul, vârfurile și masa termică, dezlipirea cu tresă, bancul și sculele, barele de pini pe ESP32-S3.*
