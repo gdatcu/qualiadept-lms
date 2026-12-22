@@ -98,6 +98,14 @@ This course transforms abstract concepts into solid technical knowledge, explain
 * **Chapter 6:** The Big Picture — What Happens in the Millisecond You Press Enter in a Browser.
 * **Bonus Chapter:** When Data, Keys, and Machine Intelligence Went Wrong.
 
+## Next step: from theory to the bench 🔬
+
+::: tip 💡 The Embedded & HIL Lab
+While building this course, I realised that **hardware matters more today than ever**. Here you learn how transistors, memory, logic gates and interrupts work. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you put them on the bench: measure them with a multimeter and a logic analyser, drive them from an ESP32-S3 and test them automatically with pytest. Combining software with hardware, with a QA mindset, makes us more resilient.
+
+The course is free (lessons in Romanian). Its syllabus shows, for each session here, where to continue on the bench.
+:::
+
 ## Resources
 
 * [Download the PDF version of the syllabus](/pdfs/sessions/it-made-easy/syllabus-en.pdf)

@@ -23,6 +23,29 @@ Cursul pornește de la **legea lui Ohm** și ajunge la un **banc HIL (hardware-i
 
 Regula cursului: **niciun concept fără definiție**. Fiecare noțiune de matematică sau fizică primește o analogie, o figură, formula citită cu voce tare și un exemplu cu numere, înainte de prima folosire. Formulele sunt scrise ca text simplu, ca să le poți copia corect.
 
+::: info 💬 De ce există acest curs
+Când am construit cursul [IT-ul pe Înțelesul Tuturor](/ro/sessions/it-made-easy/syllabus), am realizat ceva: **hardware-ul contează astăzi mai mult ca oricând**. Software-ul pe care îl testăm nu mai stă doar într-un browser sau pe un server. Rulează pe plăci, senzori și cipuri, de la telefon la mașină și la dispozitivele din casă.
+
+Laboratorul Embedded & HIL este pasul următor. Acolo am explicat cum funcționează tranzistorul, memoria sau o întrerupere; aici le pui pe banc, cu un multimetru, un ESP32-S3 și un analizor logic. Cred că un tester care poate combina software-ul cu hardware-ul pe care rulează, cu aceeași mentalitate de QA, devine **mai rezilient**: găsește defecte pe care alții nu le văd și rămâne relevant oricât s-ar schimba tehnologia.
+
+— George Datcu
+:::
+
+### Legătura cu „IT-ul pe Înțelesul Tuturor”
+
+Nu e obligatoriu să parcurgi întâi celălalt curs, dar te ajută: acolo afli **ce** face fiecare componentă, aici **o măsori și o testezi**.
+
+| În IT-ul pe Înțelesul Tuturor | Continui aici, pe banc |
+|---|---|
+| [Sesiunea 1: Procesorul și tranzistorul](/ro/sessions/it-made-easy/session-1) | [Sesiunea 2: curent, tensiune și legea lui Ohm](/ro/sessions/embedded-hil/session-2) · Sesiunea 33: MOSFET-ul ca întrerupător · Sesiunea 24: cipul, modulul și placa ESP32-S3 |
+| [Sesiunea 2: Memoria, Flash-ul și BIOS-ul](/ro/sessions/it-made-easy/session-2) | [Sesiunea 4: prefixele binare (KiB, MiB)](/ro/sessions/embedded-hil/session-4) · Sesiunea 24: Flash-ul și PSRAM-ul de pe ESP32-S3 |
+| [Sesiunea 3: Binar, porți logice și eșantionare](/ro/sessions/it-made-easy/session-3) | [Sesiunea 5: semnale, frecvență și PWM](/ro/sessions/embedded-hil/session-5) · Sesiunea 30: nivelurile logice 3,3 V / 5 V · Sesiunea 36: eșantionarea și Nyquist la analizorul logic |
+| [Sesiunea 4: Drivere și întreruperi](/ro/sessions/it-made-easy/session-4) | Sesiunea 26: GPIO, butonul și întreruperile din firmware |
+| [Sesiunea 5: Compilare și execuție](/ro/sessions/it-made-easy/session-5) | Sesiunea 25: ESP-IDF, compilarea și încărcarea primului program |
+| [Sesiunea 6: Periferice și audio digital](/ro/sessions/it-made-easy/session-6) | Sesiunea 27: convertorul analog-digital (ADC) și calibrarea |
+
+Sesiunile fără link sunt încă în pregătire; apar pe măsură ce sunt publicate.
+
 ## **🧪 Ediție beta: ce înseamnă** {#editie-beta}
 
 Cursul e scris și verificat pe documentație (fișe tehnice, manuale), iar codul a fost verificat pe simulări. **Nu a fost încă rulat integral pe hardware.** Concret:
