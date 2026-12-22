@@ -5,7 +5,7 @@ description: "A free lab course for testers: the multimeter, the soldering iron,
 
 - 🔬 **Format:** written Lab Notes with analogies, figures, formulas read step by step and bench experiments
 - 🎯 **Level:** Beginner → intermediate (manual QA, QA automation, anyone who wants to test hardware)
-- ⏱️ **Length:** 9 modules · 41 sessions (first 6 published) · 504 self-check questions
+- ⏱️ **Length:** 9 modules · 41 sessions (first 12 published) · 504 self-check questions
 - 🌐 **Language:** the lessons are in **Romanian**; this syllabus and the chapter summaries are in English
 
 ---
@@ -57,15 +57,15 @@ The course has been written and checked against datasheets and manuals, and its 
 > * **[Session 5: Signals: sine, frequency, phase, RMS and crest factor](/en/sessions/embedded-hil/session-5)** · [Romanian lesson](/ro/sessions/embedded-hil/session-5)  
 > * **[Session 6: ESD and bench safety](/en/sessions/embedded-hil/session-6)** · [Romanian lesson](/ro/sessions/embedded-hil/session-6)  
 
-### **Module 1: The UNI-T UT139C multimeter** · *coming soon*
+### **Module 1: The UNI-T UT139C multimeter**
 *The instrument from the inside and how to use it without being misled: the converter, jacks, fuses, voltage, current, resistance, capacitance, frequency, uncertainty and CAT ratings.*
 
-> * Session 7: Internal architecture, jacks and safety  
-> * Session 8: Voltage: DCV, ACV, mV, input impedance and AC coupling  
-> * Session 9: Current: the shunt, burden voltage, fuses and ESP32 consumption  
-> * Session 10: Resistance, continuity and diodes  
-> * Session 11: Capacitance, frequency, duty cycle, REL, HOLD and MIN/MAX  
-> * Session 12: Uncertainty, CAT categories and maintenance  
+> * **[Session 7: Internal architecture, jacks and safety](/en/sessions/embedded-hil/session-7)** · [Romanian lesson](/ro/sessions/embedded-hil/session-7)  
+> * **[Session 8: Voltage: DCV, ACV, mV, input impedance and AC coupling](/en/sessions/embedded-hil/session-8)** · [Romanian lesson](/ro/sessions/embedded-hil/session-8)  
+> * **[Session 9: Current: the shunt, burden voltage, fuses and ESP32 consumption](/en/sessions/embedded-hil/session-9)** · [Romanian lesson](/ro/sessions/embedded-hil/session-9)  
+> * **[Session 10: Resistance, continuity and diodes](/en/sessions/embedded-hil/session-10)** · [Romanian lesson](/ro/sessions/embedded-hil/session-10)  
+> * **[Session 11: Capacitance, frequency, duty cycle, REL, HOLD and MIN/MAX](/en/sessions/embedded-hil/session-11)** · [Romanian lesson](/ro/sessions/embedded-hil/session-11)  
+> * **[Session 12: Uncertainty, CAT categories and maintenance](/en/sessions/embedded-hil/session-12)** · [Romanian lesson](/ro/sessions/embedded-hil/session-12)  
 
 ### **Module 2: Soldering** · *coming soon*
 *From the physics of a joint to a procedure: the FNIRSI HS-02A iron, alloy and flux, tips and thermal mass, desoldering with wick, the bench and tools, pin headers on the ESP32-S3.*

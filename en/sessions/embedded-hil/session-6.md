@@ -23,4 +23,4 @@ Electrostatic discharge and bench safety: how your body charges to thousands of 
 
 ---
 
-- ➡️ **Next:** Module 1, the UNI-T UT139C multimeter (Session 7, coming soon). See the [syllabus](/en/sessions/embedded-hil/syllabus).
+- ➡️ **Next:** [Session 7: Internal architecture, jacks and safety](/en/sessions/embedded-hil/session-7)
