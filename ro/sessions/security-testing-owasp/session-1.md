@@ -49,7 +49,7 @@ Niciunul dintre aceste teste nu pune întrebările care contează pentru securit
 Toate aceste scenarii sunt **comportament neintenționat**. Nimeni nu le-a scris în user story, deci nimeni nu le-a testat. Exact acolo apar vulnerabilitățile.
 
 ![Foto 1 — Bletchley Park, sediul spărgătorilor de coduri britanici](/images/sessions/security-testing-owasp/photos/sec_s1_bletchley.jpg)
-<span class="image-caption">**Foto 1** — Conacul de la Bletchley Park, sediul spărgătorilor de coduri britanici în al Doilea Război Mondial. Acolo s-a demonstrat la scară mare ideea care stă la baza testării de securitate: un sistem se evaluează gândind ca adversarul, nu ca proiectantul. Sursa: DeFacto, Wikimedia Commons, licență CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Bletchley_Park_Mansion.jpg).</span>
+<span class="image-caption">**Foto 1** — Conacul de la Bletchley Park, sediul spărgătorilor de coduri britanici în al Doilea Război Mondial. Acolo s-a demonstrat la scară mare ideea care stă la baza testării de securitate: un sistem se evaluează gândind ca adversarul, nu ca proiectantul. Sursa: DeFacto, Wikimedia Commons, licență CC BY-SA 4.0 ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bletchley_Park_Mansion.jpg)).</span>
 
 ![Fig. 1 — Ce acoperă testele funcționale și ce rămâne descoperit](/images/sessions/security-testing-owasp/sec_s1/fig01_functional_vs_security.png)
 <span class="image-caption">**Fig. 1** — Ce acoperă testele funcționale și ce rămâne descoperit:</span>
@@ -100,7 +100,7 @@ Pentesterul este ca echipa de pompieri care face un exercițiu complet o dată p
 - **Control** (*control, countermeasure*): măsura care reduce riscul: verificarea tenant-ului, limitarea numărului de cereri, un header de securitate.
 
 ![Foto 2 — O mașină Enigma](/images/sessions/security-testing-owasp/photos/sec_s1_enigma.jpg)
-<span class="image-caption">**Foto 2** — O mașină de criptare Enigma. Un detaliu de design (o literă nu era niciodată criptată în ea însăși) a fost o **vulnerabilitate**; metodele criptanaliștilor care au folosit-o au fost **exploit-ul**. Diferența dintre cei doi termeni contează și în rapoartele tale. Sursa: Robert-brook, Wikimedia Commons, licență CC0 (dedicare în domeniul public) (https://commons.wikimedia.org/wiki/File:An_Enigma_machine.jpg).</span>
+<span class="image-caption">**Foto 2** — O mașină de criptare Enigma. Un detaliu de design (o literă nu era niciodată criptată în ea însăși) a fost o **vulnerabilitate**; metodele criptanaliștilor care au folosit-o au fost **exploit-ul**. Diferența dintre cei doi termeni contează și în rapoartele tale. Sursa: Robert-brook, Wikimedia Commons, licență CC0 (dedicare în domeniul public) ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:An_Enigma_machine.jpg)).</span>
 
 ![Fig. 2 — Lanțul amenințare → vulnerabilitate → impact și locul controlului](/images/sessions/security-testing-owasp/sec_s1/fig02_risk_chain.png)
 <span class="image-caption">**Fig. 2** — Lanțul amenințare → vulnerabilitate → impact și locul controlului:</span>
@@ -152,7 +152,7 @@ Gândește-te la ultima aplicație pe care ai testat-o. Scrie trei scenarii de *
 - Fiecare categorie grupează **mai multe CWE-uri**. De exemplu, Broken Access Control include IDOR, lipsa verificărilor de rol, CORS greșit configurat, path traversal și altele.
 
 ![Foto 3 — Prezentare la conferința OWASP AppSec Denver](/images/sessions/security-testing-owasp/photos/sec_s1_owasp.jpg)
-<span class="image-caption">**Foto 3** — O prezentare la conferința OWASP AppSec din Denver. OWASP este o comunitate deschisă: standardele pe care le folosim în curs sunt scrise și revizuite de voluntari din toată lumea, iar conferințele AppSec sunt locul unde se discută noile tehnici. Sursa: Nan Palmero from San Antonio, TX, USA, Wikimedia Commons, licență CC BY 2.0 (https://commons.wikimedia.org/wiki/File:John_Dickson_at_OWASP_AppSec_Denver_(15289106595).jpg).</span>
+<span class="image-caption">**Foto 3** — O prezentare la conferința OWASP AppSec din Denver. OWASP este o comunitate deschisă: standardele pe care le folosim în curs sunt scrise și revizuite de voluntari din toată lumea, iar conferințele AppSec sunt locul unde se discută noile tehnici. Sursa: Nan Palmero from San Antonio, TX, USA, Wikimedia Commons, licență CC BY 2.0 ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Dickson_at_OWASP_AppSec_Denver_%2815289106595%29.jpg)).</span>
 
 ### 2.2 Ediția 2021 și ediția 2025: maparea folosită în curs
 
@@ -326,7 +326,7 @@ npm ci                          # instalează exact versiunile din package-lock.
 npm start                       # http://localhost:3000, modul vulnerable (implicit)
 ```
 
-La pornire, serverul îți spune pe ce adresă ascultă și în ce mod rulează (ieșirea reală din CI, rularea https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329303):
+La pornire, serverul îți spune pe ce adresă ascultă și în ce mod rulează (ieșirea reală din CI, [rularea 48085329303 din GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329303)):
 
 ```text
 FinPulse 1.0.0 listening on http://127.0.0.1:3000 (bind 127.0.0.1) – mode:
@@ -512,7 +512,7 @@ Un lăcătuș poate deschide aproape orice ușă. Când îl chemi tu, la ușa ta
 :::
 
 ![Foto 4 — Un set de unelte pentru deschiderea încuietorilor](/images/sessions/security-testing-owasp/photos/sec_s1_lockpick.jpg)
-<span class="image-caption">**Foto 4** — Un set de unelte de lăcătușerie (*lock picks*). Uneltele sunt aceleași pentru profesionist și pentru spărgător; ce le deosebește este autorizarea. Sursa: Sohc4, Wikimedia Commons, licență domeniu public (https://commons.wikimedia.org/wiki/File:Lockpicking_Pickset.jpg).</span>
+<span class="image-caption">**Foto 4** — Un set de unelte de lăcătușerie (*lock picks*). Uneltele sunt aceleași pentru profesionist și pentru spărgător; ce le deosebește este autorizarea. Sursa: Sohc4, Wikimedia Commons, licență domeniu public ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lockpicking_Pickset.jpg)).</span>
 
 ::: info 🧪 Exercițiu de reflexie
 Colegul tău îți spune: „Am observat că aplicația unui furnizor pe care o folosim are id-uri secvențiale în URL. Hai să încercăm două-trei id-uri ca să vedem dacă merge, ca să le putem spune exact ce să repare.” Ce îi răspunzi? Ce pași concreți propui în loc, ca problema să ajungă totuși la furnizor?
@@ -535,7 +535,7 @@ Regula de aur a granițelor de încredere: **la fiecare traversare, partea care 
 - **Re-validează:** datele au tipul, formatul, lungimea și valorile permise? Câmpurile în plus sunt respinse?
 
 ![Foto 5 — Zidurile cetății Carcassonne](/images/sessions/security-testing-owasp/photos/sec_s1_carcassonne.jpg)
-<span class="image-caption">**Foto 5** — Zidurile cetății Carcassonne (Franța). Fiecare poartă dintr-un zid este o graniță de încredere: cine trece este verificat din nou, chiar dacă a trecut deja de zidul exterior. Este ideea de *apărare în adâncime* pe care o aplici și la API-uri. Sursa: Krzysztof Golik, Wikimedia Commons, licență CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Ramparts_of_the_historic_fortified_city_of_Carcassone_05.jpg).</span>
+<span class="image-caption">**Foto 5** — Zidurile cetății Carcassonne (Franța). Fiecare poartă dintr-un zid este o graniță de încredere: cine trece este verificat din nou, chiar dacă a trecut deja de zidul exterior. Este ideea de *apărare în adâncime* pe care o aplici și la API-uri. Sursa: Krzysztof Golik, Wikimedia Commons, licență CC BY-SA 4.0 ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ramparts_of_the_historic_fortified_city_of_Carcassone_05.jpg)).</span>
 
 ![Fig. 9 — Granița de încredere principală și ce o traversează](/images/sessions/security-testing-owasp/sec_s1/fig09_trust_boundary.png)
 <span class="image-caption">**Fig. 9** — Granița de încredere principală și ce o traversează:</span>
@@ -624,7 +624,7 @@ STRIDE a fost propus în 1999 la Microsoft de **Loren Kohnfelder** și **Praerit
 O altă tehnică veche și utilă vine de la criptograful **Bruce Schneier**, care a popularizat în 1999 **arborii de atac** (*attack trees*): scopul atacatorului este rădăcina („citesc rapoartele altui tenant”), iar ramurile sunt căile alternative prin care îl poate atinge (schimb id-ul, refolosesc un token vechi, exploatez un export). Un arbore de atac și STRIDE se completează: STRIDE găsește amenințările, arborele arată căile.
 
 ![Foto 6 — Bruce Schneier](/images/sessions/security-testing-owasp/photos/sec_s1_schneier.jpg)
-<span class="image-caption">**Foto 6** — Bruce Schneier, criptograf și autor, la conferința linux.conf.au 2008. Arborii lui de atac (1999) sunt și azi o tehnică de bază în threat modeling. Sursa: Daniel, Wikimedia Commons, licență CC BY-SA 2.0 (https://commons.wikimedia.org/wiki/File:Bruce_Schneier,_LCA_2008.jpg).</span>
+<span class="image-caption">**Foto 6** — Bruce Schneier, criptograf și autor, la conferința linux.conf.au 2008. Arborii lui de atac (1999) sunt și azi o tehnică de bază în threat modeling. Sursa: Daniel, Wikimedia Commons, licență CC BY-SA 2.0 ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bruce_Schneier,_LCA_2008.jpg)).</span>
 
 ### 6.2 Cele șase litere, din perspectiva QA
 
@@ -954,7 +954,7 @@ Inventarul de mai sus trimite o singură cerere `GET` pe fiecare rută, fără p
 
 **Recomandare de remediere:** verificarea rolului pe server pentru toate rutele `/api/v1/admin/*` (de exemplu, un middleware comun `requireRole('admin')`), filtrarea exportului după `tenantId`-ul utilizatorului autentificat și un eveniment de audit pentru fiecare export. Adăugarea unui test de regresie automat (vezi Capitolul 9).
 
-**Retest:** în `FINPULSE_MODE=secure`, ambele cereri primesc `403` pentru viewer → **remediat (verificat)**. Testul Playwright `viewer primește 403 pe rutele /api/v1/admin/*` trece în modul securizat (rularea https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083).
+**Retest:** în `FINPULSE_MODE=secure`, ambele cereri primesc `403` pentru viewer → **remediat (verificat)**. Testul Playwright `viewer primește 403 pe rutele /api/v1/admin/*` trece în modul securizat ([rularea 48085329083 din GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083)).
 :::
 
 > 💡 Știai că? Scorul de mai sus a fost calculat cu codul oficial al calculatorului FIRST: `PR:L` (orice utilizator autentificat), `VC:H` (confidențialitate pierdută complet pentru datele expuse), `VI:N` și `VA:N` (exportul nu modifică și nu blochează nimic). Dacă exportul ar fi permis și ștergerea utilizatorilor (`DELETE /admin/users/:id`), `VI` ar deveni `H`, iar scorul ar crește. Experimentează în calculator: așa înveți ce contează pentru severitate.
@@ -1046,7 +1046,7 @@ npx playwright test tests/s1 --project=secure      # SECURE_URL, implicit :3001
 npx playwright test tests/s1 --project=vulnerable  # VULN_URL, implicit :3000
 ```
 
-> 💡 Știai că? În pipeline-ul cursului, cele 3 teste din acest fișier **trec** pe laboratorul securizat (rularea https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083, 239/239 de teste verzi pentru toată suita) și apar ca **eșecuri așteptate** pe laboratorul vulnerabil (rularea https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329363, 180 de eșecuri așteptate, 0 neașteptate). Cele 13 teste din `attack-surface.spec.ts` trec în ambele moduri, pentru că autentificarea și cele 4 conturi funcționează la fel în amândouă.
+> 💡 Știai că? În pipeline-ul cursului, cele 3 teste din acest fișier **trec** pe laboratorul securizat ([rularea 48085329083 din GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083), 239/239 de teste verzi pentru toată suita) și apar ca **eșecuri așteptate** pe laboratorul vulnerabil ([rularea 48085329363 din GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329363), 180 de eșecuri așteptate, 0 neașteptate). Cele 13 teste din `attack-surface.spec.ts` trec în ambele moduri, pentru că autentificarea și cele 4 conturi funcționează la fel în amândouă.
 
 ::: warning 🕵️ Ochiul de Tester: Testează rolurile ca matrice, nu ca listă
 În loc să scrii un test separat pentru fiecare combinație „rol × endpoint”, construiește un tabel de date (`[{role:'viewer', route:'/admin/users', expected:403}, …]`) și generează testele în buclă (`for (const c of CASES) test(...)`). Când apare un endpoint nou, adaugi un rând, nu un fișier. Vei folosi această tehnică din plin în Sesiunea 4, la matricea RBAC.
@@ -1238,7 +1238,7 @@ Cele trei povești de mai jos nu sunt despre exploit-uri sofisticate. Sunt despr
 - din iCloud au urmat resetarea contului Gmail, preluarea contului de Twitter (scopul real era numele scurt de utilizator) și ștergerea de la distanță a dispozitivelor.
 
 ![Foto 7 — Kevin Mitnick la Campus Party México 2010](/images/sessions/security-testing-owasp/photos/sec_s1_mitnick.jpg)
-<span class="image-caption">**Foto 7** — Kevin Mitnick, unul dintre cei mai cunoscuți practicieni ai ingineriei sociale, la Campus Party México 2010. Atacul asupra lui Mat Honan a folosit exact acest tip de tehnică: nu cod, ci convingerea unui operator de suport. Sursa: Eneas De Troya from Mexico City, México, Wikimedia Commons, licență CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Kevin_Mitnick_(4892570820).jpg).</span>
+<span class="image-caption">**Foto 7** — Kevin Mitnick, unul dintre cei mai cunoscuți practicieni ai ingineriei sociale, la Campus Party México 2010. Atacul asupra lui Mat Honan a folosit exact acest tip de tehnică: nu cod, ci convingerea unui operator de suport. Sursa: Eneas De Troya from Mexico City, México, Wikimedia Commons, licență CC BY 2.0 ([pagina fotografiei pe Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kevin_Mitnick_%284892570820%29.jpg)).</span>
 
 După incident, ambele companii și-au schimbat procedurile de suport. **Lecția pentru QA:** suprafața de atac include și **procesele umane** (suportul telefonic, resetarea manuală), iar o informație considerată „publică” într-un sistem (ultimele cifre ale cardului, afișate pe ecran) era tratată ca **secret** de autentificare în altul. Pe o DFD, aceasta este o graniță de încredere între două organizații pe care nimeni nu a desenat-o. Abuse case: „ca atacator, folosesc datele afișate de sistemul A ca dovadă de identitate în sistemul B”.
 

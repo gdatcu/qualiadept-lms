@@ -159,3 +159,22 @@ describe('P1-8 wrap-up: no unused Inter font, a11y leftovers from audit #3', () 
     expect(progress).not.toMatch(/qa-progress-title" role="heading"/)
   })
 })
+
+describe('P1-8 leftovers from PageSpeed (22 Dec 2026)', () => {
+  it('links in the OWASP lesson 1 say where they go, not just the raw address', () => {
+    for (const lang of ['ro', 'en']) {
+      const md = read(`${lang}/sessions/security-testing-owasp/session-1.md`)
+      expect(md).not.toMatch(/(^|[^\]])\(https:\/\/commons\.wikimedia\.org/)
+      expect(md).not.toMatch(/(rularea|run) https:\/\/github\.com\/gdatcu\/qualiadept-security-testing-owasp\/actions\/runs\//)
+      expect(md).toMatch(/\]\(https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+    }
+  })
+
+  it('variables in light code blocks use an AA orange', () => {
+    expect(read('.vitepress/theme/custom.css')).toContain("span[style*='--shiki-light:#E36209'] {\n  color: #B34D00 !important;")
+  })
+
+  it('the home page has a main landmark', () => {
+    expect(read('.vitepress/theme/components/AcademyHome.vue')).toContain('<div class="home" role="main"')
+  })
+})

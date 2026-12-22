@@ -49,7 +49,7 @@ None of these tests asks the questions that matter for security:
 All of these scenarios are **unintended behaviour**. Nobody wrote them in the user story, so nobody tested them. That is exactly where vulnerabilities live.
 
 ![Photo 1 — Bletchley Park, home of the British codebreakers](/images/sessions/security-testing-owasp/photos/sec_s1_bletchley.jpg)
-<span class="image-caption">**Photo 1** — The mansion at Bletchley Park, headquarters of the British codebreakers in the Second World War. It is where the idea behind security testing was proven at scale: a system is judged by thinking like the adversary, not like its designer. Source: DeFacto, Wikimedia Commons, licence CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Bletchley_Park_Mansion.jpg).</span>
+<span class="image-caption">**Photo 1** — The mansion at Bletchley Park, headquarters of the British codebreakers in the Second World War. It is where the idea behind security testing was proven at scale: a system is judged by thinking like the adversary, not like its designer. Source: DeFacto, Wikimedia Commons, licence CC BY-SA 4.0 ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bletchley_Park_Mansion.jpg)).</span>
 
 ![Fig. 1 — What functional tests cover and what stays uncovered](/images/sessions/security-testing-owasp/sec_s1_en/fig01_functional_vs_security.png)
 <span class="image-caption">**Fig. 1** — What functional tests cover and what stays uncovered:</span>
@@ -100,7 +100,7 @@ In reports and in discussions with the security team you will use a few terms wi
 - **Control** (*countermeasure*): the measure that reduces the risk: checking the tenant, limiting the number of requests, a security header.
 
 ![Photo 2 — An Enigma machine](/images/sessions/security-testing-owasp/photos/sec_s1_enigma.jpg)
-<span class="image-caption">**Photo 2** — An Enigma cipher machine. One design detail (a letter was never encrypted as itself) was a **vulnerability**; the methods of the cryptanalysts who used it were the **exploit**. The difference between the two terms matters in your reports too. Source: Robert-brook, Wikimedia Commons, licence CC0 (public domain dedication) (https://commons.wikimedia.org/wiki/File:An_Enigma_machine.jpg).</span>
+<span class="image-caption">**Photo 2** — An Enigma cipher machine. One design detail (a letter was never encrypted as itself) was a **vulnerability**; the methods of the cryptanalysts who used it were the **exploit**. The difference between the two terms matters in your reports too. Source: Robert-brook, Wikimedia Commons, licence CC0 (public domain dedication) ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:An_Enigma_machine.jpg)).</span>
 
 ![Fig. 2 — The threat → vulnerability → impact chain and where the control sits](/images/sessions/security-testing-owasp/sec_s1_en/fig02_risk_chain.png)
 <span class="image-caption">**Fig. 2** — The threat → vulnerability → impact chain and where the control sits:</span>
@@ -152,7 +152,7 @@ The **OWASP Top 10** is the best known of them: a list of the **10 most critical
 - Each category groups **several CWEs**. For example, Broken Access Control includes IDOR, missing role checks, misconfigured CORS, path traversal and others.
 
 ![Photo 3 — A talk at the OWASP AppSec Denver conference](/images/sessions/security-testing-owasp/photos/sec_s1_owasp.jpg)
-<span class="image-caption">**Photo 3** — A talk at the OWASP AppSec conference in Denver. OWASP is an open community: the standards we use in the course are written and reviewed by volunteers from all over the world, and the AppSec conferences are where new techniques are discussed. Source: Nan Palmero from San Antonio, TX, USA, Wikimedia Commons, licence CC BY 2.0 (https://commons.wikimedia.org/wiki/File:John_Dickson_at_OWASP_AppSec_Denver_(15289106595).jpg).</span>
+<span class="image-caption">**Photo 3** — A talk at the OWASP AppSec conference in Denver. OWASP is an open community: the standards we use in the course are written and reviewed by volunteers from all over the world, and the AppSec conferences are where new techniques are discussed. Source: Nan Palmero from San Antonio, TX, USA, Wikimedia Commons, licence CC BY 2.0 ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Dickson_at_OWASP_AppSec_Denver_%2815289106595%29.jpg)).</span>
 
 ### 2.2 The 2021 and 2025 editions: the mapping used in the course
 
@@ -326,7 +326,7 @@ npm ci                          # installs exactly the versions in package-lock.
 npm start                       # http://localhost:3000, vulnerable mode (default)
 ```
 
-On start-up, the server tells you which address it listens on and which mode it runs in (the real CI output, run https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329303):
+On start-up, the server tells you which address it listens on and which mode it runs in (the real CI output, [run 48085329303 on GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329303)):
 
 ```text
 FinPulse 1.0.0 listening on http://127.0.0.1:3000 (bind 127.0.0.1) – mode:
@@ -514,7 +514,7 @@ A locksmith can open almost any door. When you call him, to your own door, with 
 :::
 
 ![Photo 4 — A set of lock-picking tools](/images/sessions/security-testing-owasp/photos/sec_s1_lockpick.jpg)
-<span class="image-caption">**Photo 4** — A set of lock picks. The tools are the same for the professional and for the burglar; what sets them apart is the authorisation. Source: Sohc4, Wikimedia Commons, licence public domain (https://commons.wikimedia.org/wiki/File:Lockpicking_Pickset.jpg).</span>
+<span class="image-caption">**Photo 4** — A set of lock picks. The tools are the same for the professional and for the burglar; what sets them apart is the authorisation. Source: Sohc4, Wikimedia Commons, licence public domain ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lockpicking_Pickset.jpg)).</span>
 
 ::: info 🧪 Reflection exercise
 A colleague tells you: "I noticed that a supplier's application we use has sequential ids in the URL. Let's try two or three ids to see if it works, so we can tell them exactly what to fix." What do you answer? Which concrete steps do you propose instead, so the problem still reaches the supplier?
@@ -537,7 +537,7 @@ The golden rule of trust boundaries: **at every crossing, the receiving side re-
 - **Re-validate:** does the data have the allowed type, format, length and values? Are extra fields rejected?
 
 ![Photo 5 — The walls of the Carcassonne citadel](/images/sessions/security-testing-owasp/photos/sec_s1_carcassonne.jpg)
-<span class="image-caption">**Photo 5** — The walls of the Carcassonne citadel (France). Every gate in a wall is a trust boundary: whoever passes is checked again, even if they have already passed the outer wall. It is the idea of *defence in depth* that you also apply to APIs. Source: Krzysztof Golik, Wikimedia Commons, licence CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Ramparts_of_the_historic_fortified_city_of_Carcassone_05.jpg).</span>
+<span class="image-caption">**Photo 5** — The walls of the Carcassonne citadel (France). Every gate in a wall is a trust boundary: whoever passes is checked again, even if they have already passed the outer wall. It is the idea of *defence in depth* that you also apply to APIs. Source: Krzysztof Golik, Wikimedia Commons, licence CC BY-SA 4.0 ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ramparts_of_the_historic_fortified_city_of_Carcassone_05.jpg)).</span>
 
 ![Fig. 9 — The main trust boundary and what crosses it](/images/sessions/security-testing-owasp/sec_s1_en/fig09_trust_boundary.png)
 <span class="image-caption">**Fig. 9** — The main trust boundary and what crosses it:</span>
@@ -626,7 +626,7 @@ STRIDE was proposed in 1999 at Microsoft by **Loren Kohnfelder** and **Praerit G
 Another old and useful technique comes from the cryptographer **Bruce Schneier**, who popularised **attack trees** in 1999: the attacker's goal is the root ("I read another tenant's reports") and the branches are the alternative paths to reach it (I change the id, I reuse an old token, I exploit an export). An attack tree and STRIDE complement each other: STRIDE finds the threats, the tree shows the paths.
 
 ![Photo 6 — Bruce Schneier](/images/sessions/security-testing-owasp/photos/sec_s1_schneier.jpg)
-<span class="image-caption">**Photo 6** — Bruce Schneier, cryptographer and author, at the linux.conf.au 2008 conference. His attack trees (1999) are still a basic threat-modeling technique today. Source: Daniel, Wikimedia Commons, licence CC BY-SA 2.0 (https://commons.wikimedia.org/wiki/File:Bruce_Schneier,_LCA_2008.jpg).</span>
+<span class="image-caption">**Photo 6** — Bruce Schneier, cryptographer and author, at the linux.conf.au 2008 conference. His attack trees (1999) are still a basic threat-modeling technique today. Source: Daniel, Wikimedia Commons, licence CC BY-SA 2.0 ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bruce_Schneier,_LCA_2008.jpg)).</span>
 
 ### 6.2 The six letters, from QA's point of view
 
@@ -956,7 +956,7 @@ The inventory above sends a single `GET` request to each route, with no payloads
 
 **Fix recommendation:** server-side role checks for all `/api/v1/admin/*` routes (for example a shared `requireRole('admin')` middleware), filtering the export by the authenticated user's `tenantId`, and an audit event for every export. Add an automated regression test (see Chapter 9).
 
-**Retest:** in `FINPULSE_MODE=secure`, both requests get `403` for the viewer → **fixed (verified)**. The Playwright test `viewer primește 403 pe rutele /api/v1/admin/*` [viewer gets 403 on the /api/v1/admin/* routes] passes in secure mode (run https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083).
+**Retest:** in `FINPULSE_MODE=secure`, both requests get `403` for the viewer → **fixed (verified)**. The Playwright test `viewer primește 403 pe rutele /api/v1/admin/*` [viewer gets 403 on the /api/v1/admin/* routes] passes in secure mode ([run 48085329083 on GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083)).
 :::
 
 > 💡 Did you know? The score above was calculated with the official code of the FIRST calculator: `PR:L` (any authenticated user), `VC:H` (complete loss of confidentiality for the exposed data), `VI:N` and `VA:N` (the export modifies and blocks nothing). If the export also allowed deleting users (`DELETE /admin/users/:id`), `VI` would become `H` and the score would rise. Experiment in the calculator: that's how you learn what matters for severity.
@@ -1052,7 +1052,7 @@ npx playwright test tests/s1 --project=secure      # SECURE_URL, default :3001
 npx playwright test tests/s1 --project=vulnerable  # VULN_URL, default :3000
 ```
 
-> 💡 Did you know? In the course pipeline, the 3 tests in this file **pass** against the secure lab (run https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083, 239/239 tests green for the whole suite) and show as **expected failures** against the vulnerable lab (run https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329363, 180 expected failures, 0 unexpected). The 13 tests in `attack-surface.spec.ts` pass in both modes, because authentication and the 4 accounts work the same way in both.
+> 💡 Did you know? In the course pipeline, the 3 tests in this file **pass** against the secure lab ([run 48085329083 on GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329083), 239/239 tests green for the whole suite) and show as **expected failures** against the vulnerable lab ([run 48085329363 on GitHub Actions](https://github.com/gdatcu/qualiadept-security-testing-owasp/actions/runs/48085329363), 180 expected failures, 0 unexpected). The 13 tests in `attack-surface.spec.ts` pass in both modes, because authentication and the 4 accounts work the same way in both.
 
 ::: warning 🕵️ Tester's Eye: Test roles as a matrix, not as a list
 Instead of writing a separate test for every "role × endpoint" combination, build a data table (`[{role:'viewer', route:'/admin/users', expected:403}, …]`) and generate the tests in a loop (`for (const c of CASES) test(...)`). When a new endpoint appears, you add a row, not a file. You will use this technique a lot in Session 4, for the RBAC matrix.
@@ -1244,7 +1244,7 @@ In August 2012, journalist Mat Honan (then at Wired, formerly at Gizmodo) lost, 
 - from iCloud came the reset of the Gmail account, the takeover of the Twitter account (the real target was the short username) and the remote wipe of the devices.
 
 ![Photo 7 — Kevin Mitnick at Campus Party México 2010](/images/sessions/security-testing-owasp/photos/sec_s1_mitnick.jpg)
-<span class="image-caption">**Photo 7** — Kevin Mitnick, one of the best-known practitioners of social engineering, at Campus Party México 2010. The attack on Mat Honan used exactly this kind of technique: not code, but convincing a support operator. Source: Eneas De Troya from Mexico City, México, Wikimedia Commons, licence CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Kevin_Mitnick_(4892570820).jpg).</span>
+<span class="image-caption">**Photo 7** — Kevin Mitnick, one of the best-known practitioners of social engineering, at Campus Party México 2010. The attack on Mat Honan used exactly this kind of technique: not code, but convincing a support operator. Source: Eneas De Troya from Mexico City, México, Wikimedia Commons, licence CC BY 2.0 ([photo page on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kevin_Mitnick_%284892570820%29.jpg)).</span>
 
 After the incident, both companies changed their support procedures. **The lesson for QA:** the attack surface also includes **human processes** (phone support, manual resets), and a piece of information considered "public" in one system (the last digits of the card, shown on screen) was treated as an authentication **secret** in another. On a DFD, this is a trust boundary between two organisations that nobody drew. Abuse case: "as an attacker, I use the data shown by system A as proof of identity in system B".
 

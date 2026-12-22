@@ -337,7 +337,8 @@ function pickAnswer(idx) {
 </script>
 
 <template>
-  <div class="home" :class="{ 'is-en': isEn }">
+  <!-- P1-8: role="main" so the home page has a main landmark (the page layout has no <main>) -->
+  <div class="home" role="main" :class="{ 'is-en': isEn }">
     <!-- 1. Hero: George's voice, one main action -->
     <section class="home-hero">
       <div class="hw hero-grid">

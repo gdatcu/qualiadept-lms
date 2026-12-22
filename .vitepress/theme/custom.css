@@ -2301,6 +2301,10 @@ html:not(.dark) .vp-code span[style*='--shiki-light:#6A737D'] {
 html:not(.dark) .vp-code span[style*='--shiki-light:#D73A49'] {
   color: #CB2431 !important;
 }
+/* Variables and parameters (#E36209) are 3.3:1 on the light code background. */
+html:not(.dark) .vp-code span[style*='--shiki-light:#E36209'] {
+  color: #B34D00 !important;
+}
 .dark .vp-code span[style*='--shiki-dark:#6A737D'] {
   color: #8B949E !important;
 }
