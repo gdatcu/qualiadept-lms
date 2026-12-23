@@ -21,6 +21,18 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+        // Google Play build: same as release, but without the in-app APK updater.
+        // src/play/ replaces src/selfupdate/ and removes REQUEST_INSTALL_PACKAGES,
+        // because Play apps may only be updated through Google Play.
+        play {
+            initWith release
+            matchingFallbacks = ['release']
+        }
+    }
+    sourceSets {
+        // In-app APK updater: only in the builds published on qualiadept.eu
+        debug.java.srcDir 'src/selfupdate/java'
+        release.java.srcDir 'src/selfupdate/java'
     }
 }
 
