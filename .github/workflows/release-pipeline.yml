@@ -217,6 +217,68 @@ jobs:
           echo "::error::assembleRelease failed after 3 attempts"
           exit 1
 
+      - name: Build Google Play bundle (.aab, no in-app updater)
+        id: play_bundle
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          # Play needs the same upload key on every upload, so the bundle is signed only with the
+          # ANDROID_KEYSTORE_* secrets (never with a throwaway key). Without them it is built
+          # unsigned, as a compile and policy check only, and not uploaded as an artifact.
+          SIGN_ARGS=()
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
+            KEYSTORE_FILE="$(pwd)/app/upload.keystore"
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_FILE}"
+            SIGN_ARGS=(
+              -Pandroid.injected.signing.store.file="${KEYSTORE_FILE}"
+              -Pandroid.injected.signing.store.password="${ANDROID_KEYSTORE_PASSWORD}"
+              -Pandroid.injected.signing.key.alias="${ANDROID_KEY_ALIAS}"
+              -Pandroid.injected.signing.key.password="${ANDROID_KEY_PASSWORD}"
+            )
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::ANDROID_KEYSTORE_* secrets are not set: the Google Play bundle is built unsigned (check only) and is not kept as an artifact"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          # Up to 3 attempts with growing pauses (same reason as the debug build)
+          for attempt in 1 2 3; do
+            if ./gradlew bundlePlay --no-daemon $GRADLE_RETRY_ARGS \
+              -PappVersionCode="${GITHUB_RUN_NUMBER:-1}" \
+              "${SIGN_ARGS[@]}"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::bundlePlay failed (attempt $attempt/3), retrying in $((attempt * 60)) s"
+              sleep $((attempt * 60))
+            fi
+          done
+          echo "::error::bundlePlay failed after 3 attempts"
+          exit 1
+
+      - name: Check the Google Play bundle has no in-app updater
+        working-directory: android/app/build/outputs
+        run: |
+          AAB=bundle/play/app-play.aab
+          APK=apk/release/app-release.apk
+          test -f "$AAB" || { echo "::error::$AAB not found"; exit 1; }
+          if unzip -p "$AAB" base/manifest/AndroidManifest.xml | grep -aq REQUEST_INSTALL_PACKAGES; then
+            echo "::error::The Play bundle still asks for REQUEST_INSTALL_PACKAGES"; exit 1
+          fi
+          if unzip -p "$AAB" 'base/dex/*.dex' | grep -aq QualiAdeptUpdater; then
+            echo "::error::The Play bundle still contains the in-app APK updater"; exit 1
+          fi
+          # The qualiadept.eu APK must keep its updater
+          if ! unzip -p "$APK" 'classes*.dex' | grep -aq QualiAdeptUpdater; then
+            echo "::error::The qualiadept.eu APK lost its in-app updater"; exit 1
+          fi
+          ls -l "$AAB" "$APK"
+          echo "Play bundle: no REQUEST_INSTALL_PACKAGES, no updater. Website APK: updater present."
+
       - name: Install Appium & UiAutomator2 driver
         run: |
           npm install -g appium
@@ -251,6 +313,14 @@ jobs:
         with:
           name: android-release-apk
           path: artifacts/apk
+          retention-days: 14
+
+      - name: Upload Google Play bundle artifact (signed with the upload key)
+        if: steps.play_bundle.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-play-bundle
+          path: android/app/build/outputs/bundle/play/app-play.aab
           retention-days: 14
 
   # ============================================================================
