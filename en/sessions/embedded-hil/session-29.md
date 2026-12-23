@@ -27,4 +27,4 @@ The projects of this session (`teste`) are in the course code repository: [the f
 
 ---
 
-- ➡️ **Next:** Module 5, the level shifter (Session 30, coming soon). See the [syllabus](/en/sessions/embedded-hil/syllabus).
+- ➡️ **Next:** [Session 30: The level problem and the bidirectional MOSFET shifter](/en/sessions/embedded-hil/session-30)

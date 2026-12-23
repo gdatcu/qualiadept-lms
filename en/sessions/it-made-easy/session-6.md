@@ -478,7 +478,7 @@ Search online for an "online tone generator" and play a 440 Hz sine wave (start 
 ::: tip 🔬 Continue on the bench: the Embedded & HIL Lab
 Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you measure and test the same things on a real board (lessons in Romanian):
 
-- Session 27: the ADC and calibration *(coming soon)*
+- [Session 27: the ADC and calibration](/en/sessions/embedded-hil/session-27)
 :::
 
 ## Bonus Chapter: Pixels, Keystrokes, and Frames That Made History 🕹️

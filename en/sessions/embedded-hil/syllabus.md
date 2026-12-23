@@ -5,7 +5,7 @@ description: "A free lab course for testers: the multimeter, the soldering iron,
 
 - 🔬 **Format:** written Lab Notes with analogies, figures, formulas read step by step and bench experiments
 - 🎯 **Level:** Beginner → intermediate (manual QA, QA automation, anyone who wants to test hardware)
-- ⏱️ **Length:** 9 modules · 41 sessions (first 29 published) · 504 self-check questions
+- ⏱️ **Length:** 9 modules · 41 sessions (first 32 published) · 504 self-check questions
 - 🌐 **Language:** the lessons are in **Romanian**; this syllabus and the chapter summaries are in English
 
 
@@ -37,12 +37,12 @@ You don't have to take the other course first, but it helps: there you learn **w
 
 | In IT Made Easy | Continue here, on the bench |
 |---|---|
-| [Session 1: The processor and the transistor](/en/sessions/it-made-easy/session-1) | [Session 2: current, voltage and Ohm's law](/en/sessions/embedded-hil/session-2) · Session 33: the MOSFET as a switch · Session 24: the ESP32-S3 chip, module and board |
-| [Session 2: Memory, Flash and BIOS](/en/sessions/it-made-easy/session-2) | [Session 4: binary prefixes (KiB, MiB)](/en/sessions/embedded-hil/session-4) · Session 24: Flash and PSRAM on the ESP32-S3 |
-| [Session 3: Binary, logic gates and sampling](/en/sessions/it-made-easy/session-3) | [Session 5: signals, frequency and PWM](/en/sessions/embedded-hil/session-5) · Session 30: 3.3 V / 5 V logic levels · Session 36: sampling and Nyquist with the logic analyser |
-| [Session 4: Drivers and interrupts](/en/sessions/it-made-easy/session-4) | Session 26: GPIO, buttons and interrupts in firmware |
-| [Session 5: Compilation and execution](/en/sessions/it-made-easy/session-5) | Session 25: ESP-IDF, building and flashing the first program |
-| [Session 6: Peripherals and digital audio](/en/sessions/it-made-easy/session-6) | Session 27: the analogue-to-digital converter (ADC) and calibration |
+| [Session 1: The processor and the transistor](/en/sessions/it-made-easy/session-1) | [Session 2: current, voltage and Ohm's law](/en/sessions/embedded-hil/session-2) · Session 33: the MOSFET as a switch · [Session 24: the ESP32-S3 chip, module and board](/en/sessions/embedded-hil/session-24) |
+| [Session 2: Memory, Flash and BIOS](/en/sessions/it-made-easy/session-2) | [Session 4: binary prefixes (KiB, MiB)](/en/sessions/embedded-hil/session-4) · [Session 24: Flash and PSRAM on the ESP32-S3](/en/sessions/embedded-hil/session-24) |
+| [Session 3: Binary, logic gates and sampling](/en/sessions/it-made-easy/session-3) | [Session 5: signals, frequency and PWM](/en/sessions/embedded-hil/session-5) · [Session 30: 3.3 V / 5 V logic levels](/en/sessions/embedded-hil/session-30) · Session 36: sampling and Nyquist with the logic analyser |
+| [Session 4: Drivers and interrupts](/en/sessions/it-made-easy/session-4) | [Session 26: GPIO, buttons and interrupts in firmware](/en/sessions/embedded-hil/session-26) |
+| [Session 5: Compilation and execution](/en/sessions/it-made-easy/session-5) | [Session 25: ESP-IDF, building and flashing the first program](/en/sessions/embedded-hil/session-25) |
+| [Session 6: Peripherals and digital audio](/en/sessions/it-made-easy/session-6) | [Session 27: the analogue-to-digital converter (ADC) and calibration](/en/sessions/embedded-hil/session-27) |
 
 Sessions without a link are still being prepared and appear as they are published. The lab lessons are in Romanian.
 
@@ -101,12 +101,12 @@ The course has been written and checked against datasheets and manuals, and its 
 > * **[Session 28: Serial communication and the first automated test: pytest + pyserial](/en/sessions/embedded-hil/session-28)** · [Romanian lesson](/ro/sessions/embedded-hil/session-28)  
 > * **[Session 29: Hands-on: a firmware-driven fixture, verified automatically, with a report](/en/sessions/embedded-hil/session-29)** · [Romanian lesson](/ro/sessions/embedded-hil/session-29)  
 
-### **Module 5: The level shifter** · *coming soon*
+### **Module 5: The level shifter**
 *Why 3.3 V and 5 V do not talk directly, how the bidirectional MOSFET shifter works, where its speed limits are and how to measure them automatically.*
 
-> * Session 30: The level problem and the bidirectional MOSFET shifter  
-> * Session 31: Shifter dynamics and limits; comparison with other types  
-> * Session 32: Hands-on: a loop through the shifter, firmware-driven and checked automatically  
+> * **[Session 30: The level problem and the bidirectional MOSFET shifter](/en/sessions/embedded-hil/session-30)** · [Romanian lesson](/ro/sessions/embedded-hil/session-30)  
+> * **[Session 31: Shifter dynamics and limits; comparison with other types](/en/sessions/embedded-hil/session-31)** · [Romanian lesson](/ro/sessions/embedded-hil/session-31)  
+> * **[Session 32: Hands-on: a loop through the shifter, firmware-driven and checked automatically](/en/sessions/embedded-hil/session-32)** · [Romanian lesson](/ro/sessions/embedded-hil/session-32)  
 
 ### **Module 6: MOSFET modules** · *coming soon*
 *The MOSFET as a switch for real loads: the 3.3 V threshold, resistance, heat, PWM, inductive loads, the flyback diode and automatic load checks.*
