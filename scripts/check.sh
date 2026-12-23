@@ -39,7 +39,8 @@ step() {
 # The build must never publish agent files
 agent_files_not_published() {
   local found
-  found=$(find .vitepress/dist -maxdepth 1 -iname 'AGENTS*' -o -path '*/.agents/*' 2> /dev/null)
+  # -maxdepth applies to the whole find expression, so .agents/ needs its own find to be seen at any depth.
+  found=$( { find .vitepress/dist -maxdepth 1 -iname 'AGENTS*'; find .vitepress/dist -path '*/.agents/*'; } 2> /dev/null)
   if [ -n "$found" ]; then echo "Agent files in the build output:"; echo "$found"; return 1; fi
 }
 
