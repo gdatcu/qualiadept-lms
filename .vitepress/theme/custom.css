@@ -2336,3 +2336,80 @@ html.qa-auth-pending .ch-note,
 html.qa-auth-pending .le-text {
   visibility: hidden;
 }
+
+/* Google Play sprint item 2 (23 Dec 2026): account menu behind the e-mail badge (desktop nav,
+   built by updateAuthUI in utils.mjs). The mobile and app menu uses AccountScreenMenu.vue. */
+.qa-account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+.qa-account-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--vp-c-text-2);
+  background: transparent;
+  border: 1px solid var(--qa-line-strong);
+  border-radius: 999px;
+  padding: 3px 10px 3px 12px;
+  cursor: pointer;
+}
+.qa-account-badge::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.qa-account-badge:hover,
+.qa-account-badge[aria-expanded="true"] {
+  color: var(--vp-c-text-1);
+  border-color: var(--qa-ink-3);
+}
+.qa-account-badge:focus-visible {
+  outline: 2px solid var(--qa-accent);
+  outline-offset: 2px;
+}
+.qa-account-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  padding: 6px;
+  background: var(--qa-surface);
+  border: 1px solid var(--qa-line);
+  border-radius: var(--qa-radius-md);
+  box-shadow: var(--qa-shadow-float);
+  z-index: 40;
+}
+.qa-account-menu[hidden] {
+  display: none;
+}
+.qa-account-item {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--qa-ink) !important;
+  text-decoration: none !important;
+}
+.qa-account-item:hover,
+.qa-account-item:focus-visible {
+  background: var(--qa-bg-soft);
+}
+.qa-account-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--qa-line);
+}

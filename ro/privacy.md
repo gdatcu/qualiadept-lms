@@ -6,7 +6,7 @@ aside: false
 
 # Politica de confidențialitate
 
-_Ultima actualizare: 18 decembrie 2026_
+_Ultima actualizare: 23 decembrie 2026_
 
 ## 1. Cine răspunde de datele tale
 
@@ -63,10 +63,13 @@ Unii furnizori pot prelucra date în afara Spațiului Economic European. În ace
 - **Certificatele:** cât timp există contul, ca să poată fi verificate. Dacă ștergi contul, certificatul nu mai poate fi verificat.
 - **Statisticile de înscriere:** cel mult 24 de luni.
 - **Emailurile:** cât e nevoie pentru solicitarea ta, apoi cel mult 2 ani.
+- **Copiile de siguranță ale bazei de date:** se șterg automat după cel mult 30 de zile.
+- **Cererea de ștergere a contului:** data și identificatorul contului, cel mult 2 ani, ca dovadă că am făcut ștergerea.
+- **Plățile PRO:** confirmarea plății rămâne la Buy Me a Coffee; documentele contabile le păstrăm cât cere legea.
 
 ## 6. Drepturile tale
 
-Ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, precum și dreptul de a nu face obiectul unei decizii bazate exclusiv pe prelucrare automată. Pentru oricare dintre ele, inclusiv **ștergerea contului**, scrie-ne la [george@qualiadept.eu](mailto:george@qualiadept.eu) de pe adresa contului. Răspundem în cel mult o lună.
+Ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, precum și dreptul de a nu face obiectul unei decizii bazate exclusiv pe prelucrare automată. Pentru **ștergerea contului** folosește pagina [Ștergerea contului](/ro/delete-account.html): trimiți cererea din cont, cu un clic, sau ne scrii pe email dacă nu te mai poți autentifica. Pentru celelalte drepturi, scrie-ne la [george@qualiadept.eu](mailto:george@qualiadept.eu) de pe adresa contului. Răspundem în cel mult o lună.
 
 Poți depune o plângere la **Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal** (ANSPDCP), [www.dataprotection.ro](https://www.dataprotection.ro).
 

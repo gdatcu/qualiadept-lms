@@ -6,7 +6,7 @@ aside: false
 
 # Privacy Policy
 
-_Last updated: 18 December 2026_
+_Last updated: 23 December 2026_
 
 ## 1. Who is responsible for your data
 
@@ -63,10 +63,13 @@ Some providers may process data outside the European Economic Area. In that case
 - **Certificates:** for as long as the account exists, so they can be verified. If you delete your account, the certificate can no longer be verified.
 - **Sign-up statistics:** at most 24 months.
 - **Emails:** as long as needed for your request, then at most 2 years.
+- **Database backups:** deleted automatically after 30 days at most.
+- **Account deletion requests:** the date and the account identifier, at most 2 years, as proof that we did the deletion.
+- **PRO payments:** the payment confirmation stays with Buy Me a Coffee; we keep accounting records for as long as the law requires.
 
 ## 6. Your rights
 
-You have the right of access, rectification, erasure, restriction, portability and objection, and the right not to be subject to a decision based solely on automated processing. For any of them, including **deleting your account**, email [george@qualiadept.eu](mailto:george@qualiadept.eu) from your account's address. We reply within one month.
+You have the right of access, rectification, erasure, restriction, portability and objection, and the right not to be subject to a decision based solely on automated processing. To **delete your account**, use the [Delete account](/en/delete-account.html) page: send the request from your account with one click, or email us if you can't sign in any more. For the other rights, email [george@qualiadept.eu](mailto:george@qualiadept.eu) from your account's address. We reply within one month.
 
 You can lodge a complaint with the Romanian supervisory authority, **ANSPDCP**, [www.dataprotection.ro](https://www.dataprotection.ro), or with the authority in your EU country.
 

@@ -23,6 +23,7 @@ import BuyMeACoffeeCard from './components/BuyMeACoffeeCard.vue'
 import CloudAuthModal from './components/CloudAuthModal.vue'
 import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
+import AccountScreenMenu from './components/AccountScreenMenu.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import { setSupabaseAccessTokenProvider } from './supabase.mjs'
@@ -41,6 +42,8 @@ const SecurityLab = defineAsyncComponent(() => import('./components/SecurityLab.
 const CertificationExam = defineAsyncComponent(() => import('./components/CertificationExam.vue'))
 const CertificateVerify = defineAsyncComponent(() => import('./components/CertificateVerify.vue'))
 const MyCertificates = defineAsyncComponent(() => import('./components/MyCertificates.vue'))
+// Google Play sprint item 2: request account deletion (delete-account pages only)
+const AccountDeletion = defineAsyncComponent(() => import('./components/AccountDeletion.vue'))
 // Faza 1: paid lesson body, loaded from the premium-content server function
 const PremiumLesson = defineAsyncComponent(() => import('./components/PremiumLesson.vue'))
 
@@ -54,6 +57,8 @@ export default {
             'nav-bar-content-before': () => h(SidebarToggle),
             'nav-bar-content-after': () => h(MobileSignupLink),
             'nav-screen-content-before': () => h(MobileLanguageSwitcher),
+            // Google Play sprint item 2: account links in the mobile and app menu
+            'nav-screen-content-after': () => h(AccountScreenMenu),
             'doc-before': () => h(CoursePageHeader),
             // P1-6: end-of-lesson box before the prev/next pager; discreet support + app lines after it
             'doc-footer-before': () => h(LessonEnd, { part: 'finish' }),
@@ -147,6 +152,7 @@ export default {
         app.component('CertificationExam', CertificationExam)
         app.component('CertificateVerify', CertificateVerify)
         app.component('MyCertificates', MyCertificates)
+        app.component('AccountDeletion', AccountDeletion)
         app.component('PremiumLesson', PremiumLesson)
 
         if (inBrowser) {
