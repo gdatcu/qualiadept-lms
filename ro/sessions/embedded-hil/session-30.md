@@ -333,19 +333,19 @@ Testul 3 confirmă dioda internă (piesa care face posibilă starea 3), testul 4
 
 | Concept | Analogia | Regula / Valoarea | Unde |
 |---|---|---|---|
-| Nivelul logic | vocea într-o sală de altă mărime | „1”-ul de 3,3 V trece la TTL (2,0 V), nu la CMOS de 5 V (3,5 V) | [Capitolul 4](#capitolul-4) |
+| Nivelul logic | vocea într-o sală de altă mărime | „1”-ul de 3,3 V trece la TTL (2,0 V), nu la CMOS de 5 V (3,5 V) | [Capitolul 1](#capitolul-1) |
 | 5 V pe pin de 3,3 V | aparatul de 110 V în priza de 230 V | interzis: dioda de protecție duce curentul în alimentare | [Capitolul 1](#capitolul-1) |
 | MOSFET-ul | robinetul cu servo-comandă | conduce când V_GS > V_th; BSS138: 0,8–1,5 V | [Capitolul 2](#capitolul-2) |
-| V_GS | — | poarta față de sursă, nu față de masă | [Capitolul 4](#capitolul-4) |
+| V_GS | — | poarta față de sursă, nu față de masă | [Capitolul 2](#capitolul-2) |
 | Dioda internă | ușa de serviciu cu sens unic | anod pe S, catod pe D; ~0,7 V | [Capitolul 2](#capitolul-2) |
-| Canalul bidirecțional | ecluza dintre lacuri | G la LV, S spre LV1, D spre HV1, Rp pe ambele părți | [Capitolul 2](#capitolul-2) |
+| Canalul bidirecțional | ecluza dintre lacuri | G la LV, S spre LV1, D spre HV1, Rp pe ambele părți | [Capitolul 3](#capitolul-3) |
 | Starea 1 | — | V_GS = 0: închis; LV1 = 3,3 V, HV1 = 5 V | [Capitolul 4](#capitolul-4) |
 | Starea 2 | — | LV1 = 0 → V_GS = 3,3 V: HV1 trasă la 0 | [Capitolul 4](#capitolul-4) |
 | Starea 3 | pârghia în doi pași | dioda, apoi canalul: LV1 trasă la 0 | [Capitolul 4](#capitolul-4) |
 | ȘI cablat | cordonul de oprire din autobuz | „0” dacă oricine trage; „1” doar dacă nimeni | [Capitolul 4](#capitolul-4) |
 | Izolarea, ordinea alimentărilor | — | partea nealimentată e izolată; VDD2 ≥ VDD1 | [Capitolul 5](#capitolul-5) |
 | Conflictul de drivere | frânghia trasă din două părți | bidirecțional ≠ simultan; protocolul decide cine vorbește | [Capitolul 6](#capitolul-6) |
-| Dinamica | ușa cu arc | coborâre rapidă, urcare prin Rp · C ([Sesiunea 31](/ro/sessions/embedded-hil/session-31)) | [Capitolul 1](#capitolul-1) |
+| Dinamica | ușa cu arc | coborâre rapidă, urcare prin Rp · C ([Sesiunea 31](/ro/sessions/embedded-hil/session-31)) | [Capitolul 8](#capitolul-8) |
 
 ### 11.2 Verifică-te
 
