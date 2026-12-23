@@ -494,7 +494,7 @@ Dacă transformăm asta în Algebră Booleană, ce poartă logică este de fapt 
 Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
 
 - [Sesiunea 5: semnale, frecvență și PWM](/ro/sessions/embedded-hil/session-5)
-- Sesiunea 30: nivelurile logice 3,3 V / 5 V *(în curând)*
+- [Sesiunea 30: nivelurile logice 3,3 V / 5 V](/ro/sessions/embedded-hil/session-30)
 - Sesiunea 36: eșantionarea și Nyquist la analizorul logic *(în curând)*
 :::
 

@@ -5,7 +5,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
 
 - 🔬 **Format:** Lab Notes scrise, cu analogii, figuri, formule citite pas cu pas și experimente pe banc
 - 🎯 **Nivel:** Începător → intermediar (QA Manual, QA Automation, oricine vrea să testeze hardware)
-- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 29 publicate) · 504 întrebări de verificare
+- ⏱️ **Durată:** 9 module · 41 de sesiuni (primele 32 publicate) · 504 întrebări de verificare
 - 🧰 **Focus:** fiecare instrument din laborator înțeles pe dinăuntru, apoi legat într-un banc de test automat (HIL)
 
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 1.25rem 0;">
@@ -14,6 +14,7 @@ description: "Curs gratuit de laborator pentru testeri: multimetrul, letconul, E
   <a href="/downloads/embedded-hil/Modulul_2_Lipirea.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 2 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_3_Prototipare.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 3 (Word)</a>
   <a href="/downloads/embedded-hil/Modulul_4_ESP32S3.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 4 (Word)</a>
+  <a href="/downloads/embedded-hil/Modulul_5_ConvertorNivel.docx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Descarcă Modulul 5 (Word)</a>
   <a href="/downloads/embedded-hil/Inventar_Cursant_Embedded_HIL.xlsx" class="download-btn" download><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4V4h6v6h4l-7 7-7-7z"/></svg>Lista de pregătire pentru laborator (Excel)</a>
 </div>
 
@@ -45,12 +46,12 @@ Nu e obligatoriu să parcurgi întâi celălalt curs, dar te ajută: acolo afli 
 
 | În IT-ul pe Înțelesul Tuturor | Continui aici, pe banc |
 |---|---|
-| [Sesiunea 1: Procesorul și tranzistorul](/ro/sessions/it-made-easy/session-1) | [Sesiunea 2: curent, tensiune și legea lui Ohm](/ro/sessions/embedded-hil/session-2) · Sesiunea 33: MOSFET-ul ca întrerupător · Sesiunea 24: cipul, modulul și placa ESP32-S3 |
-| [Sesiunea 2: Memoria, Flash-ul și BIOS-ul](/ro/sessions/it-made-easy/session-2) | [Sesiunea 4: prefixele binare (KiB, MiB)](/ro/sessions/embedded-hil/session-4) · Sesiunea 24: Flash-ul și PSRAM-ul de pe ESP32-S3 |
-| [Sesiunea 3: Binar, porți logice și eșantionare](/ro/sessions/it-made-easy/session-3) | [Sesiunea 5: semnale, frecvență și PWM](/ro/sessions/embedded-hil/session-5) · Sesiunea 30: nivelurile logice 3,3 V / 5 V · Sesiunea 36: eșantionarea și Nyquist la analizorul logic |
-| [Sesiunea 4: Drivere și întreruperi](/ro/sessions/it-made-easy/session-4) | Sesiunea 26: GPIO, butonul și întreruperile din firmware |
-| [Sesiunea 5: Compilare și execuție](/ro/sessions/it-made-easy/session-5) | Sesiunea 25: ESP-IDF, compilarea și încărcarea primului program |
-| [Sesiunea 6: Periferice și audio digital](/ro/sessions/it-made-easy/session-6) | Sesiunea 27: convertorul analog-digital (ADC) și calibrarea |
+| [Sesiunea 1: Procesorul și tranzistorul](/ro/sessions/it-made-easy/session-1) | [Sesiunea 2: curent, tensiune și legea lui Ohm](/ro/sessions/embedded-hil/session-2) · Sesiunea 33: MOSFET-ul ca întrerupător · [Sesiunea 24: cipul, modulul și placa ESP32-S3](/ro/sessions/embedded-hil/session-24) |
+| [Sesiunea 2: Memoria, Flash-ul și BIOS-ul](/ro/sessions/it-made-easy/session-2) | [Sesiunea 4: prefixele binare (KiB, MiB)](/ro/sessions/embedded-hil/session-4) · [Sesiunea 24: Flash-ul și PSRAM-ul de pe ESP32-S3](/ro/sessions/embedded-hil/session-24) |
+| [Sesiunea 3: Binar, porți logice și eșantionare](/ro/sessions/it-made-easy/session-3) | [Sesiunea 5: semnale, frecvență și PWM](/ro/sessions/embedded-hil/session-5) · [Sesiunea 30: nivelurile logice 3,3 V / 5 V](/ro/sessions/embedded-hil/session-30) · Sesiunea 36: eșantionarea și Nyquist la analizorul logic |
+| [Sesiunea 4: Drivere și întreruperi](/ro/sessions/it-made-easy/session-4) | [Sesiunea 26: GPIO, butonul și întreruperile din firmware](/ro/sessions/embedded-hil/session-26) |
+| [Sesiunea 5: Compilare și execuție](/ro/sessions/it-made-easy/session-5) | [Sesiunea 25: ESP-IDF, compilarea și încărcarea primului program](/ro/sessions/embedded-hil/session-25) |
+| [Sesiunea 6: Periferice și audio digital](/ro/sessions/it-made-easy/session-6) | [Sesiunea 27: convertorul analog-digital (ADC) și calibrarea](/ro/sessions/embedded-hil/session-27) |
 
 Sesiunile fără link sunt încă în pregătire; apar pe măsură ce sunt publicate.
 
@@ -520,12 +521,40 @@ Fiecare sesiune are aceeași structură ca restul cursurilor QualiAdept: **supor
 >   * Unghiul QA  
 >
 
-### **Modulul 5: Convertorul de nivel** · *în curând*
+### **Modulul 5: Convertorul de nivel**
 *De ce 3,3 V și 5 V nu se înțeleg direct, cum lucrează convertorul bidirecțional cu MOSFET, unde îi sunt limitele de viteză și cum le măsori automat.*
 
-> * Sesiunea 30: Problema nivelurilor și convertorul bidirecțional cu MOSFET · Capitolul 5.1  
-> * Sesiunea 31: Dinamica și limitele convertorului; comparația cu alte tipuri · Capitolul 5.2  
-> * Sesiunea 32: Practic: bucla prin convertor, condusă de firmware și verificată automat · Capitolul 5.3  
+> * **[Sesiunea 30: Problema nivelurilor și convertorul bidirecțional cu MOSFET](/ro/sessions/embedded-hil/session-30)** · Capitolul 5.1 din volum  
+>   * Un „1” e o tensiune, nu un număr  
+>   * MOSFET-ul canal N  
+>   * Un tranzistor, doi rezistori  
+>   * Cele trei stări  
+>   * Două proprietăți bune  
+>   * Conflictul de drivere  
+>   * Ce fel de convertor ai  
+>   * Ce se întâmplă în timp (o privire înainte)  
+>   * Pe banc: verificări statice, fără firmware  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 31: Dinamica și limitele convertorului; comparația cu alte tipuri](/ro/sessions/embedded-hil/session-31)** · Capitolul 5.2 din volum  
+>   * Fronturi asimetrice  
+>   * Cât de repede poate merge un canal  
+>   * Cum măsori viteza fără osciloscop  
+>   * Pull-up-ul nu e o sursă  
+>   * Conflictul de drivere, cu cifre  
+>   * Trei familii, trei filozofii  
+>   * Cum alegi  
+>   * Pe banc  
+>   * Unghiul QA  
+>
+> * **[Sesiunea 32: Practic: bucla prin convertor, condusă de firmware și verificată automat](/ro/sessions/embedded-hil/session-32)** · Capitolul 5.3 din volum  
+>   * Bucla  
+>   * Numărătorul de impulsuri și poarta  
+>   * Predicția  
+>   * Suita de teste  
+>   * Pe banc  
+>   * Unghiul QA  
+>
 
 ### **Modulul 6: Modulele MOSFET** · *în curând*
 *MOSFET-ul ca întrerupător pentru sarcini reale: pragul la 3,3 V, rezistența, căldura, PWM, sarcini inductive, dioda flyback și verificarea automată a sarcinii.*

@@ -581,7 +581,7 @@ Open the settings of an app you use daily on your phone (WhatsApp, your banking 
 ::: tip 🔬 Continue on the bench: the Embedded & HIL Lab
 Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you measure and test the same things on a real board (lessons in Romanian):
 
-- Session 25: ESP-IDF, building and flashing the first program *(coming soon)*
+- [Session 25: ESP-IDF, building and flashing the first program](/en/sessions/embedded-hil/session-25)
 :::
 
 ## Bonus Chapter: When Compilation and Execution Break the World — Famous Bugs in Software History 🐛

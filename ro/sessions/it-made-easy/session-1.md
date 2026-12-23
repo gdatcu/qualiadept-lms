@@ -512,6 +512,6 @@ Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions
 
 - [Sesiunea 2: curent, tensiune și legea lui Ohm](/ro/sessions/embedded-hil/session-2)
 - Sesiunea 33: MOSFET-ul ca întrerupător *(în curând)*
-- Sesiunea 24: cipul, modulul și placa ESP32-S3 *(în curând)*
+- [Sesiunea 24: cipul, modulul și placa ESP32-S3](/ro/sessions/embedded-hil/session-24)
 :::
 

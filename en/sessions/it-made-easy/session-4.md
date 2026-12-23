@@ -552,7 +552,7 @@ On Windows, right-click the Start button → *Device Manager*. How many device c
 ::: tip 🔬 Continue on the bench: the Embedded & HIL Lab
 Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil/syllabus) you measure and test the same things on a real board (lessons in Romanian):
 
-- Session 26: GPIO, buttons and interrupts in firmware *(coming soon)*
+- [Session 26: GPIO, buttons and interrupts in firmware](/en/sessions/embedded-hil/session-26)
 :::
 
 ## Bonus Chapter: When the Operating System Saves (or Stops) the World — Historic Moments 🌍

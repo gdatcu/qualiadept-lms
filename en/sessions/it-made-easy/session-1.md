@@ -512,6 +512,6 @@ Here you saw how it works. In the [Embedded & HIL Lab](/en/sessions/embedded-hil
 
 - [Session 2: current, voltage and Ohm's law](/en/sessions/embedded-hil/session-2)
 - Session 33: the MOSFET as a switch *(coming soon)*
-- Session 24: the ESP32-S3 chip, module and board *(coming soon)*
+- [Session 24: the ESP32-S3 chip, module and board](/en/sessions/embedded-hil/session-24)
 :::
 

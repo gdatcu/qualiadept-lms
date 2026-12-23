@@ -608,6 +608,14 @@ export default defineConfig({
                 { text: 'Sesiunea 28: Serial și primul test pytest', link: '/ro/sessions/embedded-hil/session-28' },
                 { text: 'Sesiunea 29: Practic: montaj verificat automat', link: '/ro/sessions/embedded-hil/session-29' }
               ]
+            },
+            {
+              text: 'Modulul 5: Convertorul de nivel',
+              items: [
+                { text: 'Sesiunea 30: Nivelurile și canalul cu MOSFET', link: '/ro/sessions/embedded-hil/session-30' },
+                { text: 'Sesiunea 31: Dinamica și limitele convertorului', link: '/ro/sessions/embedded-hil/session-31' },
+                { text: 'Sesiunea 32: Practic: bucla verificată automat', link: '/ro/sessions/embedded-hil/session-32' }
+              ]
             }
           ],
           '/ro/sessions/linux-for-testing/': [
@@ -1048,6 +1056,14 @@ export default defineConfig({
                 { text: 'Session 27: ADC: noise, averaging, calibration', link: '/en/sessions/embedded-hil/session-27' },
                 { text: 'Session 28: Serial and the first pytest', link: '/en/sessions/embedded-hil/session-28' },
                 { text: 'Session 29: Hands-on: automated fixture', link: '/en/sessions/embedded-hil/session-29' }
+              ]
+            },
+            {
+              text: 'Module 5: The level shifter',
+              items: [
+                { text: 'Session 30: Levels and the MOSFET channel', link: '/en/sessions/embedded-hil/session-30' },
+                { text: 'Session 31: Shifter dynamics and limits', link: '/en/sessions/embedded-hil/session-31' },
+                { text: 'Session 32: Hands-on: automated loop', link: '/en/sessions/embedded-hil/session-32' }
               ]
             }
           ],

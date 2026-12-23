@@ -449,7 +449,7 @@ Cu această sesiune se încheie Modulul 4. Tabelul de mai jos strânge tot modul
 
 Bancul are acum o placă testată automat, cu un oracol independent pentru ADC (UT139C) și un gol cunoscut pentru pinii digitali. **Modulul 5 — Convertorul de nivel** pornește de la o întrebare practică: cum vorbește placa de 3,3 V cu un circuit de 5 V fără să-și strice pinii ([Sesiunea 23](/ro/sessions/embedded-hil/session-23), alimentarea inversă), cu cele două convertoare de nivel din inventar, analizate ca până acum: ce e înăuntru, unde greșesc și cum le testezi.
 
-Urmează Modulul 5, convertorul de nivel (Sesiunea 30, în curând); [programa](/ro/sessions/embedded-hil/syllabus) arată ce vine.
+Urmează Modulul 5, convertorul de nivel: în [Sesiunea 30: Problema nivelurilor și convertorul bidirecțional cu MOSFET](/ro/sessions/embedded-hil/session-30) vezi de ce placa de 3,3 V nu vorbește direct cu un circuit de 5 V și cum face un singur tranzistor conversia în ambele sensuri.
 
 ## Capitolul Bonus: Raportul pe care nu l-a citit nimeni 🕰️ {#capitolul-bonus}
 
@@ -560,4 +560,4 @@ Identitate (plăci, firmware, commit, ESP-IDF, data), referința, rezultatele A 
 ---
 
 - ⬅️ [Sesiunea 28: Comunicarea serială și primul test automat: pytest + pyserial](/ro/sessions/embedded-hil/session-28)
-- ➡️ **Urmează:** Modulul 5, convertorul de nivel (în curând). [Programa cursului](/ro/sessions/embedded-hil/syllabus)
+- ➡️ **Sesiunea următoare:** [Sesiunea 30: Problema nivelurilor și convertorul bidirecțional cu MOSFET](/ro/sessions/embedded-hil/session-30)

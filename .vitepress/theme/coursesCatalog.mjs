@@ -349,7 +349,7 @@ export const COURSES_CATALOG = [
     track: 'wizard',
     featured: false,
     isPro: false,
-    // Ediție beta: Sesiunile 1–29 (Modulele 0–4) publicate; Sesiunile 30–41 urmează (lecțiile sunt doar în română); codul: github.com/gdatcu/embedded-hil-lab
+    // Ediție beta: Sesiunile 1–32 (Modulele 0–5) publicate; Sesiunile 33–41 urmează (lecțiile sunt doar în română); codul: github.com/gdatcu/embedded-hil-lab
     accent: '#0EA5A4',
     accentBg: 'linear-gradient(135deg, #0B1F2A 0%, #0F3D4A 55%, #0EA5A4 100%)',
     sessionsCount: 41,

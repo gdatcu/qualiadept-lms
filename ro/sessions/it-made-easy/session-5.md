@@ -581,7 +581,7 @@ Deschide pe telefon setările unei aplicații pe care o folosești zilnic (Whats
 ::: tip 🔬 Continuă pe banc: Laboratorul Embedded & HIL
 Ai văzut aici cum funcționează. În [Laboratorul Embedded & HIL](/ro/sessions/embedded-hil/syllabus) măsori și testezi aceleași lucruri pe o placă reală:
 
-- Sesiunea 25: ESP-IDF, compilarea și încărcarea primului program *(în curând)*
+- [Sesiunea 25: ESP-IDF, compilarea și încărcarea primului program](/ro/sessions/embedded-hil/session-25)
 :::
 
 ## Capitolul Bonus: Când compilarea și execuția distrug lumea — Bug-uri celebre din istoria software-ului 🐛
