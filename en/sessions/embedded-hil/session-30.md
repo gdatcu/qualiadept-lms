@@ -1,6 +1,6 @@
 ---
 title: "Session 30: The level problem and the bidirectional MOSFET shifter"
-description: "Why a logic "1" is a voltage: the ESP32-S3 output against TTL and CMOS 5 V input thresholds, 5 V on a 3.3 V pin and back-powering through the…"
+description: "Why a logic '1' is a voltage: the ESP32-S3 output against TTL and CMOS 5 V input thresholds, 5 V on a 3.3 V pin and back-powering through the…"
 ---
 
 # **Session 30: The level problem and the bidirectional MOSFET shifter**

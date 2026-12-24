@@ -411,15 +411,15 @@ Fără convertor, media pe GPIO7 trebuie să fie ~1,65 V la toate frecvențele: 
 |---|---|---|---|
 | Fronturi asimetrice | găleata răsturnată și furtunul | coborâre activă, urcare prin Rp | [Capitolul 1](#capitolul-1) |
 | τ al canalului | — | τ = (Rp_LV ∥ Rp_HV) · (C_LV + C_HV); 10 kΩ, 15 pF → 150 ns | [Capitolul 1](#capitolul-1) |
-| Timpul până la prag | — | t = τ · ln(V_DD / (V_DD − V_IH)); 181 ns la 3,5 V | [Capitolul 3](#capitolul-3) |
-| Frecvența maximă | liftul chemat înapoi | f_max ≈ 1 / (2 · marjă · t_IH); ~0,9 MHz | [Capitolul 3](#capitolul-3) |
-| I²C | — | t_r = 0,847 · τ; ≤ 300 ns la 400 kHz | [Capitolul 3](#capitolul-3) |
+| Timpul până la prag | — | t = τ · ln(V_DD / (V_DD − V_IH)); 181 ns la 3,5 V | [Capitolul 2](#capitolul-2) |
+| Frecvența maximă | liftul chemat înapoi | f_max ≈ 1 / (2 · marjă · t_IH); ~0,9 MHz | [Capitolul 2](#capitolul-2) |
+| I²C | — | t_r = 0,847 · τ; ≤ 300 ns la 400 kHz | [Capitolul 2](#capitolul-2) |
 | Media pe DCV | ceasul gării | scade când frontul mănâncă din „1” | [Capitolul 3](#capitolul-3) |
-| Capacitatea sondei | termometrul care răcește ceaiul | +80 pF (ilustrativ): τ de 3–4 ori mai mare | [Capitolul 1](#capitolul-1) |
+| Capacitatea sondei | termometrul care răcește ceaiul | +80 pF (ilustrativ): τ de 3–4 ori mai mare | [Capitolul 3](#capitolul-3) |
 | Problema inversă | — | din medii măsurate afli τ și C | [Capitolul 3](#capitolul-3) |
 | Sarcina pe HV | picurătorul și paharul găurit | V = 5 · R_s / (Rp + R_s); pull-up-ul nu e sursă | [Capitolul 4](#capitolul-4) |
 | Conflictul | siguranța de pe tablou | I ≈ 2,6 V / (R_out + R_serie); 1 kΩ → 2,5 mA | [Capitolul 5](#capitolul-5) |
-| Tipuri de convertoare | puntea, podul cu semafor, feribotul, vadul | alegi după sens, viteză și tip de ieșire | [Capitolul 1](#capitolul-1) |
+| Tipuri de convertoare | puntea, podul cu semafor, feribotul, vadul | alegi după sens, viteză și tip de ieșire | [Capitolul 6](#capitolul-6) |
 
 ### 10.2 Verifică-te
 

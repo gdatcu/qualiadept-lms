@@ -522,7 +522,7 @@ La pasul 7, cu HV nealimentat, poarta tranzistorilor rămâne la 3,3 V, iar pull
 | Modelul buclei | — | două etape de urcare; f_limită ≈ 1 / (2 · t_urcare) ≈ 2,5 MHz (ilustrativ) | [Capitolul 3](#capitolul-3) |
 | Cerință vs caracterizare | examenul auto vs testul pe pistă | prag fix vs număr scris în raport | [Capitolul 4](#capitolul-4) |
 | Martorul | — | aceeași suită, MONTAJ=martor, așteptare strictă | [Capitolul 4](#capitolul-4) |
-| Monotonia | — | după primul eșec, niciun succes | [Capitolul 1](#capitolul-1) |
+| Monotonia | — | după primul eșec, niciun succes | [Capitolul 4](#capitolul-4) |
 
 ### 7.2 Verifică-te
 
