@@ -117,6 +117,102 @@ export function getPostLogoutRedirect(stored) {
     return path
 }
 
+const ACCOUNT_LABELS = {
+    ro: { title: 'Contul tău', certificates: 'Certificatele mele', delete: 'Ștergerea contului', logout: 'Deconectare' },
+    en: { title: 'Your account', certificates: 'My certificates', delete: 'Delete account', logout: 'Logout' }
+};
+
+/**
+ * Links of the account menu (desktop badge menu and mobile/app menu), in the page's language.
+ */
+export function accountLinks(isEn) {
+    const lang = isEn ? 'en' : 'ro';
+    return {
+        labels: ACCOUNT_LABELS[lang],
+        certificates: `/${lang}/certificates.html`,
+        delete: `/${lang}/delete-account.html`,
+        logout: `/${lang}/auth`
+    };
+}
+
+function buildAccountMenu(doc) {
+    const wrap = doc.createElement('div');
+    wrap.id = 'qa-account';
+    wrap.className = 'qa-account';
+
+    const badge = doc.createElement('button');
+    badge.type = 'button';
+    badge.id = 'user-badge';
+    badge.className = 'qa-account-badge';
+    badge.setAttribute('aria-expanded', 'false');
+    badge.setAttribute('aria-controls', 'qa-account-menu');
+
+    // A labelled landmark, so screen readers announce "Your account" (review PR #26)
+    const menu = doc.createElement('nav');
+    menu.id = 'qa-account-menu';
+    menu.className = 'qa-account-menu';
+    menu.hidden = true;
+    for (const key of ['certificates', 'delete', 'logout']) {
+        if (key === 'logout') {
+            const sep = doc.createElement('div');
+            sep.className = 'qa-account-sep';
+            sep.setAttribute('aria-hidden', 'true');
+            menu.appendChild(sep);
+        }
+        const item = doc.createElement('a');
+        item.className = 'qa-account-item';
+        item.setAttribute('data-item', key);
+        menu.appendChild(item);
+    }
+
+    const setOpen = (open) => {
+        menu.hidden = !open;
+        badge.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    badge.addEventListener('click', (e) => {
+        e.preventDefault();
+        setOpen(menu.hidden);
+    });
+    // A link was chosen: close (VitePress navigates, the route guard handles Logout)
+    menu.addEventListener('click', (e) => {
+        if (e.target.closest('a')) setOpen(false);
+    });
+    // The document listeners go away with the menu (sign-out), see removeAccountMenu
+    const listeners = new AbortController();
+    wrap.qaRemoveListeners = () => listeners.abort();
+    doc.addEventListener('click', (e) => {
+        if (!menu.hidden && !wrap.contains(e.target)) setOpen(false);
+    }, { signal: listeners.signal });
+    doc.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) {
+            setOpen(false);
+            badge.focus();
+        }
+    }, { signal: listeners.signal });
+
+    wrap.appendChild(badge);
+    wrap.appendChild(menu);
+    return wrap;
+}
+
+function removeAccountMenu(wrap) {
+    if (typeof wrap.qaRemoveListeners === 'function') wrap.qaRemoveListeners();
+    wrap.remove();
+}
+
+function refreshAccountMenu(wrap, { isEn, email }) {
+    const links = accountLinks(isEn);
+    const badge = wrap.querySelector('.qa-account-badge');
+    badge.innerText = `${email || 'Student'}`;
+    badge.setAttribute('title', links.labels.title);
+    wrap.querySelector('.qa-account-menu').setAttribute('aria-label', links.labels.title);
+    wrap.querySelectorAll('[data-item]').forEach((item) => {
+        const key = item.getAttribute('data-item');
+        item.setAttribute('href', links[key]);
+        item.innerText = links.labels[key];
+    });
+}
+
 /**
  * Update UI Auth Elements, Navigation Badges, and Premium Link Styling
  */
@@ -138,21 +234,19 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
             (isEn ? 'Login' : 'Autentificare');
     });
 
-    // Desktop Nav User Badge (clickable shortcut to My Certificates)
+    // Desktop nav: the e-mail badge opens the account menu (Google Play sprint item 2, 23 Dec 2026:
+    // account deletion must be easy to find from the account). The mobile and app menu has the
+    // same links (components/AccountScreenMenu.vue).
     const desktopNav = doc.querySelector('.VPNavBarMenu');
-    const certHref = isEn ? '/en/certificates.html' : '/ro/certificates.html';
-    const existingBadge = doc.getElementById('user-badge');
-    if (desktopNav && isAuth && !existingBadge) {
-        const badge = doc.createElement('a');
-        badge.id = 'user-badge';
-        badge.setAttribute('href', certHref);
-        badge.setAttribute('title', isEn ? '🎓 My Certificates' : '🎓 Certificatele Mele');
-        badge.innerText = `${user?.email || 'Student'}`;
-        badge.style.cssText = "margin-right: 15px; font-size: 14px; font-weight: 500; color: var(--vp-c-text-2); display: flex; align-items: center; text-decoration: none; cursor: pointer;";
-        desktopNav.insertBefore(badge, desktopNav.firstChild);
-    } else if (existingBadge && existingBadge.tagName === 'A') {
-        existingBadge.setAttribute('href', certHref);
-        existingBadge.setAttribute('title', isEn ? '🎓 My Certificates' : '🎓 Certificatele Mele');
+    let account = doc.getElementById('qa-account');
+    if (!isAuth) {
+        if (account) removeAccountMenu(account);
+    } else {
+        if (desktopNav && !account) {
+            account = buildAccountMenu(doc);
+            desktopNav.insertBefore(account, desktopNav.firstChild);
+        }
+        if (account) refreshAccountMenu(account, { isEn, email: user?.email });
     }
 
     // Premium Links Access Styling (syllabus pages remain publicly accessible and full opacity)

@@ -7,3 +7,5 @@ aside: false
 # My certificates
 
 <MyCertificates />
+
+Want to delete your account? [See how](/en/delete-account.html)

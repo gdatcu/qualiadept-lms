@@ -7,3 +7,5 @@ aside: false
 # Certificatele mele
 
 <MyCertificates />
+
+Vrei să-ți ștergi contul? [Vezi cum](/ro/delete-account.html)
