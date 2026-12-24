@@ -5,6 +5,8 @@ title: "QA Automation Bootcamp: From Zero to CI/CD with TypeScript & Playwright"
 | Format: Live Sessions / Technical Mentoring · Total duration: 50 hours · Structure: 20 sessions x 2.5 hours/session · Level: Beginner / Intermediate (Manual QA to QA Automation) |
 | :---- |
 
+<div class="qa-play-hide">
+
 ::: tip 🛒 Unlock Lifetime LMS Access (+ Starter Kit Bonus)
 Review the full 20-session curriculum below. Ready to enroll? Get instant lifetime access to all PRO sessions, downloadable materials, and the Playwright + TypeScript Starter Kit on our Buy Me a Coffee shop:
 
@@ -12,6 +14,15 @@ Review the full 20-session curriculum below. Ready to enroll? Get instant lifeti
 
 Already purchased access? Log in with your QualiAdept account and click **Start Session 1** above.
 :::
+
+</div>
+<div class="qa-play-only">
+
+::: info PRO access
+PRO sessions open for accounts with PRO access. Already have access? Sign in with your e-mail address and open the first PRO session.
+:::
+
+</div>
 
 ## **🎯 Program Objectives**
 
@@ -91,7 +102,10 @@ This program is designed to transform manual test engineers into full-fledged au
 
 ---
 
+<div class="qa-play-hide">
+
 ### 🚀 Ready to Build Your Production Playwright + TypeScript Portfolio?
 
 👉 **[Get TypeScript & Playwright Automation PRO — Lifetime LMS Access (+ Starter Kit Bonus)](https://buymeacoffee.com/qualiadept/e/605998)**
 
+</div>

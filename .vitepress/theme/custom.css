@@ -2413,3 +2413,28 @@ html.qa-auth-pending .le-text {
   margin: 4px 6px;
   background: var(--qa-line);
 }
+
+/* Play sprint item 3 (24 Dec 2026): the Google Play build (html.qa-play, see theme/distribution.mjs)
+   shows no Buy Me a Coffee, Shop or PRO purchase links and no wording about where to buy (Google Play
+   Payments policy). The website and the APK from qualiadept.eu keep them. .qa-play-only holds the
+   neutral texts shown instead. The :has() rules are kept apart, so an older WebView that doesn't
+   know :has() still applies the plain rule. */
+html:not(.qa-play) .qa-play-only {
+  display: none !important;
+}
+html.qa-play .qa-play-hide,
+html.qa-play a[href*="buymeacoffee.com"] {
+  display: none !important;
+}
+/* the whole "Susține" / "Support" menu group (desktop flyout and mobile menu), and a page paragraph
+   or list item around any other link to the shop */
+html.qa-play .VPNavBarMenuGroup:has(a[href*="buymeacoffee.com"]),
+html.qa-play .VPNavScreenMenuGroup:has(a[href*="buymeacoffee.com"]),
+html.qa-play .vp-doc p:has(a[href*="buymeacoffee.com"]),
+html.qa-play .vp-doc li:has(a[href*="buymeacoffee.com"]) {
+  display: none !important;
+}
+/* end of a lesson: nothing left to show in the app once the coffee line is hidden */
+html.qa-play .lesson-extras:not(:has(> :not(.qa-play-hide))) {
+  display: none !important;
+}

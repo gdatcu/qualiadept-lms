@@ -29,6 +29,7 @@ import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import { setSupabaseAccessTokenProvider } from './supabase.mjs'
 // P1-8: the Articles hub stays in the main bundle: its search must work as soon as the page shows
 import ArticlesHub from './components/ArticlesHub.vue'
+import { isPlayBuild, PLAY_BUILD_CLASS } from './distribution.mjs'
 import './custom.css'
 
 // P1-8: heavy, page-specific widgets load in their own files, only on the pages that use them
@@ -158,6 +159,8 @@ export default {
         if (inBrowser) {
             if (window.Capacitor?.isNativePlatform?.()) {
                 document.documentElement.classList.add('is-native-app')
+                // Play sprint item 3: no purchase links in the Google Play build (the early head script sets it too)
+                if (isPlayBuild(window)) document.documentElement.classList.add(PLAY_BUILD_CLASS)
             }
 
             // Register PWA Service Worker for offline resilience (web/PWA only, skip inside native Capacitor WebView)

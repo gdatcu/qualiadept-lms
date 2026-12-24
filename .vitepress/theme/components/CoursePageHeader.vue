@@ -32,18 +32,25 @@
           <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-btn ch-btn-primary" data-testid="course-start">
             {{ completedCount > 0 ? (isEn ? 'Continue the kit' : 'Continuă kit-ul') : (isEn ? 'Start free · Module 1' : 'Începe gratuit · Modulul 1') }}
           </a>
-          <a v-if="course.shopUrl" :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-ghost" data-testid="course-buy">
+          <a v-if="course.shopUrl" :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-ghost qa-play-hide" data-testid="course-buy">
             {{ isEn ? 'Get PRO access' : 'Cumpără acces PRO' }}
           </a>
           <span v-else class="ch-soon" data-testid="course-pro-soon">{{ isEn ? 'PRO modules: coming soon' : 'Modulele PRO: în curând' }}</span>
         </template>
         <template v-else-if="course.isPro && course.shopUrl">
-          <a :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-primary" data-testid="course-buy">
+          <a :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-primary qa-play-hide" data-testid="course-buy">
             {{ isEn ? 'Get PRO access' : 'Cumpără acces PRO' }}
           </a>
-          <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-link">
+          <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-link qa-play-hide">
             {{ isEn ? 'I already have access · Sign in →' : 'Am deja acces · Autentificare →' }}
           </a>
+          <!-- Google Play build (html.qa-play): no purchase link, only sign-in for people who already have access -->
+          <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-btn ch-btn-primary qa-play-only" data-testid="course-play-signin">
+            {{ isEn ? 'I already have PRO access · Sign in' : 'Am deja acces PRO · Autentificare' }}
+          </a>
+          <span class="ch-soon qa-play-only" data-testid="course-play-note">
+            {{ isEn ? 'Sessions open for accounts with PRO access.' : 'Sesiunile se deschid pentru conturile cu acces PRO.' }}
+          </span>
         </template>
         <template v-else>
           <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-btn ch-btn-primary" data-testid="course-start">

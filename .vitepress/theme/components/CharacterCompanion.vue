@@ -407,7 +407,7 @@
             <span class="hf-dot" aria-hidden="true"></span>
             <span>{{ isEn ? 'ISTQB Simulator' : 'Simulator ISTQB' }}</span>
           </a>
-          <a :href="BUY_ME_A_COFFEE_URL" target="_blank" rel="noopener noreferrer" class="hf-link hf-bmc">
+          <a :href="BUY_ME_A_COFFEE_URL" target="_blank" rel="noopener noreferrer" class="hf-link hf-bmc qa-play-hide">
             <span>{{ isEn ? 'Support & Shop ☕' : 'Susține & Shop ☕' }}</span>
           </a>
         </footer>
