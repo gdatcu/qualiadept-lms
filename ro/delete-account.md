@@ -13,7 +13,7 @@ Poți cere oricând ștergerea contului și a datelor legate de el. Site-ul qual
 ## Înainte să trimiți cererea
 
 - **Certificatele:** descarcă-le ca PDF din [Certificatele mele](/ro/certificates.html). După ștergere, codul certificatului nu mai poate fi verificat.
-- **Accesul PRO** este legat de cont și se pierde odată cu el. Dacă l-ai cumpărat în ultimele 14 zile și nu ai deschis nicio lecție PRO, scrie-ne la [george@qualiadept.eu](mailto:george@qualiadept.eu) și îți returnăm banii.
+- **Accesul PRO** este legat de cont și se pierde odată cu el. Dacă l-ai cumpărat în ultimele 14 zile și nu ai deschis nicio lecție PRO, scrie-ne la [george@qualiadept.eu](mailto:george@qualiadept.eu) și îți returnăm banii. În acest caz așteptăm cu ștergerea până verificăm rambursarea (cel mult 30 de zile de la cerere).
 - Nu ai niciun abonament de anulat: accesul PRO este o plată unică.
 
 ## Ce ștergem

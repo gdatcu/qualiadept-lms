@@ -13,7 +13,7 @@ You can ask us at any time to delete your account and the data linked to it. The
 ## Before you send the request
 
 - **Certificates:** download them as PDF from [My certificates](/en/certificates.html). After deletion, the certificate code can no longer be verified.
-- **PRO access** belongs to the account and ends with it. If you bought it in the last 14 days and haven’t opened any PRO lesson, email [george@qualiadept.eu](mailto:george@qualiadept.eu) and we’ll refund you.
+- **PRO access** belongs to the account and ends with it. If you bought it in the last 14 days and haven’t opened any PRO lesson, email [george@qualiadept.eu](mailto:george@qualiadept.eu) and we’ll refund you. In that case we hold the deletion until we’ve checked the refund (30 days from the request at most).
 - There is no subscription to cancel: PRO access is a one-time payment.
 
 ## What we delete
