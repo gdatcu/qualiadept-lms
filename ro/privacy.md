@@ -6,7 +6,7 @@ aside: false
 
 # Politica de confidențialitate
 
-_Ultima actualizare: 23 decembrie 2026_
+_Ultima actualizare: 24 decembrie 2026_
 
 ## 1. Cine răspunde de datele tale
 
@@ -59,7 +59,7 @@ Unii furnizori pot prelucra date în afara Spațiului Economic European. În ace
 
 ## 5. Cât timp păstrăm datele
 
-- **Contul și progresul:** cât timp ai cont; le ștergem în cel mult 30 de zile după ce ceri ștergerea contului.
+- **Contul și progresul:** cât timp ai cont; le ștergem automat la 7 zile după ce ceri ștergerea contului, iar până atunci poți anula cererea. Dacă e nevoie de o verificare (de exemplu o rambursare PRO), ștergerea se face în cel mult 30 de zile.
 - **Certificatele:** cât timp există contul, ca să poată fi verificate. Dacă ștergi contul, certificatul nu mai poate fi verificat.
 - **Statisticile de înscriere:** cel mult 24 de luni.
 - **Emailurile:** cât e nevoie pentru solicitarea ta, apoi cel mult 2 ani.

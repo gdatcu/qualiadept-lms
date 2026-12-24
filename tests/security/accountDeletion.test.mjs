@@ -56,6 +56,68 @@ describe('Layer 4 — Account deletion (Google Play)', () => {
     }
   })
 
+  it('automatic deletion: the new SQL stays closed to the site and re-checks the request in the same transaction', () => {
+    const sql = read('scripts/migrations/2026-12-24_account_deletion_auto.sql')
+    expect(sql).not.toMatch(/CREATE POLICY/i)
+    expect(sql).not.toMatch(/SECURITY DEFINER/i)
+    expect(sql).not.toMatch(/GRANT[^;]*\b(anon|authenticated|PUBLIC)\b/)
+    for (const fn of [
+      'account_deletion_due(timestamptz)',
+      'delete_account_rows(text, text)',
+      'delete_account_data(text, text)',
+      'process_account_deletion(uuid, boolean)',
+      'complete_account_deletion(uuid, jsonb)',
+      'record_account_deletion_failure(uuid, text)',
+      'release_account_deletion(uuid)'
+    ]) {
+      expect(sql, fn).toContain(`REVOKE ALL ON FUNCTION public.${fn} FROM PUBLIC, anon, authenticated;`)
+    }
+    expect(sql).not.toContain('GRANT EXECUTE ON FUNCTION public.release_account_deletion')
+    // Locked and re-checked before anything is deleted; a cancel waits for the lock
+    expect(sql).toContain('WHERE id = p_id FOR UPDATE;')
+    expect(sql).toContain("IF NOT FOUND OR r.status <> 'pending' THEN")
+    expect(sql).toContain('IF r.due_at > now() THEN')
+    // 7 days in Romanian time; PRO bought in the last 14 days is held, at most until day 30
+    expect(sql).toContain("interval '7 days') AT TIME ZONE 'Europe/Bucharest'")
+    expect(sql).toContain("e.granted_at > now() - interval '14 days'")
+    expect(sql).toContain("r.requested_at + interval '30 days'")
+    // A finished or cancelled request forgets the e-mail and the cancel hash
+    expect(sql).toMatch(/SET status = 'done'[^;]*email = NULL, cancel_token_hash = NULL/)
+    for (const table of ['issued_certificates', 'certification_exam_attempts', 'honor_code_acceptances', 'user_learning_state', 'challenge_progress', 'article_comments', 'entitlements']) {
+      expect(sql, table).toContain(`DELETE FROM ${table}`)
+    }
+  })
+
+  it('cancel link: only the hash is stored, cancelling needs a POST, and logs carry no token or address', () => {
+    const fn = read('supabase/functions/account-deletion-request/index.ts')
+    expect(fn).toContain("req.method === 'POST' && typeof body.token === 'string'")
+    expect(fn).toContain('cancel_token_hash: await sha256Hex(token)')
+    expect(fn).toContain(".eq('cancel_token_hash', hash)")
+    expect(fn).not.toMatch(/\bcancel_token\s*:/)
+    expect(fn).toContain('crypto.getRandomValues(new Uint8Array(32))')
+    for (const line of fn.split('\n').filter((l) => /console\./.test(l))) {
+      expect(line).not.toMatch(/token|email\b|userId|user_sub|row\./)
+    }
+    // The page never gets the id, the e-mail or the Kinde sub of a request
+    const pub = fn.slice(fn.indexOf('function publicRequest'), fn.indexOf('function newCancelToken'))
+    expect(pub).not.toMatch(/row\.(id|email|user_sub)\b/)
+    expect(fn).toContain('email: maskEmail(row.email)')
+
+    const client = read('.vitepress/theme/accountDeletionClient.mjs')
+    expect(client).toContain('win.history.replaceState')
+    expect(client).toMatch(/peekDeletionByToken[\s\S]*?callDeletionFunction\('POST'/)
+  })
+
+  it('the e-mail goes over SMTPS 465 with no third-party library and no header injection', () => {
+    const smtp = read('supabase/functions/_shared/smtp.ts')
+    expect(smtp).toContain('Deno.connectTls')
+    expect(smtp).toContain("env('SMTP_PORT', '465')")
+    expect(smtp).not.toMatch(/^import /m)
+    expect(smtp).toContain("noBreaks(msg.to.trim(), 'TO')")
+    expect(smtp).toContain("noBreaks(msg.subject, 'SUBJECT')")
+    expect(smtp).not.toMatch(/console\./)
+  })
+
   it('the server function takes the account only from the verified Kinde token, with a strict origin list', () => {
     const fn = read('supabase/functions/account-deletion-request/index.ts')
     expect(fn).toContain('verifyKindeBearer(req)')

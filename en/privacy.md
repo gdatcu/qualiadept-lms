@@ -6,7 +6,7 @@ aside: false
 
 # Privacy Policy
 
-_Last updated: 23 December 2026_
+_Last updated: 24 December 2026_
 
 ## 1. Who is responsible for your data
 
@@ -59,7 +59,7 @@ Some providers may process data outside the European Economic Area. In that case
 
 ## 5. How long we keep data
 
-- **Account and progress:** for as long as you have an account; deleted within 30 days after you ask us to delete it.
+- **Account and progress:** for as long as you have an account; deleted automatically 7 days after you ask us to delete it, and until then you can cancel the request. If a check is needed (a PRO refund, for example), within 30 days at most.
 - **Certificates:** for as long as the account exists, so they can be verified. If you delete your account, the certificate can no longer be verified.
 - **Sign-up statistics:** at most 24 months.
 - **Emails:** as long as needed for your request, then at most 2 years.
