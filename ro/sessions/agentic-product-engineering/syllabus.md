@@ -100,6 +100,8 @@ Toate laboratoarele folosesc același proiect: **[FacturaFlow Lite](https://gith
 
 ## **🔑 Cum funcționează accesul PRO**
 
+<div class="qa-play-hide">
+
 1. Cumperi kit-ul din shop-ul QualiAdept de pe Buy Me a Coffee.
 2. Te autentifici pe qualiadept.eu cu **aceeași adresă de e-mail** pe care ai folosit-o la plată.
 3. Modulele PRO se deschid automat. Nu trebuie să aștepți un e-mail de confirmare de la mine.
@@ -107,6 +109,13 @@ Toate laboratoarele folosesc același proiect: **[FacturaFlow Lite](https://gith
 ::: tip 💬 Ai cumpărat și nu se deschide?
 Cel mai des, e-mailul de la plată diferă de cel cu care te autentifici. Scrie-mi de pe adresa folosită la plată și rezolv manual.
 :::
+
+</div>
+<div class="qa-play-only">
+
+Sesiunile PRO se deschid pentru conturile cu acces PRO. Ai deja acces? Autentifică-te cu adresa ta de e-mail și deschide prima sesiune PRO.
+
+</div>
 
 ## **⚖️ Ce nu este acest kit**
 

@@ -23,7 +23,7 @@
   </section>
 
   <div v-else-if="show && part === 'extras'" class="lesson-extras" data-testid="lesson-extras">
-    <p v-if="!isPremium">
+    <p v-if="!isPremium" class="qa-play-hide">
       {{ isEn ? 'QualiAdept is free and ad-free. If this lesson helped you,' : 'QualiAdept e gratuit și fără reclame. Dacă lecția te-a ajutat,' }}
       <a :href="coffeeUrl" target="_blank" rel="noopener noreferrer">{{ isEn ? 'you can buy a coffee' : 'poți oferi o cafea' }}</a>.
     </p>

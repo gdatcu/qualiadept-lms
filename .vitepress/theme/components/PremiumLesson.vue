@@ -22,6 +22,10 @@ const TEXT = {
     lockedTitle: 'Lecția face parte din cursul PRO',
     lockedBody: 'Contul tău nu are încă acces la acest curs. După cumpărare, accesul se activează automat pe adresa de e-mail folosită la plată.',
     syllabus: 'Vezi programa și cumpără cursul',
+    // Google Play build (html.qa-play): no wording about buying (Play sprint item 3)
+    playLoginBody: 'Conținutul complet se încarcă după autentificare, pentru cursanții cu acces PRO.',
+    playLockedBody: 'Contul tău nu are acces la acest curs PRO. Dacă ai deja acces, verifică să fii autentificat cu aceeași adresă de e-mail.',
+    playSyllabus: 'Vezi programa cursului',
     missingTitle: 'Lecția nu este încă disponibilă',
     missingBody: 'Conținutul este în pregătire. Revino în curând.',
     errorTitle: 'Lecția nu s-a putut încărca',
@@ -41,6 +45,9 @@ const TEXT = {
     lockedTitle: 'This lesson is part of the PRO course',
     lockedBody: 'Your account does not have access to this course yet. After purchase, access is activated automatically for the e-mail address used to pay.',
     syllabus: 'See the syllabus and buy the course',
+    playLoginBody: 'The full lesson loads after you sign in, for students with PRO access.',
+    playLockedBody: 'Your account does not have access to this PRO course. If you already have access, check that you are signed in with the same e-mail address.',
+    playSyllabus: 'See the course syllabus',
     missingTitle: 'This lesson is not available yet',
     missingBody: 'The content is being prepared. Please check back soon.',
     errorTitle: 'The lesson could not be loaded',
@@ -172,7 +179,8 @@ onBeforeUnmount(() => {
     <section v-else class="qa-premium-panel" :data-testid="`premium-lesson-${state}`" aria-live="polite">
       <template v-if="state === 'login'">
         <p class="qa-premium-title">🔒 {{ t.loginTitle }}</p>
-        <p>{{ t.loginBody }}</p>
+        <p class="qa-play-hide">{{ t.loginBody }}</p>
+        <p class="qa-play-only">{{ t.playLoginBody }}</p>
         <div class="qa-premium-actions">
           <a class="qa-premium-btn qa-premium-btn-primary" :href="loginHref">{{ t.login }}</a>
           <a class="qa-premium-btn" :href="registerHref">{{ t.register }}</a>
@@ -180,9 +188,10 @@ onBeforeUnmount(() => {
       </template>
       <template v-else-if="state === 'locked'">
         <p class="qa-premium-title">⭐ {{ t.lockedTitle }}</p>
-        <p>{{ t.lockedBody }}</p>
+        <p class="qa-play-hide">{{ t.lockedBody }}</p>
+        <p class="qa-play-only">{{ t.playLockedBody }}</p>
         <div class="qa-premium-actions">
-          <a class="qa-premium-btn qa-premium-btn-primary" :href="syllabusHref">{{ t.syllabus }}</a>
+          <a class="qa-premium-btn qa-premium-btn-primary" :href="syllabusHref"><span class="qa-play-hide">{{ t.syllabus }}</span><span class="qa-play-only">{{ t.playSyllabus }}</span></a>
         </div>
       </template>
       <template v-else-if="state === 'missing'">

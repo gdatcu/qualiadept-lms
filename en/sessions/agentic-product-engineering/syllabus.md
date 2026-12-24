@@ -100,6 +100,8 @@ All labs use the same project: **[FacturaFlow Lite](https://github.com/gdatcu/qu
 
 ## **🔑 How PRO access works**
 
+<div class="qa-play-hide">
+
 1. Buy the kit from the QualiAdept shop on Buy Me a Coffee.
 2. Sign in on qualiadept.eu with **the same e-mail address** you used to pay.
 3. The PRO modules unlock automatically. No need to wait for a confirmation e-mail from me.
@@ -107,6 +109,13 @@ All labs use the same project: **[FacturaFlow Lite](https://github.com/gdatcu/qu
 ::: tip 💬 Bought it and it does not open?
 Most often the payment e-mail differs from the one you sign in with. Write to me from the address used to pay and I will fix it by hand.
 :::
+
+</div>
+<div class="qa-play-only">
+
+PRO sessions open for accounts with PRO access. Already have access? Sign in with your e-mail address and open the first PRO session.
+
+</div>
 
 ## **⚖️ What this kit is not**
 

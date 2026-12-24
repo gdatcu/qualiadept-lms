@@ -5,6 +5,8 @@ title: "QA Automation Bootcamp: De la Zero la CI/CD cu TypeScript & Playwright"
 | Format: Sesiuni Live / Mentorat tehnic · Durată totală: 50 de ore · Structură: 20 de sesiuni x 2.5 ore/sesiune · Nivel: Începător / Intermediar (QA Manual spre QA Automation) |
 | :---- |
 
+<div class="qa-play-hide">
+
 ::: tip 🛒 Obține Acces PRO pe Viață (+ Bonus Starter Kit)
 Consultă programa completă de 20 de sesiuni mai jos pentru a decide dacă acest curs ți se potrivește. Când ești gata, poți achiziționa accesul PRO pe viață în LMS (inclusiv Starter Kit-ul TypeScript & Playwright) din magazinul nostru Buy Me a Coffee:
 
@@ -12,6 +14,15 @@ Consultă programa completă de 20 de sesiuni mai jos pentru a decide dacă aces
 
 Ai deja acces achiziționat? Autentifică-te în contul tău QualiAdept și apasă **Începe Sesiunea 1** de mai sus.
 :::
+
+</div>
+<div class="qa-play-only">
+
+::: info Acces PRO
+Sesiunile PRO se deschid pentru conturile cu acces PRO. Ai deja acces? Autentifică-te cu adresa ta de e-mail și deschide prima sesiune PRO.
+:::
+
+</div>
 
 ## **🎯 Obiectivele Programului**
 
@@ -91,7 +102,10 @@ Acest program este conceput pentru a transforma inginerii de testare manuală î
 
 ---
 
+<div class="qa-play-hide">
+
 ### 🚀 Pregătit să îți construiești portofoliul Playwright + TypeScript?
 
 👉 **[TypeScript & Playwright Automation PRO — Lifetime LMS Access (+ Starter Kit Bonus)](https://buymeacoffee.com/qualiadept/e/605998)**
 
+</div>

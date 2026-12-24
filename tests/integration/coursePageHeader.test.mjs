@@ -43,6 +43,19 @@ describe('Layer 2 — CoursePageHeader (P1-5 course pages)', () => {
     expect(w.find('.ch-link').attributes('href')).toBe('/ro/sessions/premium/typescript-playwright/session-1')
   })
 
+  it('PRO course page: in the Google Play build only sign-in for buyers (Play sprint item 3)', () => {
+    routeState.path = '/en/sessions/premium/typescript-playwright/syllabus'
+    const w = mount(CoursePageHeader)
+    // purchase actions carry qa-play-hide (hidden by custom.css under html.qa-play)
+    expect(w.find('[data-testid="course-buy"]').classes()).toContain('qa-play-hide')
+    expect(w.find('.ch-link').classes()).toContain('qa-play-hide')
+    const playSignIn = w.find('[data-testid="course-play-signin"]')
+    expect(playSignIn.classes()).toContain('qa-play-only')
+    expect(playSignIn.text()).toBe('I already have PRO access · Sign in')
+    expect(playSignIn.attributes('href')).toBe('/en/sessions/premium/typescript-playwright/session-1')
+    expect(w.find('[data-testid="course-play-note"]').text()).toBe('Sessions open for accounts with PRO access.')
+  })
+
   it('OWASP course page shows the certification exam (EN)', () => {
     routeState.path = '/en/sessions/security-testing-owasp/syllabus'
     const w = mount(CoursePageHeader)

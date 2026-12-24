@@ -255,7 +255,7 @@
       </section>
 
       <!-- Printable 120-Q Master Workbook & Support Resource Bar -->
-      <section class="lobby-resource-strip">
+      <section class="lobby-resource-strip qa-play-hide">
         <div class="lrs-copy">
           <span class="lrs-kicker">{{ isEn ? 'OFFLINE STUDY & COMMUNITY SUPPORT' : 'STUDIU OFFLINE & SUSȚINERE COMUNITATE' }}</span>
           <h4>

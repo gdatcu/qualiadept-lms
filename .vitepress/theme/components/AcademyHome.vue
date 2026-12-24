@@ -572,7 +572,7 @@ function pickAnswer(idx) {
     </section>
 
     <!-- 8. Android app + support -->
-    <section id="android-app" class="home-sec duo-section">
+    <section id="android-app" class="home-sec duo-section qa-play-hide">
       <div class="hw duo" :class="{ single: isNativeApp }">
         <div v-if="!isNativeApp" class="box" data-testid="android-apk-card">
           <h3>{{ t.appTitle }}</h3>

@@ -76,8 +76,10 @@ export function publicImageSize(src) {
 //    (lesson column 688 -> 760 px, collapsed sidebar). Mirrors CoursePageHeader.vue.
 // P2-3: html.qa-signed-in / qa-auth-pending from a signed-in flag (no personal data) that index.mjs
 //    keeps up to date, so guest-only buttons stay hidden before Kinde answers (custom.css).
+// Play sprint item 3: html.qa-play in the Google Play build (native app without the in-app updater),
+//    so purchase links never flash. Same rule as isPlayBuild() in theme/distribution.mjs.
 const COURSE_SLUGS = COURSES_CATALOG.map((c) => c.slug)
-export const EARLY_PAGE_CLASS_SCRIPT = `;(function(){try{var p=location.pathname.toLowerCase(),d=document.documentElement,s=${JSON.stringify(COURSE_SLUGS)};var syl=p.indexOf('/syllabus')>-1;if(syl)d.classList.add('qa-syllabus');var c=s.some(function(x){return p.indexOf('/'+x+'/')>-1});if(c&&!syl&&p.indexOf('/istqb-simulator')<0&&!/\\/certification(\\.html)?\\/?$/.test(p))d.classList.add('qa-lesson');if(window.localStorage&&localStorage.getItem('qualiadept_sidebar_collapsed')==='true')d.classList.add('sidebar-collapsed');if(window.localStorage&&localStorage.getItem('qa_signed_in')==='1'){d.classList.add('qa-signed-in','qa-auth-pending');setTimeout(function(){d.classList.remove('qa-auth-pending')},6000)}}catch(e){}})();`
+export const EARLY_PAGE_CLASS_SCRIPT = `;(function(){try{var p=location.pathname.toLowerCase(),d=document.documentElement,s=${JSON.stringify(COURSE_SLUGS)};var C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()&&!window.QualiAdeptUpdater)d.classList.add('qa-play');var syl=p.indexOf('/syllabus')>-1;if(syl)d.classList.add('qa-syllabus');var c=s.some(function(x){return p.indexOf('/'+x+'/')>-1});if(c&&!syl&&p.indexOf('/istqb-simulator')<0&&!/\\/certification(\\.html)?\\/?$/.test(p))d.classList.add('qa-lesson');if(window.localStorage&&localStorage.getItem('qualiadept_sidebar_collapsed')==='true')d.classList.add('sidebar-collapsed');if(window.localStorage&&localStorage.getItem('qa_signed_in')==='1'){d.classList.add('qa-signed-in','qa-auth-pending');setTimeout(function(){d.classList.remove('qa-auth-pending')},6000)}}catch(e){}})();`
 
 // 3. Preload the body font (Latin + Romanian diacritics), so text doesn't reflow when it arrives.
 export const PRELOAD_FONTS = /\/plus-jakarta-sans-latin(-ext)?\.[\w-]+\.woff2$/

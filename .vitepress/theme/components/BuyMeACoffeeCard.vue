@@ -1,7 +1,7 @@
 <template>
   <aside
     v-if="shouldRender"
-    class="qa-bmc-card"
+    class="qa-bmc-card qa-play-hide"
     :class="[`variant-${variant}`, { 'is-passed': variant === 'simulator' && passed }]"
     :aria-label="isEn ? 'Support QualiAdept' : 'Susține QualiAdept'"
   >
