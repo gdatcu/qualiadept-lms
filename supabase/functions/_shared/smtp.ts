@@ -123,7 +123,13 @@ export async function sendMail(msg: MailMessage): Promise<void> {
   const replyTo = noBreaks(env('SMTP_REPLY_TO', 'george@qualiadept.eu'), 'REPLY_TO')
   const to = noBreaks(msg.to.trim(), 'TO')
 
-  const conn = await Deno.connectTls({ hostname: host, port })
+  let conn: Deno.TlsConn
+  try {
+    conn = await Deno.connectTls({ hostname: host, port })
+  } catch {
+    // DNS or TLS errors can name the host: report only the step
+    throw new Error('SMTP_CONNECTION')
+  }
   const timer = setTimeout(() => { try { conn.close() } catch { /* already closed */ } }, TIMEOUT_MS)
   const s = new SmtpSession(conn)
   try {

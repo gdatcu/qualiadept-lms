@@ -123,7 +123,9 @@ Deno.serve(async (req) => {
     return json(req, { error: 'METHOD_NOT_ALLOWED' }, 405)
   }
 
-  const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {}
+  // Anything but a JSON object (null, an array, a string) counts as an empty body
+  const parsed = req.method === 'POST' ? await req.json().catch(() => null) : null
+  const body = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
 
   try {
     // 1. Cancel link (no sign-in): only through POST, never through GET

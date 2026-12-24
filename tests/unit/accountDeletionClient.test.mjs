@@ -3,6 +3,7 @@ import {
   DELETION_FUNCTION,
   deletionMailto,
   localRequest,
+  deletionDueAt,
   readCancelToken,
   getAccountDeletionRequest,
   sendAccountDeletionRequest,
@@ -26,13 +27,24 @@ describe('accountDeletionClient (Google Play sprint item 2, automatic deletion)'
     expect(deletionMailto('en')).toBe('mailto:george@qualiadept.eu?subject=' + encodeURIComponent('Delete QualiAdept account'))
   })
 
-  it('local request is due 7 days later and promises no e-mail', () => {
+  it('local request is due at the start of the day 7 days later (Bucharest) and promises no e-mail', () => {
     const r = localRequest(new Date('2026-12-23T12:00:00Z'))
     expect(r.requested_at).toBe('2026-12-23T12:00:00.000Z')
-    expect(r.due_at).toBe('2026-12-30T12:00:00.000Z')
+    expect(r.due_at).toBe('2026-12-29T22:00:00.000Z')
     expect(r.status).toBe('pending')
     expect(r.held).toBe(false)
     expect(r.confirmation_sent).toBe(false)
+  })
+
+  it('the due date follows Romanian days and summer time, like the SQL', () => {
+    // 23:30 in Bucharest on 24 Dec is still 24 Dec there (21:30 UTC)
+    expect(deletionDueAt(new Date('2026-12-24T21:30:00Z')).toISOString()).toBe('2026-12-30T22:00:00.000Z')
+    // 00:30 in Bucharest on 25 Dec (22:30 UTC on 24 Dec) is already 25 Dec there
+    expect(deletionDueAt(new Date('2026-12-24T22:30:00Z')).toISOString()).toBe('2026-12-31T22:00:00.000Z')
+    // Summer time (UTC+3)
+    expect(deletionDueAt(new Date('2027-06-10T09:00:00Z')).toISOString()).toBe('2027-06-16T21:00:00.000Z')
+    // Across the end of summer time (31 Oct 2027): due at midnight UTC+2
+    expect(deletionDueAt(new Date('2027-10-28T09:00:00Z')).toISOString()).toBe('2027-11-03T22:00:00.000Z')
   })
 
   it('sends the Kinde token and only confirm + lang in the body', async () => {

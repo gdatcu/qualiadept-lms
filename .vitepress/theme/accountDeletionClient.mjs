@@ -15,9 +15,24 @@ export function deletionMailto(lang = 'ro') {
   return `mailto:${DELETION_EMAIL}?subject=${encodeURIComponent(subject)}`
 }
 
+const TZ = 'Europe/Bucharest'
+
+// Start of the day `days` after `now`, in Romanian time, like account_deletion_due() in the SQL
+export function deletionDueAt(now = new Date(), days = DELETION_DAYS) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value])
+  )
+  const utcMidnight = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + days)
+  // Bucharest is 2 or 3 hours ahead: at UTC midnight it shows 02 or 03
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(utcMidnight))
+  return new Date(utcMidnight - hour * 60 * 60 * 1000)
+}
+
 // Shown when the server confirms the request without returning its dates
 export function localRequest(now = new Date()) {
-  const due = new Date(now.getTime() + DELETION_DAYS * 24 * 60 * 60 * 1000)
+  const due = deletionDueAt(now)
   return { requested_at: now.toISOString(), due_at: due.toISOString(), status: 'pending', held: false, confirmation_sent: false }
 }
 
