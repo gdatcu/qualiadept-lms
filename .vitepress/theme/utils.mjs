@@ -147,7 +147,8 @@ function buildAccountMenu(doc) {
     badge.setAttribute('aria-expanded', 'false');
     badge.setAttribute('aria-controls', 'qa-account-menu');
 
-    const menu = doc.createElement('div');
+    // A labelled landmark, so screen readers announce "Your account" (review PR #26)
+    const menu = doc.createElement('nav');
     menu.id = 'qa-account-menu';
     menu.className = 'qa-account-menu';
     menu.hidden = true;
@@ -176,19 +177,27 @@ function buildAccountMenu(doc) {
     menu.addEventListener('click', (e) => {
         if (e.target.closest('a')) setOpen(false);
     });
+    // The document listeners go away with the menu (sign-out), see removeAccountMenu
+    const listeners = new AbortController();
+    wrap.qaRemoveListeners = () => listeners.abort();
     doc.addEventListener('click', (e) => {
         if (!menu.hidden && !wrap.contains(e.target)) setOpen(false);
-    });
+    }, { signal: listeners.signal });
     doc.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !menu.hidden) {
             setOpen(false);
             badge.focus();
         }
-    });
+    }, { signal: listeners.signal });
 
     wrap.appendChild(badge);
     wrap.appendChild(menu);
     return wrap;
+}
+
+function removeAccountMenu(wrap) {
+    if (typeof wrap.qaRemoveListeners === 'function') wrap.qaRemoveListeners();
+    wrap.remove();
 }
 
 function refreshAccountMenu(wrap, { isEn, email }) {
@@ -231,7 +240,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
     const desktopNav = doc.querySelector('.VPNavBarMenu');
     let account = doc.getElementById('qa-account');
     if (!isAuth) {
-        if (account) account.remove();
+        if (account) removeAccountMenu(account);
     } else {
         if (desktopNav && !account) {
             account = buildAccountMenu(doc);

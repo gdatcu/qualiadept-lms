@@ -109,6 +109,8 @@ describe('updateAuthUI account menu (desktop)', () => {
         expect(badge().tagName).toBe('BUTTON')
         expect(badge().getAttribute('aria-expanded')).toBe('false')
         expect(badge().getAttribute('aria-controls')).toBe('qa-account-menu')
+        expect(menu().tagName).toBe('NAV')
+        expect(menu().getAttribute('aria-label')).toBe('Contul tău')
         expect(menu().hidden).toBe(true)
         const items = [...menu().querySelectorAll('a')]
         expect(items.map((a) => a.getAttribute('href'))).toEqual(['/ro/certificates.html', '/ro/delete-account.html', '/ro/auth'])
@@ -164,6 +166,18 @@ describe('updateAuthUI account menu (desktop)', () => {
         updateAuthUI({ isAuth: false, pathname: '/ro/', doc: document })
         expect(document.getElementById('qa-account')).toBeNull()
         expect(document.getElementById('user-badge')).toBeNull()
+    })
+
+    it('stops listening to the page once the menu is removed at sign-out', () => {
+        updateAuthUI({ isAuth: true, user: { email: 'ana@exemplu.ro' }, pathname: '/ro/', doc: document })
+        const oldMenu = menu()
+        badge().click()
+        expect(oldMenu.hidden).toBe(false)
+        updateAuthUI({ isAuth: false, pathname: '/ro/', doc: document })
+        // A leaked listener would close the detached menu on these events
+        document.getElementById('outside').dispatchEvent(new MouseEvent('click', { bubbles: true }))
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+        expect(oldMenu.hidden).toBe(false)
     })
 
     it('does nothing for a signed-in user when the desktop nav is not on the page', () => {
