@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import { publicImageSize, EARLY_PAGE_CLASS_SCRIPT, PRELOAD_FONTS, lessonReadingStats } from './buildHelpers.mjs'
 
 const SITE_URL = 'https://qualiadept.eu'
-const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview-v2.jpg`
+const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-preview-v3.jpg`
 const ANDROID_APP_OG_IMAGE = `${SITE_URL}/images/og-android-app.jpg`
 const ISTQB_SIM_OG_IMAGE = `${SITE_URL}/images/og-istqb-simulator.jpg`
 
@@ -742,7 +742,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">Certificatele mele</a> · <a href="/ro/verify.html">Verificare certificat</a> · <a href="/ro/privacy.html">Confidențialitate</a> · <a href="/ro/terms.html">Termeni și condiții</a> · <a href="/ro/delete-account.html">Ștergerea contului</a>',
+          message: 'Educație creată cu pasiune pentru excelență. · <a href="/ro/certificates.html">Certificatele mele</a> · <a href="/ro/verify.html">Verificare certificat</a> · <a href="/ro/privacy.html">Confidențialitate</a> · <a href="/ro/terms.html">Termeni și condiții</a> · <a href="/ro/delete-account.html">Ștergerea contului</a> · <a href="https://www.linkedin.com/company/qualiadept/" target="_blank" rel="noopener">LinkedIn</a>',
           copyright: '© 2026 QualiAdept · DATCU GEORGE-CRISTIAN PFA · CUI 53430793. Toate drepturile rezervate.'
         }
       }
@@ -1192,7 +1192,7 @@ export default defineConfig({
           ]
         },
         footer: {
-          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">My certificates</a> · <a href="/en/verify.html">Verify a certificate</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/delete-account.html">Delete account</a>',
+          message: 'Education created with passion for excellence. · <a href="/en/certificates.html">My certificates</a> · <a href="/en/verify.html">Verify a certificate</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/terms.html">Terms</a> · <a href="/en/delete-account.html">Delete account</a> · <a href="https://www.linkedin.com/company/qualiadept/" target="_blank" rel="noopener">LinkedIn</a>',
           copyright: '© 2026 QualiAdept · DATCU GEORGE-CRISTIAN PFA · CUI 53430793. All rights reserved.'
         }
       }

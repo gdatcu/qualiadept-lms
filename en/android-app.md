@@ -1,6 +1,6 @@
 ---
 title: "QualiAdept Android Mobile App (APK)"
-description: "Download the free official QualiAdept Android App: all 8 QA courses, ISTQB CTFL v4.0 Exam Simulator (3,880+ questions), cloud progress sync, and built-in auto-updates."
+description: "Download the free official QualiAdept Android App: all 11 QA courses, ISTQB CTFL v4.0 Exam Simulator (3,880+ questions), cloud progress sync, and built-in auto-updates."
 ogImage: /images/og-android-app.jpg
 ---
 
@@ -12,7 +12,7 @@ Take the entire QualiAdept QA Academy anywhere — fast, 100% free, ad-free, and
 
 ## Why install the Android App?
 
-- **All 9 Courses in Your Pocket:** Manual QA Masterclass (ISTQB CTFL v4.0), Security Testing (OWASP Top 10), IT Made Easy, Python for Test Automation, Linux for Testing, Java vs. Kotlin, TypeScript & Playwright, AI Automation (n8n & RAG), and Selenide vs. Selenium.
+- **All 11 Courses in Your Pocket:** Manual QA Masterclass (ISTQB CTFL v4.0), Security Testing (OWASP Top 10), IT Made Easy, Python for Test Automation, Linux for Testing, Java vs. Kotlin, TypeScript & Playwright, AI Automation (n8n & RAG), Selenide vs. Selenium, the Agentic Product Engineering Kit and the Embedded & HIL Lab.
 - **ISTQB Exam Simulator (3,880+ Questions):** Practice anywhere with the official 40-question blueprint, 60-minute timer, question flagging, and K1–K3 chapter analytics.
 - **Automatic Cloud Sync:** Sign in with your free QualiAdept account to seamlessly sync lessons, ISTQB scores, and bookmarks between phone and laptop.
 - **Built-In 1-Tap Auto-Updates:** The app automatically checks for new releases and lets you download and install updates straight from inside the app.
