@@ -21,8 +21,8 @@
         </strong>
         <span>
           {{ isEn
-            ? 'All 9 courses + 3,880+ ISTQB questions · 100% Free APK'
-            : 'Toate cele 9 cursuri + 3.880+ întrebări ISTQB · APK 100% Gratuit'
+            ? `All ${courseCount} courses + 3,880+ ISTQB questions · 100% Free APK`
+            : `Toate cele ${courseCount} cursuri + 3.880+ întrebări ISTQB · APK 100% Gratuit`
           }}
         </span>
       </div>
@@ -65,8 +65,8 @@
 
       <p class="aac-desc">
         {{ isEn
-          ? 'All 9 courses, the 3,880+ question ISTQB CTFL v4.0 simulator, and your synced cloud progress packaged in a fast, ad-free Android app with built-in 1-tap auto-updates.'
-          : 'Toate cele 9 cursuri, simulatorul ISTQB CTFL v4.0 (3.880+ întrebări) și progresul sincronizat în cloud într-o aplicație Android rapidă, fără reclame, cu auto-update integrat.'
+          ? `All ${courseCount} courses, the 3,880+ question ISTQB CTFL v4.0 simulator, and your synced cloud progress packaged in a fast, ad-free Android app with built-in 1-tap auto-updates.`
+          : `Toate cele ${courseCount} cursuri, simulatorul ISTQB CTFL v4.0 (3.880+ întrebări) și progresul sincronizat în cloud într-o aplicație Android rapidă, fără reclame, cu auto-update integrat.`
         }}
       </p>
 
@@ -128,6 +128,9 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { COURSES_CATALOG } from '../coursesCatalog.mjs'
+
+const courseCount = COURSES_CATALOG.length
 
 const props = defineProps({
   lang: { type: String, default: '' },

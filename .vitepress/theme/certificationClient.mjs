@@ -1,4 +1,5 @@
 import { SUPABASE_CONFIG } from './supabase.mjs'
+import { LINKEDIN_ORGANIZATION_ID } from './supportConfig.mjs'
 
 export const SITE_ORIGIN = 'https://qualiadept.eu'
 export const HONOR_CODE_VERSION = 'v1.0'
@@ -48,6 +49,8 @@ export function buildLinkedInCertUrl(cert, lang = 'ro') {
     startTask: 'CERTIFICATION_NAME',
     name: title,
     organizationName: 'QualiAdept',
+    // The company page id makes LinkedIn show the QualiAdept logo and link the page on the profile
+    organizationId: LINKEDIN_ORGANIZATION_ID,
     issueYear: String(issuedDate.getUTCFullYear()),
     issueMonth: String(issuedDate.getUTCMonth() + 1),
     certId: cert.certificate_code,
