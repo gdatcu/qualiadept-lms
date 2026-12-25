@@ -1,5 +1,9 @@
 <template>
   <div class="article-interactions-container" v-if="mounted">
+    <p class="article-follow" data-testid="article-linkedin">
+      {{ isEn ? 'New articles, ISTQB questions and interview scenarios on LinkedIn:' : 'Articole noi, întrebări ISTQB și scenarii de interviu pe LinkedIn:' }}
+      <a :href="linkedinUrl" target="_blank" rel="noopener">{{ isEn ? 'follow QualiAdept' : 'urmărește QualiAdept' }} →</a>
+    </p>
     <!-- Reactions Section -->
     <div class="reactions-wrapper">
       <h3 class="interactions-title">
@@ -124,6 +128,9 @@ import {
   subscribeToRealtime,
   getSupabaseClient
 } from '../supabase.mjs'
+import { LINKEDIN_PAGE_URL } from '../supportConfig.mjs'
+
+const linkedinUrl = LINKEDIN_PAGE_URL
 
 const props = defineProps({
   articleId: {
@@ -373,3 +380,27 @@ watch(() => route?.path, () => {
   loadInteractions()
 })
 </script>
+
+<style scoped>
+.article-follow {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--qa-line);
+  border-radius: 12px;
+  background: var(--qa-surface);
+  font-size: 14px;
+  color: var(--qa-ink-2);
+}
+.article-follow a {
+  color: var(--qa-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.article-follow a:hover {
+  text-decoration: underline;
+}
+.article-follow a:focus-visible {
+  outline: 3px solid var(--qa-accent);
+  outline-offset: 2px;
+}
+</style>

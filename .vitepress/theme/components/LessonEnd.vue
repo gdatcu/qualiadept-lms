@@ -31,6 +31,10 @@
       {{ isEn ? 'Lessons on your phone too:' : 'Lecțiile și pe telefon:' }}
       <a :href="isEn ? '/en/android-app' : '/ro/android-app'">{{ isEn ? 'the QualiAdept Android app' : 'aplicația QualiAdept pentru Android' }} →</a>
     </p>
+    <p v-if="!isNativeApp" data-testid="lesson-linkedin">
+      {{ isEn ? 'ISTQB questions and interview scenarios on LinkedIn:' : 'Întrebări ISTQB și scenarii de interviu pe LinkedIn:' }}
+      <a :href="linkedinUrl" target="_blank" rel="noopener">{{ isEn ? 'follow QualiAdept' : 'urmărește QualiAdept' }} →</a>
+    </p>
   </div>
 </template>
 
@@ -39,7 +43,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
 import { getSyncState } from '../cloudProgressSync.mjs'
-import { BUY_ME_A_COFFEE_URL } from '../supportConfig.mjs'
+import { BUY_ME_A_COFFEE_URL, LINKEDIN_PAGE_URL } from '../supportConfig.mjs'
 
 const props = defineProps({
   part: { type: String, default: 'finish' }
@@ -51,6 +55,7 @@ const isDone = ref(false)
 const isAuthenticated = ref(false)
 const isNativeApp = ref(false)
 const coffeeUrl = BUY_ME_A_COFFEE_URL
+const linkedinUrl = LINKEDIN_PAGE_URL
 
 const path = computed(() => (route.path || '').toLowerCase())
 const isEn = computed(() => path.value.startsWith('/en/'))
