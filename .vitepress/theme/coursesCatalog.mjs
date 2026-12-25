@@ -1,6 +1,6 @@
 /**
  * Centralized Bilingual Catalog Metadata for QualiAdept LMS
- * Powers AcademyHome.vue and CoursePageHeader.vue across all 10 courses.
+ * Powers AcademyHome.vue and CoursePageHeader.vue across all courses (the count comes from this list).
  */
 
 export const COURSES_CATALOG = [

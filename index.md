@@ -1,7 +1,7 @@
 ---
 layout: home
-title: "QualiAdept — Platforma Interactivă de QA Automation, Playwright, Python, Linux & AI"
-description: "Transformă-ți cariera în IT și Software Testing alături de Mr. QA Wizard 🧙‍♂️ și Nova 🤖: cursuri practice, compilatoare Python & Java/Kotlin în browser, terminal Linux și articole QA."
+title: "QualiAdept — Cursuri de QA: ISTQB, testare manuală, API, SQL și automatizare"
+description: "Învață QA cu George Datcu, intervievator tehnic cu 7 ani în QA automation: testare manuală, ISTQB CTFL v4.0, API, SQL, Playwright și Python, cu laboratoare în browser. 9 din 11 cursuri sunt complet gratuite."
 ---
 <script setup>
 if (typeof window !== 'undefined') {
