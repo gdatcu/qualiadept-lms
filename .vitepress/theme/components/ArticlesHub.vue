@@ -150,6 +150,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: 'Moș Crăciun în producție: cum testezi o livrare de 347 de milioane de case într-o singură noapte',
+          excerpt: 'Analiza cerințelor, fizica drept oracol de test, scenarii Gherkin, valori limită, un test de load cu k6 și un raport de bug pentru o noapte și 347 de milioane de case, plus ce faci când testele pică, dar producția merge.',
+          link: '/ro/articles/mos-craciun-in-productie-testare-qa',
+          tags: ['Test Design', 'Performance Testing', 'QA Fundamentals'],
+          date: '2026-12-25',
+          displayDate: '25 Decembrie 2026',
+          readTime: '16 min lectură',
+          readMinutes: 16
+        },
+        {
           title: 'Career Radar #01: Ce crește și ce se răcește pentru inginerii QA, Java și AI',
           excerpt: 'Angajările nu s-au oprit, s-au îngustat: ce crește (AI Engineer, Playwright, testarea AI, Java 25 / Spring Boot 4), ce se răcește (QA doar de execuție, generaliștii, nivelul entry) și ce înseamnă pentru inginerii QA, Java și AI, cu fiecare sursă etichetată.',
           link: '/ro/articles/career-radar-01-piata-qa-java-ai',
@@ -241,6 +251,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: 'Santa in Production: How Do You Test Delivering to 347 Million Homes in One Night?',
+          excerpt: 'Requirements analysis, physics as the test oracle, Gherkin scenarios, boundary values, a k6 load test and a bug report for one night and 347 million homes, plus what to do when the tests fail but production works.',
+          link: '/en/articles/santa-in-production-qa-testing',
+          tags: ['Test Design', 'Performance Testing', 'QA Fundamentals'],
+          date: '2026-12-25',
+          displayDate: 'December 25, 2026',
+          readTime: '16 min read',
+          readMinutes: 16
+        },
         {
           title: 'Career Radar #01: What\'s Rising and What\'s Cooling for QA, Java and AI Engineers',
           excerpt: 'Hiring hasn\'t stopped, it has narrowed: what\'s rising (AI Engineer, Playwright, AI testing, Java 25 / Spring Boot 4), what\'s cooling (execution-only QA, generalists, entry level) and what it means for QA, Java and AI engineers, with every source labeled.',
