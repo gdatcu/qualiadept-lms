@@ -54,6 +54,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  'mos-craciun-in-productie-testare-qa': {
+    title: 'Moș Crăciun în producție: cum testezi o livrare de 347 de milioane de case într-o singură noapte',
+    description: 'Un plan de test de Crăciun pentru Polul Nord: analiza cerințelor, fizica drept oracol de test, scenarii Gherkin, valori limită, un test de load cu k6 și un raport de bug, plus lecția de QA pentru când testele pică, dar producția merge.',
+    image: `${SITE_URL}/images/articles/santa-in-production-og-ro.jpg`
+  },
+  'santa-in-production-qa-testing': {
+    title: 'Santa in Production: How Do You Test Delivering to 347 Million Homes in One Night?',
+    description: 'A Christmas test plan for the North Pole: requirements analysis, physics as the test oracle, Gherkin scenarios, boundary values, a k6 load test and a bug report, plus the QA lesson for when the tests fail but production works.',
+    image: `${SITE_URL}/images/articles/santa-in-production-og-en.jpg`
+  },
   'career-radar-01-piata-qa-java-ai': {
     title: 'Career Radar #01: Ce crește și ce se răcește pentru inginerii QA, Java și AI',
     description: 'Angajările nu s-au oprit. S-au îngustat spre roluri senior, AI, Playwright și Java modern. Cum citește un interviewer tehnic piața din decembrie 2026 pentru inginerii QA, Java și AI, cu fiecare sursă etichetată ca date, vendor, opinie sau predicție.',
@@ -717,6 +727,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: 'Moș Crăciun în producție', link: '/ro/articles/mos-craciun-in-productie-testare-qa' },
                 { text: 'Career Radar #01: piața QA, Java și AI', link: '/ro/articles/career-radar-01-piata-qa-java-ai' },
                 { text: '10 scenarii de interviu QA', link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior' },
                 { text: 'Plan de studiu ISTQB (30 zile)', link: '/ro/articles/plan-studiu-istqb-ctfl-30-zile' },
@@ -1166,6 +1177,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: 'Santa in Production', link: '/en/articles/santa-in-production-qa-testing' },
                 { text: 'Career Radar #01: QA, Java & AI Market', link: '/en/articles/career-radar-01-qa-java-ai-market' },
                 { text: '10 QA Interview Scenarios', link: '/en/articles/10-real-world-qa-interview-scenarios' },
                 { text: 'ISTQB 30-Day Study Plan', link: '/en/articles/istqb-ctfl-30-day-study-plan' },

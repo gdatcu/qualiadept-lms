@@ -270,6 +270,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
  */
 export const ARTICLE_LOCALE_MAP = {
     // Romanian -> English
+    '/ro/articles/mos-craciun-in-productie-testare-qa': '/en/articles/santa-in-production-qa-testing',
     '/ro/articles/career-radar-01-piata-qa-java-ai': '/en/articles/career-radar-01-qa-java-ai-market',
     '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior': '/en/articles/10-real-world-qa-interview-scenarios',
     '/ro/articles/plan-studiu-istqb-ctfl-30-zile': '/en/articles/istqb-ctfl-30-day-study-plan',
@@ -281,6 +282,7 @@ export const ARTICLE_LOCALE_MAP = {
     '/ro/articles/ghid-selectoare-playwright': '/en/articles/playwright-selector-guide',
 
     // English -> Romanian
+    '/en/articles/santa-in-production-qa-testing': '/ro/articles/mos-craciun-in-productie-testare-qa',
     '/en/articles/career-radar-01-qa-java-ai-market': '/ro/articles/career-radar-01-piata-qa-java-ai',
     '/en/articles/10-real-world-qa-interview-scenarios': '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior',
     '/en/articles/istqb-ctfl-30-day-study-plan': '/ro/articles/plan-studiu-istqb-ctfl-30-zile',
@@ -293,6 +295,8 @@ export const ARTICLE_LOCALE_MAP = {
 };
 
 export const NAIVE_SWITCH_MAP = {
+    '/en/articles/mos-craciun-in-productie-testare-qa': '/en/articles/santa-in-production-qa-testing',
+    '/ro/articles/santa-in-production-qa-testing': '/ro/articles/mos-craciun-in-productie-testare-qa',
     '/en/articles/career-radar-01-piata-qa-java-ai': '/en/articles/career-radar-01-qa-java-ai-market',
     '/ro/articles/career-radar-01-qa-java-ai-market': '/ro/articles/career-radar-01-piata-qa-java-ai',
     '/en/articles/10-scenarii-interviu-qa-raspunsuri-senior': '/en/articles/10-real-world-qa-interview-scenarios',
