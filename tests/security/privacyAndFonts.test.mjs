@@ -40,6 +40,15 @@ describe('Layer 4 — Privacy: legal pages and self-hosted fonts (P2-2)', () => 
     expect(read('ro/terms.md')).toContain('Neplătitor de TVA')
   })
 
+  it('privacy lists Hostico (automatic emails) and GitHub (deletion job, backups) as processors in RO and EN', () => {
+    const ro = read('ro/privacy.md')
+    const en = read('en/privacy.md')
+    expect(ro).toContain('trimiterea emailurilor automate de la noreply@qualiadept.eu')
+    expect(ro).toContain('| GitHub (github.com) | Rularea zilnică a ștergerii automate a conturilor')
+    expect(en).toContain('sending the automatic emails from noreply@qualiadept.eu')
+    expect(en).toContain('| GitHub (github.com) | Running the daily automatic account deletion')
+  })
+
   it('footer links to the legal pages in both languages', () => {
     const config = read('.vitepress/config.mjs')
     for (const href of ['/ro/privacy.html', '/ro/terms.html', '/en/privacy.html', '/en/terms.html']) {

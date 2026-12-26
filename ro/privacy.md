@@ -6,7 +6,7 @@ aside: false
 
 # Politica de confidențialitate
 
-_Ultima actualizare: 24 decembrie 2026_
+_Ultima actualizare: 26 decembrie 2026_
 
 ## 1. Cine răspunde de datele tale
 
@@ -43,7 +43,8 @@ Un certificat poate fi verificat de oricine are codul lui (link sau cod QR). Pag
 |---|---|
 | Kinde (kinde.com) | Autentificare și administrarea contului |
 | Supabase (supabase.com) | Baza de date: progres, certificate, statistici de înscriere |
-| Hostico (hostico.ro) | Găzduirea site-ului (jurnale tehnice ale serverului) |
+| Hostico (hostico.ro) | Găzduirea site-ului (jurnale tehnice ale serverului) și trimiterea emailurilor automate de la noreply@qualiadept.eu: codurile de autentificare, confirmarea cererii de ștergere a contului și anunțul că a fost șters |
+| GitHub (github.com) | Rularea zilnică a ștergerii automate a conturilor (folosește identificatorul contului și emailul doar ca să șteargă contul și să-ți trimită anunțul) și păstrarea copiilor de siguranță ale bazei de date (cel mult 30 de zile) |
 
 Alte servicii primesc date **doar când folosești funcția respectivă**, în principal adresa IP și datele cerute de funcție:
 
