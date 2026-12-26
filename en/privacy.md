@@ -6,7 +6,7 @@ aside: false
 
 # Privacy Policy
 
-_Last updated: 24 December 2026_
+_Last updated: 26 December 2026_
 
 ## 1. Who is responsible for your data
 
@@ -43,7 +43,8 @@ Anyone who has a certificate's code (link or QR code) can verify it. The verific
 |---|---|
 | Kinde (kinde.com) | Sign-in and account management |
 | Supabase (supabase.com) | Database: progress, certificates, sign-up statistics |
-| Hostico (hostico.ro) | Website hosting (technical server logs) |
+| Hostico (hostico.ro) | Website hosting (technical server logs) and sending the automatic emails from noreply@qualiadept.eu: sign-in codes, the account deletion request confirmation and the notice that the account was deleted |
+| GitHub (github.com) | Running the daily automatic account deletion (it uses your account identifier and email only to delete the account and send you the notice) and storing the database backups (30 days at most) |
 
 Other services receive data **only when you use that feature**, mainly your IP address and the data the feature needs:
 
