@@ -8,6 +8,19 @@ const VISIBLE_BMC = `${BMC}:visible`
 const PLAY_CLASS = /(^|\s)qa-play(\s|$)/
 const PRO_LESSON = '/ro/sessions/premium/typescript-playwright/session-3'
 const FN = '**/functions/v1/premium-content'
+const COMMENTS_API = '**/rest/v1/article_comments**'
+const REACTIONS_API = '**/rest/v1/article_reactions**'
+const ARTICLE = { ro: '/ro/articles/ghid-testare-qa-llm-ai', en: '/en/articles/qa-testing-for-llms-and-ai' }
+
+// answers every read of that table with an empty list and counts the calls (nothing reaches Supabase)
+async function countCalls(page, pattern) {
+  const calls = []
+  await page.route(pattern, (route) => {
+    calls.push(route.request().url())
+    return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+  })
+  return calls
+}
 
 async function asNativeApp(page, { updater }) {
   await page.addInitScript((withUpdater) => {
@@ -97,6 +110,22 @@ test.describe('Google Play build: no purchase links', () => {
     await expect(panel.getByText(/După cumpărare/)).toBeHidden()
     await expect(panel.getByText(/Dacă ai deja acces/)).toBeVisible()
   })
+
+  for (const lang of ['ro', 'en']) {
+    test(`article (${lang}): reactions stay, no comments and no comment request`, async ({ page }) => {
+      const comments = await countCalls(page, COMMENTS_API)
+      const reactions = await countCalls(page, REACTIONS_API)
+      await page.goto(ARTICLE[lang])
+      await expect(page.locator('.reactions-bar')).toBeVisible({ timeout: 20000 })
+      await expect(page.locator('.reaction-btn')).toHaveCount(5)
+      // the component reads comments right after reactions: once reactions were read, give it a moment
+      await expect.poll(() => reactions.length).toBeGreaterThan(0)
+      await page.waitForTimeout(1000)
+      await expect(page.locator('[data-testid="article-comments"]')).toHaveCount(0)
+      await expect(page.locator('form.comment-form')).toHaveCount(0)
+      expect(comments).toEqual([])
+    })
+  }
 })
 
 test.describe('Website and website APK: purchase links unchanged', () => {
@@ -108,6 +137,15 @@ test.describe('Website and website APK: purchase links unchanged', () => {
     await expect(page.getByTestId('course-play-signin')).toBeHidden()
     await expect(page.locator('.vp-doc div.qa-play-only')).toBeHidden()
     await expect(page.locator(VISIBLE_BMC).first()).toBeVisible()
+  })
+
+  test('the website keeps the article comments (and the request check above sees them)', async ({ page }) => {
+    const calls = await countCalls(page, COMMENTS_API)
+    await countCalls(page, REACTIONS_API)
+    await page.goto(ARTICLE.ro)
+    await expect(page.locator('form.comment-form')).toBeVisible({ timeout: 20000 })
+    await expect(page.locator('[data-testid="article-comments"]')).toBeVisible()
+    await expect.poll(() => calls.length).toBeGreaterThan(0)
   })
 
   test('the website keeps the support box on the home page', async ({ page }) => {

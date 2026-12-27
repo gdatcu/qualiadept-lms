@@ -194,3 +194,55 @@ describe('Play sprint item 3: Markdown pages', () => {
     expect(bad).toEqual([])
   })
 })
+
+// Play (27 Dec 2026): article comments are public, need no account and have no report button, so the
+// Google Play build shows and loads none (Play User Generated Content policy). Reactions stay.
+function guardedTags(tpl, match) {
+  const stack = []
+  const found = []
+  for (const m of tpl.matchAll(TAG)) {
+    const [, closing, name, attrs, selfClose] = m
+    if (closing) {
+      const i = stack.map((e) => e.name).lastIndexOf(name)
+      if (i >= 0) stack.length = i
+      continue
+    }
+    const guarded = /\bqa-play-hide\b/.test(attrs) || stack.some((e) => e.guarded)
+    if (match(name, attrs)) found.push({ name, guarded })
+    if (!selfClose && !VOID.has(name.toLowerCase())) stack.push({ name, guarded })
+  }
+  return found
+}
+
+describe('Play: article comments', () => {
+  const sfc = read(`${COMPONENTS_DIR}/ArticleInteractions.vue`)
+  const tpl = templateOf(sfc)
+
+  it('the comment form, its fields and the comments list sit inside a qa-play-hide element', () => {
+    const parts = guardedTags(tpl, (name, attrs) =>
+      ['form', 'textarea', 'input'].includes(name) || /class="comments-list"/.test(attrs))
+    expect(parts.map((p) => p.name).sort()).toEqual(['div', 'form', 'input', 'textarea'])
+    expect(parts.filter((p) => !p.guarded)).toEqual([])
+  })
+
+  it('the reactions stay outside it', () => {
+    const reactions = guardedTags(tpl, (name, attrs) => /class="reactions-wrapper"/.test(attrs))
+    expect(reactions).toEqual([{ name: 'div', guarded: false }])
+  })
+
+  it('the comments block is not rendered in the Play build, and comments are not loaded there', () => {
+    expect(sfc).toContain("import { isPlayBuild } from '../distribution.mjs'")
+    expect(sfc).toContain('const commentsEnabled = !isPlayBuild()')
+    expect(tpl).toContain('<div v-if="commentsEnabled" class="comments-wrapper qa-play-hide" data-testid="article-comments">')
+    expect(sfc).toContain('if (!commentsEnabled) return')
+    expect(sfc).toContain('{ comments: commentsEnabled }')
+  })
+
+  it('the live updates listen to comments only when asked to', () => {
+    const supabase = read('.vitepress/theme/supabase.mjs')
+    expect(supabase).toContain('export function subscribeToRealtime(articleId, onUpdate, { comments = true } = {})')
+    const start = supabase.indexOf('if (comments) {')
+    expect(start).toBeGreaterThan(0)
+    expect(supabase.indexOf("table: 'article_comments'")).toBeGreaterThan(start)
+  })
+})

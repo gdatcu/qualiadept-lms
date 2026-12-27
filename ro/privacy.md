@@ -6,7 +6,7 @@ aside: false
 
 # Politica de confidențialitate
 
-_Ultima actualizare: 26 decembrie 2026_
+_Ultima actualizare: 27 decembrie 2026_
 
 ## 1. Cine răspunde de datele tale
 
@@ -26,10 +26,13 @@ Operatorul datelor este:
 | Îți creezi un cont | Email, nume (dacă îl introduci), date tehnice de autentificare | Crearea și securitatea contului | Executarea contractului |
 | Folosești contul | Lecții parcurse, istoric ISTQB, favorite, progresul la provocări și soluțiile de cod salvate | Salvarea progresului pe toate dispozitivele | Executarea contractului |
 | Susții un examen de certificare | Numele de pe certificat, scorul, orele, laboratoarele, data, acordul de onestitate | Emiterea și verificarea certificatului | Executarea contractului |
+| Comentezi la un articol (pe site) | Numele afișat (cel pe care îl scrii, opțional; dacă ești autentificat, numele din cont sau partea emailului dinaintea „@”), textul comentariului și data; dacă ești autentificat, și identificatorul contului | Afișarea comentariului, **public**, sub articol; identificatorul îți permite să-ți ștergi comentariul | Interes legitim |
 | Statistici de înscriere | Tipul acțiunii (de ex. clic pe „Cont gratuit”), butonul, pagina, limba, platforma (web/Android), ora | Să vedem ce butoane funcționează | Interes legitim |
 | Ne scrii pe email | Adresa ta și mesajul | Să-ți răspundem | Interes legitim / contract |
 
 **Statisticile de înscriere nu conțin numele, emailul, adresa IP sau vreun identificator al tău** și nu folosesc cookie-uri. Nu le colectăm deloc dacă browserul tău trimite semnalul „Do Not Track” sau „Global Privacy Control”.
+
+**Comentariile la articole sunt publice**: nu scrie în ele date personale. Nu sunt disponibile în aplicația din Google Play.
 
 **Nu folosim** Google Analytics, pixeli de reclamă, cookie-uri de marketing și nu vindem date.
 

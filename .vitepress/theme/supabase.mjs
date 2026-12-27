@@ -258,9 +258,10 @@ export async function deleteCommentDb(commentId) {
 }
 
 /**
- * Setup Realtime channel subscription for instant live updates
+ * Setup Realtime channel subscription for instant live updates.
+ * comments: false (Google Play build) listens to reactions only, so no comment text reaches the app.
  */
-export function subscribeToRealtime(articleId, onUpdate) {
+export function subscribeToRealtime(articleId, onUpdate, { comments = true } = {}) {
   const client = getSupabaseClient()
   if (!client) return null
 
@@ -268,17 +269,18 @@ export function subscribeToRealtime(articleId, onUpdate) {
     const channelId = `art_${articleId.replace(/[^a-zA-Z0-9]/g, '_')}_${Math.random().toString(36).substring(2, 7)}`
     const channel = client.channel(channelId)
 
-    channel
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'article_reactions', filter: `article_id=eq.${articleId}` },
-        () => onUpdate('reactions')
-      )
-      .on(
+    channel.on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'article_reactions', filter: `article_id=eq.${articleId}` },
+      () => onUpdate('reactions')
+    )
+    if (comments) {
+      channel.on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'article_comments', filter: `article_id=eq.${articleId}` },
         () => onUpdate('comments')
       )
+    }
 
     channel.subscribe()
     return channel

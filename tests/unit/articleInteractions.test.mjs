@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import ArticleInteractions from '../../.vitepress/theme/components/ArticleInteractions.vue'
+import { fetchComments, subscribeToRealtime } from '../../.vitepress/theme/supabase.mjs'
 
 // Mock vitepress useRoute
 vi.mock('vitepress', () => ({
@@ -139,5 +140,47 @@ describe('ArticleInteractions Component', () => {
 
     const commentTexts = wrapper2.findAll('.comment-text').map(c => c.text())
     expect(commentTexts).toContain('Persistent comment message')
+  })
+})
+
+// Play (27 Dec 2026): no article comments in the Google Play build (native app without the in-app updater)
+describe('ArticleInteractions in the Google Play build', () => {
+  const NATIVE = { isNativePlatform: () => true, getPlatform: () => 'android' }
+
+  beforeEach(() => {
+    localStorage.clear()
+    sessionStorage.clear()
+    fetchComments.mockClear()
+    subscribeToRealtime.mockClear()
+  })
+
+  afterEach(() => {
+    delete window.Capacitor
+    delete window.QualiAdeptUpdater
+  })
+
+  it('shows the reactions but no comments block, and loads no comments', async () => {
+    window.Capacitor = NATIVE
+    localStorage.setItem('qualiadept_art_comments_play-article', JSON.stringify([{ id: 'c1', author: 'A', text: 'saved', likes: 0 }]))
+    const wrapper = mount(ArticleInteractions, { props: { articleId: 'play-article' } })
+    await flushPromises()
+
+    expect(wrapper.findAll('.reaction-btn').length).toBe(5)
+    expect(wrapper.find('[data-testid="article-comments"]').exists()).toBe(false)
+    expect(wrapper.find('form.comment-form').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('saved')
+    expect(fetchComments).not.toHaveBeenCalled()
+    expect(subscribeToRealtime).toHaveBeenCalledWith('play-article', expect.any(Function), { comments: false })
+  })
+
+  it('the APK from qualiadept.eu (with the in-app updater) keeps the comments', async () => {
+    window.Capacitor = NATIVE
+    window.QualiAdeptUpdater = { getInstalledBuildNumber: () => 1 }
+    const wrapper = mount(ArticleInteractions, { props: { articleId: 'apk-article' } })
+    await flushPromises()
+
+    expect(wrapper.find('form.comment-form').exists()).toBe(true)
+    expect(fetchComments).toHaveBeenCalledWith('apk-article')
+    expect(subscribeToRealtime).toHaveBeenCalledWith('apk-article', expect.any(Function), { comments: true })
   })
 })
