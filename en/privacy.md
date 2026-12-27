@@ -6,7 +6,7 @@ aside: false
 
 # Privacy Policy
 
-_Last updated: 26 December 2026_
+_Last updated: 27 December 2026_
 
 ## 1. Who is responsible for your data
 
@@ -26,10 +26,13 @@ The data controller is:
 | You create an account | Email, name (if you enter it), technical sign-in data | Creating and securing your account | Performance of a contract |
 | You use your account | Completed lessons, ISTQB history, bookmarks, challenge progress and saved code solutions | Keeping your progress on every device | Performance of a contract |
 | You take a certification exam | Name on the certificate, score, hours, labs, date, honor code agreement | Issuing and verifying the certificate | Performance of a contract |
+| You comment on an article (on the website) | The display name (the one you type, optional; if you are signed in, your account name or the part of your email before the "@"), the comment text and the date; if you are signed in, also your account identifier | Showing the comment **publicly** under the article; the identifier lets you delete your comment | Legitimate interest |
 | Sign-up statistics | Action type (e.g. a click on "Sign up"), button, page, language, platform (web/Android), time | To see which buttons work | Legitimate interest |
 | You email us | Your address and message | To reply | Legitimate interest / contract |
 
 **Sign-up statistics contain no name, email, IP address or other identifier of yours** and use no cookies. We don't collect them at all if your browser sends "Do Not Track" or "Global Privacy Control".
+
+**Comments on articles are public**: don't put personal data in them. They are not available in the Google Play app.
 
 **We don't use** Google Analytics, advertising pixels or marketing cookies, and we don't sell data.
 

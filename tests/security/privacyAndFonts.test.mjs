@@ -49,6 +49,17 @@ describe('Layer 4 — Privacy: legal pages and self-hosted fonts (P2-2)', () => 
     expect(en).toContain('| GitHub (github.com) | Running the daily automatic account deletion')
   })
 
+  it('privacy lists article comments (public, not in the Google Play app) in RO and EN', () => {
+    const ro = read('ro/privacy.md')
+    const en = read('en/privacy.md')
+    expect(ro).toContain('| Comentezi la un articol (pe site) |')
+    expect(ro).toContain('**Comentariile la articole sunt publice**')
+    expect(ro).toContain('Nu sunt disponibile în aplicația din Google Play.')
+    expect(en).toContain('| You comment on an article (on the website) |')
+    expect(en).toContain('**Comments on articles are public**')
+    expect(en).toContain('They are not available in the Google Play app.')
+  })
+
   it('footer links to the legal pages in both languages', () => {
     const config = read('.vitepress/config.mjs')
     for (const href of ['/ro/privacy.html', '/ro/terms.html', '/en/privacy.html', '/en/terms.html']) {

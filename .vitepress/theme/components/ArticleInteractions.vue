@@ -26,8 +26,9 @@
       </div>
     </div>
 
-    <!-- Comments Section -->
-    <div class="comments-wrapper">
+    <!-- Comments Section: not in the Google Play build (no in-app reporting or moderation of
+         public comments, Play User Generated Content policy). qa-play-hide is the CSS safety net. -->
+    <div v-if="commentsEnabled" class="comments-wrapper qa-play-hide" data-testid="article-comments">
       <div class="comments-header">
         <h3 class="interactions-title">
           <span class="icon">💬</span>
@@ -129,8 +130,14 @@ import {
   getSupabaseClient
 } from '../supabase.mjs'
 import { LINKEDIN_PAGE_URL } from '../supportConfig.mjs'
+import { isPlayBuild } from '../distribution.mjs'
 
 const linkedinUrl = LINKEDIN_PAGE_URL
+
+// Play (27 Dec 2026): article comments are public, need no account and have no report button, so the
+// Google Play build shows none and loads none (Play User Generated Content policy). Reactions stay.
+// The website and the APK from qualiadept.eu keep the comments.
+const commentsEnabled = !isPlayBuild()
 
 const props = defineProps({
   articleId: {
@@ -198,7 +205,8 @@ const loadInteractions = async () => {
       userReactions.value = reactionsData.userReactions || []
     }
 
-    // 2. Fetch Comments (Supabase or LocalStorage)
+    // 2. Fetch Comments (Supabase or LocalStorage); never in the Google Play build
+    if (!commentsEnabled) return
     const remoteComments = await fetchComments(currentArticleKey.value)
     if (remoteComments && remoteComments.length > 0) {
       comments.value = remoteComments
@@ -363,7 +371,7 @@ onMounted(() => {
     window.addEventListener('storage', handleStorageSync)
     realtimeChannel = subscribeToRealtime(currentArticleKey.value, () => {
       loadInteractions()
-    })
+    }, { comments: commentsEnabled })
   }
 })
 
