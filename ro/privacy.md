@@ -6,7 +6,7 @@ aside: false
 
 # Politica de confidențialitate
 
-_Ultima actualizare: 27 decembrie 2026_
+_Ultima actualizare: 28 decembrie 2026_
 
 ## 1. Cine răspunde de datele tale
 
@@ -27,6 +27,7 @@ Operatorul datelor este:
 | Folosești contul | Lecții parcurse, istoric ISTQB, favorite, progresul la provocări și soluțiile de cod salvate | Salvarea progresului pe toate dispozitivele | Executarea contractului |
 | Susții un examen de certificare | Numele de pe certificat, scorul, orele, laboratoarele, data, acordul de onestitate | Emiterea și verificarea certificatului | Executarea contractului |
 | Comentezi la un articol (pe site) | Numele afișat (cel pe care îl scrii, opțional; dacă ești autentificat, numele din cont sau partea emailului dinaintea „@”), textul comentariului și data; dacă ești autentificat, și identificatorul contului | Afișarea comentariului, **public**, sub articol; identificatorul îți permite să-ți ștergi comentariul | Interes legitim |
+| Reacționezi la un articol (pe site și în aplicație) | Reacția aleasă (unul dintre cele 5 emoji), articolul și un identificator aleatoriu creat de browser sau de aplicație și păstrat pe dispozitivul tău; nu conține numele, emailul sau contul tău | Numărarea reacțiilor; identificatorul îți arată reacțiile tale și îți permite să le retragi | Interes legitim |
 | Statistici de înscriere | Tipul acțiunii (de ex. clic pe „Cont gratuit”), butonul, pagina, limba, platforma (web/Android), ora | Să vedem ce butoane funcționează | Interes legitim |
 | Ne scrii pe email | Adresa ta și mesajul | Să-ți răspundem | Interes legitim / contract |
 
@@ -66,6 +67,7 @@ Unii furnizori pot prelucra date în afara Spațiului Economic European. În ace
 - **Contul și progresul:** cât timp ai cont; le ștergem automat la 7 zile după ce ceri ștergerea contului, iar până atunci poți anula cererea. Dacă e nevoie de o verificare (de exemplu o rambursare PRO), ștergerea se face în cel mult 30 de zile.
 - **Certificatele:** cât timp există contul, ca să poată fi verificate. Dacă ștergi contul, certificatul nu mai poate fi verificat.
 - **Statisticile de înscriere:** cel mult 24 de luni.
+- **Reacțiile la articole:** cât timp articolul este publicat; îți poți retrage oricând reacția apăsând din nou pe ea, de pe același dispozitiv.
 - **Emailurile:** cât e nevoie pentru solicitarea ta, apoi cel mult 2 ani.
 - **Copiile de siguranță ale bazei de date:** se șterg automat după cel mult 30 de zile.
 - **Cererea de ștergere a contului:** data și identificatorul contului, cel mult 2 ani, ca dovadă că am făcut ștergerea.

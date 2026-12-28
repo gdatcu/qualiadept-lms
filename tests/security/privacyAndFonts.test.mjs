@@ -60,6 +60,17 @@ describe('Layer 4 — Privacy: legal pages and self-hosted fonts (P2-2)', () => 
     expect(en).toContain('They are not available in the Google Play app.')
   })
 
+  it('privacy lists article reactions (random identifier, website and app) with a retention line in RO and EN', () => {
+    const ro = read('ro/privacy.md')
+    const en = read('en/privacy.md')
+    expect(ro).toContain('| Reacționezi la un articol (pe site și în aplicație) |')
+    expect(ro).toContain('un identificator aleatoriu creat de browser sau de aplicație')
+    expect(ro).toContain('- **Reacțiile la articole:**')
+    expect(en).toContain('| You react to an article (on the website and in the app) |')
+    expect(en).toContain('a random identifier created by your browser or the app')
+    expect(en).toContain('- **Reactions to articles:**')
+  })
+
   it('footer links to the legal pages in both languages', () => {
     const config = read('.vitepress/config.mjs')
     for (const href of ['/ro/privacy.html', '/ro/terms.html', '/en/privacy.html', '/en/terms.html']) {
