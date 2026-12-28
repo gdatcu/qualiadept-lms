@@ -15,7 +15,7 @@ The code is written by the owner's other assistant. Your job is to **run the che
 Hard rules:
 1. **Do not change the repo.** No edits, commits, pushes, merges, rebases, branch deletions or force pushes, and no pull requests. Never touch `main`. If a fix is obvious, describe it in your report (file, line, what to change) instead of applying it.
 2. **Do not change GitHub settings**, secrets, workflows or releases, and do not re-run or cancel workflow runs.
-3. **Do not deploy** and do not connect to the FTP server. Never run `scripts/deploy-apk-hostico.mjs`, `scripts/backup-supabase.mjs` or the Android release build.
+3. **Do not deploy** and do not connect to the FTP server. Never run `scripts/deploy-apk-hostico.mjs` or the Android release build.
 4. **No real backends, no student data.** Do not call the production or staging Supabase, Kinde or certificate endpoints, do not read backups, and never print personal data. The e2e tests mock every backend call; keep it that way.
 5. **No scans against the live site.** Do not run Lighthouse, ZAP or load tests against qualiadept.eu; those are owner-triggered workflows.
 6. **No secrets in output.** Do not print environment variables, tokens, keys or `.env` files.
