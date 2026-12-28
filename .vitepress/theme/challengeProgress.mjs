@@ -2,11 +2,11 @@
  * QualiAdept LMS - Challenge Progress & Solution Persistence Engine
  * Combines:
  * 1. Local-First (localStorage autosave, instant restore, offline-first)
- * 2. Anonymous / Authenticated Cloud Telemetry (Supabase sync via visitor ID & Kinde)
+ * 2. Cloud sync for signed-in Kinde users only (Supabase RPC); guests stay local
  * 3. Cross-Device Backup (Export & Import JSON / sync token)
  */
 
-import { getVisitorIdentifier, getSupabaseClient } from './supabase.mjs'
+import { getVisitorIdentifier, getSupabaseClient, getSupabaseAccessToken } from './supabase.mjs'
 import { scheduleCloudSync } from './cloudProgressSync.mjs'
 
 const CODE_PREFIX = 'qa_py_code_'
@@ -119,11 +119,16 @@ export function markChallengeCompleted(challengeId, { code = '', durationMs = 0,
 }
 
 /**
- * 2. Cloud Telemetry & Visitor Sync (Supabase)
- * Fire-and-forget: never blocks UI, captures anonymous visitor ID or Kinde user
+ * 2. Cloud sync (Supabase), signed-in Kinde users only
+ * Fire-and-forget: never blocks UI.
+ * Guests (no Kinde access token) send nothing: their progress and code stay in this browser
+ * (privacy §2 "never reaches us", Play Data safety). On sign-in, cloudProgressSync merges the
+ * local progress into the account, so nothing is lost.
  */
 export async function syncProgressToSupabase({ challengeId, passed, code, title, durationMs }) {
   if (typeof window === 'undefined') return
+  const accessToken = await getSupabaseAccessToken()
+  if (!accessToken) return // Guest: local only, no request
   const client = getSupabaseClient()
   if (!client) return // Local-only mode if Supabase not configured
 
