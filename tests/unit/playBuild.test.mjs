@@ -238,11 +238,13 @@ describe('Play: article comments', () => {
     expect(sfc).toContain('{ comments: commentsEnabled }')
   })
 
-  it('the live updates listen to comments only when asked to', () => {
+  it('the live updates listen to comments only when asked to (and never to reactions)', () => {
     const supabase = read('.vitepress/theme/supabase.mjs')
     expect(supabase).toContain('export function subscribeToRealtime(articleId, onUpdate, { comments = true } = {})')
-    const start = supabase.indexOf('if (comments) {')
+    // 28 Dec 2026: reactions are no longer live, so without comments there is nothing to open
+    const start = supabase.indexOf('if (!comments) return null')
     expect(start).toBeGreaterThan(0)
     expect(supabase.indexOf("table: 'article_comments'")).toBeGreaterThan(start)
+    expect(supabase).not.toContain("table: 'article_reactions'")
   })
 })

@@ -28,7 +28,7 @@ describe('Layer 4 — article reactions: visitor identifiers stay in the databas
   it('step B: drops the 3 public policies, revokes the table from the public API and leaves Realtime', () => {
     const sql = read(B)
     for (const name of ['read', 'insert', 'delete']) {
-      expect(sql).toContain(`DROP POLICY IF EXISTS "Allow public ${name} on article_reactions" ON public.article_reactions;`)
+      expect(sql).toMatch(new RegExp(`DROP POLICY IF EXISTS "Allow public ${name} on article_reactions"\\s+ON public\\.article_reactions;`))
     }
     expect(sql).toContain('REVOKE ALL ON public.article_reactions FROM anon, authenticated;')
     expect(sql).toContain('ALTER PUBLICATION supabase_realtime DROP TABLE public.article_reactions;')
