@@ -1,4 +1,9 @@
 -- ==============================================================================
+-- ⚠️ DO NOT RE-RUN ON PRODUCTION (28 Dec 2026). This is the original setup script: it recreates
+-- the open public policies on article_reactions and article_comments that were closed by
+-- scripts/migrations/2026-12-21_faza0c_* and 2026-12-28_article_reactions_*. Change the live
+-- database only through the files in scripts/migrations/.
+-- ==============================================================================
 -- QualiAdept LMS - Supabase Database Schema for Article Reactions & Comments
 -- ==============================================================================
 -- Safe & Idempotent: You can run this script multiple times without errors.
