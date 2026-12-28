@@ -6,7 +6,7 @@ aside: false
 
 # Privacy Policy
 
-_Last updated: 27 December 2026_
+_Last updated: 28 December 2026_
 
 ## 1. Who is responsible for your data
 
@@ -27,6 +27,7 @@ The data controller is:
 | You use your account | Completed lessons, ISTQB history, bookmarks, challenge progress and saved code solutions | Keeping your progress on every device | Performance of a contract |
 | You take a certification exam | Name on the certificate, score, hours, labs, date, honor code agreement | Issuing and verifying the certificate | Performance of a contract |
 | You comment on an article (on the website) | The display name (the one you type, optional; if you are signed in, your account name or the part of your email before the "@"), the comment text and the date; if you are signed in, also your account identifier | Showing the comment **publicly** under the article; the identifier lets you delete your comment | Legitimate interest |
+| You react to an article (on the website and in the app) | The reaction you chose (one of the 5 emoji), the article and a random identifier created by your browser or the app and kept on your device; it contains no name, email or account of yours | Counting reactions; the identifier shows your own reactions and lets you remove them | Legitimate interest |
 | Sign-up statistics | Action type (e.g. a click on "Sign up"), button, page, language, platform (web/Android), time | To see which buttons work | Legitimate interest |
 | You email us | Your address and message | To reply | Legitimate interest / contract |
 
@@ -66,6 +67,7 @@ Some providers may process data outside the European Economic Area. In that case
 - **Account and progress:** for as long as you have an account; deleted automatically 7 days after you ask us to delete it, and until then you can cancel the request. If a check is needed (a PRO refund, for example), within 30 days at most.
 - **Certificates:** for as long as the account exists, so they can be verified. If you delete your account, the certificate can no longer be verified.
 - **Sign-up statistics:** at most 24 months.
+- **Reactions to articles:** for as long as the article is published; you can remove your reaction at any time by tapping it again, on the same device.
 - **Emails:** as long as needed for your request, then at most 2 years.
 - **Database backups:** deleted automatically after 30 days at most.
 - **Account deletion requests:** the date and the account identifier, at most 2 years, as proof that we did the deletion.
