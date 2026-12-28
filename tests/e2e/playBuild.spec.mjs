@@ -9,15 +9,18 @@ const PLAY_CLASS = /(^|\s)qa-play(\s|$)/
 const PRO_LESSON = '/ro/sessions/premium/typescript-playwright/session-3'
 const FN = '**/functions/v1/premium-content'
 const COMMENTS_API = '**/rest/v1/article_comments**'
-const REACTIONS_API = '**/rest/v1/article_reactions**'
+// 28 Dec 2026: reactions are read and toggled only through RPCs (no visitor identifiers in the public API)
+const REACTIONS_API = '**/rest/v1/rpc/get_article_reactions**'
+const TOGGLE_API = '**/rest/v1/rpc/toggle_article_reaction**'
+const REACTIONS_TABLE = '**/rest/v1/article_reactions**'
 const ARTICLE = { ro: '/ro/articles/ghid-testare-qa-llm-ai', en: '/en/articles/qa-testing-for-llms-and-ai' }
 
-// answers every read of that table with an empty list and counts the calls (nothing reaches Supabase)
-async function countCalls(page, pattern) {
+// answers every call to that endpoint (an empty list by default) and counts the calls (nothing reaches Supabase)
+async function countCalls(page, pattern, body = '[]') {
   const calls = []
   await page.route(pattern, (route) => {
     calls.push(route.request().url())
-    return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+    return route.fulfill({ status: 200, contentType: 'application/json', body })
   })
   return calls
 }
@@ -146,6 +149,27 @@ test.describe('Website and website APK: purchase links unchanged', () => {
     await expect(page.locator('form.comment-form')).toBeVisible({ timeout: 20000 })
     await expect(page.locator('[data-testid="article-comments"]')).toBeVisible()
     await expect.poll(() => calls.length).toBeGreaterThan(0)
+  })
+
+  test('the website reads and toggles reactions only through the RPCs, never the table', async ({ page }) => {
+    const table = await countCalls(page, REACTIONS_TABLE)
+    const reads = await countCalls(page, REACTIONS_API,
+      JSON.stringify({ counts: { like: 2, heart: 0, rocket: 0, bulb: 0, fire: 0 }, mine: [] }))
+    const toggles = []
+    await page.route(TOGGLE_API, (route) => {
+      toggles.push(route.request().postDataJSON())
+      return route.fulfill({ status: 200, contentType: 'application/json', body: '{"active":true}' })
+    })
+    await countCalls(page, COMMENTS_API)
+    await page.goto(ARTICLE.ro)
+    const like = page.locator('.reaction-btn[aria-label="Apreciez"]')
+    await expect(like.locator('.count')).toHaveText('2', { timeout: 20000 })
+    expect(reads.length).toBeGreaterThan(0)
+    await like.click()
+    await expect(like.locator('.count')).toHaveText('3')
+    await expect.poll(() => toggles.length).toBe(1)
+    expect(toggles[0]).toMatchObject({ p_reaction_id: 'like', p_article_id: expect.any(String), p_visitor_id: expect.stringMatching(/^v_/) })
+    expect(table).toEqual([])
   })
 
   test('the website keeps the support box on the home page', async ({ page }) => {

@@ -65,7 +65,16 @@ export function getVisitorIdentifier() {
 }
 
 /**
- * Fetch reactions summary and current user's reaction list
+ * The 5 article reactions. The database accepts only these (toggle_article_reaction).
+ */
+export const REACTION_IDS = ['like', 'heart', 'rocket', 'bulb', 'fire']
+
+const emptyReactionCounts = () => Object.fromEntries(REACTION_IDS.map(id => [id, 0]))
+
+/**
+ * Fetch reactions summary and current user's reaction list.
+ * 28 Dec 2026: through the get_article_reactions RPC, which returns only the count per emoji
+ * and this visitor's own reactions; other visitors' identifiers never leave the database.
  */
 export async function fetchReactions(articleId, userIdentifier = getVisitorIdentifier()) {
   const client = getSupabaseClient()
@@ -76,28 +85,25 @@ export async function fetchReactions(articleId, userIdentifier = getVisitorIdent
     const savedCounts = typeof window !== 'undefined' ? localStorage.getItem(countsKey) : null
     const savedUser = typeof window !== 'undefined' ? localStorage.getItem(userKey) : null
     return {
-      counts: savedCounts ? JSON.parse(savedCounts) : { like: 0, heart: 0, rocket: 0, bulb: 0, fire: 0 },
+      counts: savedCounts ? JSON.parse(savedCounts) : emptyReactionCounts(),
       userReactions: savedUser ? JSON.parse(savedUser) : []
     }
   }
 
   try {
-    const { data, error } = await client
-      .from('article_reactions')
-      .select('reaction_id, user_identifier')
-      .eq('article_id', articleId)
+    const { data, error } = await client.rpc('get_article_reactions', {
+      p_article_id: articleId,
+      p_visitor_id: userIdentifier
+    })
 
     if (error) throw error
 
-    const counts = { like: 0, heart: 0, rocket: 0, bulb: 0, fire: 0 }
-    const userReactions = []
-
-    data.forEach(item => {
-      counts[item.reaction_id] = (counts[item.reaction_id] || 0) + 1
-      if (item.user_identifier === userIdentifier && !userReactions.includes(item.reaction_id)) {
-        userReactions.push(item.reaction_id)
-      }
-    })
+    const counts = emptyReactionCounts()
+    for (const id of REACTION_IDS) {
+      counts[id] = Math.max(0, Number(data?.counts?.[id]) || 0)
+    }
+    const mine = Array.isArray(data?.mine) ? data.mine : []
+    const userReactions = REACTION_IDS.filter(id => mine.includes(id))
 
     return { counts, userReactions }
   } catch (err) {
@@ -107,39 +113,23 @@ export async function fetchReactions(articleId, userIdentifier = getVisitorIdent
 }
 
 /**
- * Toggle a reaction in Supabase or LocalStorage
+ * Toggle a reaction. 28 Dec 2026: through the toggle_article_reaction RPC, which adds or removes
+ * only this visitor's reaction; the table itself is no longer readable or deletable by the public API.
  */
 export async function toggleReactionDb(articleId, reactionId, userIdentifier = getVisitorIdentifier()) {
   const client = getSupabaseClient()
   if (!client) return false
 
   try {
-    const { data: existing } = await client
-      .from('article_reactions')
-      .select('id')
-      .eq('article_id', articleId)
-      .eq('reaction_id', reactionId)
-      .eq('user_identifier', userIdentifier)
-      .maybeSingle()
+    const { data, error } = await client.rpc('toggle_article_reaction', {
+      p_article_id: articleId,
+      p_reaction_id: reactionId,
+      p_visitor_id: userIdentifier
+    })
 
-    if (existing) {
-      // Remove reaction
-      await client
-        .from('article_reactions')
-        .delete()
-        .eq('id', existing.id)
-      return { active: false }
-    } else {
-      // Add reaction
-      await client
-        .from('article_reactions')
-        .insert([{
-          article_id: articleId,
-          reaction_id: reactionId,
-          user_identifier: userIdentifier
-        }])
-      return { active: true }
-    }
+    if (error) throw error
+
+    return { active: data?.active === true }
   } catch (err) {
     console.error('[Supabase] Error toggling reaction:', err)
     return null
@@ -258,10 +248,13 @@ export async function deleteCommentDb(commentId) {
 }
 
 /**
- * Setup Realtime channel subscription for instant live updates.
- * comments: false (Google Play build) listens to reactions only, so no comment text reaches the app.
+ * Setup Realtime channel subscription for instant live updates of comments.
+ * Reactions are not live since 28 Dec 2026 (their table left the public API and Realtime): counts
+ * refresh on page load and on your own click. comments: false (Google Play build) = nothing to
+ * listen to, so no channel is opened and no comment text reaches the app.
  */
 export function subscribeToRealtime(articleId, onUpdate, { comments = true } = {}) {
+  if (!comments) return null
   const client = getSupabaseClient()
   if (!client) return null
 
@@ -271,16 +264,9 @@ export function subscribeToRealtime(articleId, onUpdate, { comments = true } = {
 
     channel.on(
       'postgres_changes',
-      { event: '*', schema: 'public', table: 'article_reactions', filter: `article_id=eq.${articleId}` },
-      () => onUpdate('reactions')
+      { event: '*', schema: 'public', table: 'article_comments', filter: `article_id=eq.${articleId}` },
+      () => onUpdate('comments')
     )
-    if (comments) {
-      channel.on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'article_comments', filter: `article_id=eq.${articleId}` },
-        () => onUpdate('comments')
-      )
-    }
 
     channel.subscribe()
     return channel
