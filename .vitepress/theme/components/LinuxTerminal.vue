@@ -535,6 +535,7 @@ function handleCliKeydown(e) {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   padding: 0.75rem 1rem;
   background: #161b22;
   border-bottom: 1px solid #30363d;
@@ -596,6 +597,7 @@ function handleCliKeydown(e) {
 .terminal-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 

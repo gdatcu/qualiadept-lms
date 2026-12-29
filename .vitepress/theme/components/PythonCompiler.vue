@@ -721,6 +721,7 @@ onUnmounted(() => {
 .py-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -1296,6 +1297,7 @@ onUnmounted(() => {
 .dark .py-btn-gh {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.15);
+  color: #d4d4d8;
 }
 
 .py-gh-sync-banner {

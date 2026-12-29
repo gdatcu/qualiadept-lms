@@ -15,32 +15,13 @@ qaReading:
 Mai jos regăsești înregistrarea video completă a sesiunii live. Poți urmări explicațiile pas cu pas, demonstrațiile practice și exercițiile de live coding direct din browser.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://www.youtube.com/embed/ClXwjRVN4Lk" 
-    title="Sesiunea 8: Structuri Avansate în TS și OOP (Pregătirea pentru POM) - Înregistrare Live" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    referrerpolicy="strict-origin-when-cross-origin" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen>
-  </iframe>
-</div>
+<LessonEmbed src="https://www.youtube.com/embed/ClXwjRVN4Lk" title="Sesiunea 8: Structuri Avansate în TS și OOP (Pregătirea pentru POM) - Înregistrare Live" />
 
 ::: info 📊 Prezentare PowerPoint
 Mai jos regăsești prezentarea PowerPoint interactivă aferentă acestei sesiuni. Poți parcurge slide-urile direct din browser sau poți descărca suportul de curs în format PDF folosind butonul de mai sus.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://docs.google.com/presentation/d/e/2PACX-1vRk1nMmrpsr0psz-Fone0oz2hw6mXdh-aoCa1MXSZasCx1C8ffRnpgYBlxqYJIRY_YNzeaMeoQhB2ql/pubembed?start=true&loop=true&delayms=3000" 
-    frameborder="0" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen="true" 
-    mozallowfullscreen="true" 
-    webkitallowfullscreen="true">
-  </iframe>
-</div>
+<LessonEmbed src="https://docs.google.com/presentation/d/e/2PACX-1vRk1nMmrpsr0psz-Fone0oz2hw6mXdh-aoCa1MXSZasCx1C8ffRnpgYBlxqYJIRY_YNzeaMeoQhB2ql/pubembed?start=true&loop=true&delayms=3000" />
 
 ---
 

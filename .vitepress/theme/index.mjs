@@ -48,6 +48,8 @@ const MyCertificates = defineAsyncComponent(() => import('./components/MyCertifi
 const AccountDeletion = defineAsyncComponent(() => import('./components/AccountDeletion.vue'))
 // Faza 1: paid lesson body, loaded from the premium-content server function
 const PremiumLesson = defineAsyncComponent(() => import('./components/PremiumLesson.vue'))
+// P2-4: lesson videos and slides that load only after a click (small, so not lazy: no layout shift)
+import LessonEmbed from './components/LessonEmbed.vue'
 
 export { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP }
 
@@ -156,6 +158,7 @@ export default {
         app.component('MyCertificates', MyCertificates)
         app.component('AccountDeletion', AccountDeletion)
         app.component('PremiumLesson', PremiumLesson)
+        app.component('LessonEmbed', LessonEmbed)
 
         if (inBrowser) {
             if (window.Capacitor?.isNativePlatform?.()) {

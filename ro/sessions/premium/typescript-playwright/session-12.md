@@ -21,32 +21,13 @@ qaReading:
 Mai jos regăsești înregistrarea video completă a sesiunii live. Poți urmări explicațiile pas cu pas, demonstrațiile practice și exercițiile de live coding direct din browser.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://www.youtube.com/embed/TzCL23vqXdk" 
-    title="Sesiunea 12: Web-First Assertions (expect) - Înregistrare Live" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    referrerpolicy="strict-origin-when-cross-origin" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen>
-  </iframe>
-</div>
+<LessonEmbed src="https://www.youtube.com/embed/TzCL23vqXdk" title="Sesiunea 12: Web-First Assertions (expect) - Înregistrare Live" />
 
 ::: info 📊 Prezentare PowerPoint
 Mai jos regăsești prezentarea PowerPoint interactivă aferentă acestei sesiuni. Poți parcurge slide-urile direct din browser sau poți descărca suportul de curs și prezentarea în format PDF folosind butoanele de mai sus.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://docs.google.com/presentation/d/e/2PACX-1vQhvCE5RXszA43AEse2X26H42Px2Hf6n2Y0mNlhmpFOe7v1wJvYGwEC_xejrJ2Srw/pubembed?start=true&loop=true&delayms=3000" 
-    frameborder="0" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen="true" 
-    mozallowfullscreen="true" 
-    webkitallowfullscreen="true">
-  </iframe>
-</div>
+<LessonEmbed src="https://docs.google.com/presentation/d/e/2PACX-1vQhvCE5RXszA43AEse2X26H42Px2Hf6n2Y0mNlhmpFOe7v1wJvYGwEC_xejrJ2Srw/pubembed?start=true&loop=true&delayms=3000" />
 
 ::: info 🗓️ Cum citești etichetele 🟢 Live și 📘 Studiu individual
 Sesiunea live durează 2 ore și 30 de minute, iar materialul conține mai mult decât putem parcurge împreună. Exemplele și exercițiile marcate **🟢 Live** le facem în sesiune. Cele marcate **📘 Studiu individual** le parcurgi acasă, în ritmul tău; au rezolvare completă imediat după enunț, la fel ca celelalte.
