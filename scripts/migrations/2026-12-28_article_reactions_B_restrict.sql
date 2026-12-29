@@ -17,7 +17,16 @@ REVOKE ALL ON public.article_reactions FROM anon, authenticated;
 
 -- Actualizările live ale reacțiilor nu mai pot ajunge la vizitatori fără drept de citire,
 -- iar evenimentele ar conține rândul întreg (cu identificatorul): tabelul iese din Realtime.
-ALTER PUBLICATION supabase_realtime DROP TABLE public.article_reactions;
+-- Doar dacă e încă în publicație, ca pasul să poată fi rulat din nou fără eroare.
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND tablename = 'article_reactions'
+  ) THEN
+    ALTER PUBLICATION supabase_realtime DROP TABLE public.article_reactions;
+  END IF;
+END $$;
 
 COMMIT;
 

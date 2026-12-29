@@ -6,7 +6,7 @@
 -- ==============================================================================
 -- QualiAdept LMS - Supabase Database Schema for Article Reactions & Comments
 -- ==============================================================================
--- Safe & Idempotent: You can run this script multiple times without errors.
+-- Re-runnable without errors on a new, empty project only. Never on production (see the warning above).
 -- ==============================================================================
 
 -- 1. Create Article Reactions Table

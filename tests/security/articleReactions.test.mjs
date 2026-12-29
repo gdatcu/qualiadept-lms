@@ -32,6 +32,9 @@ describe('Layer 4 — article reactions: visitor identifiers stay in the databas
     }
     expect(sql).toContain('REVOKE ALL ON public.article_reactions FROM anon, authenticated;')
     expect(sql).toContain('ALTER PUBLICATION supabase_realtime DROP TABLE public.article_reactions;')
+    // re-runnable: the table leaves the publication only while it is still in it (PR #37 review)
+    expect(sql.match(/ALTER PUBLICATION/g)).toHaveLength(1)
+    expect(sql).toMatch(/IF EXISTS \(\s*SELECT 1 FROM pg_publication_tables\s+WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND tablename = 'article_reactions'\s*\)\s*THEN\s+ALTER PUBLICATION supabase_realtime DROP TABLE public\.article_reactions;\s+END IF;/)
     expect(sql).not.toMatch(/CREATE POLICY/)
   })
 
