@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test'
 
+// P2-4: lesson videos and slides load only after a click. Retry the click until the frame shows,
+// in case it lands before the page has hydrated.
+async function openEmbed(page, kind) {
+    const frame = page.locator(`.qa-embed--${kind} iframe`)
+    await expect(async () => {
+        if ((await frame.count()) === 0) await page.locator(`.qa-embed--${kind} .qa-embed-start`).click({ timeout: 2000 })
+        await expect(frame).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 20000 })
+}
+
 async function ensureSidebarVisible(page) {
     const sidebar = page.locator('.VPSidebar')
     if (!(await sidebar.isVisible())) {
@@ -132,7 +142,10 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
         await expect(youtubeLink).toBeVisible()
         await expect(youtubeLink).toHaveAttribute('href', 'https://youtube.com/live/-VAbQMv1V24')
 
-        const youtubeIframe = page.locator('iframe[src*="youtube.com/embed/-VAbQMv1V24"]')
+        // P2-4: no YouTube request on page open; the recording loads after a click
+        await expect(page.locator('iframe[src*="youtube"], iframe[src*="docs.google"]')).toHaveCount(0)
+        await openEmbed(page, 'youtube')
+        const youtubeIframe = page.locator('iframe[src*="youtube-nocookie.com/embed/-VAbQMv1V24"]')
         await expect(youtubeIframe).toBeVisible()
     })
 
@@ -150,7 +163,9 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
         await expect(youtubeLink).toBeVisible()
         await expect(youtubeLink).toHaveAttribute('href', 'https://youtube.com/live/-VAbQMv1V24')
 
-        const youtubeIframe = page.locator('iframe[src*="youtube.com/embed/-VAbQMv1V24"]')
+        await expect(page.locator('iframe[src*="youtube"], iframe[src*="docs.google"]')).toHaveCount(0)
+        await openEmbed(page, 'youtube')
+        const youtubeIframe = page.locator('iframe[src*="youtube-nocookie.com/embed/-VAbQMv1V24"]')
         await expect(youtubeIframe).toBeVisible()
     })
 
@@ -167,9 +182,15 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
         const youtubeLink = page.locator('a.download-btn[href*="youtube.com/live/vY5RGbZ0E7o"]')
         await expect(youtubeLink).toBeVisible()
 
-        const youtubeIframe = page.locator('iframe[src*="youtube.com/embed/vY5RGbZ0E7o"]')
+        // P2-4: nothing third-party loads until the learner asks for it
+        await expect(page.locator('iframe[src*="youtube"], iframe[src*="docs.google"]')).toHaveCount(0)
+        await expect(page.locator('.qa-embed-start')).toHaveCount(2)
+        await expect(page.locator('.qa-embed--youtube .qa-embed-start')).toContainText('Pornește înregistrarea')
+        await openEmbed(page, 'youtube')
+        const youtubeIframe = page.locator('iframe[src*="youtube-nocookie.com/embed/vY5RGbZ0E7o"]')
         await expect(youtubeIframe).toBeVisible()
 
+        await openEmbed(page, 'slides')
         const iframe = page.locator('iframe[src*="docs.google.com/presentation"]')
         await expect(iframe).toBeVisible()
     })

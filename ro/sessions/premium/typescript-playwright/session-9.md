@@ -15,17 +15,7 @@ qaReading:
 Mai jos regăsești înregistrarea video completă a sesiunii live. Poți urmări explicațiile pas cu pas, demonstrațiile practice și exercițiile de live coding direct din browser.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://www.youtube.com/embed/NMyG4-C9sgc" 
-    title="Sesiunea 9: Setup și Arhitectură Playwright - Înregistrare Live" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    referrerpolicy="strict-origin-when-cross-origin" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen>
-  </iframe>
-</div>
+<LessonEmbed src="https://www.youtube.com/embed/NMyG4-C9sgc" title="Sesiunea 9: Setup și Arhitectură Playwright - Înregistrare Live" />
 
 ---
 

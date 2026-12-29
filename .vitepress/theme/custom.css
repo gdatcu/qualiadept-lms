@@ -1091,6 +1091,15 @@ aside.VPSidebar {
   }
 }
 
+/* P2-4: from tablet width up, tables are display:table and cannot scroll, so long inline code
+   in a cell (e.g. the Java 21 vs Kotlin table) pushed the whole page sideways at 768 px. */
+@media (min-width: 768px) {
+  .vp-doc td code,
+  .vp-doc th code {
+    overflow-wrap: anywhere;
+  }
+}
+
 .vp-doc th {
   font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
@@ -2130,8 +2139,9 @@ html.qa-lesson .vp-doc {
   font-size: 17px;
   line-height: 1.72;
 }
-html.qa-lesson .vp-doc p,
-html.qa-lesson .vp-doc li {
+/* P2-4: the dark code labs keep their own light text (the lesson ink made their task text unreadable) */
+html.qa-lesson .vp-doc p:not(:is(.py-compiler-container, .linux-terminal-container, .jvm-compiler-container) *),
+html.qa-lesson .vp-doc li:not(:is(.py-compiler-container, .linux-terminal-container, .jvm-compiler-container) *) {
   color: var(--qa-ink);
 }
 html.qa-lesson .vp-doc h1 {
@@ -2264,15 +2274,29 @@ html.qa-lesson [data-testid='android-apk-compact'] {
 /* P1-6 phone check (20 Dec 2026): on phones narrower than 400px the header
    items overlapped the wordmark, and the end-of-lesson button wrapped. */
 @media (max-width: 399px) {
-  .VPNavBar .wrapper { padding: 0 4px 0 12px !important; }
+  .VPNavBar .wrapper { padding: 0 0 0 12px !important; }
   .VPNavBarSearch { padding-left: 4px !important; }
-  .VPNavBarSearch .DocSearch-Button { padding: 0 8px !important; }
+  .VPNavBarSearch .DocSearch-Button { padding: 0 6px !important; }
   html[lang="ro"] .VPNavBarTranslations .button .text::before,
   html[lang="en"] .VPNavBarTranslations .button .text::before { display: none !important; }
   .VPNavBarTranslations .button { padding: 0 4px !important; }
-  .qa-mobile-signup { margin-left: 2px !important; }
+  .qa-mobile-signup { margin-left: 2px !important; padding: 0 9px !important; font-size: 12px !important; }
   .lesson-end { padding: 20px 18px !important; }
   .lesson-end .le-done-btn { width: 100% !important; padding: 0 12px !important; }
+}
+
+/* P2-4 (29 Dec 2026): the menu button kept shrinking in the full header row (23 px wide at 360 px,
+   16 px at 320 px: under the 24 px touch minimum, right next to the sign-up button). It keeps
+   40 px on phones (30 px below 360 px); the padding above gives up the space. */
+@media (max-width: 767px) {
+  .VPNavBarHamburger { flex-shrink: 0 !important; width: 40px !important; }
+}
+@media (max-width: 359px) {
+  .VPNavBar .wrapper { padding: 0 0 0 8px !important; }
+  .VPNavBar .content-body { column-gap: 2px !important; }
+  .VPNavBarHamburger { width: 30px !important; }
+  .VPNavBarTranslations .text-icon { display: none !important; }
+  .qa-mobile-signup { padding: 0 8px !important; }
 }
 
 /* P3-3: the "Copied" confirmation on code blocks, in Romanian on /ro/ pages */

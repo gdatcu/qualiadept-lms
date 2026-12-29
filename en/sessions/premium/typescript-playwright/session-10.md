@@ -17,32 +17,13 @@ qaReading:
 Below you will find the full recording of the live session. You can follow along with the explanations, live code demonstrations, and practical exercises directly in your browser.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://www.youtube.com/embed/LF5uhGzONxA" 
-    title="Session 10: Navigation and Basic Actions - Live Recording" 
-    frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-    referrerpolicy="strict-origin-when-cross-origin" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen>
-  </iframe>
-</div>
+<LessonEmbed src="https://www.youtube.com/embed/LF5uhGzONxA" title="Session 10: Navigation and Basic Actions - Live Recording" />
 
 ::: info 📊 PowerPoint Presentation
 Below you will find the interactive PowerPoint presentation for this session. You can browse the slides directly in your browser or download the course material in PDF format using the button above.
 :::
 
-<div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe 
-    src="https://docs.google.com/presentation/d/e/2PACX-1vSem-XKq-6M2sT_IqGy39HZzWLIIyOluPYIknFO7c28cxYu581kMUsi3BH_0xO7XA/pubembed?start=true&loop=true&delayms=3000" 
-    frameborder="0" 
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-    allowfullscreen="true" 
-    mozallowfullscreen="true" 
-    webkitallowfullscreen="true">
-  </iframe>
-</div>
+<LessonEmbed src="https://docs.google.com/presentation/d/e/2PACX-1vSem-XKq-6M2sT_IqGy39HZzWLIIyOluPYIknFO7c28cxYu581kMUsi3BH_0xO7XA/pubembed?start=true&loop=true&delayms=3000" />
 
 ::: info 🗓️ How to read the 🟢 Live and 📘 Self-study labels
 The live session lasts 2 hours and 30 minutes, and the material contains more than we can cover together. The examples and exercises marked **🟢 Live** are done in the session. The ones marked **📘 Self-study** you go through at home, at your own pace; they have a complete solution right after the statement, just like the others.
