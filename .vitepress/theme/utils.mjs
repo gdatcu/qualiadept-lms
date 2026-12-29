@@ -152,6 +152,11 @@ function buildAccountMenu(doc) {
     menu.id = 'qa-account-menu';
     menu.className = 'qa-account-menu';
     menu.hidden = true;
+    // P2-3: the badge shows the first name; the e-mail stays visible as the menu's first line
+    const emailLine = doc.createElement('p');
+    emailLine.className = 'qa-account-email';
+    emailLine.hidden = true;
+    menu.appendChild(emailLine);
     for (const key of ['certificates', 'delete', 'logout']) {
         if (key === 'logout') {
             const sep = doc.createElement('div');
@@ -200,10 +205,16 @@ function removeAccountMenu(wrap) {
     wrap.remove();
 }
 
-function refreshAccountMenu(wrap, { isEn, email }) {
+function refreshAccountMenu(wrap, { isEn, email, name }) {
     const links = accountLinks(isEn);
     const badge = wrap.querySelector('.qa-account-badge');
-    badge.innerText = `${email || 'Student'}`;
+    const firstName = typeof name === 'string' ? name.trim() : '';
+    badge.innerText = firstName || email || 'Student';
+    const emailLine = wrap.querySelector('.qa-account-email');
+    if (emailLine) {
+        emailLine.innerText = firstName && email ? email : '';
+        emailLine.hidden = !(firstName && email);
+    }
     badge.setAttribute('title', links.labels.title);
     wrap.querySelector('.qa-account-menu').setAttribute('aria-label', links.labels.title);
     wrap.querySelectorAll('[data-item]').forEach((item) => {
@@ -246,7 +257,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
             account = buildAccountMenu(doc);
             desktopNav.insertBefore(account, desktopNav.firstChild);
         }
-        if (account) refreshAccountMenu(account, { isEn, email: user?.email });
+        if (account) refreshAccountMenu(account, { isEn, email: user?.email, name: user?.given_name });
     }
 
     // Premium Links Access Styling (syllabus pages remain publicly accessible and full opacity)

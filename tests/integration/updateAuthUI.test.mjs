@@ -118,6 +118,23 @@ describe('updateAuthUI account menu (desktop)', () => {
         expect(document.querySelector('.VPNavBarMenu').firstChild.id).toBe('qa-account')
     })
 
+    // P2-3: the first name from Kinde on the badge, the e-mail as the menu's first line
+    it('shows the first name on the badge and the e-mail inside the menu', () => {
+        updateAuthUI({ isAuth: true, user: { email: 'ana@exemplu.ro', given_name: ' Ana ' }, pathname: '/ro/', doc: document })
+        expect(badge().innerText).toBe('Ana')
+        const line = menu().querySelector('.qa-account-email')
+        expect(line.hidden).toBe(false)
+        expect(line.innerText).toBe('ana@exemplu.ro')
+        expect(menu().firstElementChild).toBe(line)
+        expect([...menu().querySelectorAll('a')]).toHaveLength(3)
+    })
+
+    it('keeps the e-mail on the badge (and no extra line) without a first name', () => {
+        updateAuthUI({ isAuth: true, user: { email: 'ana@exemplu.ro', given_name: '' }, pathname: '/ro/', doc: document })
+        expect(badge().innerText).toBe('ana@exemplu.ro')
+        expect(menu().querySelector('.qa-account-email').hidden).toBe(true)
+    })
+
     it('uses English labels and links on English pages, and updates them on a language switch', () => {
         updateAuthUI({ isAuth: true, user: { email: 'ana@exemplu.ro' }, pathname: '/ro/', doc: document })
         updateAuthUI({ isAuth: true, user: { email: 'ana@exemplu.ro' }, pathname: '/en/', doc: document })

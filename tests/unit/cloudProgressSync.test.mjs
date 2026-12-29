@@ -157,6 +157,34 @@ describe('cloudProgressSync — Unified Kinde + Supabase Learning State', () => 
     expect(mockClient.upserts[0].payload.challenge_progress.codeSnippets.py_1).toBe('x = 42')
   })
 
+  // P2-3: the one-time message after sign-in says how many lessons from this device the account kept
+  it('reports the lessons from this device that the account did not have (keptLessons)', async () => {
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({
+      '/sessions/masterclass-qa-manual/session-1': true,
+      '/sessions/masterclass-qa-manual/session-2': true,
+      '/sessions/masterclass-qa-manual/session-3': true
+    }))
+    const user = { id: 'kp_kept', email: 'kept@example.com' }
+    const withRow = createMockSupabase({
+      initialRow: { completed_lessons: { '/sessions/masterclass-qa-manual/session-3': true } }
+    })
+    expect((await hydrateCloudProgress(user, { client: withRow })).keptLessons).toBe(2)
+
+    // the account now has all three: a second sign-in keeps nothing new
+    resetSyncMemory()
+    const same = createMockSupabase({ initialRow: { completed_lessons: readLocalLearningState().completed_lessons } })
+    expect((await hydrateCloudProgress(user, { client: same })).keptLessons).toBe(0)
+
+    // first sign-in ever: every local lesson is kept
+    resetSyncMemory()
+    expect((await hydrateCloudProgress(user, { client: createMockSupabase({ initialRow: null }) })).keptLessons).toBe(3)
+
+    // the upload failed: nothing was kept in the account
+    resetSyncMemory()
+    const failing = createMockSupabase({ initialRow: null, upsertError: { message: 'down' } })
+    expect((await hydrateCloudProgress(user, { client: failing })).keptLessons).toBe(0)
+  })
+
   it('degrades gracefully to offline status if Supabase table does not exist yet', async () => {
     const mockClient = createMockSupabase({
       selectError: { code: 'PGRST205', message: 'Could not find the table public.user_learning_state' }

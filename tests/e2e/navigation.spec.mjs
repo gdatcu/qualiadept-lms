@@ -9,6 +9,19 @@ test.describe('Navigation and UI E2E Tests', () => {
     await expect(page.locator('#catalog .course-card')).toHaveCount(11)
   })
 
+  // P2-3: progress kept in the browser shows on the started course's card (guests too)
+  test('home course card shows the lessons done on this device', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('qualiadept_completed_lessons_v1', JSON.stringify({
+        '/sessions/it-made-easy/session-1': true,
+        '/sessions/it-made-easy/session-2': true
+      }))
+    })
+    await page.goto('/ro/')
+    await expect(page.getByTestId('course-progress-it-made-easy')).toHaveText('2 din 8 lecții terminate')
+    await expect(page.locator('#catalog .course-progress')).toHaveCount(1)
+  })
+
   test('loads English homepage correctly', async ({ page }) => {
     await page.goto('/en/')
     await expect(page).toHaveTitle(/QualiAdept/)

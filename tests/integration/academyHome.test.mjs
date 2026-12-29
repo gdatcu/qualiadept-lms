@@ -129,3 +129,74 @@ describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
     expect(wrapper.find('[data-testid="android-apk-card"]').exists()).toBe(false)
   })
 })
+
+// P2-3 (29 Dec 2026): returning learners see their progress and continue where they stopped
+describe('Layer 2 — AcademyHome after sign-in (P2-3)', () => {
+  const LESSONS = 'qualiadept_completed_lessons_v1'
+  const LAST = 'qualiadept_last_lesson_v1'
+  const signIn = () => window.sessionStorage.setItem('qualiadept_user', JSON.stringify({ id: 'kp_1', email: 'ana@exemplu.ro', name: 'Ana' }))
+  const tick = () => new Promise((r) => setTimeout(r, 0))
+
+  beforeEach(() => {
+    delete window.Capacitor
+    window.localStorage.clear()
+    window.sessionStorage.clear()
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) })
+  })
+
+  it('"Continue learning" opens the last lesson the learner opened (RO and EN)', async () => {
+    signIn()
+    window.localStorage.setItem(LESSONS, JSON.stringify({ '/sessions/masterclass-qa-manual/session-1': true }))
+    window.localStorage.setItem(LAST, '/sessions/masterclass-qa-manual/session-2')
+    const ro = mount(AcademyHome, { props: { lang: 'ro' } })
+    await tick()
+    const btn = ro.find('[data-testid="home-continue"]')
+    expect(btn.attributes('href')).toBe('/ro/sessions/masterclass-qa-manual/session-2')
+    expect(btn.text()).toBe('Continuă: Masterclass QA Manual, Sesiunea 2')
+    const en = mount(AcademyHome, { props: { lang: 'en' } })
+    await tick()
+    expect(en.find('[data-testid="home-continue"]').text()).toBe('Continue: Masterclass Manual QA, Session 2')
+  })
+
+  it('without any progress the signed-in button stays as before', async () => {
+    signIn()
+    const wrapper = mount(AcademyHome, { props: { lang: 'ro' } })
+    await tick()
+    const btn = wrapper.find('[data-testid="home-continue"]')
+    expect(btn.attributes('href')).toBe('#catalog')
+    expect(btn.text()).toBe('Continuă să înveți')
+    expect(wrapper.findAll('.course-progress')).toHaveLength(0)
+  })
+
+  it('started courses show their lesson count on the card, the others stay as they are', async () => {
+    window.localStorage.setItem(LESSONS, JSON.stringify({
+      '/sessions/masterclass-qa-manual/session-1': true,
+      '/sessions/masterclass-qa-manual/session-2': true,
+      '/sessions/masterclass-qa-manual/session-3': true
+    }))
+    const wrapper = mount(AcademyHome, { props: { lang: 'ro' } })
+    await tick()
+    const progress = wrapper.findAll('.course-progress')
+    expect(progress).toHaveLength(1)
+    expect(wrapper.find('[data-testid="course-progress-masterclass-qa-manual"]').text()).toBe('3 din 16 lecții terminate')
+    expect(wrapper.find('[data-testid="course-progress-masterclass-qa-manual"] i').attributes('style')).toContain('width: 19%')
+    const en = mount(AcademyHome, { props: { lang: 'en' } })
+    await tick()
+    expect(en.find('[data-testid="course-progress-masterclass-qa-manual"]').text()).toBe('3 of 16 lessons done')
+  })
+
+  it('signed-in learners also get "My certificates" in the certificate block', async () => {
+    signIn()
+    const wrapper = mount(AcademyHome, { props: { lang: 'ro' } })
+    await tick()
+    const link = wrapper.find('[data-testid="home-my-certificates"]')
+    expect(link.attributes('href')).toBe('/ro/certificates.html')
+    expect(link.text()).toBe('Certificatele mele →')
+    expect(wrapper.find('.cert-section a[href="/ro/sessions/security-testing-owasp/certification"].btn-primary').exists()).toBe(true)
+
+    window.sessionStorage.clear()
+    const guest = mount(AcademyHome, { props: { lang: 'ro' } })
+    await tick()
+    expect(guest.find('[data-testid="home-my-certificates"]').exists()).toBe(false)
+  })
+})
