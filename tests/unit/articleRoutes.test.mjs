@@ -79,6 +79,15 @@ describe('Article Route Mapping & Translation Switcher Utilities', () => {
             .toBe('/ro/articles/career-radar-01-piata-qa-java-ai.html')
     })
 
+    it('maps the virtual threads article (29 Dec 2026) in both directions, including the naive switch', () => {
+        expect(ARTICLE_LOCALE_MAP['/ro/articles/virtual-threads-java-interviu']).toBe('/en/articles/java-virtual-threads-interview')
+        expect(ARTICLE_LOCALE_MAP['/en/articles/java-virtual-threads-interview']).toBe('/ro/articles/virtual-threads-java-interviu')
+        expect(getCorrectLanguageSwitchRoute('/ro/articles/virtual-threads-java-interviu.html', '/en/articles/virtual-threads-java-interviu.html'))
+            .toBe('/en/articles/java-virtual-threads-interview.html')
+        expect(getCorrectLanguageSwitchRoute('/en/articles/java-virtual-threads-interview.html', '/ro/articles/java-virtual-threads-interview.html'))
+            .toBe('/ro/articles/virtual-threads-java-interviu.html')
+    })
+
     it('never returns an extensionless article URL from any locale mapping', () => {
         for (const [from, to] of Object.entries(ARTICLE_LOCALE_MAP)) {
             const naive = from.startsWith('/ro/') ? from.replace('/ro/', '/en/') : from.replace('/en/', '/ro/')
