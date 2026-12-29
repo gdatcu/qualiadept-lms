@@ -461,7 +461,8 @@ jobs:
           fail=0
           for kind in images pdfs; do
             if [ "$kind" = images ]; then want="$PUBLIC_IMAGES"; else want="$PUBLIC_PDFS"; fi
-            have=$(find ".vitepress/dist/$kind" -type f 2>/dev/null | wc -l)
+            # "|| true": a missing folder counts as 0 files and still gets the ::error:: below
+            have=$({ find ".vitepress/dist/$kind" -type f 2>/dev/null || true; } | wc -l)
             if ! [[ "$want" =~ ^[0-9]+$ ]] || [ "$want" -lt 1 ]; then
               echo "::error::The Build job recorded no public/$kind files ('$want'): its checkout must be full"
               fail=1
