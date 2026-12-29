@@ -54,6 +54,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  'virtual-threads-java-interviu': {
+    title: 'O singură proprietate pornește virtual threads. Interviul începe după aceea.',
+    description: 'Ce se schimbă după spring.threads.virtual.enabled=true: pinning pe Java 21 față de 25, un benchmark pe JDK 25 (37,8 s față de 5,1 s), capcane cu ScopedValue și întrebările pe care le pun la interviu.',
+    image: `${SITE_URL}/images/articles/java-virtual-threads-og-ro.jpg`
+  },
+  'java-virtual-threads-interview': {
+    title: 'One Property Turns On Virtual Threads. The Interview Starts After That.',
+    description: 'What changes after spring.threads.virtual.enabled=true: pinning on Java 21 vs 25, a JDK 25 benchmark (37.8 s vs 5.1 s), ScopedValue traps and the interview questions I ask.',
+    image: `${SITE_URL}/images/articles/java-virtual-threads-og-en.jpg`
+  },
   'mos-craciun-in-productie-testare-qa': {
     title: 'Moș Crăciun în producție: cum testezi o livrare de 347 de milioane de case într-o singură noapte',
     description: 'Un plan de test de Crăciun pentru Polul Nord: analiza cerințelor, fizica drept oracol de test, scenarii Gherkin, valori limită, un test de load cu k6 și un raport de bug, plus lecția de QA pentru când testele pică, dar producția merge.',
@@ -727,6 +737,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: 'Virtual threads la interviu', link: '/ro/articles/virtual-threads-java-interviu' },
                 { text: 'Moș Crăciun în producție', link: '/ro/articles/mos-craciun-in-productie-testare-qa' },
                 { text: 'Career Radar #01: piața QA, Java și AI', link: '/ro/articles/career-radar-01-piata-qa-java-ai' },
                 { text: '10 scenarii de interviu QA', link: '/ro/articles/10-scenarii-interviu-qa-raspunsuri-senior' },
@@ -1177,6 +1188,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: 'Virtual Threads in the Interview', link: '/en/articles/java-virtual-threads-interview' },
                 { text: 'Santa in Production', link: '/en/articles/santa-in-production-qa-testing' },
                 { text: 'Career Radar #01: QA, Java & AI Market', link: '/en/articles/career-radar-01-qa-java-ai-market' },
                 { text: '10 QA Interview Scenarios', link: '/en/articles/10-real-world-qa-interview-scenarios' },

@@ -150,6 +150,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: 'O singură proprietate pornește virtual threads. Interviul începe după aceea.',
+          excerpt: 'Ce se schimbă după o singură proprietate Spring Boot: pinning pe Java 21 față de 25, un benchmark din lab pe JDK 25 (37,8 s față de 5,1 s), capcane cu ScopedValue, cinci verificări QA și întrebările pe care le pun la interviu.',
+          link: '/ro/articles/virtual-threads-java-interviu',
+          tags: ['Tech Interview', 'Performance Testing', 'Career'],
+          date: '2026-12-29',
+          displayDate: '29 Decembrie 2026',
+          readTime: '9 min lectură',
+          readMinutes: 9
+        },
+        {
           title: 'Moș Crăciun în producție: cum testezi o livrare de 347 de milioane de case într-o singură noapte',
           excerpt: 'Analiza cerințelor, fizica drept oracol de test, scenarii Gherkin, valori limită, un test de load cu k6 și un raport de bug pentru o noapte și 347 de milioane de case, plus ce faci când testele pică, dar producția merge.',
           link: '/ro/articles/mos-craciun-in-productie-testare-qa',
@@ -251,6 +261,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: 'One Property Turns On Virtual Threads. The Interview Starts After That.',
+          excerpt: 'What changes after one Spring Boot property: pinning on Java 21 vs 25, a JDK 25 lab benchmark (37.8 s vs 5.1 s), ScopedValue traps, five QA checks and the interview questions I ask.',
+          link: '/en/articles/java-virtual-threads-interview',
+          tags: ['Tech Interview', 'Performance Testing', 'Career'],
+          date: '2026-12-29',
+          displayDate: 'December 29, 2026',
+          readTime: '9 min read',
+          readMinutes: 9
+        },
         {
           title: 'Santa in Production: How Do You Test Delivering to 347 Million Homes in One Night?',
           excerpt: 'Requirements analysis, physics as the test oracle, Gherkin scenarios, boundary values, a k6 load test and a bug report for one night and 347 million homes, plus what to do when the tests fail but production works.',
