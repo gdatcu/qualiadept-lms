@@ -158,6 +158,7 @@ import { useRoute, useRouter, useData } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
 import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 import { trackEvent } from '../analytics.mjs'
+import { rememberLastLesson } from '../learnerProgress.mjs'
 
 const STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 const route = useRoute()
@@ -347,6 +348,11 @@ function refreshSyncState() {
   syncState.value = getSyncState()
 }
 
+// P2-3: the home "Continue learning" button goes back to the last lesson opened (kept in this browser only)
+function rememberLesson() {
+  if (isLessonPage.value) rememberLastLesson(route.path)
+}
+
 function triggerFreeAccountSync() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('qualiadept-open-auth-modal', { detail: { source: 'lesson_header' } }))
@@ -386,6 +392,7 @@ function handleCloudSynced() {
 onMounted(() => {
   loadProgress()
   refreshSyncState()
+  rememberLesson()
   scheduleSyllabusSetup()
   scheduleLessonMeta()
   if (typeof window !== 'undefined') {
@@ -407,6 +414,7 @@ onUnmounted(() => {
 watch(() => route.path, () => {
   loadProgress()
   refreshSyncState()
+  rememberLesson()
   scheduleSyllabusSetup()
   scheduleLessonMeta()
 })

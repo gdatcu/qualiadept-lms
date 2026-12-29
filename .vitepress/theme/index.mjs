@@ -25,6 +25,7 @@ import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
 import AccountScreenMenu from './components/AccountScreenMenu.vue'
 import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
+import { afterLoginMessage } from './learnerProgress.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import { setSupabaseAccessTokenProvider } from './supabase.mjs'
 // P1-8: the Articles hub stays in the main bundle: its search must work as soon as the page shows
@@ -208,6 +209,9 @@ export default {
                 const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.())
                 // P1-3: page to return to after Kinde, set by on_redirect_callback (runs before createKindeClient resolves)
                 let postAuthTarget = null
+                // P2-3: Kinde has just sent the visitor back (one-time message), and whether it was a sign-up
+                let justReturnedFromKinde = false
+                let isNewAccount = false
                 const kinde = await createKindeClient({
                     client_id: 'c101f3ba9cc843a9b65b250e146b995e',
                     domain: 'https://qualiadeptlms.kinde.com',
@@ -216,8 +220,13 @@ export default {
                     // P1-2: count completed sign-ups per button (the button name comes back in Kinde app_state)
                     on_redirect_callback: (_user, appState) => {
                         postAuthTarget = getPostAuthRedirect(appState, window.location.origin)
+                        justReturnedFromKinde = true
                         const source = appState && appState[KINDE_SOURCE_KEY]
-                        if (source) trackEvent('signup_completed', { source, page: appState.kindeOriginUrl })
+                        if (source) {
+                            // only sign-up buttons send a source (see handleRouteGuard), so this is a new account
+                            isNewAccount = true
+                            trackEvent('signup_completed', { source, page: appState.kindeOriginUrl })
+                        }
                     },
                     is_dangerously_use_local_storage: isNativeApp
                 })
@@ -302,7 +311,20 @@ export default {
                     }
                     sessionStorage.setItem('qualiadept_user', JSON.stringify(authUser))
                     window.dispatchEvent(new CustomEvent('qualiadept-sync-status', { detail: getSyncState() }))
-                    hydrateCloudProgress(authUser).catch(() => {})
+                    hydrateCloudProgress(authUser)
+                        .then((result) => {
+                            // P2-3: welcome after a sign-up, and how many lessons from this device the account kept
+                            if (!justReturnedFromKinde) return
+                            const landing = postAuthTarget || window.location.pathname
+                            const message = afterLoginMessage({
+                                isEn: landing.startsWith('/en/'),
+                                firstName: user.given_name || decoded?.given_name || '',
+                                isNewAccount,
+                                keptLessons: result?.keptLessons || 0
+                            })
+                            if (message) showToast(message, 'success', 8000)
+                        })
+                        .catch(() => {})
                 } else {
                     sessionStorage.removeItem('qualiadept_user')
                     resetSyncMemory()

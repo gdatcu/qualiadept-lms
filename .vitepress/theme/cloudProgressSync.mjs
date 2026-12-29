@@ -328,6 +328,13 @@ export async function pushLocalStateToCloud({ user = getAuthenticatedUser(), cli
   }
 }
 
+/** P2-3: lessons done on this device that the account did not have yet. */
+function countNewLessons(localState, cloudState) {
+  const local = localState?.completed_lessons || {}
+  const cloud = cloudState?.completed_lessons || {}
+  return Object.keys(local).filter((k) => local[k] && !cloud[k]).length
+}
+
 /**
  * Called once after Kinde authenticates a user.
  * Pulls cloud progress, merges with local pre-login progress, hydrates localStorage,
@@ -376,17 +383,21 @@ export async function hydrateCloudProgress(user = getAuthenticatedUser(), { clie
       writeLocalLearningState(merged, storage)
 
       // Push back only if merging local added something cloud didn't have yet
+      // P2-3: keptLessons = lessons from this device now saved in the account (0 if the push failed)
+      let keptLessons = 0
       if (JSON.stringify(merged) !== JSON.stringify(cloudState)) {
-        await pushLocalStateToCloud({ user, client, storage })
+        const pushed = await pushLocalStateToCloud({ user, client, storage })
+        if (pushed?.ok) keptLessons = countNewLessons(localState, cloudState)
       } else {
         setSyncStatus('synced')
       }
-      return { ok: true, merged, fromCloud: true }
+      return { ok: true, merged, fromCloud: true, keptLessons }
     }
 
     // First-time cloud sync for this user: upload existing local progress if present
     if (hasAnyProgress(localState)) {
-      return await pushLocalStateToCloud({ user, client, storage })
+      const pushed = await pushLocalStateToCloud({ user, client, storage })
+      return { ...pushed, keptLessons: pushed?.ok ? countNewLessons(localState, null) : 0 }
     }
 
     setSyncStatus('synced')

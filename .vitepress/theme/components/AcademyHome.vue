@@ -5,6 +5,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vitepress'
 import { COURSES_CATALOG } from '../coursesCatalog.mjs'
 import { getSyncState } from '../cloudProgressSync.mjs'
+import { readCompletedLessons, readLastLesson, courseLessonCount, courseProgressText, pickContinueTarget } from '../learnerProgress.mjs'
 import { BUY_ME_A_COFFEE_URL, BUY_ME_A_COFFEE_SHOP_URL } from '../supportConfig.mjs'
 
 const props = defineProps({
@@ -18,9 +19,26 @@ const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', las
 const isNativeApp = ref(false)
 const apkUrl = ref('/downloads/app/qualiadept-lms-latest.apk')
 
+// P2-3: lesson progress kept in this browser (and synced to the account): continue button + card progress.
+// Read after mount only, so the page built on the server stays the same for everyone.
+const completed = ref({})
+const lastLesson = ref(null)
+
+function refreshProgress() {
+  completed.value = readCompletedLessons()
+  lastLesson.value = readLastLesson()
+}
+
 function refreshSyncState() {
   syncState.value = getSyncState()
+  refreshProgress()
 }
+
+const continueTarget = computed(() =>
+  syncState.value.isAuthenticated
+    ? pickContinueTarget({ completed: completed.value, lastKey: lastLesson.value, isEn: isEn.value })
+    : null
+)
 
 function go(target) {
   if (router?.go) router.go(target)
@@ -41,6 +59,7 @@ onMounted(async () => {
   if (typeof window === 'undefined') return
   window.addEventListener('qualiadept-sync-status', refreshSyncState)
   window.addEventListener('qualiadept-cloud-synced', refreshSyncState)
+  window.addEventListener('qualiadept-progress-updated', refreshProgress)
   if (window.Capacitor?.isNativePlatform?.()) {
     isNativeApp.value = true
     return
@@ -60,6 +79,7 @@ onUnmounted(() => {
   if (typeof window === 'undefined') return
   window.removeEventListener('qualiadept-sync-status', refreshSyncState)
   window.removeEventListener('qualiadept-cloud-synced', refreshSyncState)
+  window.removeEventListener('qualiadept-progress-updated', refreshProgress)
 })
 
 const IMG = '/images/instructor/'
@@ -141,8 +161,12 @@ const courses = computed(() =>
       const sessions = c.sessionsCount === 1
         ? '1 seminar'
         : `${c.sessionsCount} ${en ? 'sessions' : 'sesiuni'}`
+      const done = courseLessonCount(completed.value, c)
       return {
         id: c.id,
+        done,
+        progressText: done ? courseProgressText(done, c.sessionsCount, en) : '',
+        progressPct: done && c.sessionsCount ? Math.round((done / c.sessionsCount) * 100) : 0,
         title: en ? c.titleEn : c.titleRo,
         desc: SHORT[c.id]?.[L.value] || (en ? c.descEn : c.descRo),
         meta: c.sessionsCount === 1 ? sessions : `${sessions} · ${en ? c.levelEn : c.levelRo}`,
@@ -202,6 +226,7 @@ const COPY = {
     ],
     certCta: 'Creează cont gratuit',
     certCtaUser: 'Vezi examenul de certificare',
+    myCerts: 'Certificatele mele →',
     verify: 'Verifică un certificat →',
     certNote: 'Examen disponibil acum:',
     certExam: 'Security Testing (OWASP Top 10)',
@@ -287,6 +312,7 @@ const COPY = {
     ],
     certCta: 'Create a free account',
     certCtaUser: 'See the certification exam',
+    myCerts: 'My certificates →',
     verify: 'Verify a certificate →',
     certNote: 'Exam available now:',
     certExam: 'Security Testing (OWASP Top 10)',
@@ -364,7 +390,12 @@ function pickAnswer(idx) {
               class="btn btn-primary btn-start-free"
               @click="triggerStartFree"
             >{{ t.startFree }}</button>
-            <a v-else href="#catalog" class="btn btn-primary btn-continue">{{ t.continue }}</a>
+            <a
+              v-else
+              :href="continueTarget ? continueTarget.href : '#catalog'"
+              class="btn btn-primary btn-continue"
+              data-testid="home-continue"
+            >{{ continueTarget ? continueTarget.label : t.continue }}</a>
             <a href="#catalog" class="txt-link">{{ t.seeCourses }}</a>
           </div>
           <p class="hero-note">{{ syncState.isAuthenticated ? t.noteUser : t.noteGuest }}</p>
@@ -434,6 +465,10 @@ function pickAnswer(idx) {
             <h3 class="course-title">{{ c.title }}</h3>
             <p class="course-desc">{{ c.desc }}</p>
             <span class="course-meta">{{ c.meta }}</span>
+            <span v-if="c.done" class="course-progress" :data-testid="`course-progress-${c.id}`">
+              <span class="course-progress-text">{{ c.progressText }}</span>
+              <span class="course-progress-bar" aria-hidden="true"><i :style="{ width: `${c.progressPct}%` }"></i></span>
+            </span>
           </a>
         </div>
       </div>
@@ -459,6 +494,12 @@ function pickAnswer(idx) {
               @click="triggerFreeAccount"
             >{{ t.certCta }}</button>
             <a v-else :href="`/${L}/sessions/security-testing-owasp/certification`" class="btn btn-primary">{{ t.certCtaUser }}</a>
+            <a
+              v-if="syncState.isAuthenticated"
+              :href="`/${L}/certificates.html`"
+              class="txt-link"
+              data-testid="home-my-certificates"
+            >{{ t.myCerts }}</a>
             <a :href="`/${L}/verify`" class="txt-link">{{ t.verify }}</a>
           </div>
           <p class="cert-note">
@@ -903,6 +944,31 @@ function pickAnswer(idx) {
 .course-meta {
   font-size: 0.8125rem;
   color: var(--qa-ink-3);
+}
+/* P2-3: progress on started courses (lessons kept in this browser / synced to the account) */
+.course-progress {
+  display: block;
+  margin-top: 10px;
+}
+.course-progress-text {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--qa-accent);
+}
+.course-progress-bar {
+  display: block;
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: var(--qa-accent-tint);
+  overflow: hidden;
+}
+.course-progress-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--qa-accent);
 }
 .tag {
   align-self: flex-start;
