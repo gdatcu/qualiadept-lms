@@ -143,6 +143,7 @@ describe('release pipeline: parallel FTP upload, old action as the fallback', ()
   it('the PR dry run only reads from the server', () => {
     const dry = fs.readFileSync(path.join(process.cwd(), '.github/workflows/ftp-deploy-dry-run.yml'), 'utf8')
     expect(dry).not.toMatch(/^\s+push:/m)
+    expect(dry).toMatch(/^permissions:\n  contents: read\n/m)
     expect(dry).toContain('pull_request:')
     expect(dry).toContain("github.event.pull_request.head.repo.full_name == github.repository")
     const nodeRuns = dry.split('\n').filter((l) => l.includes('node scripts/ftp-parallel-deploy.mjs'))

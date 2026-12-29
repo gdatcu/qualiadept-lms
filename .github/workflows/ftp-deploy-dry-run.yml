@@ -16,6 +16,10 @@ on:
       - ".github/workflows/release-pipeline.yml"
   workflow_dispatch:
 
+# The workflow's own GitHub token may only read the code: it never writes to the repository
+permissions:
+  contents: read
+
 concurrency:
   group: ftp-deploy-dry-run-${{ github.ref }}
   cancel-in-progress: true
