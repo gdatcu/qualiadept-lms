@@ -1283,15 +1283,17 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* GitHub Portfolio Sync Styling */
+/* GitHub Portfolio Sync Styling. The lab header is dark in both themes, so the button always
+   uses light text (P2-4: dark ink here was ~1.3:1 in light mode, flagged by Lighthouse). */
 .py-btn-gh {
-  background: rgba(36, 41, 47, 0.06);
-  border-color: rgba(36, 41, 47, 0.2);
-  color: var(--vp-c-text-1);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #d4d4d8;
 }
 
 .py-btn-gh:hover {
-  background: rgba(36, 41, 47, 0.12);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
 .dark .py-btn-gh {

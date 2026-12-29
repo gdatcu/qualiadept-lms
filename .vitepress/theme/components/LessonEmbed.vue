@@ -22,7 +22,7 @@ const open = ref(false)
       v-if="open"
       :src="info.playSrc"
       :title="frameTitle"
-      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen
     ></iframe>

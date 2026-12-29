@@ -31,6 +31,11 @@ describe('P2-4 — lesson embeds load on click', () => {
     expect(embedInfo('https://www.youtube.com/embed/q62vUtvjbzs', 'en').button).toBe('Play the recording')
   })
 
+  it('keeps a YouTube start time and adds autoplay after it', () => {
+    expect(embedInfo('https://www.youtube.com/embed/-VAbQMv1V24?start=90', 'ro').playSrc).toBe('https://www.youtube-nocookie.com/embed/-VAbQMv1V24?start=90&autoplay=1')
+    expect(embedInfo('https://www.youtube.com/embed/-VAbQMv1V24?', 'ro').playSrc).toBe('https://www.youtube-nocookie.com/embed/-VAbQMv1V24?autoplay=1')
+  })
+
   it('keeps a Google Slides embed as it is, behind an open button', () => {
     const src = 'https://docs.google.com/presentation/d/e/2PACX-1vQs6yeq_vR_d_4QiQ6uiDM7MzC57bN9P68IO1XHz5HjhS3tDtRM7XqFdgf4cy0EN92FJTprlvR5J_V9/pubembed?start=false&loop=false&delayms=3000'
     const info = embedInfo(src, 'en')
@@ -99,7 +104,9 @@ describe('P2-4 — phones and tablets', () => {
     expect(term).toMatch(/\.terminal-actions \{[^}]*flex-wrap: wrap;/)
   })
 
-  it('the Python lab GitHub button has light text on the dark header', () => {
-    expect(read('.vitepress/theme/components/PythonCompiler.vue')).toMatch(/\.py-btn-gh \{\s*background: rgba\(255, 255, 255, 0\.08\);\s*border-color: rgba\(255, 255, 255, 0\.15\);\s*color: #d4d4d8;/)
+  it('the Python lab GitHub button has light text on the dark header in both themes', () => {
+    const py = read('.vitepress/theme/components/PythonCompiler.vue')
+    expect(py).toMatch(/\n\.py-btn-gh \{\s*background: rgba\(255, 255, 255, 0\.08\);\s*border-color: rgba\(255, 255, 255, 0\.15\);\s*color: #d4d4d8;/)
+    expect(py).not.toMatch(/\n\.py-btn-gh \{[^}]*var\(--vp-c-text-1\)/)
   })
 })
