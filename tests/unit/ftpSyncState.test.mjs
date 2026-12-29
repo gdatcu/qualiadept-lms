@@ -20,6 +20,7 @@ import {
   hashDiff,
   planSync,
   phaseOf,
+  literalPrefix,
   compareStates,
   recommendConnections,
   makeState
@@ -143,6 +144,11 @@ describe('diff = HashDiff.getDiffs', () => {
     expect(d.sizeDelete).toBe(1000)
   })
 
+  it('a deleted folder hides only what is inside it, not a sibling with the same prefix', () => {
+    const d = hashDiff({ data: [] }, { data: [{ type: 'folder', name: 'a' }, { type: 'file', name: 'a/x.html', size: 1, hash: 'h' }, { type: 'file', name: 'ab.html', size: 1, hash: 'h' }, { type: 'folder', name: 'a2' }] })
+    expect(d.delete.map((r) => r.name).sort()).toEqual(['a', 'a2', 'ab.html'])
+  })
+
   it('replaces a file only when its sha256 changed', () => {
     const d = hashDiff({ data: [{ type: 'file', name: 'a.html', size: 5, hash: 'new' }, { type: 'file', name: 'b.html', size: 5, hash: 'same' }] }, { data: [{ type: 'file', name: 'a.html', size: 5, hash: 'old' }, { type: 'file', name: 'b.html', size: 5, hash: 'same' }] })
     expect(d.replace.map((r) => r.name)).toEqual(['a.html'])
@@ -209,6 +215,16 @@ describe('upload plan', () => {
     expect(phaseOf('sw.js')).toBe(2)
     expect(phaseOf('.htaccess')).toBe(2)
     expect(phaseOf('ro/sessions/x.html')).toBe(3)
+  })
+
+  it('never deletes (recursively) a folder that holds an excluded path', () => {
+    expect(literalPrefix('downloads/app/**')).toBe('downloads/app')
+    expect(literalPrefix('**/node_modules/**')).toBe('')
+    expect(literalPrefix('robots.txt')).toBe('robots.txt')
+    const del = (name) => ({ upload: [], replace: [], delete: [{ type: 'folder', name }] })
+    expect(() => planSync(del('downloads'), local, { excludes: OUR_EXCLUDES })).toThrow(/excluded downloads\/app/)
+    expect(() => planSync(del('downloads/app'), local, { excludes: OUR_EXCLUDES })).toThrow(/excluded/)
+    expect(planSync(del('download'), local, { excludes: OUR_EXCLUDES }).deleteFolders).toEqual(['download'])
   })
 
   it('never deletes a folder or file the new site still uses', () => {

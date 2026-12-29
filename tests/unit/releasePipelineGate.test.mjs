@@ -115,24 +115,29 @@ describe('release pipeline: parallel FTP upload, old action as the fallback', ()
     }
   })
 
-  it('writes the sync state only after every upload and delete, and folders go last', () => {
+  it('writes the sync state only after every upload and delete, through a temp file, over FTPS only', () => {
     const src = fs.readFileSync(path.join(process.cwd(), 'scripts/ftp-parallel-deploy.mjs'), 'utf8')
-    const at = (s) => {
-      const i = src.indexOf(s)
+    const at = (s, from = 0) => {
+      const i = src.indexOf(s, from)
       expect(i, s).toBeGreaterThan(0)
       return i
     }
-    const dryRunReturn = at('if (opts.dryRun) {')
-    const phases = at('for (const phase of plan.phases)')
-    const deletes = at('await parallel(workers, plan.deleteFiles')
-    const state = at("'write the sync state file'")
-    const folders = at('for (const folder of plan.deleteFolders)')
-    expect(src.indexOf('c.uploadFrom(')).toBeGreaterThan(dryRunReturn)
-    expect(phases).toBeGreaterThan(dryRunReturn)
+    const exec = at('export async function executePlan(')
+    const phases = at('for (const phase of plan.phases)', exec)
+    const deletes = at('await parallel(workers, plan.deleteFiles', exec)
+    const folders = at('for (const folder of plan.deleteFolders)', exec)
+    const state = at("'write the sync state file'", exec)
     expect(deletes).toBeGreaterThan(phases)
-    expect(state).toBeGreaterThan(deletes)
-    expect(folders).toBeGreaterThan(state)
+    expect(folders).toBeGreaterThan(deletes)
+    expect(state).toBeGreaterThan(folders)
+    expect(src.indexOf('c.rename(remote(STATE_TMP), remote(STATE_NAME))', state)).toBeGreaterThan(state)
     expect(src).toContain('const size = await c.size(remote(rec.name))')
+    // main returns on --dry-run before anything is written
+    const main = at('async function main()')
+    expect(at('await executePlan(', main)).toBeGreaterThan(at('if (opts.dryRun) {', main))
+    // never plain FTP: the password only travels over TLS
+    expect(src).toContain('secure: true')
+    expect(src).not.toMatch(/secure:\s*false/)
   })
 
   it('the PR dry run only reads from the server', () => {

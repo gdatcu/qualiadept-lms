@@ -227,12 +227,13 @@ export function hashDiff(localFiles, serverFiles) {
     }
   }
 
-  // Same optimisation as the action: nothing inside a folder that is deleted as a whole.
-  // (Like the action it compares plain prefixes, so "a" also hides "ab.html": that file is
-  // left on the server rather than deleted, the safe direction.)
+  // Same optimisation as the action: nothing inside a folder that is deleted as a whole (the
+  // folder delete is recursive). One fix over the action (review of PR #44): the prefix ends at
+  // a "/", so deleting folder "a" no longer hides the sibling file "ab.html" from the deletes.
   const foldersToDelete = del.filter((r) => r.type === 'folder')
+  const inside = (name, folder) => name.startsWith(folder.endsWith('/') ? folder : `${folder}/`)
   const optimizedDelete = del.filter(
-    (item) => !foldersToDelete.some((folder) => item.name !== folder.name && item.name.startsWith(folder.name))
+    (item) => !foldersToDelete.some((folder) => item.name !== folder.name && inside(item.name, folder.name))
   )
 
   return { upload, delete: optimizedDelete, replace, same, sizeDelete, sizeReplace, sizeUpload }
@@ -258,7 +259,7 @@ export function phaseOf(name) {
  * files to delete, folders to delete. Checks that no planned delete touches a path the new
  * site still uses (it cannot happen with hashDiff; this guards the guard).
  */
-export function planSync(diff, localState) {
+export function planSync(diff, localState, { excludes = [] } = {}) {
   const localNames = new Set(localState.data.map((r) => r.name))
   const createFolders = diff.upload.filter((r) => r.type === 'folder').map((r) => r.name).sort()
   const files = [...diff.upload, ...diff.replace].filter((r) => r.type === 'file' && r.name !== STATE_NAME)
@@ -271,8 +272,26 @@ export function planSync(diff, localState) {
   for (const folder of deleteFolders) {
     const used = localState.data.find((r) => r.name === folder || r.name.startsWith(`${folder}/`))
     if (used) throw new Error(`Refusing to delete folder ${folder}: the new site still uses ${used.name}`)
+    // A folder delete is recursive on the server: never one that holds an excluded path
+    // (downloads/app/** belongs to the APK step)
+    for (const pattern of excludes) {
+      const prefix = literalPrefix(pattern)
+      if (prefix && (prefix === folder || prefix.startsWith(`${folder}/`))) {
+        throw new Error(`Refusing to delete folder ${folder}: it holds the excluded ${pattern}`)
+      }
+    }
   }
   return { createFolders, phases, deleteFiles, deleteFolders }
+}
+
+/** The folders before the first wildcard of a pattern: "downloads/app/**" -> "downloads/app" */
+export function literalPrefix(pattern) {
+  const out = []
+  for (const seg of pattern.split(/\/+/)) {
+    if (/[*?]/.test(seg)) break
+    out.push(seg)
+  }
+  return out.length === pattern.split(/\/+/).length ? pattern : out.join('/')
 }
 
 /** Set comparison of two file lists (order and generatedTime ignored) */

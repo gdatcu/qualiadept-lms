@@ -5,11 +5,17 @@
  * It does what SamKirkland/FTP-Deploy-Action v4.3.4 does, with the same sync state file and
  * the same excludes, but over several FTP connections at once and in a safer order:
  *   1. new folders  2. hashed assets (assets/)  3. images, PDFs, other files  4. HTML pages
- *   5. files the new site no longer has  6. the sync state file  7. folders no longer used
- * A visitor never gets a page that points to a chunk not uploaded yet, and until step 6 the
+ *   5. files the new site no longer has  6. folders the new site no longer has
+ *   7. the sync state file, written to a temp name, size-checked, then renamed into place
+ * A visitor never gets a page that points to a chunk not uploaded yet, and until step 7 the
  * server's state file still describes the previous deploy, so an interrupted run simply runs
  * again (here or in the old action, the release pipeline's fallback) and finishes the job.
- * Every uploaded file is read back (SIZE) before it counts as done.
+ * Every uploaded file is read back (SIZE) before it counts as done. Any failure stops the
+ * run before the state file is written.
+ *
+ * Only explicit FTPS is used (the read-only probe on PR #44 showed Hostico accepts it on 8
+ * connections): the password never goes over plain FTP. If FTPS fails, this step fails and
+ * the release pipeline falls back to the old action.
  *
  * Modes:
  *   node scripts/ftp-parallel-deploy.mjs --local-dir .vitepress/dist/            deploy
@@ -24,6 +30,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
+import { pathToFileURL } from 'node:url'
 import { Client } from 'basic-ftp'
 import {
   STATE_NAME,
@@ -39,6 +46,7 @@ import {
 } from './ftpSyncState.mjs'
 
 const SERVER_DIR = '/' // same as the release pipeline's `server-dir: /`
+export const STATE_TMP = `${STATE_NAME}.tmp`
 const TIMEOUT_MS = 120_000 // same as the action's `timeout: 120000`
 const ATTEMPTS = 3
 const PROBE_LEVELS = [2, 4, 6, 8]
@@ -75,28 +83,35 @@ function excludesFromEnv() {
   return list
 }
 
-// Same connect logic as scripts/deploy-apk-hostico.mjs: FTPS (explicit TLS) first, then plain FTP.
-// Once the first connection has chosen, every other connection uses the same protocol.
-async function connect(cfg, protocol) {
-  const tryOne = async (secure) => {
-    const client = new Client(TIMEOUT_MS)
-    client.ftp.verbose = false
+// Explicit FTPS only. The certificate is not checked against the host name (same as
+// scripts/deploy-apk-hostico.mjs and the action's default `security: loose`): Hostico's shared
+// FTP certificate may not name FTP_SERVER. The probe reports whether a strict check would pass.
+async function connect(cfg, { strict = false } = {}) {
+  const client = new Client(TIMEOUT_MS)
+  client.ftp.verbose = false
+  try {
+    await client.access({ ...cfg, secure: true, secureOptions: { rejectUnauthorized: strict } })
+    return client
+  } catch (err) {
+    client.close()
+    throw err
+  }
+}
+
+async function connectWithRetry(cfg) {
+  let lastErr
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
-      await client.access({ ...cfg, secure, secureOptions: { rejectUnauthorized: false } })
-      return client
+      return await connect(cfg)
     } catch (err) {
-      client.close()
-      throw err
+      lastErr = err
+      if (attempt < ATTEMPTS) {
+        warn(`FTPS connection failed (${err.message}), attempt ${attempt}/${ATTEMPTS}, retrying`)
+        await sleep(attempt * 5000)
+      }
     }
   }
-  if (protocol === 'ftps') return { client: await tryOne(true), protocol }
-  if (protocol === 'ftp') return { client: await tryOne(false), protocol }
-  try {
-    return { client: await tryOne(true), protocol: 'ftps' }
-  } catch (tlsErr) {
-    log(`Explicit TLS unavailable (${tlsErr.message}), using plain FTP`)
-    return { client: await tryOne(false), protocol: 'ftp' }
-  }
+  throw new Error(`FTPS connection failed after ${ATTEMPTS} attempts: ${lastErr && lastErr.message}`)
 }
 
 async function readServerState(client) {
@@ -114,31 +129,31 @@ async function readServerState(client) {
   return { state: parseServerState(text), text }
 }
 
-// A worker owns one FTP connection; on an error it reconnects and retries the same file.
-class Worker {
-  constructor(id, cfg, protocol, client = null) {
-    Object.assign(this, { id, cfg, protocol, client })
+// A worker owns one FTP connection; on an error it reconnects and retries the same item.
+export class Worker {
+  constructor(id, { client = null, reconnect, retryDelayMs = 3000, attempts = ATTEMPTS } = {}) {
+    Object.assign(this, { id, client, reconnect, retryDelayMs, attempts })
   }
   async ensure() {
-    if (!this.client || this.client.closed) this.client = (await connect(this.cfg, this.protocol)).client
+    if (!this.client || this.client.closed) this.client = await this.reconnect()
     return this.client
   }
   async run(label, fn) {
     let lastErr
-    for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    for (let attempt = 1; attempt <= this.attempts; attempt++) {
       try {
         return await fn(await this.ensure())
       } catch (err) {
         lastErr = err
         if (this.client) this.client.close()
         this.client = null
-        if (attempt < ATTEMPTS) {
-          warn(`[conn ${this.id}] ${label}: ${err.message} (attempt ${attempt}/${ATTEMPTS}), retrying`)
-          await sleep(attempt * 3000)
+        if (attempt < this.attempts) {
+          warn(`[conn ${this.id}] ${label}: ${err.message} (attempt ${attempt}/${this.attempts}), retrying`)
+          await sleep(attempt * this.retryDelayMs)
         }
       }
     }
-    throw new Error(`${label} failed after ${ATTEMPTS} attempts: ${lastErr && lastErr.message}`)
+    throw new Error(`${label} failed after ${this.attempts} attempts: ${lastErr && lastErr.message}`)
   }
   close() {
     if (this.client) this.client.close()
@@ -147,22 +162,22 @@ class Worker {
 }
 
 async function openWorkers(cfg, wanted) {
-  const first = await connect(cfg, null)
-  const workers = [new Worker(1, cfg, first.protocol, first.client)]
+  const reconnect = () => connect(cfg)
+  const workers = [new Worker(1, { client: await connectWithRetry(cfg), reconnect })]
   for (let id = 2; id <= wanted; id++) {
     try {
-      workers.push(new Worker(id, cfg, first.protocol, (await connect(cfg, first.protocol)).client))
+      workers.push(new Worker(id, { client: await connect(cfg), reconnect }))
     } catch (err) {
       warn(`Connection ${id}/${wanted} refused (${err.message}): continuing with ${workers.length}`)
       break
     }
   }
-  return { workers, protocol: first.protocol }
+  return workers
 }
 
 // Each connection takes the next item until none is left. After a failure no connection starts
 // a new item; the ones in flight finish, then the first error is thrown.
-async function parallel(workers, items, fn) {
+export async function parallel(workers, items, fn) {
   let next = 0
   let failed = false
   const results = await Promise.allSettled(
@@ -180,6 +195,89 @@ async function parallel(workers, items, fn) {
   )
   const firstError = results.find((r) => r.status === 'rejected')
   if (firstError) throw firstError.reason
+}
+
+const isMissing = (err) => err && err.code === 550
+
+/**
+ * Carries out a plan from planSync on the server. Throws on the first failure, and in that
+ * case the state file is never written, so the next run (or the old action) redoes the diff.
+ */
+export async function executePlan(workers, plan, { localDir, stateText, log: say = log } = {}) {
+  const lead = workers[0]
+  const stats = { uploaded: 0, bytes: 0, deletedFiles: 0, deletedFolders: 0 }
+
+  for (const folder of plan.createFolders) {
+    await lead.run(`create folder ${folder}`, async (c) => {
+      await c.ensureDir(remote(folder))
+      await c.cd(SERVER_DIR)
+    })
+  }
+
+  for (const phase of plan.phases) {
+    const t0 = Date.now()
+    await parallel(workers, phase.files, (w, rec) =>
+      w.run(`upload ${rec.name}`, async (c) => {
+        await c.uploadFrom(path.join(localDir, rec.name), remote(rec.name))
+        const size = await c.size(remote(rec.name))
+        if (size !== rec.size) throw new Error(`read-back size ${size}, expected ${rec.size}`)
+        stats.uploaded++
+        stats.bytes += rec.size
+      })
+    )
+    say(`Phase ${phase.id} (${phase.label}): ${phase.files.length} files in ${elapsed(t0)}`)
+  }
+
+  await parallel(workers, plan.deleteFiles, (w, name) =>
+    w.run(`delete ${name}`, async (c) => {
+      try {
+        await c.remove(remote(name))
+      } catch (err) {
+        if (!isMissing(err)) throw err
+        say(`  already gone: ${name}`)
+      }
+      stats.deletedFiles++
+    })
+  )
+
+  // Folders the new site no longer has (recursive, as the action does), BEFORE the state file:
+  // whatever they still hold is then gone or the run fails and is redone.
+  for (const folder of plan.deleteFolders) {
+    await lead.run(`delete folder ${folder}`, async (c) => {
+      try {
+        await c.removeDir(remote(folder))
+      } catch (err) {
+        if (!isMissing(err)) throw err
+        say(`  already gone: ${folder}/`)
+      }
+      await c.cd(SERVER_DIR)
+      stats.deletedFolders++
+    })
+  }
+
+  // The state file last, atomically: a temp file, size-checked, then renamed over the old one,
+  // so neither this script nor the old action can ever read a half-written state file.
+  const bytes = Buffer.byteLength(stateText, 'utf8')
+  await lead.run('write the sync state file', async (c) => {
+    await c.uploadFrom(Readable.from([Buffer.from(stateText, 'utf8')]), remote(STATE_TMP))
+    const size = await c.size(remote(STATE_TMP))
+    if (size !== bytes) throw new Error(`read-back size ${size}, expected ${bytes}`)
+    try {
+      await c.rename(remote(STATE_TMP), remote(STATE_NAME))
+    } catch (err) {
+      // Some servers refuse to rename over an existing file: remove it, then rename. A crash in
+      // between leaves no state file, which only means a full upload next time (never a wrong diff).
+      try {
+        await c.remove(remote(STATE_NAME))
+      } catch (rmErr) {
+        if (!isMissing(rmErr)) throw rmErr
+      }
+      await c.rename(remote(STATE_TMP), remote(STATE_NAME))
+    }
+    const final = await c.size(remote(STATE_NAME))
+    if (final !== bytes) throw new Error(`state file size ${final} after rename, expected ${bytes}`)
+  })
+  return stats
 }
 
 function summary(lines) {
@@ -217,38 +315,44 @@ function describeDiff(diff, plan) {
 }
 
 async function probe(cfg, excludes) {
-  log('Read-only FTP probe: opens N connections at once, each runs PWD + LIST /, then closes. Nothing is written.')
+  log('Read-only FTP probe: opens N FTPS connections at once, each runs PWD + LIST /, then closes. Nothing is written.')
   const levels = []
-  let protocol = null
   for (const n of PROBE_LEVELS) {
     const t0 = Date.now()
     const results = await Promise.allSettled(
       Array.from({ length: n }, async () => {
-        const c = await connect(cfg, protocol)
-        protocol = protocol || c.protocol
+        const client = await connect(cfg)
         try {
-          await c.client.pwd()
-          const list = await c.client.list(SERVER_DIR)
-          return list.length
+          await client.pwd()
+          return (await client.list(SERVER_DIR)).length
         } finally {
-          c.client.close()
+          client.close()
         }
       })
     )
     const ok = results.filter((r) => r.status === 'fulfilled').length
     const errors = [...new Set(results.filter((r) => r.status === 'rejected').map((r) => `${r.reason && r.reason.code ? r.reason.code + ' ' : ''}${r.reason && r.reason.message}`))]
     levels.push({ requested: n, ok, ms: Date.now() - t0, errors })
-    log(`  ${n} connections: ${ok}/${n} ok in ${elapsed(t0)}${errors.length ? ` -- ${errors.join(' | ')}` : ''} (${protocol || 'no protocol'})`)
+    log(`  ${n} connections: ${ok}/${n} ok in ${elapsed(t0)}${errors.length ? ` -- ${errors.join(' | ')}` : ''} (ftps)`)
     if (ok < n) break
     await sleep(2000)
   }
   const recommended = recommendConnections(levels)
-  log(`Protocol: ${protocol}. Highest level that fully worked: ${Math.max(0, ...levels.filter((l) => l.ok === l.requested).map((l) => l.requested))}. Recommended FTP_CONNECTIONS: ${recommended}`)
+  log(`Highest level that fully worked: ${Math.max(0, ...levels.filter((l) => l.ok === l.requested).map((l) => l.requested))}. Recommended FTP_CONNECTIONS: ${recommended}`)
+
+  // Would a strict certificate check (host name + chain) pass? Report only, nothing changes.
+  try {
+    const strict = await connect(cfg, { strict: true })
+    strict.close()
+    log('Strict TLS certificate check for FTP_SERVER: passes (rejectUnauthorized could be turned on)')
+  } catch (err) {
+    log(`Strict TLS certificate check for FTP_SERVER: fails (${err && err.code ? err.code : 'error'}), so it stays off`)
+  }
 
   // Read the real server state file to confirm its format (download only)
-  const c = await connect(cfg, protocol)
+  const client = await connectWithRetry(cfg)
   try {
-    const { state, text } = await readServerState(c.client)
+    const { state, text } = await readServerState(client)
     if (!state) {
       warn('No sync state file on the server: the next deploy would upload every file')
     } else {
@@ -260,12 +364,11 @@ async function probe(cfg, excludes) {
       log(`  records: ${state.data.length} (${folders.length} folders, ${files.length} files); after excludes: ${filtered.data.length}`)
       log(`  folder names with a trailing slash: ${folders.filter((r) => r.name.endsWith('/')).length}; names starting with /: ${state.data.filter((r) => r.name.startsWith('/')).length}`)
       log(`  record for the state file itself: ${state.data.some((r) => r.name === STATE_NAME)}; hash lengths: ${[...new Set(files.map((r) => r.hash.length))].join(',')}; folder records with a size key: ${folders.filter((r) => 'size' in r).length}`)
-      log(`  sample: ${JSON.stringify(folders.slice(0, 2))} ${JSON.stringify(files.slice(0, 2).map((r) => ({ ...r, hash: r.hash.slice(0, 12) + '…' })))}`)
     }
   } finally {
-    c.client.close()
+    client.close()
   }
-  summary([`### FTP probe (read-only)`, '', '| connections | ok | time |', '|---|---|---|', ...levels.map((l) => `| ${l.requested} | ${l.ok} | ${(l.ms / 1000).toFixed(1)} s |`), '', `Protocol ${protocol}, recommended FTP_CONNECTIONS = ${recommended}`])
+  summary([`### FTP probe (read-only)`, '', '| connections | ok | time |', '|---|---|---|', ...levels.map((l) => `| ${l.requested} | ${l.ok} | ${(l.ms / 1000).toFixed(1)} s |`), '', `FTPS, recommended FTP_CONNECTIONS = ${recommended}`])
 }
 
 async function main() {
@@ -294,9 +397,9 @@ async function main() {
   }
 
   const tConnect = Date.now()
-  const { workers, protocol } = opts.dryRun ? await openWorkers(cfg, 1) : await openWorkers(cfg, wanted)
+  const workers = await openWorkers(cfg, opts.dryRun ? 1 : wanted)
   const lead = workers[0]
-  log(`Connected (${protocol}): ${workers.length} connection(s) in ${elapsed(tConnect)}`)
+  log(`Connected (ftps): ${workers.length} connection(s) in ${elapsed(tConnect)}`)
 
   try {
     const { state: rawServer } = await lead.run('read the server sync state', (c) => readServerState(c))
@@ -305,7 +408,7 @@ async function main() {
     if (rawServer) log(`Server files: ${serverState.data.length} records (last deploy ${new Date(rawServer.generatedTime).toISOString()})`)
 
     const diff = hashDiff(localState, serverState)
-    const plan = planSync(diff, localState)
+    const plan = planSync(diff, localState, { excludes })
     const total = describeDiff(diff, plan)
 
     if (opts.dryRun) {
@@ -315,70 +418,22 @@ async function main() {
     }
 
     const tUpload = Date.now()
-    for (const folder of plan.createFolders) {
-      await lead.run(`create folder ${folder}`, async (c) => {
-        await c.ensureDir(remote(folder))
-        await c.cd(SERVER_DIR)
-      })
-    }
-    let uploaded = 0
-    let bytes = 0
-    for (const phase of plan.phases) {
-      const t0 = Date.now()
-      await parallel(workers, phase.files, (w, rec) =>
-        w.run(`upload ${rec.name}`, async (c) => {
-          await c.uploadFrom(path.join(opts.localDir, rec.name), remote(rec.name))
-          const size = await c.size(remote(rec.name))
-          if (size !== rec.size) throw new Error(`read-back size ${size}, expected ${rec.size}`)
-          uploaded++
-          bytes += rec.size
-        })
-      )
-      log(`Phase ${phase.id} (${phase.label}): ${phase.files.length} files in ${elapsed(t0)}`)
-    }
-
-    await parallel(workers, plan.deleteFiles, (w, name) =>
-      w.run(`delete ${name}`, async (c) => {
-        try {
-          await c.remove(remote(name))
-        } catch (err) {
-          if (err && err.code === 550) log(`  already gone: ${name}`)
-          else throw err
-        }
-      })
-    )
-    if (plan.deleteFiles.length) log(`Deleted ${plan.deleteFiles.length} files`)
-
-    // The state file last: until now the server still describes the previous deploy
-    const text = serializeState(localState)
-    await lead.run('write the sync state file', async (c) => {
-      await c.uploadFrom(Readable.from([Buffer.from(text, 'utf8')]), remote(STATE_NAME))
-      const size = await c.size(remote(STATE_NAME))
-      if (size !== Buffer.byteLength(text, 'utf8')) throw new Error(`read-back size ${size}, expected ${Buffer.byteLength(text, 'utf8')}`)
-    })
-    log(`Sync state saved to ${remote(STATE_NAME)} (${localState.data.length} records)`)
-
-    // Folders the site no longer has: cleanup only. A failure leaves an unused folder, never a broken page.
-    for (const folder of plan.deleteFolders) {
-      try {
-        await lead.run(`delete folder ${folder}`, (c) => c.removeDir(remote(folder)))
-        log(`Deleted folder ${folder}`)
-      } catch (err) {
-        warn(`Could not delete the unused folder ${folder}: ${err.message}`)
-      }
-    }
-
+    const stats = await executePlan(workers, plan, { localDir: opts.localDir, stateText: serializeState(localState) })
     const uploadSecs = (Date.now() - tUpload) / 1000
+    log(`Sync state saved to ${remote(STATE_NAME)} (${localState.data.length} records)`)
     log('----------------------------------------------------------------')
-    log(`Uploaded ${uploaded} files (${formatBytes(bytes)}) over ${workers.length} connections in ${uploadSecs.toFixed(1)} s (${formatBytes(Math.round(bytes / Math.max(uploadSecs, 0.001)))}/s)`)
+    log(`Uploaded ${stats.uploaded} files (${formatBytes(stats.bytes)}) over ${workers.length} connections in ${uploadSecs.toFixed(1)} s (${formatBytes(Math.round(stats.bytes / Math.max(uploadSecs, 0.001)))}/s); deleted ${stats.deletedFiles} files, ${stats.deletedFolders} folders`)
     log(`Total time: ${elapsed(tStart)}`)
-    summary([`### FTP deploy (parallel)`, '', `${uploaded} files uploaded (${formatBytes(bytes)}), ${plan.deleteFiles.length} deleted, ${workers.length} connections (${protocol}), ${uploadSecs.toFixed(0)} s upload, ${elapsed(tStart)} total`])
+    summary([`### FTP deploy (parallel)`, '', `${stats.uploaded} files uploaded (${formatBytes(stats.bytes)}), ${stats.deletedFiles} files + ${stats.deletedFolders} folders deleted, ${workers.length} FTPS connections, ${uploadSecs.toFixed(0)} s upload, ${elapsed(tStart)} total`])
   } finally {
     workers.forEach((w) => w.close())
   }
 }
 
-main().catch((err) => {
-  console.log(`::error::Parallel FTP deploy failed: ${err && err.message}`)
-  process.exit(1)
-})
+// Run only as a script (the unit tests import executePlan without connecting anywhere)
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.log(`::error::Parallel FTP deploy failed: ${err && err.message}`)
+    process.exit(1)
+  })
+}
