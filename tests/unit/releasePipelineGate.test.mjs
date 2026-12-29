@@ -2,7 +2,8 @@
 // CI speed-up (29 Dec 2026): the release pipeline got faster (sparse checkout in the jobs that
 // use the built site, caches for tools only), but no quality layer may go. This test fails if a
 // test step, the deploy gate, the FTP excludes, the Build job's full checkout, the deploy
-// image/PDF guard or the "tools only" rule for caches disappear.
+// image/PDF guard or the "tools only" rule for caches disappear. Part 2: the parallel FTP
+// upload must stay first, with the 3 FTP-Deploy-Action attempts as its fallback.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -72,10 +73,86 @@ describe('release pipeline: every quality layer still runs', () => {
   })
 
   it('keeps the FTP excludes on every upload attempt', () => {
-    const uploads = DEPLOY.split('uses: SamKirkland/FTP-Deploy-Action@').length - 1
-    expect(uploads).toBeGreaterThanOrEqual(1)
+    const uploads = DEPLOY.split('\n').filter((l) => l.startsWith('      - name: Deploy Web/PWA files to Hostico'))
+    // the parallel upload + the 3 FTP-Deploy-Action fallback attempts
+    expect(uploads.length).toBeGreaterThanOrEqual(4)
+    for (const line of uploads) {
+      const s = step(DEPLOY, line.slice('      - name: '.length))
+      for (const pattern of ['**/.git*', '**/.git*/**', '**/node_modules/**', 'downloads/app/**']) {
+        expect(s.split('\n').map((l) => l.trim()), `${line.trim()}: ${pattern}`).toContain(pattern)
+      }
+    }
+  })
+})
+
+// CI speed-up part 2 (29 Dec 2026): the parallel uploader goes first; the old action stays,
+// unchanged, as the fallback, and the PR-only dry run can never write to the server.
+describe('release pipeline: parallel FTP upload, old action as the fallback', () => {
+  const FAST = step(DEPLOY, 'Deploy Web/PWA files to Hostico (parallel FTP, changed files only)')
+  const FALLBACK_1 = step(DEPLOY, 'Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 1/3)')
+
+  it('tries the parallel upload first, after the image/PDF guard, and never lets it fail the job', () => {
+    expect(FAST).toContain('id: ftp_fast')
+    expect(FAST).toContain('run: node scripts/ftp-parallel-deploy.mjs --local-dir .vitepress/dist/')
+    expect(FAST).not.toContain('--dry-run')
+    expect(FAST).toContain('continue-on-error: true')
+    expect(FAST).toMatch(/timeout-minutes: \d+/)
+    expect(FAST).not.toMatch(/\n\s+if:/)
+    const firstUpload = DEPLOY.search(/- name: Deploy Web\/PWA files to Hostico/)
+    expect(firstUpload).toBe(DEPLOY.indexOf('- name: Deploy Web/PWA files to Hostico (parallel FTP'))
+    expect(firstUpload).toBeGreaterThan(DEPLOY.indexOf('- name: Check the site to deploy has every image and PDF'))
+  })
+
+  it('keeps all 3 FTP-Deploy-Action attempts, run only when the parallel upload failed', () => {
+    const fallbacks = DEPLOY.split('uses: SamKirkland/FTP-Deploy-Action@v4.3.4').length - 1
+    expect(fallbacks).toBe(3)
+    expect(FALLBACK_1).toContain("if: steps.ftp_fast.outcome == 'failure'")
+    expect(FALLBACK_1).toContain('id: ftp_try1')
+    for (const s of DEPLOY.split(/\n(?= {6}- name: )/).filter((b) => b.includes('uses: SamKirkland/FTP-Deploy-Action@'))) {
+      expect(s).toMatch(/if: steps\.ftp_(fast|try1)\.outcome == 'failure'/)
+      expect(s).toContain('local-dir: .vitepress/dist/')
+      expect(s).toContain('server-dir: /')
+    }
+  })
+
+  it('writes the sync state only after every upload and delete, through a temp file, over FTPS only', () => {
+    const src = fs.readFileSync(path.join(process.cwd(), 'scripts/ftp-parallel-deploy.mjs'), 'utf8')
+    const at = (s, from = 0) => {
+      const i = src.indexOf(s, from)
+      expect(i, s).toBeGreaterThan(0)
+      return i
+    }
+    const exec = at('export async function executePlan(')
+    const phases = at('for (const phase of plan.phases)', exec)
+    const deletes = at('await parallel(workers, plan.deleteFiles', exec)
+    const folders = at('for (const folder of plan.deleteFolders)', exec)
+    const state = at("'write the sync state file'", exec)
+    expect(deletes).toBeGreaterThan(phases)
+    expect(folders).toBeGreaterThan(deletes)
+    expect(state).toBeGreaterThan(folders)
+    expect(src.indexOf('c.rename(remote(STATE_TMP), remote(STATE_NAME))', state)).toBeGreaterThan(state)
+    expect(src).toContain('const size = await c.size(remote(rec.name))')
+    // main returns on --dry-run before anything is written
+    const main = at('async function main()')
+    expect(at('await executePlan(', main)).toBeGreaterThan(at('if (opts.dryRun) {', main))
+    // never plain FTP: the password only travels over TLS
+    expect(src).toContain('secure: true')
+    expect(src).not.toMatch(/secure:\s*false/)
+  })
+
+  it('the PR dry run only reads from the server', () => {
+    const dry = fs.readFileSync(path.join(process.cwd(), '.github/workflows/ftp-deploy-dry-run.yml'), 'utf8')
+    expect(dry).not.toMatch(/^\s+push:/m)
+    expect(dry).toContain('pull_request:')
+    expect(dry).toContain("github.event.pull_request.head.repo.full_name == github.repository")
+    const nodeRuns = dry.split('\n').filter((l) => l.includes('node scripts/ftp-parallel-deploy.mjs'))
+    expect(nodeRuns.length).toBe(2)
+    for (const l of nodeRuns) expect(l).toMatch(/--dry-run|--probe/)
+    const actionSteps = dry.split('uses: SamKirkland/FTP-Deploy-Action@').length - 1
+    expect(actionSteps).toBe(1)
+    expect(dry).toContain('dry-run: true')
     for (const pattern of ['**/.git*', '**/.git*/**', '**/node_modules/**', 'downloads/app/**']) {
-      expect(DEPLOY.split(pattern).length - 1, pattern).toBeGreaterThanOrEqual(uploads)
+      expect(dry.split('\n').filter((l) => l.trim() === pattern).length, pattern).toBe(3)
     }
   })
 })

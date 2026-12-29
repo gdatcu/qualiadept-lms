@@ -1,0 +1,92 @@
+name: FTP deploy dry run (read-only)
+
+# Checks a change to the parallel FTP uploader against the LIVE Hostico server without
+# changing anything there: a connection probe (connect, PWD, LIST /, close), then the old
+# FTP-Deploy-Action and the new uploader both compute their diff in dry-run mode, and the
+# new uploader's file list must be identical to the action's. Runs only on pull requests
+# that touch the uploader or the deploy workflow (and by hand from main).
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/ftp-parallel-deploy.mjs"
+      - "scripts/ftpSyncState.mjs"
+      - ".github/workflows/ftp-deploy-dry-run.yml"
+      - ".github/workflows/release-pipeline.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ftp-deploy-dry-run-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ftp-dry-run:
+    name: FTP probe + dry run against Hostico (read-only)
+    # The FTP secrets exist only for branches of this repository, never for forks
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Full checkout: the site is built here with every image and PDF, as in the release pipeline
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Read-only FTP connection probe (2/4/6/8 connections, PWD + LIST /, close)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_EXCLUDE: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+        run: node scripts/ftp-parallel-deploy.mjs --probe
+
+      - name: Build production VitePress site
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: npm run docs:build
+
+      - name: FTP-Deploy-Action dry run (its own diff, changes nothing on the server)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: .vitepress/dist/
+          server-dir: /
+          timeout: 120000
+          dry-run: true
+          log-level: minimal
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+
+      # The action wrote its file list into the site folder; move it out before the new uploader lists the site
+      - name: Keep the action's file list for the comparison
+        run: mv .vitepress/dist/.ftp-deploy-sync-state.json "$RUNNER_TEMP/action-file-list.json"
+
+      - name: Parallel uploader dry run (same file list as the action? diff only, writes nothing)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_EXCLUDE: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+        run: node scripts/ftp-parallel-deploy.mjs --dry-run --local-dir .vitepress/dist/ --compare-local-state "$RUNNER_TEMP/action-file-list.json"

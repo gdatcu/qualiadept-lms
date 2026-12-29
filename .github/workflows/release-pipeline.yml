@@ -475,11 +475,34 @@ jobs:
           done
           exit $fail
 
+      # CI speed-up part 2 (29 Dec 2026): parallel upload of only the changed files. Same sync
+      # state file, same excludes and same server folder as FTP-Deploy-Action below, so either
+      # one can deploy after the other. Order: hashed assets, then images/PDFs/other files, then
+      # HTML pages, then deletes, then the state file (a page never points to a missing chunk).
+      # Every uploaded file is read back (SIZE). If it fails or hangs, the old action runs.
+      - name: Deploy Web/PWA files to Hostico (parallel FTP, changed files only)
+        id: ftp_fast
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_CONNECTIONS: "4"
+          FTP_EXCLUDE: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            downloads/app/**
+        run: node scripts/ftp-parallel-deploy.mjs --local-dir .vitepress/dist/
+
+      # Fallback: the previous deploy method, unchanged, only when the parallel upload failed.
       # The Hostico FTP server sometimes does not answer in time (ETIMEDOUT on port 21).
       # A uses: step cannot loop, so the upload is tried up to 3 times; the sync state file
       # on the server makes a retry upload only what is still missing.
-      - name: Deploy Web/PWA files to Hostico (FTP)
+      - name: Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 1/3)
         id: ftp_try1
+        if: steps.ftp_fast.outcome == 'failure'
         continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
@@ -498,10 +521,10 @@ jobs:
       - name: Wait before FTP retry (attempt 2/3)
         if: steps.ftp_try1.outcome == 'failure'
         run: |
-          echo "::warning::FTP deploy failed (attempt 1/3), retrying in 60 s"
+          echo "::warning::FTP-Deploy-Action fallback failed (attempt 1/3), retrying in 60 s"
           sleep 60
 
-      - name: Deploy Web/PWA files to Hostico (FTP, attempt 2/3)
+      - name: Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 2/3)
         id: ftp_try2
         if: steps.ftp_try1.outcome == 'failure'
         continue-on-error: true
@@ -522,10 +545,10 @@ jobs:
       - name: Wait before FTP retry (attempt 3/3)
         if: steps.ftp_try1.outcome == 'failure' && steps.ftp_try2.outcome == 'failure'
         run: |
-          echo "::warning::FTP deploy failed (attempt 2/3), retrying in 120 s"
+          echo "::warning::FTP-Deploy-Action fallback failed (attempt 2/3), retrying in 120 s"
           sleep 120
 
-      - name: Deploy Web/PWA files to Hostico (FTP, attempt 3/3)
+      - name: Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 3/3)
         if: steps.ftp_try1.outcome == 'failure' && steps.ftp_try2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
