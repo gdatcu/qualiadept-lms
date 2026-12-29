@@ -14,7 +14,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
 const NATIVE = { isNativePlatform: () => true, getPlatform: () => 'android' }
 const UPDATER = { getInstalledBuildNumber: () => 1, downloadAndInstallApk: () => {} }
 
-function earlyClasses(win) {
+function earlyClasses(win, pathname = '/ro/') {
   const classes = new Set()
   const classList = {
     add: (...c) => c.forEach((x) => classes.add(x)),
@@ -22,7 +22,7 @@ function earlyClasses(win) {
   }
   const storage = { getItem: () => null }
   vm.runInNewContext(EARLY_PAGE_CLASS_SCRIPT, {
-    location: { pathname: '/ro/' },
+    location: { pathname },
     document: { documentElement: { classList } },
     window: { localStorage: storage, ...win },
     localStorage: storage,
@@ -55,6 +55,13 @@ describe('Play sprint item 3: which build is running', () => {
     expect(earlyClasses({}).has('qa-play')).toBe(false)
     expect(earlyClasses({ Capacitor: NATIVE, QualiAdeptUpdater: UPDATER }).has('qa-play')).toBe(false)
     expect(earlyClasses({ Capacitor: NATIVE }).has('qa-play')).toBe(true)
+  })
+
+  it('a broken bridge in the early script adds no qa-play and still sets the other classes', () => {
+    const broken = { isNativePlatform: () => { throw new Error('bridge') } }
+    const classes = earlyClasses({ Capacitor: broken }, '/ro/sessions/security-testing-owasp/session-1.html')
+    expect(classes.has('qa-play')).toBe(false)
+    expect(classes.has('qa-lesson')).toBe(true)
   })
 
   it('index.mjs sets the same class through the helper', () => {
