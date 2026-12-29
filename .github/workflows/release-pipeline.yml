@@ -29,9 +29,23 @@ jobs:
   unit-integration-security:
     name: Layers 1, 2 & 4 Static + Build
     runs-on: ubuntu-latest
+    outputs:
+      # Counted from this job's FULL checkout; the deploy job checks the site it uploads has them all
+      public_images: ${{ steps.public_counts.outputs.images }}
+      public_pdfs: ${{ steps.public_counts.outputs.pdfs }}
     steps:
+      # Full checkout on purpose: the site is built here, with every image and PDF in public/.
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Count the images and PDFs in public/ (for the deploy guard)
+        id: public_counts
+        run: |
+          IMAGES=$(find public/images -type f | wc -l)
+          PDFS=$(find public/pdfs -type f | wc -l)
+          echo "images=$IMAGES" >> "$GITHUB_OUTPUT"
+          echo "pdfs=$PDFS" >> "$GITHUB_OUTPUT"
+          echo "public/images: $IMAGES files, public/pdfs: $PDFS files"
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -85,8 +99,17 @@ jobs:
     needs: unit-integration-security
     runs-on: ubuntu-latest
     steps:
+      # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
+      # public/pdfs (~960 MB of the ~1 GB repo): it tests the built site from the web-dist artifact.
+      # The Build job keeps the FULL checkout, so the built site still has every file.
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -102,6 +125,21 @@ jobs:
         with:
           name: web-dist
           path: .vitepress/dist
+
+      - name: Read the Playwright version and runner image (browser cache key)
+        id: pw_meta
+        run: |
+          echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+          echo "image=${ImageOS}" >> "$GITHUB_OUTPUT"
+
+      # CI speed-up (29 Dec 2026): only the browser binaries are cached (a tool, never test
+      # output), keyed by the exact Playwright version. The install step below still runs:
+      # it adds the system packages and skips the download on a hit.
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ steps.pw_meta.outputs.image }}-${{ steps.pw_meta.outputs.version }}-chromium
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
@@ -129,8 +167,17 @@ jobs:
       # backoff (125 ms) is too short for a rate limit: 5 retries starting at 2 s (doubling)
       GRADLE_RETRY_ARGS: -Dorg.gradle.internal.repository.max.retries=5 -Dorg.gradle.internal.repository.initial.backoff=2000
     steps:
+      # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
+      # public/pdfs (~960 MB of the ~1 GB repo): it builds the app from the mobile-dist artifact.
+      # The Build job keeps the FULL checkout, so the built site still has every file.
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -294,6 +341,38 @@ jobs:
           sudo udevadm trigger --name-match=kvm || true
           sudo chmod 666 /dev/kvm || true
 
+      - name: Read the runner image (emulator cache key)
+        id: runner_image
+        run: echo "image=${ImageOS}-${ImageVersion}" >> "$GITHUB_OUTPUT"
+
+      # CI speed-up (29 Dec 2026): the emulator boots from a cached CLEAN snapshot instead of a
+      # cold boot, and the system image is not downloaded again. Only tools are cached, never
+      # test output: on a miss the snapshot is made by its own step below, before any test, and
+      # the test step keeps -no-snapshot-save, so a test run can never change it. The cache is
+      # saved only when the whole job passes. A miss only means today's speed.
+      - name: Cache the Android emulator (AVD snapshot + system image)
+        id: avd_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+            /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64
+          key: avd-api34-google_apis-x86_64-pixel_6-${{ steps.runner_image.outputs.image }}-v1
+
+      - name: Create a clean emulator snapshot for the cache (cache miss only, no tests)
+        if: steps.avd_cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: false
+          script: echo "Clean emulator snapshot created for the cache."
+
       - name: Run Layer 5 Native Android Appium E2E on Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -301,6 +380,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: bash scripts/run-appium-ci.sh
@@ -332,13 +412,23 @@ jobs:
   deploy:
     name: Deploy Web/PWA & Latest APK to Hostico
     needs:
+      - unit-integration-security
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
+      # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
+      # public/pdfs (~960 MB of the ~1 GB repo): it uploads the web-dist artifact and the APK artifact.
+      # The Build job keeps the FULL checkout, so the built site still has every file.
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -360,6 +450,29 @@ jobs:
         with:
           name: android-release-apk
           path: artifacts/apk
+
+      # Guard for the sparse checkout: before anything reaches Hostico, the site to upload (the
+      # web-dist artifact, built from the Build job's FULL checkout) must have every image and PDF.
+      - name: Check the site to deploy has every image and PDF
+        env:
+          PUBLIC_IMAGES: ${{ needs.unit-integration-security.outputs.public_images }}
+          PUBLIC_PDFS: ${{ needs.unit-integration-security.outputs.public_pdfs }}
+        run: |
+          fail=0
+          for kind in images pdfs; do
+            if [ "$kind" = images ]; then want="$PUBLIC_IMAGES"; else want="$PUBLIC_PDFS"; fi
+            have=$(find ".vitepress/dist/$kind" -type f 2>/dev/null | wc -l)
+            if ! [[ "$want" =~ ^[0-9]+$ ]] || [ "$want" -lt 1 ]; then
+              echo "::error::The Build job recorded no public/$kind files ('$want'): its checkout must be full"
+              fail=1
+            elif [ "$have" -lt "$want" ]; then
+              echo "::error::.vitepress/dist/$kind has $have files, public/$kind has $want: not deploying"
+              fail=1
+            else
+              echo "dist/$kind: $have files (public/$kind: $want)"
+            fi
+          done
+          exit $fail
 
       # The Hostico FTP server sometimes does not answer in time (ETIMEDOUT on port 21).
       # A uses: step cannot loop, so the upload is tried up to 3 times; the sync state file
