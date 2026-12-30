@@ -52,7 +52,7 @@ Anyone who has a certificate's code (link or QR code) can verify it. The verific
 
 Other services receive data **only when you use that feature**, mainly your IP address and the data the feature needs:
 
-- **Google (accounts.google.com) and GitHub (github.com)** — when you choose "Continue with Google" or "Continue with GitHub" on the sign-in page: they confirm your identity to Kinde and send it your name, email and profile picture, and they learn that you signed in to QualiAdept. Their own privacy policies apply to this. The option is on the website; signing in with an email code works without it, and in the Android app it is the only way;
+- **Google (accounts.google.com) and GitHub (github.com)** — when you choose "Continue with Google" or "Continue with GitHub" on the sign-in page: they confirm your identity to Kinde and send it your name, email and profile picture, and they learn that you signed in to QualiAdept. Their own privacy policies apply to this. The option is on the website; signing in with an email code works without it;
 - **YouTube / Google Docs** — when you open a video or presentation embedded in a lesson;
 - **Compiler Explorer (godbolt.org) and JetBrains (api.kotlinlang.org)** — the Java/Kotlin code you run in the in-browser IDE;
 - **jsDelivr (cdn.jsdelivr.net)** — loading the Python environment (Pyodide) for Python exercises;
