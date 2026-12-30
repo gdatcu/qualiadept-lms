@@ -5,6 +5,9 @@
 // image/PDF guard or the "tools only" rule for caches disappear. Part 2: the parallel FTP
 // upload must stay first, with the 3 FTP-Deploy-Action attempts as its fallback. Hardening
 // (30 Dec 2026): every job and slow step keeps a time limit, and only plumbing is retried.
+// Faster PR run (CI fast plan 2/3, 30 Dec 2026): Playwright runs the same suite in 2 parallel
+// shards, and the signed release APK + Play bundle + bundle policy check run in their own job,
+// in parallel with the Appium job. Deploy needs every one of these jobs.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -33,11 +36,12 @@ function step(block, name) {
 const BUILD = job('unit-integration-security')
 const E2E = job('playwright-e2e-offline-a11y-security')
 const ANDROID = job('android-apk-and-appium-e2e')
+const RELEASE = job('android-release-and-play-bundle')
 const DEPLOY = job('deploy')
 
 describe('release pipeline: every quality layer still runs', () => {
-  it('finds the four jobs', () => {
-    for (const b of [BUILD, E2E, ANDROID, DEPLOY]) expect(b.length).toBeGreaterThan(100)
+  it('finds the five jobs', () => {
+    for (const b of [BUILD, E2E, ANDROID, RELEASE, DEPLOY]) expect(b.length).toBeGreaterThan(100)
   })
 
   it('keeps every test command, unconditionally', () => {
@@ -49,9 +53,9 @@ describe('release pipeline: every quality layer still runs', () => {
       [BUILD, 'Build production VitePress site', 'npm run docs:build'],
       [E2E, 'Run Playwright E2E', 'npm run test:e2e'],
       [ANDROID, 'Build Debug APK', './gradlew assembleDebug'],
-      [ANDROID, 'Build Signed Release APK', './gradlew assembleRelease'],
-      [ANDROID, 'Build Google Play bundle', './gradlew bundlePlay'],
-      [ANDROID, 'Check the Google Play bundle has no in-app updater', 'REQUEST_INSTALL_PACKAGES'],
+      [RELEASE, 'Build Signed Release APK', './gradlew assembleRelease'],
+      [RELEASE, 'Build Google Play bundle', './gradlew bundlePlay'],
+      [RELEASE, 'Check the Google Play bundle has no in-app updater', 'REQUEST_INSTALL_PACKAGES'],
       [ANDROID, 'Run Layer 5 Native Android Appium E2E on Emulator', 'script: bash scripts/run-appium-ci.sh']
     ]
     for (const [block, name, command] of checks) {
@@ -68,9 +72,11 @@ describe('release pipeline: every quality layer still runs', () => {
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- playwright-e2e-offline-a11y-security\n/)
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- android-apk-and-appium-e2e\n/)
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- unit-integration-security\n/)
+    expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- android-release-and-play-bundle\n/)
     expect(DEPLOY).toContain("if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'")
     expect(E2E).toContain('needs: unit-integration-security')
     expect(ANDROID).toContain('needs: unit-integration-security')
+    expect(RELEASE).toContain('needs: unit-integration-security')
   })
 
   it('keeps the FTP excludes on every upload attempt', () => {
@@ -173,7 +179,7 @@ describe('release pipeline: sparse checkout cannot lose site files', () => {
   })
 
   it('leaves out only public/images and public/pdfs in the other jobs', () => {
-    for (const block of [E2E, ANDROID, DEPLOY]) {
+    for (const block of [E2E, ANDROID, RELEASE, DEPLOY]) {
       const checkout = step(block, 'Checkout repository')
       expect(checkout).toContain('sparse-checkout-cone-mode: false')
       const patterns = checkout.split('\n').map((l) => l.trim()).filter((l) => /^!?\//.test(l))
@@ -243,7 +249,7 @@ describe('release pipeline: caches hold tools only', () => {
 // when the first one failed or hung) and the Appium + driver install. A test is never retried,
 // never allowed to fail and never skipped.
 describe('release pipeline: time limits, and retries only for plumbing', () => {
-  const JOBS = { BUILD, E2E, ANDROID, DEPLOY }
+  const JOBS = { BUILD, E2E, ANDROID, RELEASE, DEPLOY }
   const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
   const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
   const stepLimit = (s) => {
@@ -260,17 +266,23 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     [BUILD, 'Layer 4 — Static Security'],
     [BUILD, 'Layer 4 — Production Dependency'],
     [E2E, 'Run Playwright E2E'],
-    [ANDROID, 'Check the Google Play bundle has no in-app updater'],
+    [RELEASE, 'Check the Google Play bundle has no in-app updater'],
     [ANDROID, 'Run Layer 5 Native Android Appium E2E on Emulator']
   ]
 
-  it('has exactly the four jobs, each with a time limit of at most 60 minutes', () => {
+  it('has exactly the five jobs, each with a time limit of at most 60 minutes', () => {
     const ids = yml
       .slice(yml.indexOf('\njobs:\n'))
       .split('\n')
       .filter((l) => /^ {2}[A-Za-z0-9_-]+:\s*$/.test(l))
       .map((l) => l.trim().slice(0, -1))
-    expect(ids).toEqual(['unit-integration-security', 'playwright-e2e-offline-a11y-security', 'android-apk-and-appium-e2e', 'deploy'])
+    expect(ids).toEqual([
+      'unit-integration-security',
+      'playwright-e2e-offline-a11y-security',
+      'android-apk-and-appium-e2e',
+      'android-release-and-play-bundle',
+      'deploy'
+    ])
     for (const [name, block] of Object.entries(JOBS)) {
       const limit = jobLimit(block)
       expect(limit, name).not.toBeNull()
@@ -288,10 +300,12 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       [E2E, 'Install Playwright Chromium'],
       [ANDROID, 'Install dependencies'],
       [ANDROID, 'Build Debug APK'],
-      [ANDROID, 'Build Signed Release APK'],
-      [ANDROID, 'Build Google Play bundle'],
       [ANDROID, 'Install Appium & UiAutomator2 driver'],
       [ANDROID, 'Create a clean emulator snapshot'],
+      [RELEASE, 'Install dependencies'],
+      [RELEASE, 'Build Signed Release APK'],
+      [RELEASE, 'Build Google Play bundle'],
+      [RELEASE, 'Upload verified Android Release APK artifact'],
       [DEPLOY, 'Install dependencies'],
       [DEPLOY, 'Upload latest APK']
     ]
@@ -300,8 +314,12 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       expect(limit, name).not.toBeNull()
       expect(limit, name).toBeLessThan(jobLimit(block))
     }
-    for (const s of steps(DEPLOY).filter((x) => stepName(x).startsWith('Deploy Web/PWA files to Hostico'))) {
+    // PR #49 review nit: the FTP upload steps too stay below the Deploy job's own limit
+    const uploads = steps(DEPLOY).filter((x) => stepName(x).startsWith('Deploy Web/PWA files to Hostico'))
+    expect(uploads.length).toBeGreaterThanOrEqual(4)
+    for (const s of uploads) {
       expect(stepLimit(s), stepName(s)).not.toBeNull()
+      expect(stepLimit(s), stepName(s)).toBeLessThan(jobLimit(DEPLOY))
     }
   })
 
@@ -360,6 +378,11 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     expect(s).toContain('for attempt in 1 2 3; do')
     expect(s).toContain('npm install -g appium')
     expect(s).toContain('appium driver install uiautomator2')
+    // PR #49 review nit: a retry asks for fresh registry metadata in every npm call, including the
+    // one inside "appium driver install", so it is an exported env variable, set only on a retry
+    const retry = s.slice(s.indexOf('if [ "$attempt" -gt 1 ]; then'), s.indexOf('if npm install -g appium'))
+    expect(retry).toContain('export npm_config_prefer_online=true')
+    expect(s.indexOf('export npm_config_prefer_online=true')).toBeGreaterThan(s.indexOf('if [ "$attempt" -gt 1 ]; then'))
     expect(s).toContain('echo "::error::Appium install failed after 3 attempts"')
     expect(s.trimEnd().endsWith('exit 1')).toBe(true)
     expect(s).not.toContain('continue-on-error')
@@ -386,5 +409,84 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     expect(spec.split('await switchToWebView()').length - 1).toBe(3)
     expect(spec).toContain("assert.equal(apkCardExists, false")
     expect(spec).toContain("assert.deepEqual(restored, { verified: true, course: 'masterclass-qa-manual' })")
+  })
+})
+
+// CI fast plan 2/3 (30 Dec 2026): a faster PR run (~8 min) with the same tests and the same gate.
+// Playwright runs the whole suite split into shards that run in parallel; the release APK, the Play
+// bundle and its policy check run beside the Appium job instead of before it. Nothing is dropped:
+// every shard, the Appium job and the release job must pass before Deploy runs.
+describe('release pipeline: faster PR run, same tests', () => {
+  const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
+  const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
+  const names = (block) => steps(block).map(stepName)
+
+  it('runs every Playwright test in exactly one of the shards, all of them in parallel', () => {
+    const m = E2E.match(/\n {4}strategy:\n {6}fail-fast: false\n {6}matrix:\n {8}shard: \[([0-9, ]+)\]\n/)
+    expect(m, 'strategy.matrix.shard').not.toBeNull()
+    const shards = m[1].split(',').map((x) => Number(x.trim()))
+    const total = shards.length
+    expect(total).toBeGreaterThanOrEqual(2)
+    expect(shards).toEqual(Array.from({ length: total }, (_, i) => i + 1))
+    const run = step(E2E, 'Run Playwright E2E')
+    const cmd = run.split('\n').filter((l) => l.includes('npm run test:e2e'))
+    expect(cmd).toEqual([`        run: npm run test:e2e -- --shard=\${{ matrix.shard }}/${total}`])
+    expect(E2E).toContain(`(shard \${{ matrix.shard }}/${total})`)
+    // no other filter can leave tests out of a shard
+    expect(run).not.toMatch(/--grep|--project|--last-failed|--only-changed|--pass-with-no-tests/)
+    expect(E2E).not.toMatch(/\n {4}continue-on-error:/)
+    // one report per shard, so two failing shards don't overwrite each other's report
+    expect(step(E2E, 'Upload Playwright report on failure')).toContain('name: playwright-report-shard-${{ matrix.shard }}')
+  })
+
+  it('keeps the Playwright config from hiding tests in CI', () => {
+    const cfg = fs.readFileSync(path.join(process.cwd(), 'playwright.config.mjs'), 'utf8')
+    expect(cfg).toContain('forbidOnly: !!process.env.CI')
+    expect(cfg).toContain('fullyParallel: true')
+    expect(cfg).not.toMatch(/\bshard\s*:/)
+  })
+
+  it('builds only the debug APK in the Appium job, and the release builds in their own job', () => {
+    expect(ANDROID).toContain('./gradlew assembleDebug')
+    for (const s of ['assembleRelease', 'bundlePlay', 'ANDROID_KEYSTORE', 'upload-artifact', 'android-release-apk']) {
+      expect(ANDROID, s).not.toContain(s)
+    }
+    expect(RELEASE).not.toContain('assembleDebug')
+    expect(RELEASE).not.toContain('run-appium-ci')
+    expect(names(RELEASE).slice(-6)).toEqual([
+      'Build Signed Release APK (for Hostico distribution)',
+      'Build Google Play bundle (.aab, no in-app updater)',
+      'Check the Google Play bundle has no in-app updater',
+      'Stage verified Release APK and generate apk-info.json',
+      'Upload verified Android Release APK artifact',
+      'Upload Google Play bundle artifact (signed with the upload key)'
+    ])
+    // the policy check reads both outputs, the website APK keeps its updater
+    const check = step(RELEASE, 'Check the Google Play bundle has no in-app updater')
+    for (const s of ['bundle/play/app-play.aab', 'apk/release/app-release.apk', 'QualiAdeptUpdater', 'exit 1']) {
+      expect(check, s).toContain(s)
+    }
+    // the release builds get the same Gradle retry settings as before
+    expect(RELEASE).toContain('GRADLE_RETRY_ARGS: -Dorg.gradle.internal.repository.max.retries=5')
+    expect(step(RELEASE, 'Upload verified Android Release APK artifact')).toContain('name: android-release-apk')
+    expect(step(RELEASE, 'Upload Google Play bundle artifact')).toContain("if: steps.play_bundle.outputs.signed == 'true'")
+  })
+
+  it('deploys the release APK from the job that built and checked it', () => {
+    expect(step(DEPLOY, 'Download verified latest Android APK')).toContain('name: android-release-apk')
+    expect(yml.split('name: android-release-apk').length - 1).toBe(2)
+  })
+
+  it('hands the built site over whole, hidden files (.htaccess) included', () => {
+    const up = step(BUILD, 'Upload production web dist artifact')
+    expect(up).toContain('name: web-dist')
+    expect(up).toContain('path: .vitepress/dist')
+    expect(up).toContain('include-hidden-files: true')
+    const level = up.match(/compression-level: (\d+)/)
+    if (level) expect(Number(level[1])).toBeLessThanOrEqual(9)
+    for (const block of [E2E, DEPLOY]) {
+      const down = steps(block).find((s) => s.includes('name: web-dist'))
+      expect(down).toContain('path: .vitepress/dist')
+    }
   })
 })

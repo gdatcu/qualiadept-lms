@@ -97,6 +97,9 @@ jobs:
         timeout-minutes: 5
         run: npm run mobile:prepare
 
+      # CI fast plan 2/3 (30 Dec 2026): web-dist is ~865 MB, almost all of it images and PDFs that
+      # are already compressed, so zipping them again (default level 6) only costs CPU time on the
+      # critical path. Level 0 stores the files as they are; every byte still goes up and comes down.
       - name: Upload production web dist artifact
         timeout-minutes: 5
         uses: actions/upload-artifact@v4
@@ -104,6 +107,7 @@ jobs:
           name: web-dist
           path: .vitepress/dist
           include-hidden-files: true
+          compression-level: 0
           retention-days: 3
 
       - name: Upload lean mobile dist artifact
@@ -118,11 +122,19 @@ jobs:
   # LAYERS 3 & 4 (Runtime): PLAYWRIGHT E2E, OFFLINE, WCAG 2.1 AA & SECURITY
   # ============================================================================
   playwright-e2e-offline-a11y-security:
-    name: Layers 3 & 4 — Playwright E2E, Offline, A11y & Security
+    name: Layers 3 & 4 — Playwright E2E, Offline, A11y & Security (shard ${{ matrix.shard }}/2)
     needs: unit-integration-security
     runs-on: ubuntu-latest
-    # Measured max over runs #313-#342: 6.1 min
+    # Measured max over runs #313-#342: 6.1 min (whole suite in one job)
     timeout-minutes: 20
+    # CI fast plan 2/3 (30 Dec 2026): the SAME suite, split by Playwright into 2 shards that run in
+    # parallel (each test runs in exactly one shard). Deploy needs this job, so it waits for both
+    # shards and is skipped if either fails. fail-fast off: a failure in one shard still lets the
+    # other finish, so one run shows every failing test.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
       # public/pdfs (~960 MB of the ~1 GB repo): it tests the built site from the web-dist artifact.
@@ -191,25 +203,28 @@ jobs:
 
       - name: Run Playwright E2E, Offline, Accessibility & Security Suites (Desktop + Mobile)
         timeout-minutes: 10
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/2
 
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-shard-${{ matrix.shard }}
           path: playwright-report
           retention-days: 7
 
   # ============================================================================
-  # LAYER 5: CAPACITOR ANDROID BUILD (DEBUG + SIGNED RELEASE) & APPIUM E2E
+  # LAYER 5: CAPACITOR ANDROID DEBUG BUILD & APPIUM E2E
   # ============================================================================
+  # CI fast plan 2/3 (30 Dec 2026): this job builds only what the emulator test needs (the debug
+  # APK). The signed release APK, the Google Play bundle and the bundle policy check moved to the
+  # android-release-and-play-bundle job below, which runs in parallel; Deploy needs both jobs.
   android-apk-and-appium-e2e:
-    name: Layer 5 — Android APK Build & Appium E2E
+    name: Layer 5 — Android Debug APK & Appium E2E
     needs: unit-integration-security
     runs-on: ubuntu-latest
-    # Measured max over runs #313-#342: 5.9 min (plus up to ~2 min when the emulator cache misses
-    # and ~9 min of pauses if every Gradle build needs all 3 attempts)
+    # Measured max over runs #313-#342: 5.9 min with the release builds (plus up to ~2 min when the
+    # emulator cache misses and ~3 min of pauses if the Gradle build needs all 3 attempts)
     timeout-minutes: 30
     env:
       # Gradle retries transient repository errors (HTTP 429/5xx, timeouts) itself, but the default
@@ -290,6 +305,160 @@ jobs:
           echo "::error::assembleDebug failed after 3 attempts"
           exit 1
 
+      # CI hardening (30 Dec 2026): installing tools from the npm registry is plumbing, not a test.
+      # Run #322 failed here with ETARGET ("No matching version found for @appium/http-server@^1.1.0":
+      # a just-published dependency the registry did not serve yet). Up to 3 attempts with growing
+      # pauses; a retry asks the registry for fresh metadata and starts the driver install clean.
+      - name: Install Appium & UiAutomator2 driver
+        timeout-minutes: 10
+        run: |
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              # Fresh registry metadata for EVERY npm call of the retry, including the one that
+              # "appium driver install" makes itself (an env variable reaches it, a flag does not)
+              export npm_config_prefer_online=true
+              appium driver uninstall uiautomator2 >/dev/null 2>&1 || true
+            fi
+            if npm install -g appium --no-audit --no-fund && appium driver install uiautomator2; then
+              echo "Appium $(appium --version) with the UiAutomator2 driver installed (attempt $attempt/3)"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Appium install failed (attempt $attempt/3), retrying in $((attempt * 30)) s"
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Appium install failed after 3 attempts"
+          exit 1
+
+      - name: Enable KVM permissions for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm || true
+          sudo chmod 666 /dev/kvm || true
+
+      - name: Read the runner image (emulator cache key)
+        id: runner_image
+        run: echo "image=${ImageOS}-${ImageVersion}" >> "$GITHUB_OUTPUT"
+
+      # CI speed-up (29 Dec 2026): the emulator boots from a cached CLEAN snapshot instead of a
+      # cold boot, and the system image is not downloaded again. Only tools are cached, never
+      # test output: on a miss the snapshot is made by its own step below, before any test, and
+      # the test step keeps -no-snapshot-save, so a test run can never change it. The cache is
+      # saved only when the whole job passes. A miss only means today's speed.
+      - name: Cache the Android emulator (AVD snapshot + system image)
+        id: avd_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+            /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64
+          key: avd-api34-google_apis-x86_64-pixel_6-${{ steps.runner_image.outputs.image }}-v1
+
+      - name: Create a clean emulator snapshot for the cache (cache miss only, no tests)
+        timeout-minutes: 15
+        if: steps.avd_cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: false
+          script: echo "Clean emulator snapshot created for the cache."
+
+      - name: Run Layer 5 Native Android Appium E2E on Emulator
+        timeout-minutes: 10
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash scripts/run-appium-ci.sh
+
+  # ============================================================================
+  # LAYER 5: SIGNED RELEASE APK + GOOGLE PLAY BUNDLE + BUNDLE POLICY CHECK
+  # ============================================================================
+  # CI fast plan 2/3 (30 Dec 2026): moved out of the Appium job (~50-65 s of Gradle builds that the
+  # emulator test waited for), unchanged. Still built and policy-checked on every run, in parallel
+  # with the tests; Deploy needs this job, so nothing ships unless it passed.
+  android-release-and-play-bundle:
+    name: Layer 5 — Android Signed Release APK, Play Bundle & Policy Check
+    needs: unit-integration-security
+    runs-on: ubuntu-latest
+    # The two release builds took ~1 min in the Appium job (runs #336-#344); limit with room for
+    # setup and ~6 min of pauses if both Gradle builds need all 3 attempts
+    timeout-minutes: 30
+    env:
+      # Same Gradle repository retry settings as the Appium job
+      GRADLE_RETRY_ARGS: -Dorg.gradle.internal.repository.max.retries=5 -Dorg.gradle.internal.repository.initial.backoff=2000
+    steps:
+      # Sparse checkout, as in the Appium job: this job never reads public/images or public/pdfs
+      # (~960 MB of the ~1 GB repo): it builds the app from the mobile-dist artifact.
+      # The Build job keeps the FULL checkout, so the built site still has every file.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
+      - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          # Cache Gradle deps between runs: fewer requests to Maven Central (avoids HTTP 429 rate limits)
+          cache: gradle
+
+      - name: Install dependencies
+        timeout-minutes: 10
+        run: npm install --no-audit --no-fund
+
+      - name: Download lean mobile dist
+        timeout-minutes: 5
+        uses: actions/download-artifact@v4
+        with:
+          name: mobile-dist
+          path: .vitepress/mobile-dist
+
+      - name: Sync Capacitor Android project
+        timeout-minutes: 5
+        run: npx cap sync android
+
       - name: Build Signed Release APK (for Hostico distribution)
         timeout-minutes: 15
         working-directory: android
@@ -299,6 +468,9 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          # This job does not run the debug build, so it sets the wrapper's execute bit itself
+          # (PR #50 review nit; git already stores it as 100755)
+          chmod +x gradlew
           KEYSTORE_FILE="$(pwd)/app/release.keystore"
           if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
             echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_FILE}"
@@ -402,84 +574,8 @@ jobs:
           ls -l "$AAB" "$APK"
           echo "Play bundle: no REQUEST_INSTALL_PACKAGES, no updater. Website APK: updater present."
 
-      # CI hardening (30 Dec 2026): installing tools from the npm registry is plumbing, not a test.
-      # Run #322 failed here with ETARGET ("No matching version found for @appium/http-server@^1.1.0":
-      # a just-published dependency the registry did not serve yet). Up to 3 attempts with growing
-      # pauses; a retry asks the registry for fresh metadata and starts the driver install clean.
-      - name: Install Appium & UiAutomator2 driver
-        timeout-minutes: 10
-        run: |
-          for attempt in 1 2 3; do
-            FRESH=""
-            if [ "$attempt" -gt 1 ]; then
-              FRESH="--prefer-online"
-              appium driver uninstall uiautomator2 >/dev/null 2>&1 || true
-            fi
-            if npm install -g appium --no-audit --no-fund $FRESH && appium driver install uiautomator2; then
-              echo "Appium $(appium --version) with the UiAutomator2 driver installed (attempt $attempt/3)"
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "::warning::Appium install failed (attempt $attempt/3), retrying in $((attempt * 30)) s"
-              sleep $((attempt * 30))
-            fi
-          done
-          echo "::error::Appium install failed after 3 attempts"
-          exit 1
-
-      - name: Enable KVM permissions for Android Emulator
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm || true
-          sudo chmod 666 /dev/kvm || true
-
-      - name: Read the runner image (emulator cache key)
-        id: runner_image
-        run: echo "image=${ImageOS}-${ImageVersion}" >> "$GITHUB_OUTPUT"
-
-      # CI speed-up (29 Dec 2026): the emulator boots from a cached CLEAN snapshot instead of a
-      # cold boot, and the system image is not downloaded again. Only tools are cached, never
-      # test output: on a miss the snapshot is made by its own step below, before any test, and
-      # the test step keeps -no-snapshot-save, so a test run can never change it. The cache is
-      # saved only when the whole job passes. A miss only means today's speed.
-      - name: Cache the Android emulator (AVD snapshot + system image)
-        id: avd_cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-            /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64
-          key: avd-api34-google_apis-x86_64-pixel_6-${{ steps.runner_image.outputs.image }}-v1
-
-      - name: Create a clean emulator snapshot for the cache (cache miss only, no tests)
-        timeout-minutes: 15
-        if: steps.avd_cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: false
-          script: echo "Clean emulator snapshot created for the cache."
-
-      - name: Run Layer 5 Native Android Appium E2E on Emulator
-        timeout-minutes: 10
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: true
-          script: bash scripts/run-appium-ci.sh
-
+      # Staged only after the policy check above passed. Deploy uploads it only when the Appium,
+      # Playwright and Build jobs passed too (it needs all of them).
       - name: Stage verified Release APK and generate apk-info.json
         run: |
           mkdir -p artifacts/apk
@@ -508,10 +604,13 @@ jobs:
   # ============================================================================
   deploy:
     name: Deploy Web/PWA & Latest APK to Hostico
+    # Every test job: the Build job, both Playwright shards, the Appium job and the release
+    # builds with the bundle policy check (CI fast plan 2/3)
     needs:
       - unit-integration-security
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
+      - android-release-and-play-bundle
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 11 min (with the FTP-Deploy-Action fallback). A cut-off
