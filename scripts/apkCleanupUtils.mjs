@@ -36,11 +36,15 @@ export function selectAllApkFiles(remoteFiles = []) {
 
 /**
  * Builds the JSON metadata payload published alongside the latest APK.
+ * CI fast plan 5 (30 Dec 2026): `tree` is the git tree the APK was built from, in full (40 hex, never
+ * shortened like `commit`), or null when unknown. A reused APK is shipped only when its tree equals
+ * the merge commit's tree, so a null or malformed tree can never be reused.
  */
 export function buildApkMetadata({
   version = '1.0.0',
   buildNumber = 1,
   commit = 'local',
+  tree = null,
   sizeBytes = 0,
   sha256 = '',
   builtAt = new Date().toISOString(),
@@ -52,6 +56,7 @@ export function buildApkMetadata({
     version: String(version),
     buildNumber: Number(buildNumber) || 1,
     commit: String(commit).slice(0, 12),
+    tree: typeof tree === 'string' && /^[0-9a-f]{40}$/.test(tree) ? tree : null,
     builtAt,
     fileName,
     downloadUrl,

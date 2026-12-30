@@ -5,6 +5,8 @@
 // source run passed, the tree is identical, the artifacts exist and the build number goes up.
 // CI fast plan 4a (30 Dec 2026): Deploy downloads the reused build from the source run itself and
 // checks the APK again, so the step outputs it reads are pinned too (outputLines).
+// CI fast plan 5 (30 Dec 2026): both APK checks also require the APK's apk-info.json tree to equal the
+// merge commit's tree (output merge_tree), so a reused APK is provably built from the deployed tree.
 import { describe, it, expect } from 'vitest'
 import {
   decideReuse,
@@ -17,12 +19,14 @@ import {
   WORKFLOW_PATH,
   LIVE_VERSION_URL
 } from '../../scripts/ci-reuse-decision.mjs'
+import { buildApkMetadata } from '../../scripts/apkCleanupUtils.mjs'
 
 const REPO = 'gdatcu/qualiadept-lms'
 const MAIN_BEFORE = 'a'.repeat(40)
 const HEAD = 'b'.repeat(40)
 const MERGE = 'c'.repeat(40)
-const TREE = 't'.repeat(40)
+// a real tree id is 40 hex characters (CI fast plan 5: merge_tree must be one)
+const TREE = '7'.repeat(40)
 
 const prRun = (over = {}) => ({
   id: 9001,
@@ -315,7 +319,7 @@ describe('reuse decision: collecting the facts', () => {
 // is set (the full 40-hex PR head, not a short SHA), and on "full pipeline" every value is empty.
 describe('reuse decision: the step outputs Deploy reads', () => {
   const parse = (lines) => Object.fromEntries(lines.map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]))
-  const KEYS = ['reuse', 'source_run_id', 'source_run_number', 'source_head_sha', 'public_images', 'public_pdfs']
+  const KEYS = ['reuse', 'source_run_id', 'source_run_number', 'source_head_sha', 'merge_tree', 'public_images', 'public_pdfs']
 
   it('sets every output on reuse: the source run, its build number and the full PR head commit', async () => {
     const { fetchImpl } = fakeFetch()
@@ -328,10 +332,12 @@ describe('reuse decision: the step outputs Deploy reads', () => {
       source_run_id: '9001',
       source_run_number: '350',
       source_head_sha: HEAD,
+      merge_tree: TREE,
       public_images: '2',
       public_pdfs: '1'
     })
     expect(out.source_head_sha).toMatch(/^[0-9a-f]{40}$/)
+    expect(out.merge_tree).toMatch(/^[0-9a-f]{40}$/)
   })
 
   it('leaves every value but reuse=false empty on the full pipeline, so Deploy never reads a source run', async () => {
@@ -348,5 +354,56 @@ describe('reuse decision: the step outputs Deploy reads', () => {
       expect(out.reuse).toBe('false')
       for (const k of KEYS.slice(1)) expect(out[k], k).toBe('')
     }
+  })
+})
+
+// CI fast plan 5 (30 Dec 2026): the release job writes the tree it built from into apk-info.json, and
+// the reuse job and Deploy ship a reused APK only if that tree is the merge commit's tree (merge_tree).
+// The jq rule in both checks is '.buildNumber == $n and .commit == $c and .tree == $t' (pinned in
+// releasePipelineGate.test.mjs); `apkMatches` below is the same rule, to show what it accepts.
+describe('reuse decision: the APK is bound to the deployed tree', () => {
+  const apkMatches = (info, { n, c, t }) => info.buildNumber === n && info.commit === c && info.tree === t
+  const want = { n: 350, c: HEAD.slice(0, 12), t: TREE }
+  const meta = (over = {}) => buildApkMetadata({ buildNumber: 350, commit: HEAD, sha256: 'ab', ...over })
+
+  it('writes the full 40-hex tree into apk-info.json (never shortened like the commit)', () => {
+    const m = meta({ tree: TREE })
+    expect(m.tree).toBe(TREE)
+    expect(m.commit).toBe(HEAD.slice(0, 12))
+    expect(apkMatches(m, want)).toBe(true)
+  })
+
+  it('writes tree: null when the tree is unknown or not a full tree id, which never matches', () => {
+    for (const tree of [undefined, null, '', 'local', TREE.slice(0, 12), 'A7'.repeat(20), TREE + '0', 42]) {
+      const m = meta({ tree })
+      expect(m.tree, String(tree)).toBeNull()
+      expect(apkMatches(m, want), String(tree)).toBe(false)
+    }
+  })
+
+  it('refuses an APK from an old PR run (apk-info.json without a tree) or from another tree', () => {
+    const old = { ...meta({ tree: TREE }) }
+    delete old.tree
+    expect(apkMatches(old, want)).toBe(false)
+    expect(apkMatches(meta({ tree: 'd'.repeat(40) }), want)).toBe(false)
+  })
+
+  it('refuses to reuse when the merge commit has no 40-hex tree, and then sets no merge_tree', () => {
+    for (const tree of [undefined, '', 't'.repeat(40), TREE.slice(0, 39)]) {
+      const f = facts({ merge: { sha: MERGE, tree, parents: [MAIN_BEFORE, HEAD] }, prHead: { sha: HEAD, tree } })
+      const d = decideReuse(f)
+      expect(d.reuse, String(tree)).toBe(false)
+      expect(d.reasons.join('\n')).toContain('no 40-hex tree')
+      expect(outputLines({ ...d, facts: f })).toContain('merge_tree=')
+    }
+  })
+
+  it('hands Deploy the tree of the commit being deployed, the one the PR run tested', async () => {
+    const { fetchImpl } = fakeFetch()
+    const r = await run({ env: ENV, fetchImpl })
+    expect(r.reuse).toBe(true)
+    expect(r.facts.merge.tree).toBe(TREE)
+    expect(r.facts.prHead.tree).toBe(TREE)
+    expect(outputLines(r)).toContain(`merge_tree=${TREE}`)
   })
 })

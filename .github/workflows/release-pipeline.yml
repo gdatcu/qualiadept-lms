@@ -49,6 +49,7 @@ jobs:
       source_run_id: ${{ steps.decide.outputs.source_run_id }}
       source_run_number: ${{ steps.decide.outputs.source_run_number }}
       source_head_sha: ${{ steps.decide.outputs.source_head_sha }}
+      merge_tree: ${{ steps.decide.outputs.merge_tree }}
       public_images: ${{ steps.decide.outputs.public_images }}
       public_pdfs: ${{ steps.decide.outputs.public_pdfs }}
     steps:
@@ -105,7 +106,10 @@ jobs:
           run-id: ${{ steps.decide.outputs.source_run_id }}
           github-token: ${{ github.token }}
 
-      # The APK must be exactly the PR run's build: its build number, the PR head commit and its SHA-256
+      # The APK must be exactly the PR run's build: its build number, the PR head commit and its SHA-256,
+      # and (CI fast plan 5) it must be built from the tree being deployed: the tree in its
+      # apk-info.json equals the merge commit's tree, from the API (decide) and from this checkout.
+      # A PR run from before apk-info.json had a tree fails here, so the full pipeline runs.
       - name: Check the downloaded APK is the PR run's build
         id: check_apk
         if: steps.get_apk.outcome == 'success'
@@ -113,10 +117,13 @@ jobs:
         env:
           SOURCE_RUN_NUMBER: ${{ steps.decide.outputs.source_run_number }}
           SOURCE_HEAD_SHA: ${{ steps.decide.outputs.source_head_sha }}
+          MERGE_TREE: ${{ steps.decide.outputs.merge_tree }}
         run: |
+          [[ "$MERGE_TREE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse --verify 'HEAD^{tree}')" = "$MERGE_TREE"
           test -f tested/apk/qualiadept-lms-latest.apk
-          jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" \
-            '.buildNumber == $n and .commit == $c' tested/apk/apk-info.json
+          jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" --arg t "$MERGE_TREE" \
+            '.buildNumber == $n and .commit == $c and .tree == $t' tested/apk/apk-info.json
           # PR #51 review nit: the APK file is the one its apk-info.json describes, byte for byte
           echo "$(jq -r .sha256 tested/apk/apk-info.json)  tested/apk/qualiadept-lms-latest.apk" | sha256sum -c -
 
@@ -752,7 +759,15 @@ jobs:
         run: |
           mkdir -p artifacts/apk
           cp android/app/build/outputs/apk/release/app-release.apk artifacts/apk/qualiadept-lms-latest.apk
+          # CI fast plan 5 (30 Dec 2026): the tree the APK was built from. This job checks out github.sha:
+          # on a PR run GitHub's test merge, i.e. the tree every test job of this run tested; on main the
+          # pushed commit. A reused APK ships only if this tree equals the merge commit's tree.
+          # Assigned before the export, so a failing git command fails this step.
+          APK_TREE="$(git rev-parse --verify 'HEAD^{tree}')"
+          [[ "$APK_TREE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no git tree for the APK ('$APK_TREE')"; exit 1; }
+          export APK_TREE
           node scripts/generate-apk-metadata.mjs
+          jq -e --arg t "$APK_TREE" '.tree == $t' artifacts/apk/apk-info.json
 
       - name: Upload verified Android Release APK artifact
         timeout-minutes: 5
@@ -887,19 +902,24 @@ jobs:
           path: artifacts/apk
 
       # The APK this job ships is the one the reuse job checked: the PR run's build number, the PR
-      # head commit and the SHA-256 in its apk-info.json. Before any upload; a mismatch stops the
-      # deploy (nothing reaches Hostico) instead of shipping an unchecked APK.
+      # head commit and the SHA-256 in its apk-info.json, and (CI fast plan 5) built from the tree this
+      # run deploys: its tree equals the merge commit's tree (reuse job output and this checkout).
+      # Before any upload; a mismatch stops the deploy (nothing reaches Hostico) instead of shipping
+      # an unchecked APK.
       - name: Check the reused APK is the PR run's build
         if: needs.reuse-tested-build.outputs.reuse == 'true'
         env:
           SOURCE_RUN_NUMBER: ${{ needs.reuse-tested-build.outputs.source_run_number }}
           SOURCE_HEAD_SHA: ${{ needs.reuse-tested-build.outputs.source_head_sha }}
+          MERGE_TREE: ${{ needs.reuse-tested-build.outputs.merge_tree }}
         run: |
           [[ "$SOURCE_RUN_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::no source run number ('$SOURCE_RUN_NUMBER')"; exit 1; }
           [[ "$SOURCE_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no source head commit ('$SOURCE_HEAD_SHA')"; exit 1; }
+          [[ "$MERGE_TREE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no merge commit tree ('$MERGE_TREE')"; exit 1; }
+          test "$(git rev-parse --verify 'HEAD^{tree}')" = "$MERGE_TREE" || { echo "::error::this run's tree is not the merge commit's tree"; exit 1; }
           test -f artifacts/apk/qualiadept-lms-latest.apk
-          jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" \
-            '.buildNumber == $n and .commit == $c' artifacts/apk/apk-info.json
+          jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" --arg t "$MERGE_TREE" \
+            '.buildNumber == $n and .commit == $c and .tree == $t' artifacts/apk/apk-info.json
           echo "$(jq -r .sha256 artifacts/apk/apk-info.json)  artifacts/apk/qualiadept-lms-latest.apk" | sha256sum -c -
 
       # Guard for the sparse checkout: before anything reaches Hostico, the site to upload (the

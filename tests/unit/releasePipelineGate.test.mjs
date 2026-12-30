@@ -17,6 +17,8 @@
 // Deploy reads the PR artifacts (CI fast plan 4a, 30 Dec 2026): on a reused build, Deploy downloads the
 // PR run's site and APK itself (actions: read on Deploy, approved by George 21:04) and checks the APK
 // again before any upload; the reuse job only decides and checks the APK, it re-uploads nothing.
+// Bind the reused APK to the deployed tree (CI fast plan 5, 30 Dec 2026): the release job writes the
+// tree it built from into apk-info.json, and both APK checks require it to be the merge commit's tree.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -603,7 +605,7 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(get).toContain("if: steps.decide.outputs.reuse == 'true'")
     const check = step(REUSE, "Check the downloaded APK is the PR run's build")
     expect(check).toContain("if: steps.get_apk.outcome == 'success'")
-    expect(check).toContain('.buildNumber == $n and .commit == $c')
+    expect(check).toContain("'.buildNumber == $n and .commit == $c and .tree == $t' tested/apk/apk-info.json")
     expect(check).toContain('sha256sum -c -')
     const confirm = step(REUSE, 'Confirm')
     expect(confirm).toContain('DECIDED: ${{ steps.decide.outputs.reuse }}')
@@ -614,7 +616,7 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(stepName(steps(REUSE).at(-1))).toBe('Confirm - reuse only if every step above passed')
     expect(REUSE).toContain('reuse: ${{ steps.confirm.outputs.reuse }}')
     // Deploy reads these to download from the PR run and to check the APK again
-    for (const o of ['source_run_id', 'source_run_number', 'source_head_sha', 'public_images', 'public_pdfs']) {
+    for (const o of ['source_run_id', 'source_run_number', 'source_head_sha', 'merge_tree', 'public_images', 'public_pdfs']) {
       expect(REUSE, o).toContain(`      ${o}: \${{ steps.decide.outputs.${o} }}\n`)
     }
     // CI fast plan 4a: the reuse job only decides and checks; it downloads no site and uploads nothing
@@ -656,7 +658,7 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(check).toContain('[[ "$SOURCE_RUN_NUMBER" =~ ^[0-9]+$ ]]')
     expect(check).toContain('[[ "$SOURCE_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]')
     expect(check).toContain('test -f artifacts/apk/qualiadept-lms-latest.apk')
-    expect(check).toContain("'.buildNumber == $n and .commit == $c' artifacts/apk/apk-info.json")
+    expect(check).toContain("'.buildNumber == $n and .commit == $c and .tree == $t' artifacts/apk/apk-info.json")
     expect(check).toContain('artifacts/apk/qualiadept-lms-latest.apk" | sha256sum -c -')
     // order: both downloads, then the APK check, then the image/PDF guard, then every upload
     const checkAt = at("Check the reused APK is the PR run's build")
@@ -686,6 +688,55 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(stage).toContain('APK_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}')
     const gen = fs.readFileSync(path.join(process.cwd(), 'scripts/generate-apk-metadata.mjs'), 'utf8')
     expect(gen).toContain("commit: process.env.APK_COMMIT || process.env.GITHUB_SHA || 'local'")
+  })
+
+  // CI fast plan 5 (30 Dec 2026): a reused APK is shipped only if it was built from the tree being
+  // deployed. The release job records the tree of its checkout (github.sha: the test merge on a PR run,
+  // the tree every test job tested); both APK checks require it to equal the merge commit's tree, from
+  // the decide step and from the job's own checkout. An apk-info.json without a tree is never reused.
+  it('binds every reused APK to the deployed tree, in both APK checks', () => {
+    const code = (s) => s.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n')
+    const stage = code(step(RELEASE, 'Stage verified Release APK and generate apk-info.json'))
+    const lines = stage.split('\n').map((l) => l.trim())
+    // assigned, checked, then exported (an "export X=$(cmd)" would hide a failing git command)
+    const assign = lines.indexOf(`APK_TREE="$(git rev-parse --verify 'HEAD^{tree}')"`)
+    const valid = lines.findIndex((l) => l.startsWith('[[ "$APK_TREE" =~ ^[0-9a-f]{40}$ ]] || {') && l.includes('exit 1'))
+    const exp = lines.indexOf('export APK_TREE')
+    const gen = lines.indexOf('node scripts/generate-apk-metadata.mjs')
+    const written = lines.indexOf(`jq -e --arg t "$APK_TREE" '.tree == $t' artifacts/apk/apk-info.json`)
+    expect([assign, valid, exp, gen, written].every((i) => i >= 0), JSON.stringify([assign, valid, exp, gen, written])).toBe(true)
+    expect(assign < valid && valid < exp && exp < gen && gen < written).toBe(true)
+    expect(stage).not.toMatch(/export APK_TREE=/)
+    expect(stage).not.toContain('continue-on-error')
+    // the release job's checkout is github.sha (no ref:), so HEAD is the tree this run built and tested
+    const checkouts = steps(RELEASE).filter((s) => s.includes('uses: actions/checkout@'))
+    expect(checkouts.length).toBe(2)
+    for (const s of checkouts) expect(code(s), stepName(s)).not.toMatch(/\n\s+(ref|repository):/)
+    const gen2 = fs.readFileSync(path.join(process.cwd(), 'scripts/generate-apk-metadata.mjs'), 'utf8')
+    expect(gen2).toContain('tree: process.env.APK_TREE || null')
+    const utils = fs.readFileSync(path.join(process.cwd(), 'scripts/apkCleanupUtils.mjs'), 'utf8')
+    expect(utils).toContain("tree: typeof tree === 'string' && /^[0-9a-f]{40}$/.test(tree) ? tree : null")
+
+    // the decide step's merge commit tree goes to both checks
+    expect(REUSE).toContain('      merge_tree: ${{ steps.decide.outputs.merge_tree }}\n')
+    const checks = [
+      [step(REUSE, "Check the downloaded APK is the PR run's build"), 'MERGE_TREE: ${{ steps.decide.outputs.merge_tree }}', 'tested/apk/apk-info.json'],
+      [step(DEPLOY, "Check the reused APK is the PR run's build"), 'MERGE_TREE: ${{ needs.reuse-tested-build.outputs.merge_tree }}', 'artifacts/apk/apk-info.json']
+    ]
+    for (const [s, env, info] of checks) {
+      const c = code(s)
+      expect(c).toContain(env)
+      expect(c).toMatch(/\n {10}\[\[ "\$MERGE_TREE" =~ \^\[0-9a-f\]\{40\}\$ \]\]/)
+      expect(c).toMatch(/\n {10}test "\$\(git rev-parse --verify 'HEAD\^\{tree\}'\)" = "\$MERGE_TREE"/)
+      expect(c).toContain('--arg t "$MERGE_TREE"')
+      expect(c).toContain(`'.buildNumber == $n and .commit == $c and .tree == $t' ${info}`)
+      // exactly one jq rule over apk-info.json, and it is the one with the tree
+      expect(c.split('apk-info.json').length - 1).toBe(c.includes('sha256sum') ? 2 : 1)
+      expect(c).not.toMatch(/\|\|\s*true/)
+    }
+    // the reuse job's check can still only turn reuse off: it is the confirm step's APK_CHECKED
+    expect(step(REUSE, "Check the downloaded APK is the PR run's build")).toContain('id: check_apk')
+    expect(step(REUSE, 'Confirm')).toContain('APK_CHECKED: ${{ steps.check_apk.outcome }}')
   })
 })
 
