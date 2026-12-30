@@ -23,6 +23,9 @@
  * CI fast plan 4a (30 Dec 2026): Deploy downloads the reused site and APK from the source run itself
  * and checks the APK again with source_run_number and source_head_sha, so those outputs (see
  * outputLines) are part of the contract: all of them set on reuse, all of them empty otherwise.
+ * CI fast plan 5 (30 Dec 2026): merge_tree (the merge commit's full 40-hex tree) is one of them. Both
+ * APK checks (reuse job and Deploy) require the APK's apk-info.json tree to equal it, so a reused APK
+ * is provably built from the tree being deployed; a PR run whose apk-info.json has no tree is not reused.
  */
 import fs from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -82,6 +85,8 @@ export function decideReuse(f) {
   else {
     if (!merge.tree || merge.tree !== prHead.tree) no('the merge tree differs from the PR head tree')
     if (!f.compare || f.compare.behind_by !== 0) no('the PR head did not contain main when it was merged')
+    // CI fast plan 5: the APK checks compare the APK's tree with this one, so it must be a full tree id
+    if (!/^[0-9a-f]{40}$/.test(String(merge.tree || ''))) no('the merge commit has no 40-hex tree to bind the APK to')
   }
 
   // 2. Every test job of that PR run passed
@@ -229,7 +234,7 @@ function write(file, lines) {
 
 /**
  * The step outputs the workflow reads: the reuse job (APK check, confirm) and Deploy (run-id of the
- * downloads, APK check, image/PDF guard). On "full pipeline" every value but reuse is empty.
+ * downloads, APK check incl. the tree, image/PDF guard). On "full pipeline" every value but reuse is empty.
  */
 export function outputLines(res) {
   const f = (res && res.facts) || {}
@@ -240,6 +245,7 @@ export function outputLines(res) {
     `source_run_id=${ok ? src.id : ''}`,
     `source_run_number=${ok ? src.run_number : ''}`,
     `source_head_sha=${ok ? f.prHead.sha : ''}`,
+    `merge_tree=${ok ? f.merge.tree : ''}`,
     `public_images=${ok ? f.counts.images : ''}`,
     `public_pdfs=${ok ? f.counts.pdfs : ''}`
   ]
@@ -253,7 +259,7 @@ async function main() {
   const summary = res.reuse
     ? [
         '### Reusing the tested PR build',
-        `Source: PR run #${src.run_number} (${src.html_url}) on ${f.prHead.sha.slice(0, 7)}, tree identical to ${String(f.merge.sha).slice(0, 7)}.`,
+        `Source: PR run #${src.run_number} (${src.html_url}) on ${f.prHead.sha.slice(0, 7)}, tree ${f.merge.tree.slice(0, 12)} identical to ${String(f.merge.sha).slice(0, 7)}; the APK must carry the same tree.`,
         `Every test job passed; build #${src.run_number} is above the ${res.versionRule === 'live' ? `live build #${f.live.buildNumber}` : 'earlier main runs (live file unreadable)'}.`,
         `public/images ${f.counts.images}, public/pdfs ${f.counts.pdfs}.`
       ]
