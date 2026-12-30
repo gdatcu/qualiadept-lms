@@ -28,24 +28,27 @@ jobs:
   # ============================================================================
   # On a push to main (a PR merge) this job checks whether the PR's own pull_request run already
   # built and tested this exact tree: same tree, every test job of that run passed, its artifacts
-  # still exist and its build number is above the live one. Only then it hands that run's site and
-  # APK to Deploy, and the Build and test jobs are skipped. In every other case (a fact missing, an
-  # API error, a failed or skipped job, expired artifacts, a lower build number, a failed download)
-  # the full pipeline runs exactly as before. The rules: scripts/ci-reuse-decision.mjs + its tests.
+  # still exist and its build number is above the live one. Only then the Build and test jobs are
+  # skipped and Deploy downloads that run's site and APK itself (CI fast plan 4a: no re-upload here).
+  # In every other case (a fact missing, an API error, a failed or skipped job, expired artifacts, a
+  # lower build number, an APK that fails its check) the full pipeline runs exactly as before. The
+  # rules: scripts/ci-reuse-decision.mjs + its tests.
   reuse-tested-build:
     name: Reuse the PR's tested build? (main only)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # The only job with more than the default read-only token (George, 30 Dec 2026, 18:08):
-    # actions: read lists the PR run's jobs and artifacts and downloads them. contents: read is
-    # the default anyway (checkout, commits, trees).
+    # One of the two jobs with more than the default read-only token (George, 30 Dec 2026, 18:08;
+    # the other is Deploy, 21:04): actions: read lists the PR run's jobs and artifacts and downloads
+    # its APK. contents: read is the default anyway (checkout, commits, trees). Nothing is written.
     permissions:
       actions: read
       contents: read
     outputs:
       reuse: ${{ steps.confirm.outputs.reuse }}
       source_run_id: ${{ steps.decide.outputs.source_run_id }}
+      source_run_number: ${{ steps.decide.outputs.source_run_number }}
+      source_head_sha: ${{ steps.decide.outputs.source_head_sha }}
       public_images: ${{ steps.decide.outputs.public_images }}
       public_pdfs: ${{ steps.decide.outputs.public_pdfs }}
     steps:
@@ -87,18 +90,9 @@ jobs:
 
       # The steps below are plumbing for the reuse path only. If one of them fails, nothing is
       # reused: the confirm step answers "full pipeline" and Build and every test job run as before.
-      - name: Download the tested web dist from the PR run
-        id: get_web
-        if: steps.decide.outputs.reuse == 'true'
-        continue-on-error: true
-        timeout-minutes: 5
-        uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: tested/web-dist
-          run-id: ${{ steps.decide.outputs.source_run_id }}
-          github-token: ${{ github.token }}
-
+      # CI fast plan 4a (30 Dec 2026): only the APK is downloaded here, to check it before saying
+      # "reuse" (a few seconds). Deploy downloads the site and the APK from the PR run itself and
+      # checks the APK again, so nothing is re-uploaded here (that hand-over took ~45-80 s).
       - name: Download the tested release APK from the PR run
         id: get_apk
         if: steps.decide.outputs.reuse == 'true'
@@ -114,7 +108,7 @@ jobs:
       # The APK must be exactly the PR run's build: its build number, the PR head commit and its SHA-256
       - name: Check the downloaded APK is the PR run's build
         id: check_apk
-        if: steps.get_web.outcome == 'success' && steps.get_apk.outcome == 'success'
+        if: steps.get_apk.outcome == 'success'
         continue-on-error: true
         env:
           SOURCE_RUN_NUMBER: ${{ steps.decide.outputs.source_run_number }}
@@ -126,41 +120,18 @@ jobs:
           # PR #51 review nit: the APK file is the one its apk-info.json describes, byte for byte
           echo "$(jq -r .sha256 tested/apk/apk-info.json)  tested/apk/qualiadept-lms-latest.apk" | sha256sum -c -
 
-      - name: Hand the tested web dist to Deploy
-        id: put_web
-        if: steps.check_apk.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 5
-        uses: actions/upload-artifact@v4
-        with:
-          name: tested-web-dist
-          path: tested/web-dist
-          include-hidden-files: true
-          retention-days: 3
-
-      - name: Hand the tested release APK to Deploy
-        id: put_apk
-        if: steps.put_web.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 5
-        uses: actions/upload-artifact@v4
-        with:
-          name: tested-android-release-apk
-          path: tested/apk
-          retention-days: 14
-
       - name: Confirm - reuse only if every step above passed
         id: confirm
         env:
           DECIDED: ${{ steps.decide.outputs.reuse }}
-          HANDED_OVER: ${{ steps.put_apk.outcome }}
+          APK_CHECKED: ${{ steps.check_apk.outcome }}
         run: |
-          if [ "$DECIDED" = "true" ] && [ "$HANDED_OVER" = "success" ]; then
+          if [ "$DECIDED" = "true" ] && [ "$APK_CHECKED" = "success" ]; then
             echo "reuse=true" >> "$GITHUB_OUTPUT"
             echo "Deploy ships the PR run's tested build; Build and the test jobs are skipped."
           else
             echo "reuse=false" >> "$GITHUB_OUTPUT"
-            echo "Full pipeline: decided=$DECIDED, hand-over=$HANDED_OVER"
+            echo "Full pipeline: decided=$DECIDED, APK check=$APK_CHECKED"
           fi
 
   # ============================================================================
@@ -830,6 +801,13 @@ jobs:
     # Measured max over runs #313-#342: 11 min (with the FTP-Deploy-Action fallback). A cut-off
     # upload is safe to re-run: the sync state file on the server is written last.
     timeout-minutes: 45
+    # CI fast plan 4a (approved by George, 30 Dec 2026, 21:04): actions: read lets this job download
+    # a reused build straight from the PR run (run-id + github-token), instead of the reuse job
+    # downloading and re-uploading it. contents: read is the default anyway (checkout). Nothing is
+    # written with this token; the FTP secrets are used only by the upload steps, as before.
+    permissions:
+      actions: read
+      contents: read
     steps:
       # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
       # public/pdfs (~960 MB of the ~1 GB repo): it uploads the web-dist artifact and the APK artifact.
@@ -870,20 +848,59 @@ jobs:
         timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
-      # The reused PR build (handed over by the reuse job) or this run's own build
-      - name: Download verified production web dist
+      # A reused build comes straight from the PR run the reuse job checked (CI fast plan 4a); on the
+      # full pipeline, this run's own build. Exactly one of each pair runs.
+      - name: Download the PR run's tested web dist (reused build)
+        if: needs.reuse-tested-build.outputs.reuse == 'true'
         timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
-          name: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && 'tested-web-dist' || 'web-dist' }}
+          name: web-dist
+          path: .vitepress/dist
+          run-id: ${{ needs.reuse-tested-build.outputs.source_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Download the PR run's tested release APK (reused build)
+        if: needs.reuse-tested-build.outputs.reuse == 'true'
+        timeout-minutes: 5
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release-apk
+          path: artifacts/apk
+          run-id: ${{ needs.reuse-tested-build.outputs.source_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Download this run's verified web dist (full pipeline)
+        if: needs.reuse-tested-build.outputs.reuse != 'true'
+        timeout-minutes: 5
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
           path: .vitepress/dist
 
-      - name: Download verified latest Android APK
+      - name: Download this run's verified release APK (full pipeline)
+        if: needs.reuse-tested-build.outputs.reuse != 'true'
         timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
-          name: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && 'tested-android-release-apk' || 'android-release-apk' }}
+          name: android-release-apk
           path: artifacts/apk
+
+      # The APK this job ships is the one the reuse job checked: the PR run's build number, the PR
+      # head commit and the SHA-256 in its apk-info.json. Before any upload; a mismatch stops the
+      # deploy (nothing reaches Hostico) instead of shipping an unchecked APK.
+      - name: Check the reused APK is the PR run's build
+        if: needs.reuse-tested-build.outputs.reuse == 'true'
+        env:
+          SOURCE_RUN_NUMBER: ${{ needs.reuse-tested-build.outputs.source_run_number }}
+          SOURCE_HEAD_SHA: ${{ needs.reuse-tested-build.outputs.source_head_sha }}
+        run: |
+          [[ "$SOURCE_RUN_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::no source run number ('$SOURCE_RUN_NUMBER')"; exit 1; }
+          [[ "$SOURCE_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no source head commit ('$SOURCE_HEAD_SHA')"; exit 1; }
+          test -f artifacts/apk/qualiadept-lms-latest.apk
+          jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" \
+            '.buildNumber == $n and .commit == $c' artifacts/apk/apk-info.json
+          echo "$(jq -r .sha256 artifacts/apk/apk-info.json)  artifacts/apk/qualiadept-lms-latest.apk" | sha256sum -c -
 
       # Guard for the sparse checkout: before anything reaches Hostico, the site to upload (the
       # web-dist artifact, built from the Build job's FULL checkout) must have every image and PDF.

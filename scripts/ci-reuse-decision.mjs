@@ -20,6 +20,9 @@
  *      every earlier main run instead (a stricter rule: a main run deploys at most its own number).
  * In every other case, including any error, the answer is "full pipeline", exactly as before.
  * This script never fails the job on purpose: a missing fact means "don't reuse".
+ * CI fast plan 4a (30 Dec 2026): Deploy downloads the reused site and APK from the source run itself
+ * and checks the APK again with source_run_number and source_head_sha, so those outputs (see
+ * outputLines) are part of the contract: all of them set on reuse, all of them empty otherwise.
  */
 import fs from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -224,18 +227,29 @@ function write(file, lines) {
   if (file) fs.appendFileSync(file, lines.join('\n') + '\n')
 }
 
+/**
+ * The step outputs the workflow reads: the reuse job (APK check, confirm) and Deploy (run-id of the
+ * downloads, APK check, image/PDF guard). On "full pipeline" every value but reuse is empty.
+ */
+export function outputLines(res) {
+  const f = (res && res.facts) || {}
+  const src = (res && res.run) || null
+  const ok = !!(res && res.reuse)
+  return [
+    `reuse=${ok ? 'true' : 'false'}`,
+    `source_run_id=${ok ? src.id : ''}`,
+    `source_run_number=${ok ? src.run_number : ''}`,
+    `source_head_sha=${ok ? f.prHead.sha : ''}`,
+    `public_images=${ok ? f.counts.images : ''}`,
+    `public_pdfs=${ok ? f.counts.pdfs : ''}`
+  ]
+}
+
 async function main() {
   const res = await run()
   const f = res.facts || {}
   const src = res.run || null
-  write(process.env.GITHUB_OUTPUT, [
-    `reuse=${res.reuse ? 'true' : 'false'}`,
-    `source_run_id=${res.reuse ? src.id : ''}`,
-    `source_run_number=${res.reuse ? src.run_number : ''}`,
-    `source_head_sha=${res.reuse ? f.prHead.sha : ''}`,
-    `public_images=${res.reuse ? f.counts.images : ''}`,
-    `public_pdfs=${res.reuse ? f.counts.pdfs : ''}`
-  ])
+  write(process.env.GITHUB_OUTPUT, outputLines(res))
   const summary = res.reuse
     ? [
         '### Reusing the tested PR build',

@@ -14,6 +14,9 @@
 // Faster Build job (CI fast plan 4, 30 Dec 2026): the Layer 1, 2 & 4 tests run in their own job, in
 // parallel with the Build job (the same four steps, unchanged, each once); Deploy and the reuse
 // rules need both jobs, and the Playwright and Android jobs wait only for the Build job.
+// Deploy reads the PR artifacts (CI fast plan 4a, 30 Dec 2026): on a reused build, Deploy downloads the
+// PR run's site and APK itself (actions: read on Deploy, approved by George 21:04) and checks the APK
+// again before any upload; the reuse job only decides and checks the APK, it re-uploads nothing.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -230,10 +233,13 @@ describe('release pipeline: sparse checkout cannot lose site files', () => {
     expect(guard).not.toMatch(/\n\s+if:/)
     expect(guard).not.toContain('continue-on-error')
     const guardAt = DEPLOY.indexOf('- name: Check the site to deploy has every image and PDF')
-    const distAt = DEPLOY.indexOf('- name: Download verified production web dist')
     const firstUpload = DEPLOY.search(/- name: Deploy Web\/PWA files to Hostico/)
-    expect(distAt).toBeGreaterThan(0)
-    expect(guardAt).toBeGreaterThan(distAt)
+    // CI fast plan 4a: the reused build and this run's build each have their own download step
+    for (const name of ["Download the PR run's tested web dist (reused build)", "Download this run's verified web dist (full pipeline)"]) {
+      const distAt = DEPLOY.indexOf(`- name: ${name}`)
+      expect(distAt, name).toBeGreaterThan(0)
+      expect(guardAt, name).toBeGreaterThan(distAt)
+    }
     expect(firstUpload).toBeGreaterThan(guardAt)
   })
 })
@@ -346,10 +352,11 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       [DEPLOY, 'Install dependencies'],
       [DEPLOY, 'Upload latest APK'],
       [REUSE, 'Decide'],
-      [REUSE, 'Download the tested web dist'],
       [REUSE, 'Download the tested release APK'],
-      [REUSE, 'Hand the tested web dist to Deploy'],
-      [REUSE, 'Hand the tested release APK to Deploy']
+      [DEPLOY, "Download the PR run's tested web dist"],
+      [DEPLOY, "Download the PR run's tested release APK"],
+      [DEPLOY, "Download this run's verified web dist"],
+      [DEPLOY, "Download this run's verified release APK"]
     ]
     for (const [block, name] of limited) {
       const limit = stepLimit(step(block, name))
@@ -392,11 +399,8 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       'Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 1/3)',
       'Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 2/3)',
       // CI fast plan 3/3: the reuse path's plumbing; a failure there only means "full pipeline"
-      'Download the tested web dist from the PR run',
       'Download the tested release APK from the PR run',
-      "Check the downloaded APK is the PR run's build",
-      'Hand the tested web dist to Deploy',
-      'Hand the tested release APK to Deploy'
+      "Check the downloaded APK is the PR run's build"
     ])
     for (const block of Object.values(JOBS)) {
       for (const s of steps(block).filter((x) => /^ {8}continue-on-error:/m.test(x))) {
@@ -521,12 +525,15 @@ describe('release pipeline: faster PR run, same tests', () => {
   })
 
   it('deploys the release APK from the job that built and checked it', () => {
-    expect(step(DEPLOY, 'Download verified latest Android APK')).toContain(
-      "name: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && 'tested-android-release-apk' || 'android-release-apk' }}"
-    )
-    // uploaded by the release job, downloaded (from the PR run) only by the reuse job
-    expect(yml.split('name: android-release-apk').length - 1).toBe(2)
-    expect(step(REUSE, 'Download the tested release APK from the PR run')).toContain('name: android-release-apk')
+    // uploaded once by the release job; downloaded from the PR run by the reuse job (to check it) and
+    // by Deploy on a reused build, or from this run by Deploy on the full pipeline (CI fast plan 4a)
+    expect(yml.split('name: android-release-apk\n').length - 1).toBe(4)
+    expect(step(RELEASE, 'Upload verified Android Release APK artifact')).toContain('name: android-release-apk\n')
+    expect(step(REUSE, 'Download the tested release APK from the PR run')).toContain('name: android-release-apk\n')
+    for (const name of ["Download the PR run's tested release APK (reused build)", "Download this run's verified release APK (full pipeline)"]) {
+      expect(step(DEPLOY, name), name).toContain('name: android-release-apk\n')
+      expect(step(DEPLOY, name), name).toContain('path: artifacts/apk')
+    }
   })
 
   it('hands the built site over whole, hidden files (.htaccess) included', () => {
@@ -535,9 +542,11 @@ describe('release pipeline: faster PR run, same tests', () => {
     expect(up).toContain('path: .vitepress/dist')
     expect(up).toContain('include-hidden-files: true')
     expect(steps(E2E).find((s) => s.includes('name: web-dist'))).toContain('path: .vitepress/dist')
-    const down = step(DEPLOY, 'Download verified production web dist')
-    expect(down).toContain("name: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && 'tested-web-dist' || 'web-dist' }}")
-    expect(down).toContain('path: .vitepress/dist')
+    for (const name of ["Download the PR run's tested web dist (reused build)", "Download this run's verified web dist (full pipeline)"]) {
+      const down = step(DEPLOY, name)
+      expect(down, name).toContain('name: web-dist\n')
+      expect(down, name).toContain('path: .vitepress/dist')
+    }
     // CI fast plan 3/3: default compression again (level 0 made every download slower)
     expect(up).not.toMatch(/compression-level/)
   })
@@ -568,42 +577,95 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(REUSE).toMatch(/\n {4}permissions:\n {6}actions: read\n {6}contents: read\n {4}outputs:/)
     expect(REUSE).not.toContain('secrets.')
     expect(REUSE).not.toMatch(/: write\b/)
-    // no other job and no workflow-level block widens the token
+    // no workflow-level block; exactly two job-level blocks (CI fast plan 4a), on the reuse job and
+    // Deploy only, both exactly "actions: read" + "contents: read"; nothing anywhere asks for write
     expect(yml).not.toMatch(/^permissions:/m)
-    expect(yml.split('\n    permissions:').length - 1).toBe(1)
+    const blocks = [...yml.matchAll(/\n( +)permissions:\n((?:\1 {2}\S.*\n)+)/g)]
+    expect(blocks.length).toBe(2)
+    expect(yml.split(/\npermissions:|\n +permissions:/).length - 1).toBe(2)
+    for (const b of blocks) {
+      expect(b[1]).toBe('    ')
+      expect(b[2]).toBe('      actions: read\n      contents: read\n')
+    }
+    expect(DEPLOY).toMatch(/\n {4}permissions:\n {6}actions: read\n {6}contents: read\n {4}steps:/)
+    for (const [name, block] of Object.entries({ BUILD, UNIT, E2E, ANDROID, RELEASE })) {
+      expect(block, name).not.toMatch(/\n +permissions:/)
+    }
+    expect(yml).not.toMatch(/:\s*write\b|write-all|read-all/)
     expect(step(REUSE, 'Decide')).toContain('run: node scripts/ci-reuse-decision.mjs')
     expect(step(REUSE, 'Decide')).not.toContain('continue-on-error')
   })
 
-  it('hands over only the PR run\'s artifacts, checked, and says reuse only when every step passed', () => {
-    for (const [name, artifact] of [
-      ['Download the tested web dist from the PR run', 'web-dist'],
-      ['Download the tested release APK from the PR run', 'android-release-apk']
-    ]) {
-      const s = step(REUSE, name)
-      expect(s, name).toContain(`name: ${artifact}\n`)
-      expect(s, name).toContain('run-id: ${{ steps.decide.outputs.source_run_id }}')
-      expect(s, name).toContain("if: steps.decide.outputs.reuse == 'true'")
-    }
+  it('checks the PR run\'s APK, and says reuse only when every step passed', () => {
+    const get = step(REUSE, 'Download the tested release APK from the PR run')
+    expect(get).toContain('name: android-release-apk\n')
+    expect(get).toContain('run-id: ${{ steps.decide.outputs.source_run_id }}')
+    expect(get).toContain("if: steps.decide.outputs.reuse == 'true'")
     const check = step(REUSE, "Check the downloaded APK is the PR run's build")
-    expect(check).toContain("if: steps.get_web.outcome == 'success' && steps.get_apk.outcome == 'success'")
+    expect(check).toContain("if: steps.get_apk.outcome == 'success'")
     expect(check).toContain('.buildNumber == $n and .commit == $c')
     expect(check).toContain('sha256sum -c -')
-    expect(step(REUSE, 'Hand the tested web dist to Deploy')).toContain("if: steps.check_apk.outcome == 'success'")
-    expect(step(REUSE, 'Hand the tested web dist to Deploy')).toContain('include-hidden-files: true')
-    expect(step(REUSE, 'Hand the tested web dist to Deploy')).toContain('name: tested-web-dist')
-    expect(step(REUSE, 'Hand the tested release APK to Deploy')).toContain("if: steps.put_web.outcome == 'success'")
-    expect(step(REUSE, 'Hand the tested release APK to Deploy')).toContain('name: tested-android-release-apk')
     const confirm = step(REUSE, 'Confirm')
     expect(confirm).toContain('DECIDED: ${{ steps.decide.outputs.reuse }}')
-    expect(confirm).toContain('HANDED_OVER: ${{ steps.put_apk.outcome }}')
-    expect(confirm).toContain('if [ "$DECIDED" = "true" ] && [ "$HANDED_OVER" = "success" ]; then')
+    expect(confirm).toContain('APK_CHECKED: ${{ steps.check_apk.outcome }}')
+    expect(confirm).toContain('if [ "$DECIDED" = "true" ] && [ "$APK_CHECKED" = "success" ]; then')
     expect(confirm.split('reuse=true').length - 1).toBe(1)
     expect(confirm).not.toMatch(/\n\s+if:/)
     expect(stepName(steps(REUSE).at(-1))).toBe('Confirm - reuse only if every step above passed')
     expect(REUSE).toContain('reuse: ${{ steps.confirm.outputs.reuse }}')
+    // Deploy reads these to download from the PR run and to check the APK again
+    for (const o of ['source_run_id', 'source_run_number', 'source_head_sha', 'public_images', 'public_pdfs']) {
+      expect(REUSE, o).toContain(`      ${o}: \${{ steps.decide.outputs.${o} }}\n`)
+    }
+    // CI fast plan 4a: the reuse job only decides and checks; it downloads no site and uploads nothing
+    expect(REUSE).not.toContain('actions/upload-artifact')
+    expect(REUSE).not.toContain('name: web-dist')
+    expect(steps(REUSE).filter((s) => s.includes('actions/download-artifact')).length).toBe(1)
     // the reuse job never deploys anything itself
     expect(REUSE).not.toMatch(/FTP|ftp-|deploy-apk/)
+  })
+
+  it('lets Deploy download a reused build only from the checked PR run, and check its APK before any upload', () => {
+    const all = steps(DEPLOY)
+    const names = all.map(stepName)
+    const at = (n) => names.findIndex((x) => x.startsWith(n))
+    const REUSED = "needs.reuse-tested-build.outputs.reuse == 'true'"
+    const OWN = "needs.reuse-tested-build.outputs.reuse != 'true'"
+    for (const name of ["Download the PR run's tested web dist (reused build)", "Download the PR run's tested release APK (reused build)"]) {
+      const s = step(DEPLOY, name)
+      expect(s, name).toContain(`if: ${REUSED}\n`)
+      expect(s, name).toContain('run-id: ${{ needs.reuse-tested-build.outputs.source_run_id }}\n')
+      expect(s, name).toContain('github-token: ${{ github.token }}\n')
+      expect(s, name).not.toContain('continue-on-error')
+    }
+    for (const name of ["Download this run's verified web dist (full pipeline)", "Download this run's verified release APK (full pipeline)"]) {
+      const s = step(DEPLOY, name)
+      expect(s, name).toContain(`if: ${OWN}\n`)
+      expect(s, name).not.toMatch(/run-id|github-token/)
+    }
+    // exactly these four downloads, no other artifact source
+    expect(all.filter((s) => s.includes('actions/download-artifact')).length).toBe(4)
+    expect(DEPLOY.split('run-id:').length - 1).toBe(2)
+    const check = step(DEPLOY, "Check the reused APK is the PR run's build")
+    expect(check).toContain(`if: ${REUSED}\n`)
+    expect(check).not.toContain('continue-on-error')
+    expect(check).toContain('SOURCE_RUN_NUMBER: ${{ needs.reuse-tested-build.outputs.source_run_number }}')
+    expect(check).toContain('SOURCE_HEAD_SHA: ${{ needs.reuse-tested-build.outputs.source_head_sha }}')
+    expect(check).toContain('[[ "$SOURCE_RUN_NUMBER" =~ ^[0-9]+$ ]]')
+    expect(check).toContain('[[ "$SOURCE_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]')
+    expect(check).toContain('test -f artifacts/apk/qualiadept-lms-latest.apk')
+    expect(check).toContain("'.buildNumber == $n and .commit == $c' artifacts/apk/apk-info.json")
+    expect(check).toContain('artifacts/apk/qualiadept-lms-latest.apk" | sha256sum -c -')
+    // order: both downloads, then the APK check, then the image/PDF guard, then every upload
+    const checkAt = at("Check the reused APK is the PR run's build")
+    const guardAt = at('Check the site to deploy has every image and PDF')
+    for (const n of ["Download the PR run's tested", "Download this run's verified"]) {
+      for (const i of names.map((x, i) => (x.startsWith(n) ? i : -1)).filter((i) => i >= 0)) expect(i).toBeLessThan(checkAt)
+    }
+    expect(checkAt).toBeLessThan(guardAt)
+    const firstUpload = names.findIndex((x) => x.startsWith('Deploy Web/PWA files to Hostico') || x.startsWith('Upload latest APK'))
+    expect(firstUpload).toBeGreaterThan(guardAt)
+    for (const s of all.slice(0, checkAt + 1)) expect(s).not.toMatch(/secrets\.FTP_/)
   })
 
   it('skips the Build (and so every test job) only on a confirmed reuse', () => {
@@ -612,10 +674,8 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     // CI fast plan 4: the Layer 1, 2 & 4 job likewise
     expect(UNIT).toContain('needs: reuse-tested-build')
     expect(UNIT).toContain("if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}")
-    // the tested artifacts of this run and of the reused run never share a name
-    for (const n of ['tested-web-dist', 'tested-android-release-apk']) {
-      expect(yml.split(`name: ${n}\n`).length - 1, n).toBe(1)
-    }
+    // CI fast plan 4a: no re-uploaded copies any more; a reused build is read from the PR run itself
+    expect(yml).not.toMatch(/tested-web-dist|tested-android-release-apk/)
   })
 
   it('records the commit an APK was built from, so the reuse job can check it', () => {
