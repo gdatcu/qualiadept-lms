@@ -123,6 +123,16 @@ function writeProgressOwner(storage, tag) {
   }
 }
 
+/**
+ * P2-3 item 10 (review #58): progress made while signed in as this account, before its first cloud read
+ * succeeded, has no tag yet; tag it, so another account that signs in here later never takes it in.
+ */
+function claimUntaggedProgress(storage, user) {
+  const tag = progressOwnerTag(user?.id)
+  if (!tag || readProgressOwner(storage)) return
+  if (hasAnyProgress(readLocalLearningState(resolveStorage(storage)))) writeProgressOwner(storage, tag)
+}
+
 /** P2-3 item 10: the progress on this device belongs to another account that signed in here before. */
 function heldByOtherAccount(storage, user) {
   const owner = readProgressOwner(storage)
@@ -488,13 +498,13 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
       }
 
       const merged = mergeLearningStates(localState, cloudState)
-      writeLocalLearningState(merged, storage)
+      writeLocalLearningState(merged, store)
 
       // Push back only if merging local added something cloud didn't have yet
       // P2-3: keptLessons = lessons from this device now saved in the account (0 if the push failed)
       let keptLessons = 0
       if (JSON.stringify(merged) !== JSON.stringify(cloudState)) {
-        const pushed = await pushLocalStateToCloud({ user, client, storage })
+        const pushed = await pushLocalStateToCloud({ user, client, storage: store })
         if (pushed?.ok) keptLessons = countNewLessons(localState, cloudState)
       } else {
         setSyncStatus('synced')
@@ -504,7 +514,7 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
 
     // First-time cloud sync for this user: upload existing local progress if present
     if (hasAnyProgress(localState)) {
-      const pushed = await pushLocalStateToCloud({ user, client, storage })
+      const pushed = await pushLocalStateToCloud({ user, client, storage: store })
       return { ...pushed, keptLessons: pushed?.ok ? countNewLessons(localState, null) : 0, replacedOtherAccount }
     }
 
@@ -531,6 +541,7 @@ export function scheduleCloudSync({ immediate = false, delayMs = 900, client } =
     clearTimeout(debounceTimer)
     debounceTimer = null
   }
+  claimUntaggedProgress(null, user)
 
   // P2-3 item 11: until this device has read the account's progress (the first read failed or is still
   // running), read and merge first; the merge is then uploaded, never this device's lessons alone
@@ -580,6 +591,8 @@ export async function prepareSignOut({ user = getAuthenticatedUser(), client = g
       clearTimeout(timer)
     }
   }
+  // not saved (offline, or the first read never succeeded): the progress stays, tagged with this account
+  if (!saved && user?.id) claimUntaggedProgress(store, user)
   // signed out from here on: a late progress event can no longer upload anything
   try {
     if (typeof window !== 'undefined') window.sessionStorage.removeItem('qualiadept_user')

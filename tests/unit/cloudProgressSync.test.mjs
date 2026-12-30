@@ -371,6 +371,54 @@ describe('cloudProgressSync — whose progress this device holds (P2-3 items 10,
     expect(SIGN_OUT_SAVE_TIMEOUT_MS).toBeLessThanOrEqual(5000)
   })
 
+  // review #58 should-fix: the first read failed, so the progress was never tagged
+  it('sign-out after a failed first read tags the progress, so another account never takes it', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ selectError: { message: 'Failed to fetch' } }) })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true }))
+    expect(readProgressOwner()).toBeNull()
+
+    expect(await prepareSignOut({ client: createMockSupabase() })).toEqual({ saved: false, cleared: false })
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L5]: true })
+
+    const client = createMockSupabase({ initialRow: null })
+    expect((await hydrateCloudProgress(B, { client })).replacedOtherAccount).toBe(true)
+    expect(client.upserts).toHaveLength(0)
+    expect(readLocalLearningState().completed_lessons).toEqual({})
+  })
+
+  it('a progress change while signed in tags untagged progress even if the read keeps failing', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    const failing = createMockSupabase({ selectError: { message: 'Failed to fetch' } })
+    await hydrateCloudProgress(A, { client: failing })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L5]: true }))
+    scheduleCloudSync({ immediate: true, client: failing })
+    for (let i = 0; i < 5; i++) await flush()
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+    expect(failing.upserts).toHaveLength(0)
+  })
+
+  // review #58 nit: the local copy is read after the cloud answers
+  it('keeps a lesson finished while the cloud read is still running', async () => {
+    let answer
+    const pending = new Promise((resolve) => { answer = resolve })
+    const upserts = []
+    const client = {
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: () => pending }) }),
+        upsert: async (payload) => { upserts.push(payload); return { error: null } }
+      })
+    }
+    const running = hydrateCloudProgress(A, { client })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L5]: true }))
+    answer({ data: { completed_lessons: { [L1]: true } }, error: null })
+    await running
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L5]: true })
+    expect(upserts[0].completed_lessons).toEqual({ [L1]: true, [L5]: true })
+  })
+
   it('a guest has nothing to save and keeps the progress on this device', async () => {
     window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
     const client = createMockSupabase()
