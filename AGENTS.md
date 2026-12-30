@@ -10,7 +10,9 @@ It is excluded from the VitePress build (`srcExclude` in `.vitepress/config.mjs`
 - CI: `.github/workflows/release-pipeline.yml` runs on pull requests to `main` and deploys `main` to Hostico over FTP.
 
 ## Your role: tester and reviewer only
-The code is written by the owner's other assistant. Your job is to **run the checks and review the diff**, then report.
+The code is written by the owner's other assistant. Your job is to **review the diff**, then report.
+
+**CI is the test of record.** GitHub Actions (`release-pipeline.yml`) runs every test layer on every pull request. Nothing is merged unless all of it is green on exactly the pull request's head commit, so do not run the same tests again here: it only tests the code twice (see "How to review a branch").
 
 Hard rules:
 1. **Do not change the repo.** No edits, commits, pushes, merges, rebases, branch deletions or force pushes, and no pull requests. Never touch `main`. If a fix is obvious, describe it in your report (file, line, what to change) instead of applying it.
@@ -24,21 +26,21 @@ Hard rules:
 ## Use the plan's usage carefully
 - Do what the prompt asks. Explore other files or suggest a refactor only when it is needed to explain a failure or a finding, and say why.
 - Start with `git diff --stat`, then read only the changed files.
-- Run the quick check unless the prompt says "full". Do not re-run steps that passed; if something fails, re-run only the failing test (`npx vitest run <file>` or `npx playwright test <file> -g "<name>"`).
+- Run no tests unless the prompt asks for one (see "How to review a branch"). When it does, run only that test, and do not re-run steps that passed.
 - Do not open the browser, use helpers or subagents, or start `/swarm` unless the prompt asks for a visual check.
 - Keep reports short, with only the relevant log lines.
 - If a failure is still unclear after 2 attempts, stop and report what you found.
 
-## How to test a branch
+## How to review a branch
 ```bash
-git fetch origin main <branch>
-git checkout <branch>             # reading a branch is fine
-bash scripts/check.sh             # quick: static audit, Vitest + coverage, security, npm audit, build + leak check, Playwright
-bash scripts/check.sh full        # also the lean mobile bundle (use when mobile or build code changed)
+git fetch --force --tags origin
+git checkout <branch>             # reading a branch is fine; confirm HEAD is the commit named in the prompt
+git diff --stat origin/main...HEAD
 git diff origin/main...HEAD       # the change to review
 ```
-- `scripts/agent-setup.sh` prepares a fresh machine (`.agents/environment.json` runs it automatically).
-- `scripts/check.sh` restores every tracked file afterwards, so the working tree stays clean.
+- **Do not run `scripts/agent-setup.sh` or `scripts/check.sh` by default.** CI (`release-pipeline.yml`, on every pull request) runs the static audit, Vitest + coverage, the static security tests, npm audit, the VitePress build with the premium leak check, the lean mobile bundle and Playwright e2e / offline / a11y / security on desktop and mobile (everything in `scripts/check.sh full`), plus the Android APK build and Appium.
+- One check exists only in `scripts/check.sh`: agent files (`AGENTS.md`, `.agents/`) must not reach the build output. When a diff touches `srcExclude` in `.vitepress/config.mjs` or adds agent files, check it by reading the config, and say so in the report.
+- Run something only when the prompt asks for it: to reproduce a CI failure (`bash scripts/agent-setup.sh` once, then only that test: `npx vitest run <file>` or `npx playwright test <file> -g "<name>"`). `bash scripts/check.sh [full]` stays available for that and restores every tracked file afterwards.
 - **The Android APK build and Appium tests run only in CI** (emulator, signing keys). Do not run them here.
 
 ## What to review
@@ -49,7 +51,7 @@ git diff origin/main...HEAD       # the change to review
 - **Security.** No Supabase service-role key or other secret in client code; changes to RLS policies, `supabase/` or `*.sql` are always at least `should-fix` until explained; no new `innerHTML =`, `eval`, third-party trackers or CDNs; `public/.htaccess` headers stay strict.
 - **Auth.** Kinde redirects and post-login routes stay on qualiadept.eu domains.
 - **Tone and names.** Sober and factual, no hype or emojis. The instructor's public name is "George Datcu".
-- **Tests.** New behaviour has a test. No test was weakened, skipped or given a lower coverage threshold to make it pass.
+- **Tests.** New behaviour has a test, and the test checks the right thing (read it; CI runs it). No test was weakened, skipped or given a lower coverage threshold to make it pass.
 
 ## How to report
 Post **one comment on the pull request** (if there is no PR yet, reply in the conversation). Keep it under about 60 lines and paste only the relevant log lines:
@@ -58,12 +60,10 @@ Post **one comment on the pull request** (if there is no PR yet, reply in the co
 ## Antigravity check: <branch> @ <short sha>
 Result: PASS | FAIL
 
-| Check | Result | Time |
-|---|---|---|
-(copy the summary printed by scripts/check.sh)
+Tests: not run here (CI runs every check on this commit), or what the prompt asked you to run, with its result
 
-### Failures
-1. <check>: exact error, file:line, likely cause, suggested fix
+### Failures (only when you ran something)
+1. <test>: exact error, file:line, likely cause, suggested fix
 
 ### Review findings
 1. [blocker | should-fix | nit] file:line: finding and suggested change
