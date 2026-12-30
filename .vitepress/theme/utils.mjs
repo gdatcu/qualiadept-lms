@@ -76,11 +76,11 @@ export function getAuthLang(to = '', pathname = '') {
  * WebView (the app also opens hosts outside capacitor.config allowNavigation in the system browser,
  * where the Kinde callback to https://localhost can't land). So Google and GitHub are switched on
  * only for the website's application, and the Android app uses its own Kinde application with the
- * email code only. Until that application exists, KINDE_APP_CLIENT_ID stays empty and the app keeps
- * the website's application (today's behaviour). Client IDs are public (PKCE, no secret).
+ * email code only (Kinde app "QualiAdept Android", callback/logout https://localhost, same ID-token
+ * property cursuri_accesibile as the website app). Client IDs are public (PKCE, no secret).
  */
 export const KINDE_WEB_CLIENT_ID = 'c101f3ba9cc843a9b65b250e146b995e';
-export const KINDE_APP_CLIENT_ID = '';
+export const KINDE_APP_CLIENT_ID = '0fe8cd07d6684c99ad06f2d349d975be'; // Kinde app "QualiAdept Android" (30 Dec 2026)
 
 /** Kinde client ID for this platform: the Android app's own application when set, else the website's. */
 export function kindeClientId(isNativeApp = false) {
