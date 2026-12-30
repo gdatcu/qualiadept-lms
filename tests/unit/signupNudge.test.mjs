@@ -92,7 +92,7 @@ describe('Layer 2 — P2-8 sign-up suggestion rules', () => {
     const readOnly = { getItem: () => null, setItem: () => { throw new Error('quota') } }
     expect(markNudgeShown('lesson_done', readOnly)).toBe(false)
     expect(claimSignupNudge('lesson_done', { localStorage: readOnly, document })).toBe(false)
-    expect(claimSignupNudge('lesson_done', undefined)).toBe(false)
+    expect(claimSignupNudge('lesson_done', null)).toBe(false)
   })
 
   it('a corrupt saved value counts as nothing shown', () => {
