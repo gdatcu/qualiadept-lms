@@ -585,6 +585,9 @@
         </div>
       </div>
 
+      <!-- P2-8: free-account suggestion right after a result (guests, once per browser) -->
+      <SignupNudge moment="istqb_result" :when="true" :lang="isEn ? 'en' : 'ro'" />
+
       <!-- Analytics Grid: Chapter Mastery + K-Level Accuracy -->
       <div class="analytics-grid">
         <section class="analytics-card">
@@ -700,6 +703,7 @@ import {
   evaluateExamSession
 } from '../istqb/istqbEngine.mjs'
 import BuyMeACoffeeCard from './BuyMeACoffeeCard.vue'
+import SignupNudge from './SignupNudge.vue'
 import { BUY_ME_A_COFFEE_URL, BUY_ME_A_COFFEE_SHOP_URL } from '../supportConfig.mjs'
 import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 

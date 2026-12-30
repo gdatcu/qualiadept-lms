@@ -20,6 +20,7 @@
     >
       {{ isDone ? (isEn ? '✓ Lesson completed' : '✓ Lecție finalizată') : (isEn ? 'Mark lesson as completed' : 'Marchează lecția ca finalizată') }}
     </button>
+    <SignupNudge moment="lesson_done" :when="justDone" :lang="isEn ? 'en' : 'ro'" />
   </section>
 
   <div v-else-if="show && part === 'extras'" class="lesson-extras" data-testid="lesson-extras">
@@ -44,6 +45,7 @@ import { useRoute } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
 import { getSyncState } from '../cloudProgressSync.mjs'
 import { BUY_ME_A_COFFEE_URL, LINKEDIN_PAGE_URL } from '../supportConfig.mjs'
+import SignupNudge from './SignupNudge.vue'
 
 const props = defineProps({
   part: { type: String, default: 'finish' }
@@ -52,6 +54,8 @@ const props = defineProps({
 const STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 const route = useRoute()
 const isDone = ref(false)
+// P2-8: true right after this lesson was marked done on this page (not when a finished lesson loads)
+const justDone = ref(false)
 const isAuthenticated = ref(false)
 const isNativeApp = ref(false)
 const coffeeUrl = BUY_ME_A_COFFEE_URL
@@ -87,8 +91,11 @@ function refresh() {
 }
 
 function onProgress(e) {
-  if (e?.detail && e.detail.key === lessonKey.value) isDone.value = Boolean(e.detail.done)
-  else refresh()
+  if (e?.detail && e.detail.key === lessonKey.value) {
+    const done = Boolean(e.detail.done)
+    justDone.value = done && !isDone.value
+    isDone.value = done
+  } else refresh()
 }
 
 function toggleDone() {
@@ -114,7 +121,10 @@ onUnmounted(() => {
   window.removeEventListener('qualiadept-cloud-synced', refresh)
 })
 
-watch(() => route.path, refresh)
+watch(() => route.path, () => {
+  justDone.value = false
+  refresh()
+})
 </script>
 
 <style scoped>
