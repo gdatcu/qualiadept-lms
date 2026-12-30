@@ -8,7 +8,7 @@
  *   1. the pushed commit is a merge commit whose second parent is the PR head, the PR head already
  *      contained main (so the PR run's test merge had the same tree) and the merge tree equals the
  *      PR head tree;
- *   2. a completed pull_request run of this workflow on that PR head, from this repository, passed,
+ *   2. the newest pull_request run of this workflow on that PR head, from this repository, passed,
  *      and in its latest attempt every test job passed (Build, every Playwright shard, Appium,
  *      release + policy check); the only other jobs are the ones that never run on a PR, skipped;
  *   3. its web-dist, android-release-apk and android-play-bundle artifacts still exist (the Play
@@ -42,21 +42,24 @@ export const REQUIRED_ARTIFACTS = ['web-dist', 'android-release-apk', 'android-p
 
 const timeout = (ms) => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined)
 
-/** The newest passing pull_request run of this workflow on the PR head, from this repository. */
+/**
+ * The NEWEST pull_request run of this workflow on the PR head, from this repository, and only if
+ * that newest run passed (PR #51 review nit: a newer run on the same commit, e.g. after a reopen,
+ * that failed or is still running must not let an older passing run be reused).
+ */
 export function pickSourceRun(runs, { repo, headSha }) {
-  const ok = (runs || []).filter(
+  const mine = (runs || []).filter(
     (r) =>
       r &&
       r.event === 'pull_request' &&
       r.head_sha === headSha &&
       r.path === WORKFLOW_PATH &&
       r.head_repository &&
-      r.head_repository.full_name === repo &&
-      r.status === 'completed' &&
-      r.conclusion === 'success'
+      r.head_repository.full_name === repo
   )
-  ok.sort((a, b) => b.run_number - a.run_number || b.id - a.id)
-  return ok[0] || null
+  mine.sort((a, b) => b.run_number - a.run_number || b.id - a.id)
+  const newest = mine[0]
+  return newest && newest.status === 'completed' && newest.conclusion === 'success' ? newest : null
 }
 
 /** Pure decision. Returns { reuse, reasons, run, buildNumber, versionRule }. */
@@ -169,7 +172,7 @@ export async function run({ env = process.env, fetchImpl = globalThis.fetch } = 
       const c = await api(`/compare/${mainBefore}...${head}?per_page=1`)
       facts.compare = { behind_by: c.behind_by, ahead_by: c.ahead_by }
       const runs = await api(
-        `/actions/workflows/${WORKFLOW_FILE}/runs?head_sha=${head}&event=pull_request&status=completed&per_page=30`
+        `/actions/workflows/${WORKFLOW_FILE}/runs?head_sha=${head}&event=pull_request&per_page=30`
       )
       facts.runs = runs.workflow_runs || []
       const src = pickSourceRun(facts.runs, { repo, headSha: head })

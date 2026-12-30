@@ -141,10 +141,27 @@ describe('reuse decision: same tree, same repository, a passing PR run', () => {
     expect(decideReuse(facts({ runs: [] })).reuse).toBe(false)
   })
 
-  it('picks the newest passing run of the PR head', () => {
+  it('picks the newest run of the PR head, and only if that newest run passed', () => {
     const older = prRun({ id: 8000, run_number: 340 })
+    expect(pickSourceRun([older, prRun()], { repo: REPO, headSha: HEAD }).id).toBe(9001)
+    // PR #51 review nit: a newer run on the same commit that failed or is still running wins
     const failed = prRun({ id: 9500, run_number: 360, conclusion: 'failure' })
-    expect(pickSourceRun([older, prRun(), failed], { repo: REPO, headSha: HEAD }).id).toBe(9001)
+    expect(pickSourceRun([older, prRun(), failed], { repo: REPO, headSha: HEAD })).toBeNull()
+    const running = prRun({ id: 9600, run_number: 361, status: 'in_progress', conclusion: null })
+    expect(pickSourceRun([prRun(), running], { repo: REPO, headSha: HEAD })).toBeNull()
+    expect(decideReuse(facts({ runs: [prRun(), running] })).reuse).toBe(false)
+    // runs of other workflows, events or forks don't count as "newer"
+    const fork = prRun({ id: 9700, run_number: 362, conclusion: 'failure', head_repository: { full_name: 'x/qualiadept-lms' } })
+    const other = prRun({ id: 9800, run_number: 363, conclusion: 'failure', path: '.github/workflows/ftp-deploy-dry-run.yml' })
+    expect(pickSourceRun([prRun(), fork, other], { repo: REPO, headSha: HEAD }).id).toBe(9001)
+  })
+
+  it('asks the API for every run of the PR head, not only the completed ones', async () => {
+    const { fetchImpl, calls } = fakeFetch()
+    await run({ env: ENV, fetchImpl })
+    const q = calls.find((u) => u.includes('/runs?head_sha='))
+    expect(q).toContain('event=pull_request')
+    expect(q).not.toContain('status=')
   })
 })
 
