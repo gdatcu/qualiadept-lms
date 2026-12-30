@@ -468,6 +468,9 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          # This job does not run the debug build, so it sets the wrapper's execute bit itself
+          # (PR #50 review nit; git already stores it as 100755)
+          chmod +x gradlew
           KEYSTORE_FILE="$(pwd)/app/release.keystore"
           if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
             echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_FILE}"
