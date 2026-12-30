@@ -24,10 +24,152 @@ concurrency:
 
 jobs:
   # ============================================================================
+  # TEST ONCE, SHIP WHAT WAS TESTED (CI fast plan 3/3, 30 Dec 2026)
+  # ============================================================================
+  # On a push to main (a PR merge) this job checks whether the PR's own pull_request run already
+  # built and tested this exact tree: same tree, every test job of that run passed, its artifacts
+  # still exist and its build number is above the live one. Only then it hands that run's site and
+  # APK to Deploy, and the Build and test jobs are skipped. In every other case (a fact missing, an
+  # API error, a failed or skipped job, expired artifacts, a lower build number, a failed download)
+  # the full pipeline runs exactly as before. The rules: scripts/ci-reuse-decision.mjs + its tests.
+  reuse-tested-build:
+    name: Reuse the PR's tested build? (main only)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The only job with more than the default read-only token (George, 30 Dec 2026, 18:08):
+    # actions: read lists the PR run's jobs and artifacts and downloads them. contents: read is
+    # the default anyway (checkout, commits, trees).
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      reuse: ${{ steps.confirm.outputs.reuse }}
+      source_run_id: ${{ steps.decide.outputs.source_run_id }}
+      public_images: ${{ steps.decide.outputs.public_images }}
+      public_pdfs: ${{ steps.decide.outputs.public_pdfs }}
+    steps:
+      # Only the decision script is needed: everything else comes from the GitHub API.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
+      - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/ci-reuse-decision.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/ci-reuse-decision.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Never fails on purpose: any missing fact or error prints why and answers "full pipeline"
+      - name: Decide - reuse the PR run's tested build, or run the full pipeline
+        id: decide
+        timeout-minutes: 3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci-reuse-decision.mjs
+
+      # The steps below are plumbing for the reuse path only. If one of them fails, nothing is
+      # reused: the confirm step answers "full pipeline" and Build and every test job run as before.
+      - name: Download the tested web dist from the PR run
+        id: get_web
+        if: steps.decide.outputs.reuse == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: tested/web-dist
+          run-id: ${{ steps.decide.outputs.source_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Download the tested release APK from the PR run
+        id: get_apk
+        if: steps.decide.outputs.reuse == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release-apk
+          path: tested/apk
+          run-id: ${{ steps.decide.outputs.source_run_id }}
+          github-token: ${{ github.token }}
+
+      # The APK must be exactly the PR run's build: its build number and the PR head commit
+      - name: Check the downloaded APK is the PR run's build
+        id: check_apk
+        if: steps.get_web.outcome == 'success' && steps.get_apk.outcome == 'success'
+        continue-on-error: true
+        env:
+          SOURCE_RUN_NUMBER: ${{ steps.decide.outputs.source_run_number }}
+          SOURCE_HEAD_SHA: ${{ steps.decide.outputs.source_head_sha }}
+        run: |
+          test -f tested/apk/qualiadept-lms-latest.apk
+          jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" \
+            '.buildNumber == $n and .commit == $c' tested/apk/apk-info.json
+
+      - name: Hand the tested web dist to Deploy
+        id: put_web
+        if: steps.check_apk.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-web-dist
+          path: tested/web-dist
+          include-hidden-files: true
+          retention-days: 3
+
+      - name: Hand the tested release APK to Deploy
+        id: put_apk
+        if: steps.put_web.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-android-release-apk
+          path: tested/apk
+          retention-days: 14
+
+      - name: Confirm - reuse only if every step above passed
+        id: confirm
+        env:
+          DECIDED: ${{ steps.decide.outputs.reuse }}
+          HANDED_OVER: ${{ steps.put_apk.outcome }}
+        run: |
+          if [ "$DECIDED" = "true" ] && [ "$HANDED_OVER" = "success" ]; then
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+            echo "Deploy ships the PR run's tested build; Build and the test jobs are skipped."
+          else
+            echo "reuse=false" >> "$GITHUB_OUTPUT"
+            echo "Full pipeline: decided=$DECIDED, hand-over=$HANDED_OVER"
+          fi
+
+  # ============================================================================
   # LAYERS 1, 2 & 4 (Static + Audit) + PRODUCTION BUILD
   # ============================================================================
   unit-integration-security:
     name: Layers 1, 2 & 4 Static + Build
+    # CI fast plan 3/3 (30 Dec 2026): skipped only when the reuse job confirmed that the PR's own run
+    # already built and tested this exact tree. On PRs the reuse job is skipped, so this always runs.
+    needs: reuse-tested-build
+    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     # CI hardening (30 Dec 2026): time limit per job (GitHub's default is 360 min; run #317 hung
     # 47 min at checkout). Measured max over runs #313-#342: 4.3 min.
@@ -97,9 +239,9 @@ jobs:
         timeout-minutes: 5
         run: npm run mobile:prepare
 
-      # CI fast plan 2/3 (30 Dec 2026): web-dist is ~865 MB, almost all of it images and PDFs that
-      # are already compressed, so zipping them again (default level 6) only costs CPU time on the
-      # critical path. Level 0 stores the files as they are; every byte still goes up and comes down.
+      # CI fast plan 3/3 (30 Dec 2026): default compression again. Level 0 (PR #50) made the upload
+      # faster (23-35 s -> 7-13 s) but the artifact grew 865 -> 1,124 MB and every download got
+      # slower and noisier (12-119 s, before 15-26 s), on the critical path of 3 jobs.
       - name: Upload production web dist artifact
         timeout-minutes: 5
         uses: actions/upload-artifact@v4
@@ -107,7 +249,6 @@ jobs:
           name: web-dist
           path: .vitepress/dist
           include-hidden-files: true
-          compression-level: 0
           retention-days: 3
 
       - name: Upload lean mobile dist artifact
@@ -124,6 +265,9 @@ jobs:
   playwright-e2e-offline-a11y-security:
     name: Layers 3 & 4 — Playwright E2E, Offline, A11y & Security (shard ${{ matrix.shard }}/2)
     needs: unit-integration-security
+    # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
+    # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
+    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 6.1 min (whole suite in one job)
     timeout-minutes: 20
@@ -222,6 +366,9 @@ jobs:
   android-apk-and-appium-e2e:
     name: Layer 5 — Android Debug APK & Appium E2E
     needs: unit-integration-security
+    # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
+    # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
+    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 5.9 min with the release builds (plus up to ~2 min when the
     # emulator cache misses and ~3 min of pauses if the Gradle build needs all 3 attempts)
@@ -393,6 +540,9 @@ jobs:
   android-release-and-play-bundle:
     name: Layer 5 — Android Signed Release APK, Play Bundle & Policy Check
     needs: unit-integration-security
+    # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
+    # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
+    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
     runs-on: ubuntu-latest
     # The two release builds took ~1 min in the Appium job (runs #336-#344); limit with room for
     # setup and ~6 min of pauses if both Gradle builds need all 3 attempts
@@ -577,6 +727,10 @@ jobs:
       # Staged only after the policy check above passed. Deploy uploads it only when the Appium,
       # Playwright and Build jobs passed too (it needs all of them).
       - name: Stage verified Release APK and generate apk-info.json
+        env:
+          # The commit the APK was built from: the PR head on a PR run (GITHUB_SHA is then GitHub's
+          # temporary test-merge commit), the pushed commit otherwise. The reuse job checks it.
+          APK_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           mkdir -p artifacts/apk
           cp android/app/build/outputs/apk/release/app-release.apk artifacts/apk/qualiadept-lms-latest.apk
@@ -605,13 +759,23 @@ jobs:
   deploy:
     name: Deploy Web/PWA & Latest APK to Hostico
     # Every test job: the Build job, both Playwright shards, the Appium job and the release
-    # builds with the bundle policy check (CI fast plan 2/3)
+    # builds with the bundle policy check (CI fast plan 2/3), and the reuse job (3/3)
     needs:
+      - reuse-tested-build
       - unit-integration-security
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
       - android-release-and-play-bundle
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Only on main, and only a tested build (CI fast plan 3/3): either the PR run's build, after the
+    # reuse job proved it is this exact tree with every test job of that run passed, or this run's
+    # own build, after every test job of this run passed.
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      ((needs.reuse-tested-build.result == 'success' && needs.reuse-tested-build.outputs.reuse == 'true') ||
+      (needs.unit-integration-security.result == 'success' &&
+      needs.playwright-e2e-offline-a11y-security.result == 'success' &&
+      needs.android-apk-and-appium-e2e.result == 'success' &&
+      needs.android-release-and-play-bundle.result == 'success')) }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 11 min (with the FTP-Deploy-Action fallback). A cut-off
     # upload is safe to re-run: the sync state file on the server is written last.
@@ -656,26 +820,29 @@ jobs:
         timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
+      # The reused PR build (handed over by the reuse job) or this run's own build
       - name: Download verified production web dist
         timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
-          name: web-dist
+          name: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && 'tested-web-dist' || 'web-dist' }}
           path: .vitepress/dist
 
       - name: Download verified latest Android APK
         timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
-          name: android-release-apk
+          name: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && 'tested-android-release-apk' || 'android-release-apk' }}
           path: artifacts/apk
 
       # Guard for the sparse checkout: before anything reaches Hostico, the site to upload (the
       # web-dist artifact, built from the Build job's FULL checkout) must have every image and PDF.
+      # On a reused build the counts come from the reuse job, counted in the merge commit's tree
+      # (the same files as `find -type f`); an empty count fails the guard.
       - name: Check the site to deploy has every image and PDF
         env:
-          PUBLIC_IMAGES: ${{ needs.unit-integration-security.outputs.public_images }}
-          PUBLIC_PDFS: ${{ needs.unit-integration-security.outputs.public_pdfs }}
+          PUBLIC_IMAGES: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && needs.reuse-tested-build.outputs.public_images || needs.unit-integration-security.outputs.public_images }}
+          PUBLIC_PDFS: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && needs.reuse-tested-build.outputs.public_pdfs || needs.unit-integration-security.outputs.public_pdfs }}
         run: |
           fail=0
           for kind in images pdfs; do

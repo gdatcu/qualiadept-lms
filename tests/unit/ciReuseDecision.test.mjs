@@ -1,0 +1,278 @@
+// @vitest-environment node
+// CI fast plan 3/3 (30 Dec 2026): on a push to main, Deploy ships the artifacts the PR's own run
+// built and tested only when that is provably the same, fully tested build. These tests pin every
+// rule of scripts/ci-reuse-decision.mjs: no deploy of a reused build unless every test job of the
+// source run passed, the tree is identical, the artifacts exist and the build number goes up.
+import { describe, it, expect } from 'vitest'
+import {
+  decideReuse,
+  pickSourceRun,
+  run,
+  REQUIRED_TEST_JOBS,
+  NOT_RUN_ON_PRS,
+  REQUIRED_ARTIFACTS,
+  WORKFLOW_PATH,
+  LIVE_VERSION_URL
+} from '../../scripts/ci-reuse-decision.mjs'
+
+const REPO = 'gdatcu/qualiadept-lms'
+const MAIN_BEFORE = 'a'.repeat(40)
+const HEAD = 'b'.repeat(40)
+const MERGE = 'c'.repeat(40)
+const TREE = 't'.repeat(40)
+
+const prRun = (over = {}) => ({
+  id: 9001,
+  run_number: 350,
+  event: 'pull_request',
+  head_sha: HEAD,
+  path: WORKFLOW_PATH,
+  head_repository: { full_name: REPO },
+  status: 'completed',
+  conclusion: 'success',
+  html_url: 'https://github.com/gdatcu/qualiadept-lms/actions/runs/9001',
+  ...over
+})
+const passedJobs = () => [
+  ...REQUIRED_TEST_JOBS.map((name) => ({ name, status: 'completed', conclusion: 'success' })),
+  ...NOT_RUN_ON_PRS.map((name) => ({ name, status: 'completed', conclusion: 'skipped' }))
+]
+const arts = () => REQUIRED_ARTIFACTS.map((name) => ({ name, expired: false }))
+
+const facts = (over = {}) => ({
+  repo: REPO,
+  merge: { sha: MERGE, tree: TREE, parents: [MAIN_BEFORE, HEAD] },
+  prHead: { sha: HEAD, tree: TREE },
+  compare: { behind_by: 0, ahead_by: 1 },
+  runs: [prRun()],
+  jobs: { 9001: passedJobs() },
+  artifacts: { 9001: arts() },
+  live: { buildNumber: 347 },
+  counts: { images: 2241, pdfs: 209 },
+  ...over
+})
+
+describe('reuse decision: the happy path', () => {
+  it('reuses a fully tested PR build of the identical tree with a higher build number', () => {
+    const d = decideReuse(facts())
+    expect(d.reasons).toEqual([])
+    expect(d.reuse).toBe(true)
+    expect(d.run.id).toBe(9001)
+    expect(d.buildNumber).toBe(350)
+    expect(d.versionRule).toBe('live')
+  })
+
+  it('lists every test job of the pipeline, one per Playwright shard', () => {
+    expect(REQUIRED_TEST_JOBS).toHaveLength(5)
+    expect(REQUIRED_TEST_JOBS.filter((n) => n.includes('Playwright'))).toHaveLength(2)
+    expect(REQUIRED_ARTIFACTS).toEqual(['web-dist', 'android-release-apk', 'android-play-bundle'])
+    expect(LIVE_VERSION_URL).toBe('https://qualiadept.eu/downloads/app/apk-info.json')
+  })
+})
+
+describe('reuse decision: no deploy unless every test job of the source run passed', () => {
+  for (const name of REQUIRED_TEST_JOBS) {
+    for (const conclusion of ['failure', 'cancelled', 'skipped', 'timed_out', null]) {
+      it(`refuses when "${name}" is ${conclusion}`, () => {
+        const jobs = passedJobs().map((j) => (j.name === name ? { ...j, conclusion, status: conclusion ? 'completed' : 'in_progress' } : j))
+        const d = decideReuse(facts({ jobs: { 9001: jobs } }))
+        expect(d.reuse).toBe(false)
+        expect(d.reasons.join('\n')).toContain(name)
+      })
+    }
+    it(`refuses when "${name}" is missing or there twice`, () => {
+      const without = passedJobs().filter((j) => j.name !== name)
+      expect(decideReuse(facts({ jobs: { 9001: without } })).reuse).toBe(false)
+      const twice = [...passedJobs(), { name, status: 'completed', conclusion: 'success' }]
+      expect(decideReuse(facts({ jobs: { 9001: twice } })).reuse).toBe(false)
+    })
+  }
+
+  it('refuses an unknown job (a new test job the list does not know yet)', () => {
+    const jobs = [...passedJobs(), { name: 'Layer 6 — Something new', status: 'completed', conclusion: 'success' }]
+    expect(decideReuse(facts({ jobs: { 9001: jobs } })).reuse).toBe(false)
+  })
+
+  it('refuses when the deploy or reuse job ran in the source run', () => {
+    for (const name of NOT_RUN_ON_PRS) {
+      const jobs = passedJobs().map((j) => (j.name === name ? { ...j, conclusion: 'success' } : j))
+      expect(decideReuse(facts({ jobs: { 9001: jobs } })).reuse, name).toBe(false)
+    }
+  })
+
+  it('refuses when there are no jobs at all', () => {
+    expect(decideReuse(facts({ jobs: {} })).reuse).toBe(false)
+  })
+})
+
+describe('reuse decision: same tree, same repository, a passing PR run', () => {
+  it('refuses a commit that is not a two-parent merge (squash, rebase, direct push)', () => {
+    expect(decideReuse(facts({ merge: { sha: MERGE, tree: TREE, parents: [MAIN_BEFORE] } })).reuse).toBe(false)
+    expect(decideReuse(facts({ merge: { sha: MERGE, tree: TREE, parents: [] } })).reuse).toBe(false)
+  })
+
+  it('refuses when the merge tree differs from the PR head tree', () => {
+    expect(decideReuse(facts({ prHead: { sha: HEAD, tree: 'd'.repeat(40) } })).reuse).toBe(false)
+  })
+
+  it('refuses when the PR head did not contain main (the PR run tested another tree)', () => {
+    expect(decideReuse(facts({ compare: { behind_by: 1, ahead_by: 1 } })).reuse).toBe(false)
+    expect(decideReuse(facts({ compare: undefined })).reuse).toBe(false)
+  })
+
+  it('refuses when the PR head is not the second parent', () => {
+    expect(decideReuse(facts({ prHead: { sha: 'e'.repeat(40), tree: TREE } })).reuse).toBe(false)
+  })
+
+  it('refuses a failed, unfinished, forked, non-PR or other-workflow run', () => {
+    for (const over of [
+      { conclusion: 'failure' },
+      { conclusion: 'cancelled' },
+      { status: 'in_progress', conclusion: null },
+      { head_repository: { full_name: 'someone/qualiadept-lms' } },
+      { head_repository: null },
+      { event: 'push' },
+      { event: 'workflow_dispatch' },
+      { head_sha: 'e'.repeat(40) },
+      { path: '.github/workflows/ftp-deploy-dry-run.yml' }
+    ]) {
+      expect(decideReuse(facts({ runs: [prRun(over)] })).reuse, JSON.stringify(over)).toBe(false)
+    }
+    expect(decideReuse(facts({ runs: [] })).reuse).toBe(false)
+  })
+
+  it('picks the newest passing run of the PR head', () => {
+    const older = prRun({ id: 8000, run_number: 340 })
+    const failed = prRun({ id: 9500, run_number: 360, conclusion: 'failure' })
+    expect(pickSourceRun([older, prRun(), failed], { repo: REPO, headSha: HEAD }).id).toBe(9001)
+  })
+})
+
+describe('reuse decision: artifacts and build number', () => {
+  for (const name of REQUIRED_ARTIFACTS) {
+    it(`refuses when ${name} is missing or expired`, () => {
+      const missing = arts().filter((a) => a.name !== name)
+      expect(decideReuse(facts({ artifacts: { 9001: missing } })).reuse).toBe(false)
+      const expired = arts().map((a) => (a.name === name ? { ...a, expired: true } : a))
+      expect(decideReuse(facts({ artifacts: { 9001: expired } })).reuse).toBe(false)
+    })
+  }
+
+  it('refuses a build number equal to or below the live one', () => {
+    expect(decideReuse(facts({ live: { buildNumber: 350 } })).reuse).toBe(false)
+    expect(decideReuse(facts({ live: { buildNumber: 351 } })).reuse).toBe(false)
+    expect(decideReuse(facts({ live: { buildNumber: 349 } })).reuse).toBe(true)
+  })
+
+  it('when the live file is unreadable, needs a build number above every earlier main run', () => {
+    expect(decideReuse(facts({ live: null, earlierMainRunNumbers: [347, 344] })).reuse).toBe(true)
+    expect(decideReuse(facts({ live: null, earlierMainRunNumbers: [347, 344] })).versionRule).toBe('github')
+    expect(decideReuse(facts({ live: null, earlierMainRunNumbers: [350] })).reuse).toBe(false)
+    expect(decideReuse(facts({ live: null, earlierMainRunNumbers: [352, 347] })).reuse).toBe(false)
+    expect(decideReuse(facts({ live: null, earlierMainRunNumbers: [] })).reuse).toBe(false)
+    expect(decideReuse(facts({ live: { buildNumber: '347' } })).versionRule).toBe('github')
+  })
+
+  it('refuses when the image or PDF count of the tree is unknown or zero', () => {
+    expect(decideReuse(facts({ counts: { images: 0, pdfs: 209 } })).reuse).toBe(false)
+    expect(decideReuse(facts({ counts: { images: 2241 } })).reuse).toBe(false)
+    expect(decideReuse(facts({ counts: undefined })).reuse).toBe(false)
+  })
+})
+
+// A fake GitHub API + live site, to run the whole collection the way the workflow does
+function fakeFetch({ live = { buildNumber: 347, commit: 'cdba1ba8e9f3' }, failOn = null, mainRuns = [] } = {}) {
+  const calls = []
+  const tree = (entries, truncated = false) => ({ tree: entries, truncated })
+  const routes = {
+    [`/git/commits/${MERGE}`]: { tree: { sha: TREE }, parents: [{ sha: MAIN_BEFORE }, { sha: HEAD }] },
+    [`/git/commits/${HEAD}`]: { tree: { sha: TREE }, parents: [{ sha: MAIN_BEFORE }] },
+    [`/compare/${MAIN_BEFORE}...${HEAD}`]: { behind_by: 0, ahead_by: 1 },
+    '/actions/workflows/release-pipeline.yml/runs?head_sha': { workflow_runs: [prRun()] },
+    '/actions/workflows/release-pipeline.yml/runs?branch=main': { workflow_runs: mainRuns },
+    '/actions/runs/9001/jobs': { jobs: passedJobs() },
+    '/actions/runs/9001/artifacts': { artifacts: arts() },
+    [`/git/trees/${TREE}`]: tree([{ path: 'public', type: 'tree', sha: 'p'.repeat(40) }]),
+    [`/git/trees/${'p'.repeat(40)}`]: tree([
+      { path: 'images', type: 'tree', sha: 'i'.repeat(40) },
+      { path: 'pdfs', type: 'tree', sha: 'f'.repeat(40) }
+    ]),
+    [`/git/trees/${'i'.repeat(40)}`]: tree([
+      { path: 'a.png', type: 'blob', mode: '100644' },
+      { path: 'sub', type: 'tree', mode: '040000' },
+      { path: 'sub/b.png', type: 'blob', mode: '100644' },
+      { path: 'link.png', type: 'blob', mode: '120000' }
+    ]),
+    [`/git/trees/${'f'.repeat(40)}`]: tree([{ path: 'x.pdf', type: 'blob', mode: '100644' }])
+  }
+  const fetchImpl = async (url) => {
+    calls.push(url)
+    const ok = (body) => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) })
+    if (url.startsWith(LIVE_VERSION_URL)) {
+      if (live === 'html') return { ok: true, status: 200, text: async () => '<html>challenge</html>' }
+      return live ? ok(live) : { ok: false, status: 403, text: async () => '' }
+    }
+    const p = url.replace('https://api.github.com/repos/' + REPO, '')
+    if (failOn && p.startsWith(failOn)) return { ok: false, status: 500, json: async () => ({}) }
+    const key = Object.keys(routes).find((k) => p === k || p.startsWith(k + '?') || p.startsWith(k))
+    if (!key) return { ok: false, status: 404, json: async () => ({}) }
+    return ok(routes[key])
+  }
+  return { fetchImpl, calls }
+}
+
+const ENV = {
+  GITHUB_REPOSITORY: REPO,
+  GITHUB_SHA: MERGE,
+  GITHUB_EVENT_NAME: 'push',
+  GITHUB_REF: 'refs/heads/main',
+  GITHUB_TOKEN: 'test-token',
+  GITHUB_RUN_ID: '123',
+  GITHUB_RUN_NUMBER: '352'
+}
+
+describe('reuse decision: collecting the facts', () => {
+  it('collects everything and reuses, counting files like `find -type f` (no symlinks)', async () => {
+    const { fetchImpl } = fakeFetch()
+    const r = await run({ env: ENV, fetchImpl })
+    expect(r.reasons).toEqual([])
+    expect(r.reuse).toBe(true)
+    expect(r.facts.counts).toEqual({ images: 2, pdfs: 1 })
+    expect(r.facts.live.buildNumber).toBe(347)
+  })
+
+  it('falls back to the earlier main runs when the live site blocks the runner', async () => {
+    const mainRuns = [
+      { run_number: 347, event: 'push', head_repository: { full_name: REPO } },
+      { run_number: 352, event: 'push', head_repository: { full_name: REPO } }, // this run
+      { run_number: 999, event: 'pull_request', head_repository: { full_name: REPO } }
+    ]
+    for (const live of [null, 'html']) {
+      const { fetchImpl } = fakeFetch({ live, mainRuns })
+      const r = await run({ env: ENV, fetchImpl })
+      expect(r.facts.earlierMainRunNumbers).toEqual([347])
+      expect(r.reuse).toBe(true)
+      expect(r.versionRule).toBe('github')
+    }
+  })
+
+  it('never throws: an API error means the full pipeline', async () => {
+    for (const failOn of ['/git/commits', '/compare', '/actions/workflows', '/actions/runs/9001/jobs', '/actions/runs/9001/artifacts', '/git/trees']) {
+      const { fetchImpl } = fakeFetch({ failOn })
+      const r = await run({ env: ENV, fetchImpl })
+      expect(r.reuse, failOn).toBe(false)
+      expect(r.reasons.join(' '), failOn).toContain('could not collect the facts')
+    }
+    const r = await run({ env: ENV, fetchImpl: async () => { throw new Error('network down') } })
+    expect(r.reuse).toBe(false)
+  })
+
+  it('does nothing outside a push to main', async () => {
+    const { fetchImpl, calls } = fakeFetch()
+    for (const over of [{ GITHUB_EVENT_NAME: 'pull_request' }, { GITHUB_EVENT_NAME: 'workflow_dispatch' }, { GITHUB_REF: 'refs/heads/feat/x' }]) {
+      const r = await run({ env: { ...ENV, ...over }, fetchImpl })
+      expect(r.reuse).toBe(false)
+    }
+    expect(calls).toEqual([])
+  })
+})
