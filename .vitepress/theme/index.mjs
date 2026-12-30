@@ -24,7 +24,7 @@ import CloudAuthModal from './components/CloudAuthModal.vue'
 import AndroidAppDownloadCard from './components/AndroidAppDownloadCard.vue'
 import AndroidAutoUpdateBanner from './components/AndroidAutoUpdateBanner.vue'
 import AccountScreenMenu from './components/AccountScreenMenu.vue'
-import { getSyncState, hydrateCloudProgress, resetSyncMemory } from './cloudProgressSync.mjs'
+import { getSyncState, hydrateCloudProgress, resetSyncMemory, prepareSignOut } from './cloudProgressSync.mjs'
 import { afterLoginMessage } from './learnerProgress.mjs'
 import { consumeMigratedLocalStorage } from './localStorageMigration.mjs'
 import { setSupabaseAccessTokenProvider } from './supabase.mjs'
@@ -392,7 +392,9 @@ export default {
                         pathname: window.location.pathname,
                         kindeClient: kinde,
                         showToastFn: showToast,
-                        router
+                        router,
+                        // P2-3 item 10: sign-out saves the progress to the account, then removes it from this device
+                        beforeSignOut: () => prepareSignOut()
                     })
                 }
             } catch (error) {
