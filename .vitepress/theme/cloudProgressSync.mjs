@@ -10,11 +10,13 @@
  * Design Guarantees:
  *  - Anonymous visitors stay 100% frictionless & local-first (no prompts, zero network blocking).
  *  - On Kinde login, cloud state and pre-login local state are cleanly merged (union/dedupe) so no progress is lost.
- *  - Post-login mutations debounce-upsert silently in the background.
+ *  - Post-login mutations debounce-upsert silently in the background, only after the account's progress was read (P2-3 item 11).
+ *  - Each device remembers whose progress it holds; sign-out saves it and removes it from the device (P2-3 item 10).
  *  - If offline or if the Supabase table is not provisioned yet, degrades gracefully with zero UI errors.
  */
 
 import { getSupabaseClient } from './supabase.mjs'
+import { LAST_LESSON_KEY } from './learnerProgress.mjs'
 
 export const LESSONS_STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 export const ISTQB_STORAGE_KEY = 'qualiadept_istqb_simulator_v1'
@@ -23,11 +25,16 @@ export const CHALLENGE_CENTRAL_KEY = 'qa_python_progress'
 export const CHALLENGE_CODE_PREFIX = 'qa_py_code_'
 export const CHALLENGE_STATUS_PREFIX = 'qa_py_status_'
 export const CLOUD_TABLE = 'user_learning_state'
+// P2-3 item 10 (30 Dec 2026): whose progress this device holds, as a short one-way tag (never the account id)
+export const PROGRESS_OWNER_KEY = 'qualiadept_progress_owner_v1'
+// P2-3 item 10: at sign-out, wait at most this long for the last save before Kinde's logout
+export const SIGN_OUT_SAVE_TIMEOUT_MS = 4000
 
 let currentSyncStatus = 'guest' // 'guest' | 'idle' | 'syncing' | 'synced' | 'offline'
 let lastSyncedAt = null
 let debounceTimer = null
 let hasHydratedUserId = null
+let hydrateInFlight = null // P2-3 item 11: { id, promise }, one cloud read per account at a time
 
 /**
  * Return currently authenticated Kinde user stored in sessionStorage (or null for guests)
@@ -70,6 +77,67 @@ function setSyncStatus(status) {
       detail: getSyncState()
     }))
   }
+}
+
+function resolveStorage(storage) {
+  if (storage) return storage
+  try {
+    return typeof window !== 'undefined' ? window.localStorage : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * P2-3 item 10: a short one-way tag of the account id (FNV-1a, 32 bits). It only tells apart the accounts
+ * that signed in on one device; the account id itself is never written to localStorage.
+ */
+export function progressOwnerTag(userId) {
+  const s = userId == null ? '' : String(userId).trim()
+  if (!s) return null
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return 'u' + h.toString(16).padStart(8, '0')
+}
+
+export function readProgressOwner(storage) {
+  const s = resolveStorage(storage)
+  try {
+    const v = s ? s.getItem(PROGRESS_OWNER_KEY) : null
+    return typeof v === 'string' && v ? v : null
+  } catch {
+    return null
+  }
+}
+
+function writeProgressOwner(storage, tag) {
+  const s = resolveStorage(storage)
+  if (!s || !tag) return
+  try {
+    s.setItem(PROGRESS_OWNER_KEY, tag)
+  } catch {
+    // storage full or blocked: the push guard below still refuses another account's data
+  }
+}
+
+/**
+ * P2-3 item 10 (review #58): progress made while signed in as this account, before its first cloud read
+ * succeeded, has no tag yet; tag it, so another account that signs in here later never takes it in.
+ */
+function claimUntaggedProgress(storage, user) {
+  const tag = progressOwnerTag(user?.id)
+  if (!tag || readProgressOwner(storage)) return
+  if (hasAnyProgress(readLocalLearningState(resolveStorage(storage)))) writeProgressOwner(storage, tag)
+}
+
+/** P2-3 item 10: the progress on this device belongs to another account that signed in here before. */
+function heldByOtherAccount(storage, user) {
+  const owner = readProgressOwner(storage)
+  const tag = progressOwnerTag(user?.id)
+  return Boolean(owner && tag && owner !== tag)
 }
 
 function safeJsonParse(raw, fallback) {
@@ -284,7 +352,33 @@ export function writeLocalLearningState(state, storage = typeof window !== 'unde
 }
 
 /**
- * Push current authoritative local learning state to Supabase for the authenticated Kinde user
+ * P2-3 item 10: removes the learning progress from this device: the 4 synced domains, the challenge
+ * code/status keys, the last lesson opened and the owner tag. Returns false if storage failed.
+ */
+export function clearLocalLearningState(storage) {
+  const s = resolveStorage(storage)
+  if (!s) return false
+  try {
+    const keys = [LESSONS_STORAGE_KEY, ISTQB_STORAGE_KEY, BOOKMARKS_STORAGE_KEY, CHALLENGE_CENTRAL_KEY, LAST_LESSON_KEY, PROGRESS_OWNER_KEY]
+    for (let i = 0; i < s.length; i++) {
+      const key = s.key(i)
+      if (key && (key.startsWith(CHALLENGE_CODE_PREFIX) || key.startsWith(CHALLENGE_STATUS_PREFIX))) keys.push(key)
+    }
+    for (const key of keys) s.removeItem(key)
+  } catch {
+    return false
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('qualiadept-progress-updated', { detail: { cleared: true } }))
+  }
+  return true
+}
+
+/**
+ * Push current authoritative local learning state to Supabase for the authenticated Kinde user.
+ * P2-3 item 11: only after this device has read the account's progress (hydrateCloudProgress): the
+ * upsert replaces the whole row, so a device that never loaded it would overwrite the account's lessons.
+ * P2-3 item 10: never uploads progress that belongs to another account.
  */
 export async function pushLocalStateToCloud({ user = getAuthenticatedUser(), client = getSupabaseClient(), storage } = {}) {
   if (!user?.id) {
@@ -295,6 +389,8 @@ export async function pushLocalStateToCloud({ user = getAuthenticatedUser(), cli
     setSyncStatus('offline')
     return { ok: false, reason: 'no_client' }
   }
+  if (hasHydratedUserId !== user.id) return { ok: false, reason: 'not_loaded' }
+  if (heldByOtherAccount(storage, user)) return { ok: false, reason: 'other_account' }
 
   setSyncStatus('syncing')
   const state = readLocalLearningState(storage)
@@ -339,8 +435,22 @@ function countNewLessons(localState, cloudState) {
  * Called once after Kinde authenticates a user.
  * Pulls cloud progress, merges with local pre-login progress, hydrates localStorage,
  * and pushes back if local had newer/un-synced progress.
+ * P2-3 item 11: a second call for the same account while the first is still reading gets the same answer.
  */
-export async function hydrateCloudProgress(user = getAuthenticatedUser(), { client = getSupabaseClient(), storage, force = false } = {}) {
+export function hydrateCloudProgress(user = getAuthenticatedUser(), options = {}) {
+  if (user?.id && !options?.force && hydrateInFlight && hydrateInFlight.id === user.id) return hydrateInFlight.promise
+  const promise = loadAccountProgress(user, options)
+  if (user?.id) {
+    const entry = { id: user.id, promise }
+    hydrateInFlight = entry
+    promise.finally(() => {
+      if (hydrateInFlight === entry) hydrateInFlight = null
+    }).catch(() => {})
+  }
+  return promise
+}
+
+async function loadAccountProgress(user, { client = getSupabaseClient(), storage, force = false } = {}) {
   if (!user?.id) {
     hasHydratedUserId = null
     setSyncStatus('guest')
@@ -355,7 +465,7 @@ export async function hydrateCloudProgress(user = getAuthenticatedUser(), { clie
   }
 
   setSyncStatus('syncing')
-  const localState = readLocalLearningState(storage)
+  const store = resolveStorage(storage)
 
   try {
     const { data, error } = await client
@@ -371,6 +481,14 @@ export async function hydrateCloudProgress(user = getAuthenticatedUser(), { clie
 
     hasHydratedUserId = user.id
 
+    // P2-3 item 10: progress left here by another account (its sign-out could not save and remove it)
+    // is dropped, never merged into this account
+    const replacedOtherAccount = heldByOtherAccount(store, user)
+    if (replacedOtherAccount) clearLocalLearningState(store)
+    writeProgressOwner(store, progressOwnerTag(user.id))
+    // read after the cloud answered, so a lesson finished on this page meanwhile is kept
+    const localState = readLocalLearningState(store)
+
     if (data) {
       const cloudState = {
         completed_lessons: data.completed_lessons || {},
@@ -380,28 +498,28 @@ export async function hydrateCloudProgress(user = getAuthenticatedUser(), { clie
       }
 
       const merged = mergeLearningStates(localState, cloudState)
-      writeLocalLearningState(merged, storage)
+      writeLocalLearningState(merged, store)
 
       // Push back only if merging local added something cloud didn't have yet
       // P2-3: keptLessons = lessons from this device now saved in the account (0 if the push failed)
       let keptLessons = 0
       if (JSON.stringify(merged) !== JSON.stringify(cloudState)) {
-        const pushed = await pushLocalStateToCloud({ user, client, storage })
+        const pushed = await pushLocalStateToCloud({ user, client, storage: store })
         if (pushed?.ok) keptLessons = countNewLessons(localState, cloudState)
       } else {
         setSyncStatus('synced')
       }
-      return { ok: true, merged, fromCloud: true, keptLessons }
+      return { ok: true, merged, fromCloud: true, keptLessons, replacedOtherAccount }
     }
 
     // First-time cloud sync for this user: upload existing local progress if present
     if (hasAnyProgress(localState)) {
-      const pushed = await pushLocalStateToCloud({ user, client, storage })
-      return { ...pushed, keptLessons: pushed?.ok ? countNewLessons(localState, null) : 0 }
+      const pushed = await pushLocalStateToCloud({ user, client, storage: store })
+      return { ...pushed, keptLessons: pushed?.ok ? countNewLessons(localState, null) : 0, replacedOtherAccount }
     }
 
     setSyncStatus('synced')
-    return { ok: true, merged: localState, fromCloud: false }
+    return { ok: true, merged: localState, fromCloud: false, replacedOtherAccount }
   } catch (err) {
     setSyncStatus('offline')
     return { ok: false, error: err }
@@ -412,7 +530,7 @@ export async function hydrateCloudProgress(user = getAuthenticatedUser(), { clie
  * Schedule a debounced background upsert whenever the authenticated user modifies progress.
  * Safe no-op for guests.
  */
-export function scheduleCloudSync({ immediate = false, delayMs = 900 } = {}) {
+export function scheduleCloudSync({ immediate = false, delayMs = 900, client } = {}) {
   const user = getAuthenticatedUser()
   if (!user?.id) {
     currentSyncStatus = 'guest'
@@ -423,16 +541,65 @@ export function scheduleCloudSync({ immediate = false, delayMs = 900 } = {}) {
     clearTimeout(debounceTimer)
     debounceTimer = null
   }
+  claimUntaggedProgress(null, user)
+
+  // P2-3 item 11: until this device has read the account's progress (the first read failed or is still
+  // running), read and merge first; the merge is then uploaded, never this device's lessons alone
+  const opts = client ? { user, client } : { user }
+  const run = () => {
+    const job = hasHydratedUserId === user.id
+      ? pushLocalStateToCloud(opts)
+      : hydrateCloudProgress(user, client ? { client } : {})
+    return Promise.resolve(job).catch(() => {})
+  }
 
   if (immediate) {
-    pushLocalStateToCloud({ user }).catch(() => {})
+    run()
     return
   }
 
   debounceTimer = setTimeout(() => {
     debounceTimer = null
-    pushLocalStateToCloud({ user }).catch(() => {})
+    run()
   }, delayMs)
+}
+
+/**
+ * P2-3 item 10 (sign-out, e.g. on a shared lab PC): saves the latest progress to the account, then removes
+ * it from this device, so the next person (a guest or another account) starts clean. If the save fails or
+ * takes longer than SIGN_OUT_SAVE_TIMEOUT_MS, the progress stays here, tagged with its account: nothing is
+ * lost, and another account that signs in here never takes it in (hydrateCloudProgress drops it).
+ */
+export async function prepareSignOut({ user = getAuthenticatedUser(), client = getSupabaseClient(), storage, timeoutMs = SIGN_OUT_SAVE_TIMEOUT_MS } = {}) {
+  if (debounceTimer) {
+    clearTimeout(debounceTimer)
+    debounceTimer = null
+  }
+  const store = resolveStorage(storage)
+  let saved = false
+  if (user?.id) {
+    let timer = null
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ ok: false, reason: 'timeout' }), timeoutMs)
+    })
+    try {
+      const res = await Promise.race([pushLocalStateToCloud({ user, client, storage: store }), timeout])
+      saved = Boolean(res?.ok)
+    } catch {
+      saved = false
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+  // not saved (offline, or the first read never succeeded): the progress stays, tagged with this account
+  if (!saved && user?.id) claimUntaggedProgress(store, user)
+  // signed out from here on: a late progress event can no longer upload anything
+  try {
+    if (typeof window !== 'undefined') window.sessionStorage.removeItem('qualiadept_user')
+  } catch {}
+  resetSyncMemory()
+  const cleared = saved ? clearLocalLearningState(store) : false
+  return { saved, cleared }
 }
 
 /**
@@ -444,6 +611,7 @@ export function resetSyncMemory() {
     debounceTimer = null
   }
   hasHydratedUserId = null
+  hydrateInFlight = null
   currentSyncStatus = 'guest'
   lastSyncedAt = null
 }

@@ -5,6 +5,13 @@ import {
   BOOKMARKS_STORAGE_KEY,
   CHALLENGE_CENTRAL_KEY,
   CHALLENGE_CODE_PREFIX,
+  CHALLENGE_STATUS_PREFIX,
+  PROGRESS_OWNER_KEY,
+  SIGN_OUT_SAVE_TIMEOUT_MS,
+  progressOwnerTag,
+  readProgressOwner,
+  prepareSignOut,
+  scheduleCloudSync,
   readLocalLearningState,
   writeLocalLearningState,
   mergeLearningStates,
@@ -13,6 +20,7 @@ import {
   resetSyncMemory,
   getSyncState
 } from '../../.vitepress/theme/cloudProgressSync.mjs'
+import { LAST_LESSON_KEY } from '../../.vitepress/theme/learnerProgress.mjs'
 
 function createMockSupabase({ initialRow = null, selectError = null, upsertError = null } = {}) {
   const upserts = []
@@ -203,5 +211,219 @@ describe('cloudProgressSync — Unified Kinde + Supabase Learning State', () => 
     expect(res.ok).toBe(false)
     expect(res.reason).toBe('guest')
     expect(mockClient.upserts).toHaveLength(0)
+  })
+})
+
+// P2-3 items 10 + 11 (30 Dec 2026): a shared device never mixes two accounts' progress, and a device that
+// has not read the account's progress yet never overwrites it
+describe('cloudProgressSync — whose progress this device holds (P2-3 items 10, 11)', () => {
+  const A = { id: 'kp_account_a', email: 'a@example.com' }
+  const B = { id: 'kp_account_b', email: 'b@example.com' }
+  const L1 = '/sessions/masterclass-qa-manual/session-1'
+  const L2 = '/sessions/masterclass-qa-manual/session-2'
+  const L5 = '/sessions/python-for-testing/session-5'
+  const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.sessionStorage.clear()
+    resetSyncMemory()
+  })
+
+  it('tags the device with a short one-way tag, never the account id or e-mail', async () => {
+    expect(progressOwnerTag('kp_account_a')).toMatch(/^u[0-9a-f]{8}$/)
+    expect(progressOwnerTag('kp_account_a')).toBe(progressOwnerTag(' kp_account_a '))
+    expect(progressOwnerTag('kp_account_a')).not.toBe(progressOwnerTag('kp_account_b'))
+    expect(progressOwnerTag('')).toBeNull()
+    expect(progressOwnerTag(null)).toBeNull()
+
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: null }) })
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const value = window.localStorage.getItem(window.localStorage.key(i))
+      expect(value).not.toContain(A.id)
+      expect(value).not.toContain(A.email)
+    }
+  })
+
+  it('still keeps guest progress in the account that signs in (item 6 unchanged)', async () => {
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L2]: true } } })
+    const res = await hydrateCloudProgress(A, { client })
+    expect(res.keptLessons).toBe(1)
+    expect(res.replacedOtherAccount).toBe(false)
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L1]: true, [L2]: true })
+  })
+
+  it("another account signing in never takes in the previous account's progress", async () => {
+    // account A's progress was left on this device (its sign-out could not save it)
+    window.localStorage.setItem(PROGRESS_OWNER_KEY, progressOwnerTag(A.id))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true }))
+    window.localStorage.setItem(CHALLENGE_CENTRAL_KEY, JSON.stringify({ py_a: { passed: true } }))
+    window.localStorage.setItem(CHALLENGE_CODE_PREFIX + 'py_a', 'print("a")')
+    window.localStorage.setItem(CHALLENGE_STATUS_PREFIX + 'py_a', '{"passed":true}')
+    window.localStorage.setItem(LAST_LESSON_KEY, L5)
+
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L2]: true } } })
+    const res = await hydrateCloudProgress(B, { client })
+
+    expect(res.ok).toBe(true)
+    expect(res.replacedOtherAccount).toBe(true)
+    expect(res.keptLessons).toBe(0)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true })
+    expect(window.localStorage.getItem(CHALLENGE_CODE_PREFIX + 'py_a')).toBeNull()
+    expect(window.localStorage.getItem(CHALLENGE_STATUS_PREFIX + 'py_a')).toBeNull()
+    expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBeNull()
+    expect(readProgressOwner()).toBe(progressOwnerTag(B.id))
+    for (const u of client.upserts) {
+      expect(u.payload.completed_lessons[L1]).toBeUndefined()
+      expect(u.payload.completed_lessons[L5]).toBeUndefined()
+    }
+  })
+
+  it("never uploads another account's progress", async () => {
+    await hydrateCloudProgress(B, { client: createMockSupabase({ initialRow: null }) })
+    window.localStorage.setItem(PROGRESS_OWNER_KEY, progressOwnerTag(A.id))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    const client = createMockSupabase()
+    expect(await pushLocalStateToCloud({ user: B, client })).toMatchObject({ ok: false, reason: 'other_account' })
+    expect(client.upserts).toHaveLength(0)
+  })
+
+  it("never uploads before the account's progress was read (a failed first read cannot overwrite it)", async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L5]: true }))
+    const failing = createMockSupabase({ selectError: { message: 'Failed to fetch' } })
+    expect((await hydrateCloudProgress(A, { client: failing })).ok).toBe(false)
+
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L1]: true, [L2]: true } } })
+    expect(await pushLocalStateToCloud({ user: A, client })).toMatchObject({ ok: false, reason: 'not_loaded' })
+    expect(client.upserts).toHaveLength(0)
+  })
+
+  it('a later progress change reads and merges first, then uploads the merge', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ selectError: { message: 'Failed to fetch' } }) })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L5]: true }))
+
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L1]: true, [L2]: true } } })
+    scheduleCloudSync({ immediate: true, client })
+    for (let i = 0; i < 5; i++) await flush()
+
+    expect(client.upserts).toHaveLength(1)
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L1]: true, [L2]: true, [L5]: true })
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L2]: true, [L5]: true })
+  })
+
+  it('reads the account once when two reads start together', async () => {
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L1]: true } } })
+    const [r1, r2] = await Promise.all([hydrateCloudProgress(A, { client }), hydrateCloudProgress(A, { client })])
+    expect(r1).toBe(r2)
+    expect(client.from).toHaveBeenCalledTimes(1)
+  })
+
+  it('sign-out saves the progress to the account, then removes it from this device', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L2]: true } } })
+    await hydrateCloudProgress(A, { client })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L2]: true, [L5]: true }))
+    window.localStorage.setItem(CHALLENGE_CODE_PREFIX + 'py_1', 'x = 1')
+    window.localStorage.setItem(LAST_LESSON_KEY, L5)
+    window.localStorage.setItem('qa_post_logout_path', '/ro/')
+
+    expect(await prepareSignOut({ client })).toEqual({ saved: true, cleared: true })
+    const last = client.upserts[client.upserts.length - 1].payload
+    expect(last.completed_lessons).toEqual({ [L1]: true, [L2]: true, [L5]: true })
+    expect(last.challenge_progress.codeSnippets.py_1).toBe('x = 1')
+    for (const k of [LESSONS_STORAGE_KEY, ISTQB_STORAGE_KEY, BOOKMARKS_STORAGE_KEY, CHALLENGE_CENTRAL_KEY, CHALLENGE_CODE_PREFIX + 'py_1', LAST_LESSON_KEY, PROGRESS_OWNER_KEY]) {
+      expect(window.localStorage.getItem(k)).toBeNull()
+    }
+    // other site settings stay (the page to return to after Kinde's logout)
+    expect(window.localStorage.getItem('qa_post_logout_path')).toBe('/ro/')
+    expect(window.sessionStorage.getItem('qualiadept_user')).toBeNull()
+    expect(getSyncState().isAuthenticated).toBe(false)
+  })
+
+  it('sign-out keeps the progress here when the save fails, and another account still never takes it', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: { completed_lessons: { [L1]: true } } }) })
+    expect(await prepareSignOut({ client: createMockSupabase({ upsertError: { message: 'down' } }) })).toEqual({ saved: false, cleared: false })
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true })
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+
+    const client = createMockSupabase({ initialRow: null })
+    const resB = await hydrateCloudProgress(B, { client })
+    expect(resB.replacedOtherAccount).toBe(true)
+    expect(client.upserts).toHaveLength(0)
+    expect(readLocalLearningState().completed_lessons).toEqual({})
+  })
+
+  it('sign-out waits at most the time limit for the save', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: { completed_lessons: { [L1]: true } } }) })
+    const hanging = { from: () => ({ upsert: () => new Promise(() => {}) }) }
+    expect(await prepareSignOut({ client: hanging, timeoutMs: 20 })).toEqual({ saved: false, cleared: false })
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true })
+    expect(SIGN_OUT_SAVE_TIMEOUT_MS).toBeLessThanOrEqual(5000)
+  })
+
+  // review #58 should-fix: the first read failed, so the progress was never tagged
+  it('sign-out after a failed first read tags the progress, so another account never takes it', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ selectError: { message: 'Failed to fetch' } }) })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true }))
+    expect(readProgressOwner()).toBeNull()
+
+    expect(await prepareSignOut({ client: createMockSupabase() })).toEqual({ saved: false, cleared: false })
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L5]: true })
+
+    const client = createMockSupabase({ initialRow: null })
+    expect((await hydrateCloudProgress(B, { client })).replacedOtherAccount).toBe(true)
+    expect(client.upserts).toHaveLength(0)
+    expect(readLocalLearningState().completed_lessons).toEqual({})
+  })
+
+  it('a progress change while signed in tags untagged progress even if the read keeps failing', async () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    const failing = createMockSupabase({ selectError: { message: 'Failed to fetch' } })
+    await hydrateCloudProgress(A, { client: failing })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L5]: true }))
+    scheduleCloudSync({ immediate: true, client: failing })
+    for (let i = 0; i < 5; i++) await flush()
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+    expect(failing.upserts).toHaveLength(0)
+  })
+
+  // review #58 nit: the local copy is read after the cloud answers
+  it('keeps a lesson finished while the cloud read is still running', async () => {
+    let answer
+    const pending = new Promise((resolve) => { answer = resolve })
+    const upserts = []
+    const client = {
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: () => pending }) }),
+        upsert: async (payload) => { upserts.push(payload); return { error: null } }
+      })
+    }
+    const running = hydrateCloudProgress(A, { client })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L5]: true }))
+    answer({ data: { completed_lessons: { [L1]: true } }, error: null })
+    await running
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L5]: true })
+    expect(upserts[0].completed_lessons).toEqual({ [L1]: true, [L5]: true })
+  })
+
+  it('a guest has nothing to save and keeps the progress on this device', async () => {
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    const client = createMockSupabase()
+    expect(await prepareSignOut({ client })).toEqual({ saved: false, cleared: false })
+    expect(client.upserts).toHaveLength(0)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true })
   })
 })

@@ -430,7 +430,7 @@ export function updateTranslationLinks({ pathname = '/', doc = typeof document !
 /**
  * Handle Route Guard Logic
  */
-export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathname = '/', kindeClient, showToastFn = showToast, router }) {
+export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathname = '/', kindeClient, showToastFn = showToast, router, beforeSignOut }) {
     const cleanTo = normalizePath(to);
 
     // Only intercept if `to` is a broken naive route that needs rewriting
@@ -464,6 +464,12 @@ export async function handleRouteGuard({ to, isAuth, cursuriPermise = '', pathna
                 }
                 if (typeof document !== 'undefined') document.documentElement.classList.remove('qa-signed-in')
             } catch {}
+            // P2-3 item 10: save the progress to the account and remove it from this device (prepareSignOut)
+            if (typeof beforeSignOut === 'function') {
+                try {
+                    await beforeSignOut();
+                } catch {}
+            }
             if (kindeClient?.logout) await kindeClient.logout();
         } else {
             const authOptions = kindeAuthOptions(to, pathname);
