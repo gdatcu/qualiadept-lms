@@ -146,7 +146,8 @@ onUnmounted(() => {
   color: var(--qa-ink-3, #5B6A85);
 }
 /* Never for signed-in learners, also before Kinde answers (early class, P2-3) */
-:global(html.qa-signed-in) .qa-signup-nudge {
+/* The whole selector stays inside :global(): ":global(x) .y" would compile to "x" alone and hide the page */
+:global(html.qa-signed-in .qa-signup-nudge) {
   display: none !important;
 }
 @media (max-width: 640px) {

@@ -14,6 +14,7 @@ import {
   nudgeSignupHref
 } from '../../.vitepress/theme/signupNudge.mjs'
 import { normalizeSource } from '../../.vitepress/theme/analytics.mjs'
+import { compileStyle } from 'vue/compiler-sfc'
 
 const ROOT = process.cwd()
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8')
@@ -152,9 +153,21 @@ describe('Layer 2 — P2-8 wiring and "never blocking"', () => {
     const vue = read(`${COMPONENTS}/SignupNudge.vue`)
     expect(vue).toContain('role="status"')
     expect(vue).not.toMatch(/aria-modal|role="dialog"|backdrop|position:\s*fixed|teleport|\.focus\(/i)
-    expect(vue).toContain(':global(html.qa-signed-in) .qa-signup-nudge')
+    expect(vue).toContain(':global(html.qa-signed-in .qa-signup-nudge)')
     expect(vue).toContain('@media print')
     expect(vue).toContain('data-testid="signup-nudge-later"')
+  })
+
+  it('the compiled CSS hides only the card for signed-in learners, never the page', () => {
+    const vue = read(`${COMPONENTS}/SignupNudge.vue`)
+    const source = vue.slice(vue.indexOf('<style scoped>') + '<style scoped>'.length, vue.indexOf('</style>'))
+    const { code, errors } = compileStyle({ source, id: 'data-v-test', scoped: true, filename: 'SignupNudge.vue' })
+    expect(errors).toEqual([])
+    expect(code).toMatch(/html\.qa-signed-in \.qa-signup-nudge\s*\{\s*display: none !important;/)
+    // every rule that mentions qa-signed-in must target the card, not the page
+    for (const sel of code.match(/[^{}]*qa-signed-in[^{}]*(?=\{)/g) || []) {
+      expect(sel).toContain('.qa-signup-nudge')
+    }
   })
 
   it('privacy §2 still holds: guest settings stay only in the browser', () => {
