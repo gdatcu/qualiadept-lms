@@ -3,22 +3,66 @@ import assert from 'node:assert/strict'
 const APP_ID = 'eu.qualiadept.lms'
 const WEBVIEW_PREFIX = `WEBVIEW_${APP_ID}`
 
-async function switchToWebView() {
-  let webviewContext = null
-  await browser.waitUntil(
-    async () => {
-      const contexts = await browser.getContexts()
-      webviewContext = contexts.find((ctx) => ctx.includes(WEBVIEW_PREFIX) || ctx.startsWith('WEBVIEW_'))
-      return Boolean(webviewContext)
-    },
-    {
-      timeout: 30000,
-      interval: 500,
-      timeoutMsg: `Expected WebView context (${WEBVIEW_PREFIX}) to become available`
+// Appium app state "running in the foreground"
+const APP_STATE_FOREGROUND = 4
+// At most this many restarts of the app while waiting for its WebView (see switchToWebView)
+const MAX_APP_RESTARTS = 2
+
+async function appState() {
+  try {
+    return await browser.queryAppState(APP_ID)
+  } catch {
+    try {
+      return await browser.execute('mobile: queryAppState', { appId: APP_ID })
+    } catch {
+      return null
     }
+  }
+}
+
+// CI flake, runs #300 (25 Dec 2026) and #305 (27 Dec): right after a cold emulator boot the
+// WebView context was listed, but switching to it failed with "Failed to get PID for
+// eu.qualiadept.lms" and then "No such context found": the app process had died during its first
+// launch, so from then on only NATIVE_APP was listed and waiting for the context alone could never
+// succeed. Now the whole switch (find the context, switch, a first call inside the WebView) is
+// tried again until it works, and if the app is not in the foreground it is started again, at most
+// MAX_APP_RESTARTS times, each one logged. An app that cannot open its WebView still fails here,
+// and no assertion of the tests below is ever retried.
+async function switchToWebView({ timeout = 60000 } = {}) {
+  const deadline = Date.now() + timeout
+  let restarts = 0
+  let lastError = 'no WEBVIEW context listed'
+  while (Date.now() < deadline) {
+    try {
+      const contexts = (await browser.getContexts()).map((ctx) => (typeof ctx === 'string' ? ctx : ctx.id))
+      const webviewContext =
+        contexts.find((ctx) => ctx.includes(WEBVIEW_PREFIX)) || contexts.find((ctx) => ctx.startsWith('WEBVIEW_'))
+      if (webviewContext) {
+        await browser.switchContext(webviewContext)
+        // The first call inside the WebView proves the switch reached a live page
+        await browser.getUrl()
+        return webviewContext
+      }
+      lastError = `no WEBVIEW context listed (contexts: ${contexts.join(', ')})`
+    } catch (err) {
+      lastError = String((err && err.message) || err).split('\n')[0]
+      await browser.switchContext('NATIVE_APP').catch(() => {})
+    }
+    const state = await appState()
+    if (state !== null && state !== APP_STATE_FOREGROUND && restarts < MAX_APP_RESTARTS) {
+      restarts++
+      console.warn(
+        `[Layer 5] ${APP_ID} is not in the foreground (app state ${state}; ${lastError}): ` +
+          `starting it again (${restarts}/${MAX_APP_RESTARTS})`
+      )
+      await browser.activateApp(APP_ID)
+    }
+    await browser.pause(1000)
+  }
+  throw new Error(
+    `Expected WebView context (${WEBVIEW_PREFIX}) to become available within ${timeout / 1000} s; ` +
+      `last error: ${lastError}; app restarted ${restarts} time(s)`
   )
-  await browser.switchContext(webviewContext)
-  return webviewContext
 }
 
 async function waitForHomeReady() {

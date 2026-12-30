@@ -29,13 +29,27 @@ jobs:
   unit-integration-security:
     name: Layers 1, 2 & 4 Static + Build
     runs-on: ubuntu-latest
+    # CI hardening (30 Dec 2026): time limit per job (GitHub's default is 360 min; run #317 hung
+    # 47 min at checkout). Measured max over runs #313-#342: 4.3 min.
+    timeout-minutes: 15
     outputs:
       # Counted from this job's FULL checkout; the deploy job checks the site it uploads has them all
       public_images: ${{ steps.public_counts.outputs.images }}
       public_pdfs: ${{ steps.public_counts.outputs.pdfs }}
     steps:
       # Full checkout on purpose: the site is built here, with every image and PDF in public/.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
       - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         uses: actions/checkout@v4
 
       - name: Count the images and PDFs in public/ (for the deploy guard)
@@ -54,29 +68,37 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
       - name: Layer 1 — Static Syntax, Markdown & Asset Link Audit
+        timeout-minutes: 5
         run: npm run test:layer1
 
       - name: Layer 1 & 2 — Unit, Data Integrity & Component Integration Tests + Coverage
+        timeout-minutes: 5
         run: npm run test:coverage
 
       - name: Layer 4 — Static Security & .htaccess Header Audit
+        timeout-minutes: 5
         run: npm run test:security
 
       - name: Layer 4 — Production Dependency Security Audit
+        timeout-minutes: 5
         run: npm audit --omit=dev --audit-level=high
 
       - name: Build production VitePress site
+        timeout-minutes: 8
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
         run: npm run docs:build
 
       - name: Prepare lean Capacitor mobile web bundle
+        timeout-minutes: 5
         run: npm run mobile:prepare
 
       - name: Upload production web dist artifact
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: web-dist
@@ -85,6 +107,7 @@ jobs:
           retention-days: 3
 
       - name: Upload lean mobile dist artifact
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: mobile-dist
@@ -98,11 +121,30 @@ jobs:
     name: Layers 3 & 4 — Playwright E2E, Offline, A11y & Security
     needs: unit-integration-security
     runs-on: ubuntu-latest
+    # Measured max over runs #313-#342: 6.1 min
+    timeout-minutes: 20
     steps:
       # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
       # public/pdfs (~960 MB of the ~1 GB repo): it tests the built site from the web-dist artifact.
       # The Build job keeps the FULL checkout, so the built site still has every file.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
       - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
@@ -118,9 +160,11 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
       - name: Download production web dist
+        timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
           name: web-dist
@@ -142,9 +186,11 @@ jobs:
           key: playwright-${{ steps.pw_meta.outputs.image }}-${{ steps.pw_meta.outputs.version }}-chromium
 
       - name: Install Playwright Chromium
+        timeout-minutes: 8
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright E2E, Offline, Accessibility & Security Suites (Desktop + Mobile)
+        timeout-minutes: 10
         run: npm run test:e2e
 
       - name: Upload Playwright report on failure
@@ -162,6 +208,9 @@ jobs:
     name: Layer 5 — Android APK Build & Appium E2E
     needs: unit-integration-security
     runs-on: ubuntu-latest
+    # Measured max over runs #313-#342: 5.9 min (plus up to ~2 min when the emulator cache misses
+    # and ~9 min of pauses if every Gradle build needs all 3 attempts)
+    timeout-minutes: 30
     env:
       # Gradle retries transient repository errors (HTTP 429/5xx, timeouts) itself, but the default
       # backoff (125 ms) is too short for a rate limit: 5 retries starting at 2 s (doubling)
@@ -170,7 +219,24 @@ jobs:
       # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
       # public/pdfs (~960 MB of the ~1 GB repo): it builds the app from the mobile-dist artifact.
       # The Build job keeps the FULL checkout, so the built site still has every file.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
       - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
@@ -194,18 +260,22 @@ jobs:
           cache: gradle
 
       - name: Install dependencies
+        timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
       - name: Download lean mobile dist
+        timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
           name: mobile-dist
           path: .vitepress/mobile-dist
 
       - name: Sync Capacitor Android project
+        timeout-minutes: 5
         run: npx cap sync android
 
       - name: Build Debug APK (for Appium WebView E2E)
+        timeout-minutes: 15
         working-directory: android
         run: |
           chmod +x gradlew
@@ -221,6 +291,7 @@ jobs:
           exit 1
 
       - name: Build Signed Release APK (for Hostico distribution)
+        timeout-minutes: 15
         working-directory: android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -268,6 +339,7 @@ jobs:
           exit 1
 
       - name: Build Google Play bundle (.aab, no in-app updater)
+        timeout-minutes: 15
         id: play_bundle
         working-directory: android
         env:
@@ -311,6 +383,7 @@ jobs:
           exit 1
 
       - name: Check the Google Play bundle has no in-app updater
+        timeout-minutes: 5
         working-directory: android/app/build/outputs
         run: |
           AAB=bundle/play/app-play.aab
@@ -329,10 +402,30 @@ jobs:
           ls -l "$AAB" "$APK"
           echo "Play bundle: no REQUEST_INSTALL_PACKAGES, no updater. Website APK: updater present."
 
+      # CI hardening (30 Dec 2026): installing tools from the npm registry is plumbing, not a test.
+      # Run #322 failed here with ETARGET ("No matching version found for @appium/http-server@^1.1.0":
+      # a just-published dependency the registry did not serve yet). Up to 3 attempts with growing
+      # pauses; a retry asks the registry for fresh metadata and starts the driver install clean.
       - name: Install Appium & UiAutomator2 driver
+        timeout-minutes: 10
         run: |
-          npm install -g appium
-          appium driver install uiautomator2
+          for attempt in 1 2 3; do
+            FRESH=""
+            if [ "$attempt" -gt 1 ]; then
+              FRESH="--prefer-online"
+              appium driver uninstall uiautomator2 >/dev/null 2>&1 || true
+            fi
+            if npm install -g appium --no-audit --no-fund $FRESH && appium driver install uiautomator2; then
+              echo "Appium $(appium --version) with the UiAutomator2 driver installed (attempt $attempt/3)"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Appium install failed (attempt $attempt/3), retrying in $((attempt * 30)) s"
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Appium install failed after 3 attempts"
+          exit 1
 
       - name: Enable KVM permissions for Android Emulator
         run: |
@@ -361,6 +454,7 @@ jobs:
           key: avd-api34-google_apis-x86_64-pixel_6-${{ steps.runner_image.outputs.image }}-v1
 
       - name: Create a clean emulator snapshot for the cache (cache miss only, no tests)
+        timeout-minutes: 15
         if: steps.avd_cache.outputs.cache-hit != 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -374,6 +468,7 @@ jobs:
           script: echo "Clean emulator snapshot created for the cache."
 
       - name: Run Layer 5 Native Android Appium E2E on Emulator
+        timeout-minutes: 10
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -392,6 +487,7 @@ jobs:
           node scripts/generate-apk-metadata.mjs
 
       - name: Upload verified Android Release APK artifact
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: android-release-apk
@@ -399,6 +495,7 @@ jobs:
           retention-days: 14
 
       - name: Upload Google Play bundle artifact (signed with the upload key)
+        timeout-minutes: 5
         if: steps.play_bundle.outputs.signed == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -417,11 +514,31 @@ jobs:
       - android-apk-and-appium-e2e
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # Measured max over runs #313-#342: 11 min (with the FTP-Deploy-Action fallback). A cut-off
+    # upload is safe to re-run: the sync state file on the server is written last.
+    timeout-minutes: 45
     steps:
       # CI speed-up (29 Dec 2026): sparse checkout. This job never reads public/images or
       # public/pdfs (~960 MB of the ~1 GB repo): it uploads the web-dist artifact and the APK artifact.
       # The Build job keeps the FULL checkout, so the built site still has every file.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
       - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/public/pdfs/
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
@@ -437,15 +554,18 @@ jobs:
           cache: npm
 
       - name: Install dependencies (for Hostico APK FTP cleanup & upload)
+        timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
       - name: Download verified production web dist
+        timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
           name: web-dist
           path: .vitepress/dist
 
       - name: Download verified latest Android APK
+        timeout-minutes: 5
         uses: actions/download-artifact@v4
         with:
           name: android-release-apk
@@ -501,6 +621,7 @@ jobs:
       # A uses: step cannot loop, so the upload is tried up to 3 times; the sync state file
       # on the server makes a retry upload only what is still missing.
       - name: Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 1/3)
+        timeout-minutes: 15
         id: ftp_try1
         if: steps.ftp_fast.outcome == 'failure'
         continue-on-error: true
@@ -525,6 +646,7 @@ jobs:
           sleep 60
 
       - name: Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 2/3)
+        timeout-minutes: 15
         id: ftp_try2
         if: steps.ftp_try1.outcome == 'failure'
         continue-on-error: true
@@ -549,6 +671,7 @@ jobs:
           sleep 120
 
       - name: Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 3/3)
+        timeout-minutes: 15
         if: steps.ftp_try1.outcome == 'failure' && steps.ftp_try2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
@@ -565,6 +688,7 @@ jobs:
             downloads/app/**
 
       - name: Upload latest APK & remove all old APKs on Hostico
+        timeout-minutes: 10
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}

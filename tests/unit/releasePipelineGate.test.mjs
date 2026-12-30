@@ -3,7 +3,8 @@
 // use the built site, caches for tools only), but no quality layer may go. This test fails if a
 // test step, the deploy gate, the FTP excludes, the Build job's full checkout, the deploy
 // image/PDF guard or the "tools only" rule for caches disappear. Part 2: the parallel FTP
-// upload must stay first, with the 3 FTP-Deploy-Action attempts as its fallback.
+// upload must stay first, with the 3 FTP-Deploy-Action attempts as its fallback. Hardening
+// (30 Dec 2026): every job and slow step keeps a time limit, and only plumbing is retried.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -233,5 +234,157 @@ describe('release pipeline: caches hold tools only', () => {
       for (const v of ['api-level: 34', 'target: google_apis', 'arch: x86_64', 'profile: pixel_6']) expect(s, v).toContain(v)
     }
     expect(ANDROID.indexOf('Create a clean emulator snapshot')).toBeLessThan(ANDROID.indexOf('Run Layer 5 Native Android Appium E2E'))
+  })
+})
+
+// CI hardening (30 Dec 2026): run #317 hung 47 min at "Checkout repository" (no time limit; GitHub's
+// default is 360 min) and runs #300, #305 and #322 failed on Appium plumbing. Every job and slow step
+// now has a time limit, and only network/plumbing steps are retried: the checkout (a second try only
+// when the first one failed or hung) and the Appium + driver install. A test is never retried,
+// never allowed to fail and never skipped.
+describe('release pipeline: time limits, and retries only for plumbing', () => {
+  const JOBS = { BUILD, E2E, ANDROID, DEPLOY }
+  const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
+  const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
+  const stepLimit = (s) => {
+    const m = s.match(/^ {8}timeout-minutes: (\d+)\s*$/m)
+    return m ? Number(m[1]) : null
+  }
+  const jobLimit = (block) => {
+    const m = block.match(/^ {4}timeout-minutes: (\d+)\s*$/m)
+    return m ? Number(m[1]) : null
+  }
+  const TEST_STEPS = [
+    [BUILD, 'Layer 1 — Static Syntax'],
+    [BUILD, 'Layer 1 & 2 — Unit'],
+    [BUILD, 'Layer 4 — Static Security'],
+    [BUILD, 'Layer 4 — Production Dependency'],
+    [E2E, 'Run Playwright E2E'],
+    [ANDROID, 'Check the Google Play bundle has no in-app updater'],
+    [ANDROID, 'Run Layer 5 Native Android Appium E2E on Emulator']
+  ]
+
+  it('has exactly the four jobs, each with a time limit of at most 60 minutes', () => {
+    const ids = yml
+      .slice(yml.indexOf('\njobs:\n'))
+      .split('\n')
+      .filter((l) => /^ {2}[A-Za-z0-9_-]+:\s*$/.test(l))
+      .map((l) => l.trim().slice(0, -1))
+    expect(ids).toEqual(['unit-integration-security', 'playwright-e2e-offline-a11y-security', 'android-apk-and-appium-e2e', 'deploy'])
+    for (const [name, block] of Object.entries(JOBS)) {
+      const limit = jobLimit(block)
+      expect(limit, name).not.toBeNull()
+      expect(limit, name).toBeGreaterThanOrEqual(10)
+      expect(limit, name).toBeLessThanOrEqual(60)
+    }
+  })
+
+  it('gives every test, build, install and upload step its own time limit, below the job limit', () => {
+    const limited = [
+      ...TEST_STEPS,
+      [BUILD, 'Install dependencies'],
+      [BUILD, 'Build production VitePress site'],
+      [E2E, 'Install dependencies'],
+      [E2E, 'Install Playwright Chromium'],
+      [ANDROID, 'Install dependencies'],
+      [ANDROID, 'Build Debug APK'],
+      [ANDROID, 'Build Signed Release APK'],
+      [ANDROID, 'Build Google Play bundle'],
+      [ANDROID, 'Install Appium & UiAutomator2 driver'],
+      [ANDROID, 'Create a clean emulator snapshot'],
+      [DEPLOY, 'Install dependencies'],
+      [DEPLOY, 'Upload latest APK']
+    ]
+    for (const [block, name] of limited) {
+      const limit = stepLimit(step(block, name))
+      expect(limit, name).not.toBeNull()
+      expect(limit, name).toBeLessThan(jobLimit(block))
+    }
+    for (const s of steps(DEPLOY).filter((x) => stepName(x).startsWith('Deploy Web/PWA files to Hostico'))) {
+      expect(stepLimit(s), stepName(s)).not.toBeNull()
+    }
+  })
+
+  it('retries the checkout once, only when the first try failed or hung, with the same settings', () => {
+    const settings = (s) => s.split('\n').filter((l) => /^ {8}(uses|with):| {10}\S/.test(l)).join('\n')
+    for (const [name, block] of Object.entries(JOBS)) {
+      const all = steps(block)
+      const at = all.map(stepName).map((n, i) => (n.startsWith('Checkout repository') ? i : -1)).filter((i) => i >= 0)
+      expect(at.length, name).toBe(2)
+      expect(at[1], name).toBe(at[0] + 1)
+      const [first, retry] = [all[at[0]], all[at[1]]]
+      expect(stepName(first), name).toBe('Checkout repository')
+      expect(first, name).toMatch(/^ {8}id: checkout\s*$/m)
+      expect(first, name).toContain('continue-on-error: true')
+      expect(stepLimit(first), name).toBeLessThanOrEqual(10)
+      expect(retry, name).toContain("if: steps.checkout.outcome == 'failure'")
+      expect(retry, name).not.toContain('continue-on-error')
+      expect(stepLimit(retry), name).toBeLessThanOrEqual(10)
+      expect(settings(retry), name).toBe(settings(first))
+      expect(settings(first), name).toContain('uses: actions/checkout@')
+    }
+  })
+
+  it('lets only plumbing steps fail without failing the job', () => {
+    const allowed = new Set([
+      'Checkout repository',
+      'Deploy Web/PWA files to Hostico (parallel FTP, changed files only)',
+      'Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 1/3)',
+      'Deploy Web/PWA files to Hostico (FTP-Deploy-Action fallback, attempt 2/3)'
+    ])
+    for (const block of Object.values(JOBS)) {
+      for (const s of steps(block).filter((x) => /^ {8}continue-on-error:/m.test(x))) {
+        expect(allowed.has(stepName(s)), stepName(s)).toBe(true)
+      }
+    }
+  })
+
+  it('never retries a test', () => {
+    for (const [block, name] of TEST_STEPS) {
+      // comment lines are left out: the comment above the next step belongs to this chunk
+      const code = step(block, name).split('\n').filter((l) => !/^\s*#/.test(l)).join('\n')
+      expect(code, name).not.toMatch(/for attempt|while |until |retry|retries/i)
+    }
+    // The Appium script runs the suite once, at the top level (not inside a loop)
+    const script = fs.readFileSync(path.join(process.cwd(), 'scripts/run-appium-ci.sh'), 'utf8')
+    const runs = script.split('\n').filter((l) => l.includes('npm run test:appium'))
+    expect(runs).toEqual(['npm run test:appium'])
+    const wdio = fs.readFileSync(path.join(process.cwd(), 'tests/appium/wdio.conf.mjs'), 'utf8')
+    expect(wdio).not.toMatch(/specFileRetries|retries/)
+    const spec = fs.readFileSync(path.join(process.cwd(), 'tests/appium/app.e2e.mjs'), 'utf8')
+    expect(spec).not.toMatch(/this\.retries\(|retries:/)
+  })
+
+  it('retries the Appium + driver install, up to 3 attempts, then fails', () => {
+    const s = step(ANDROID, 'Install Appium & UiAutomator2 driver')
+    expect(s).toContain('for attempt in 1 2 3; do')
+    expect(s).toContain('npm install -g appium')
+    expect(s).toContain('appium driver install uiautomator2')
+    expect(s).toContain('echo "::error::Appium install failed after 3 attempts"')
+    expect(s.trimEnd().endsWith('exit 1')).toBe(true)
+    expect(s).not.toContain('continue-on-error')
+    expect(ANDROID.indexOf('- name: Install Appium & UiAutomator2 driver')).toBeLessThan(
+      ANDROID.indexOf('- name: Run Layer 5 Native Android Appium E2E on Emulator')
+    )
+  })
+
+  it('waits for a live WebView with a bounded number of app restarts, and keeps assertions out of the wait', () => {
+    const spec = fs.readFileSync(path.join(process.cwd(), 'tests/appium/app.e2e.mjs'), 'utf8')
+    const start = spec.indexOf('async function switchToWebView(')
+    const end = spec.indexOf('\nasync function ', start + 1)
+    expect(start).toBeGreaterThan(0)
+    const fn = spec.slice(start, end)
+    expect(fn).toContain('await browser.switchContext(webviewContext)')
+    expect(fn).toContain('await browser.getUrl()')
+    expect(fn).toContain('restarts < MAX_APP_RESTARTS')
+    expect(fn).toContain('throw new Error(')
+    expect(fn).not.toContain('assert.')
+    const max = spec.match(/const MAX_APP_RESTARTS = (\d+)/)
+    expect(max).not.toBeNull()
+    expect(Number(max[1])).toBeLessThanOrEqual(2)
+    // both tests still switch through it and still assert
+    expect(spec.split('await switchToWebView()').length - 1).toBe(3)
+    expect(spec).toContain("assert.equal(apkCardExists, false")
+    expect(spec).toContain("assert.deepEqual(restored, { verified: true, course: 'masterclass-qa-manual' })")
   })
 })
