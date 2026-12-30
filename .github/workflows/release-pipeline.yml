@@ -111,7 +111,7 @@ jobs:
           run-id: ${{ steps.decide.outputs.source_run_id }}
           github-token: ${{ github.token }}
 
-      # The APK must be exactly the PR run's build: its build number and the PR head commit
+      # The APK must be exactly the PR run's build: its build number, the PR head commit and its SHA-256
       - name: Check the downloaded APK is the PR run's build
         id: check_apk
         if: steps.get_web.outcome == 'success' && steps.get_apk.outcome == 'success'
@@ -123,6 +123,8 @@ jobs:
           test -f tested/apk/qualiadept-lms-latest.apk
           jq -e --argjson n "$SOURCE_RUN_NUMBER" --arg c "${SOURCE_HEAD_SHA:0:12}" \
             '.buildNumber == $n and .commit == $c' tested/apk/apk-info.json
+          # PR #51 review nit: the APK file is the one its apk-info.json describes, byte for byte
+          echo "$(jq -r .sha256 tested/apk/apk-info.json)  tested/apk/qualiadept-lms-latest.apk" | sha256sum -c -
 
       - name: Hand the tested web dist to Deploy
         id: put_web
