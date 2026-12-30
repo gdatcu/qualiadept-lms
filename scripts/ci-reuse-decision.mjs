@@ -9,8 +9,9 @@
  *      contained main (so the PR run's test merge had the same tree) and the merge tree equals the
  *      PR head tree;
  *   2. the newest pull_request run of this workflow on that PR head, from this repository, passed,
- *      and in its latest attempt every test job passed (Build, every Playwright shard, Appium,
- *      release + policy check); the only other jobs are the ones that never run on a PR, skipped;
+ *      and in its latest attempt every test job passed (Build, the Layer 1, 2 & 4 job, every
+ *      Playwright shard, Appium, release + policy check); the only other jobs are the ones that
+ *      never run on a PR, skipped;
  *   3. its web-dist, android-release-apk and android-play-bundle artifacts still exist (the Play
  *      bundle is only uploaded when the signing secrets were there, so the APK has the real key);
  *   4. its build number (the run number, which is the APK versionCode and apk-info buildNumber) is
@@ -29,8 +30,11 @@ export const LIVE_VERSION_URL = 'https://qualiadept.eu/downloads/app/apk-info.js
 
 // Every test job of the pipeline, by its exact name as GitHub shows it (one entry per shard).
 // releasePipelineGate.test.mjs fails if this list and the workflow's jobs ever differ.
+// CI fast plan 4 (30 Dec 2026): the Build job and the Layer 1, 2 & 4 tests are two jobs now. A PR run
+// from before that (one "Static + Build" job) has an unknown job and a missing one, so no reuse.
 export const REQUIRED_TEST_JOBS = [
-  'Layers 1, 2 & 4 Static + Build',
+  'Build — Production Site & Mobile Bundle',
+  'Layers 1, 2 & 4 — Static, Unit, Security & Dependency Audit',
   'Layers 3 & 4 — Playwright E2E, Offline, A11y & Security (shard 1/2)',
   'Layers 3 & 4 — Playwright E2E, Offline, A11y & Security (shard 2/2)',
   'Layer 5 — Android Debug APK & Appium E2E',

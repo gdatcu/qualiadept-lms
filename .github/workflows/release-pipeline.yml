@@ -164,10 +164,13 @@ jobs:
           fi
 
   # ============================================================================
-  # LAYERS 1, 2 & 4 (Static + Audit) + PRODUCTION BUILD
+  # PRODUCTION BUILD (VitePress site + lean mobile bundle)
   # ============================================================================
-  unit-integration-security:
-    name: Layers 1, 2 & 4 Static + Build
+  # CI fast plan 4 (30 Dec 2026): the Layer 1, 2 & 4 tests moved to their own job
+  # (unit-integration-security, below), which runs in parallel with this one. The Playwright and
+  # Android jobs need only this job's artifacts, so they start ~30-40 s earlier; Deploy needs both.
+  build:
+    name: Build — Production Site & Mobile Bundle
     # CI fast plan 3/3 (30 Dec 2026): skipped only when the reuse job confirmed that the PR's own run
     # already built and tested this exact tree. On PRs the reuse job is skipped, so this always runs.
     needs: reuse-tested-build
@@ -215,22 +218,6 @@ jobs:
         timeout-minutes: 10
         run: npm install --no-audit --no-fund
 
-      - name: Layer 1 — Static Syntax, Markdown & Asset Link Audit
-        timeout-minutes: 5
-        run: npm run test:layer1
-
-      - name: Layer 1 & 2 — Unit, Data Integrity & Component Integration Tests + Coverage
-        timeout-minutes: 5
-        run: npm run test:coverage
-
-      - name: Layer 4 — Static Security & .htaccess Header Audit
-        timeout-minutes: 5
-        run: npm run test:security
-
-      - name: Layer 4 — Production Dependency Security Audit
-        timeout-minutes: 5
-        run: npm audit --omit=dev --audit-level=high
-
       - name: Build production VitePress site
         timeout-minutes: 8
         env:
@@ -262,14 +249,72 @@ jobs:
           retention-days: 3
 
   # ============================================================================
+  # LAYERS 1, 2 & 4 (Static + Unit + Security + Audit), IN PARALLEL WITH THE BUILD
+  # ============================================================================
+  # CI fast plan 4 (30 Dec 2026): the same four test steps as before, unchanged, moved out of the
+  # Build job. They read the sources and public/ only, never the built site, so they need no
+  # artifact and nothing waits for them except Deploy. The reuse rules
+  # (scripts/ci-reuse-decision.mjs) require this job to have passed in the source PR run too.
+  unit-integration-security:
+    name: Layers 1, 2 & 4 — Static, Unit, Security & Dependency Audit
+    # Like the Build job: skipped only when the reuse job confirmed the PR's own run already tested
+    # this exact tree. On PRs the reuse job is skipped, so this always runs.
+    needs: reuse-tested-build
+    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}
+    runs-on: ubuntu-latest
+    # Measured inside the Build job over PR runs #343-#350: checkout 37-52 s, tests 28-40 s
+    timeout-minutes: 15
+    steps:
+      # Full checkout on purpose: Layer 1 checks every /images/ and /pdfs/ link against public/.
+      # CI hardening (30 Dec 2026): checkout is network plumbing, not a test. The first try has a
+      # 5-minute limit and may fail; the step below tries once more, with the same settings, only
+      # when it failed or hung (run #317: stuck 47 min at "Checkout repository").
+      - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        timeout-minutes: 10
+        run: npm install --no-audit --no-fund
+
+      - name: Layer 1 — Static Syntax, Markdown & Asset Link Audit
+        timeout-minutes: 5
+        run: npm run test:layer1
+
+      - name: Layer 1 & 2 — Unit, Data Integrity & Component Integration Tests + Coverage
+        timeout-minutes: 5
+        run: npm run test:coverage
+
+      - name: Layer 4 — Static Security & .htaccess Header Audit
+        timeout-minutes: 5
+        run: npm run test:security
+
+      - name: Layer 4 — Production Dependency Security Audit
+        timeout-minutes: 5
+        run: npm audit --omit=dev --audit-level=high
+
+  # ============================================================================
   # LAYERS 3 & 4 (Runtime): PLAYWRIGHT E2E, OFFLINE, WCAG 2.1 AA & SECURITY
   # ============================================================================
   playwright-e2e-offline-a11y-security:
     name: Layers 3 & 4 — Playwright E2E, Offline, A11y & Security (shard ${{ matrix.shard }}/2)
-    needs: unit-integration-security
+    needs: build
     # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
     # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
-    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 6.1 min (whole suite in one job)
     timeout-minutes: 20
@@ -367,10 +412,10 @@ jobs:
   # android-release-and-play-bundle job below, which runs in parallel; Deploy needs both jobs.
   android-apk-and-appium-e2e:
     name: Layer 5 — Android Debug APK & Appium E2E
-    needs: unit-integration-security
+    needs: build
     # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
     # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
-    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 5.9 min with the release builds (plus up to ~2 min when the
     # emulator cache misses and ~3 min of pauses if the Gradle build needs all 3 attempts)
@@ -541,10 +586,10 @@ jobs:
   # with the tests; Deploy needs this job, so nothing ships unless it passed.
   android-release-and-play-bundle:
     name: Layer 5 — Android Signed Release APK, Play Bundle & Policy Check
-    needs: unit-integration-security
+    needs: build
     # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
     # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
-    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # The two release builds took ~1 min in the Appium job (runs #336-#344); limit with room for
     # setup and ~6 min of pauses if both Gradle builds need all 3 attempts
@@ -760,10 +805,12 @@ jobs:
   # ============================================================================
   deploy:
     name: Deploy Web/PWA & Latest APK to Hostico
-    # Every test job: the Build job, both Playwright shards, the Appium job and the release
-    # builds with the bundle policy check (CI fast plan 2/3), and the reuse job (3/3)
+    # Every test job: the Build job, the Layer 1, 2 & 4 job (CI fast plan 4), both Playwright
+    # shards, the Appium job and the release builds with the bundle policy check (CI fast plan
+    # 2/3), and the reuse job (3/3)
     needs:
       - reuse-tested-build
+      - build
       - unit-integration-security
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
@@ -774,7 +821,8 @@ jobs:
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
       ((needs.reuse-tested-build.result == 'success' && needs.reuse-tested-build.outputs.reuse == 'true') ||
-      (needs.unit-integration-security.result == 'success' &&
+      (needs.build.result == 'success' &&
+      needs.unit-integration-security.result == 'success' &&
       needs.playwright-e2e-offline-a11y-security.result == 'success' &&
       needs.android-apk-and-appium-e2e.result == 'success' &&
       needs.android-release-and-play-bundle.result == 'success')) }}
@@ -843,8 +891,8 @@ jobs:
       # (the same files as `find -type f`); an empty count fails the guard.
       - name: Check the site to deploy has every image and PDF
         env:
-          PUBLIC_IMAGES: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && needs.reuse-tested-build.outputs.public_images || needs.unit-integration-security.outputs.public_images }}
-          PUBLIC_PDFS: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && needs.reuse-tested-build.outputs.public_pdfs || needs.unit-integration-security.outputs.public_pdfs }}
+          PUBLIC_IMAGES: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && needs.reuse-tested-build.outputs.public_images || needs.build.outputs.public_images }}
+          PUBLIC_PDFS: ${{ needs.reuse-tested-build.outputs.reuse == 'true' && needs.reuse-tested-build.outputs.public_pdfs || needs.build.outputs.public_pdfs }}
         run: |
           fail=0
           for kind in images pdfs; do

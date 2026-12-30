@@ -11,6 +11,9 @@
 // Deploy the tested build (CI fast plan 3/3, 30 Dec 2026): on a push to main, Deploy may ship the
 // PR run's own tested artifacts instead of building and testing the same tree again, but only
 // when every test job of that source run passed; otherwise every test job of this run must pass.
+// Faster Build job (CI fast plan 4, 30 Dec 2026): the Layer 1, 2 & 4 tests run in their own job, in
+// parallel with the Build job (the same four steps, unchanged, each once); Deploy and the reuse
+// rules need both jobs, and the Playwright and Android jobs wait only for the Build job.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -36,7 +39,8 @@ function step(block, name) {
   return next < 0 ? block.slice(i) : block.slice(i, i + 1 + next)
 }
 
-const BUILD = job('unit-integration-security')
+const BUILD = job('build')
+const UNIT = job('unit-integration-security')
 const E2E = job('playwright-e2e-offline-a11y-security')
 const ANDROID = job('android-apk-and-appium-e2e')
 const RELEASE = job('android-release-and-play-bundle')
@@ -44,16 +48,16 @@ const DEPLOY = job('deploy')
 const REUSE = job('reuse-tested-build')
 
 describe('release pipeline: every quality layer still runs', () => {
-  it('finds the six jobs', () => {
-    for (const b of [REUSE, BUILD, E2E, ANDROID, RELEASE, DEPLOY]) expect(b.length).toBeGreaterThan(100)
+  it('finds the seven jobs', () => {
+    for (const b of [REUSE, BUILD, UNIT, E2E, ANDROID, RELEASE, DEPLOY]) expect(b.length).toBeGreaterThan(100)
   })
 
   it('keeps every test command, unconditionally', () => {
     const checks = [
-      [BUILD, 'Layer 1 — Static Syntax', 'npm run test:layer1'],
-      [BUILD, 'Layer 1 & 2 — Unit', 'npm run test:coverage'],
-      [BUILD, 'Layer 4 — Static Security', 'npm run test:security'],
-      [BUILD, 'Layer 4 — Production Dependency', 'npm audit --omit=dev --audit-level=high'],
+      [UNIT, 'Layer 1 — Static Syntax', 'npm run test:layer1'],
+      [UNIT, 'Layer 1 & 2 — Unit', 'npm run test:coverage'],
+      [UNIT, 'Layer 4 — Static Security', 'npm run test:security'],
+      [UNIT, 'Layer 4 — Production Dependency', 'npm audit --omit=dev --audit-level=high'],
       [BUILD, 'Build production VitePress site', 'npm run docs:build'],
       [E2E, 'Run Playwright E2E', 'npm run test:e2e'],
       [ANDROID, 'Build Debug APK', './gradlew assembleDebug'],
@@ -75,6 +79,7 @@ describe('release pipeline: every quality layer still runs', () => {
   it('deploys only on main, only after every test job passed', () => {
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- playwright-e2e-offline-a11y-security\n/)
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- android-apk-and-appium-e2e\n/)
+    expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- build\n/)
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- unit-integration-security\n/)
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- android-release-and-play-bundle\n/)
     expect(DEPLOY).toMatch(/needs:\n(\s+- [a-z0-9-]+\n)*\s+- reuse-tested-build\n/)
@@ -85,14 +90,17 @@ describe('release pipeline: every quality layer still runs', () => {
     expect(cond[1].replace(/\s+/g, ' ').trim()).toBe(
       "${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && " +
         "((needs.reuse-tested-build.result == 'success' && needs.reuse-tested-build.outputs.reuse == 'true') || " +
-        "(needs.unit-integration-security.result == 'success' && " +
+        "(needs.build.result == 'success' && " +
+        "needs.unit-integration-security.result == 'success' && " +
         "needs.playwright-e2e-offline-a11y-security.result == 'success' && " +
         "needs.android-apk-and-appium-e2e.result == 'success' && " +
         "needs.android-release-and-play-bundle.result == 'success')) }}"
     )
     for (const block of [E2E, ANDROID, RELEASE]) {
-      expect(block).toContain('needs: unit-integration-security')
-      expect(block).toContain("if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}")
+      expect(block).toContain('needs: build')
+      expect(block).toContain("if: ${{ !cancelled() && needs.build.result == 'success' }}")
+      // CI fast plan 4: they need only the Build job's artifacts, never wait for the Layer 1, 2 & 4 job
+      expect(block).not.toContain('unit-integration-security')
     }
   })
 
@@ -193,6 +201,11 @@ describe('release pipeline: sparse checkout cannot lose site files', () => {
     expect(BUILD).toContain('public_images: ${{ steps.public_counts.outputs.images }}')
     expect(BUILD).toContain('public_pdfs: ${{ steps.public_counts.outputs.pdfs }}')
     expect(BUILD).toContain('path: .vitepress/dist')
+    // CI fast plan 4: the Layer 1 audit checks every /images/ and /pdfs/ link against public/
+    const unitCheckout = step(UNIT, 'Checkout repository')
+    expect(unitCheckout).toContain('uses: actions/checkout@')
+    expect(unitCheckout).not.toContain('sparse-checkout')
+    expect(unitCheckout).not.toContain('filter:')
   })
 
   it('leaves out only public/images and public/pdfs in the other jobs', () => {
@@ -209,7 +222,7 @@ describe('release pipeline: sparse checkout cannot lose site files', () => {
     for (const kind of ['images', 'pdfs']) {
       expect(guard).toContain(
         `PUBLIC_${kind.toUpperCase()}: \${{ needs.reuse-tested-build.outputs.reuse == 'true' && ` +
-          `needs.reuse-tested-build.outputs.public_${kind} || needs.unit-integration-security.outputs.public_${kind} }}`
+          `needs.reuse-tested-build.outputs.public_${kind} || needs.build.outputs.public_${kind} }}`
       )
     }
     expect(guard).toContain('find ".vitepress/dist/$kind" -type f')
@@ -270,7 +283,7 @@ describe('release pipeline: caches hold tools only', () => {
 // when the first one failed or hung) and the Appium + driver install. A test is never retried,
 // never allowed to fail and never skipped.
 describe('release pipeline: time limits, and retries only for plumbing', () => {
-  const JOBS = { REUSE, BUILD, E2E, ANDROID, RELEASE, DEPLOY }
+  const JOBS = { REUSE, BUILD, UNIT, E2E, ANDROID, RELEASE, DEPLOY }
   const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
   const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
   const stepLimit = (s) => {
@@ -282,16 +295,16 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     return m ? Number(m[1]) : null
   }
   const TEST_STEPS = [
-    [BUILD, 'Layer 1 — Static Syntax'],
-    [BUILD, 'Layer 1 & 2 — Unit'],
-    [BUILD, 'Layer 4 — Static Security'],
-    [BUILD, 'Layer 4 — Production Dependency'],
+    [UNIT, 'Layer 1 — Static Syntax'],
+    [UNIT, 'Layer 1 & 2 — Unit'],
+    [UNIT, 'Layer 4 — Static Security'],
+    [UNIT, 'Layer 4 — Production Dependency'],
     [E2E, 'Run Playwright E2E'],
     [RELEASE, 'Check the Google Play bundle has no in-app updater'],
     [ANDROID, 'Run Layer 5 Native Android Appium E2E on Emulator']
   ]
 
-  it('has exactly the six jobs, each with a time limit of at most 60 minutes', () => {
+  it('has exactly the seven jobs, each with a time limit of at most 60 minutes', () => {
     const ids = yml
       .slice(yml.indexOf('\njobs:\n'))
       .split('\n')
@@ -299,6 +312,7 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       .map((l) => l.trim().slice(0, -1))
     expect(ids).toEqual([
       'reuse-tested-build',
+      'build',
       'unit-integration-security',
       'playwright-e2e-offline-a11y-security',
       'android-apk-and-appium-e2e',
@@ -317,6 +331,7 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     const limited = [
       ...TEST_STEPS,
       [BUILD, 'Install dependencies'],
+      [UNIT, 'Install dependencies'],
       [BUILD, 'Build production VitePress site'],
       [E2E, 'Install dependencies'],
       [E2E, 'Install Playwright Chromium'],
@@ -541,7 +556,7 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     const mod = await import('../../scripts/ci-reuse-decision.mjs')
     const shards = E2E.match(/\n {8}shard: \[([0-9, ]+)\]\n/)[1].split(',').map((x) => x.trim())
     const e2e = shards.map((n) => jobName(E2E).replace('${{ matrix.shard }}', n))
-    expect([...mod.REQUIRED_TEST_JOBS].sort()).toEqual([jobName(BUILD), ...e2e, jobName(ANDROID), jobName(RELEASE)].sort())
+    expect([...mod.REQUIRED_TEST_JOBS].sort()).toEqual([jobName(BUILD), jobName(UNIT), ...e2e, jobName(ANDROID), jobName(RELEASE)].sort())
     expect([...mod.NOT_RUN_ON_PRS].sort()).toEqual([jobName(REUSE), jobName(DEPLOY)].sort())
     expect(mod.WORKFLOW_PATH).toBe('.github/workflows/release-pipeline.yml')
     // the reused artifacts are exactly the ones the test jobs' run uploads
@@ -594,6 +609,9 @@ describe('release pipeline: no deploy unless every test job of the source run pa
   it('skips the Build (and so every test job) only on a confirmed reuse', () => {
     expect(BUILD).toContain('needs: reuse-tested-build')
     expect(BUILD).toContain("if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}")
+    // CI fast plan 4: the Layer 1, 2 & 4 job likewise
+    expect(UNIT).toContain('needs: reuse-tested-build')
+    expect(UNIT).toContain("if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}")
     // the tested artifacts of this run and of the reused run never share a name
     for (const n of ['tested-web-dist', 'tested-android-release-apk']) {
       expect(yml.split(`name: ${n}\n`).length - 1, n).toBe(1)
@@ -605,5 +623,37 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(stage).toContain('APK_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}')
     const gen = fs.readFileSync(path.join(process.cwd(), 'scripts/generate-apk-metadata.mjs'), 'utf8')
     expect(gen).toContain("commit: process.env.APK_COMMIT || process.env.GITHUB_SHA || 'local'")
+  })
+})
+
+// CI fast plan 4 (30 Dec 2026): the Layer 1, 2 & 4 tests left the Build job for a job of their own
+// that runs beside it. Nothing is dropped and nothing runs twice: each test command is in the
+// workflow once, in that job, and the Build job only builds and hands over the site and bundle.
+describe('release pipeline: the Layer 1, 2 & 4 tests run beside the Build job, once', () => {
+  const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
+  const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
+
+  it('runs each of the four test commands exactly once in the workflow, in the Layer 1, 2 & 4 job', () => {
+    for (const cmd of ['npm run test:layer1', 'npm run test:coverage', 'npm run test:security', 'npm audit --omit=dev --audit-level=high']) {
+      expect(yml.split(cmd).length - 1, cmd).toBe(1)
+      expect(UNIT, cmd).toContain(cmd)
+      expect(BUILD, cmd).not.toContain(cmd)
+    }
+  })
+
+  it('keeps the Build job to building and handing over the site and the mobile bundle', () => {
+    expect(steps(BUILD).map(stepName)).toEqual([
+      'Checkout repository',
+      'Checkout repository (second try, only if the first failed or hung)',
+      'Count the images and PDFs in public/ (for the deploy guard)',
+      'Setup Node.js 22',
+      'Install dependencies',
+      'Build production VitePress site',
+      'Prepare lean Capacitor mobile web bundle',
+      'Upload production web dist artifact',
+      'Upload lean mobile dist artifact'
+    ])
+    // the test job hands nothing over: no artifact of the run comes from it
+    expect(UNIT).not.toContain('upload-artifact')
   })
 })

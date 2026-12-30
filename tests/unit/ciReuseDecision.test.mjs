@@ -63,8 +63,12 @@ describe('reuse decision: the happy path', () => {
   })
 
   it('lists every test job of the pipeline, one per Playwright shard', () => {
-    expect(REQUIRED_TEST_JOBS).toHaveLength(5)
+    expect(REQUIRED_TEST_JOBS).toHaveLength(6)
     expect(REQUIRED_TEST_JOBS.filter((n) => n.includes('Playwright'))).toHaveLength(2)
+    // CI fast plan 4: the Build job and the Layer 1, 2 & 4 tests are two jobs, both required
+    expect(REQUIRED_TEST_JOBS).toContain('Build — Production Site & Mobile Bundle')
+    expect(REQUIRED_TEST_JOBS).toContain('Layers 1, 2 & 4 — Static, Unit, Security & Dependency Audit')
+    expect(REQUIRED_TEST_JOBS).not.toContain('Layers 1, 2 & 4 Static + Build')
     expect(REQUIRED_ARTIFACTS).toEqual(['web-dist', 'android-release-apk', 'android-play-bundle'])
     expect(LIVE_VERSION_URL).toBe('https://qualiadept.eu/downloads/app/apk-info.json')
   })
@@ -87,6 +91,15 @@ describe('reuse decision: no deploy unless every test job of the source run pass
       expect(decideReuse(facts({ jobs: { 9001: twice } })).reuse).toBe(false)
     })
   }
+
+  it('refuses a source run from before CI fast plan 4 (one "Static + Build" job, tests inside)', () => {
+    const old = passedJobs().filter((j) => !/^(Build — |Layers 1, 2 & 4 — )/.test(j.name))
+    old.push({ name: 'Layers 1, 2 & 4 Static + Build', status: 'completed', conclusion: 'success' })
+    expect(old).toHaveLength(REQUIRED_TEST_JOBS.length - 1 + NOT_RUN_ON_PRS.length)
+    const d = decideReuse(facts({ jobs: { 9001: old } }))
+    expect(d.reuse).toBe(false)
+    expect(d.reasons.join('\n')).toContain('unexpected job "Layers 1, 2 & 4 Static + Build"')
+  })
 
   it('refuses an unknown job (a new test job the list does not know yet)', () => {
     const jobs = [...passedJobs(), { name: 'Layer 6 — Something new', status: 'completed', conclusion: 'success' }]
