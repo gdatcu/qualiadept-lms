@@ -186,6 +186,7 @@
         </div>
         <p class="fb-text">{{ loc.explanation }}</p>
       </div>
+      <SignupNudge moment="challenge_passed" :when="justSolved" :lang="isEn ? 'en' : 'ro'" />
     </div>
   </section>
 </template>
@@ -195,6 +196,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vitepress'
 import { INTERACTIVE_CHALLENGES } from '../interactiveChallengesData.mjs'
 import { isChallengeCompleted, markChallengeCompleted } from '../challengeProgress.mjs'
+import SignupNudge from './SignupNudge.vue'
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E']
 
@@ -228,6 +230,8 @@ const isSolved = ref(false)
 const showHint = ref(false)
 const checked = ref(false)
 const lastCorrect = ref(false)
+// P2-8: solved by this answer (a challenge already solved earlier shows no suggestion)
+const justSolved = ref(false)
 
 // Mode states
 const selectedIndices = ref([])
@@ -326,6 +330,7 @@ function checkAnswer() {
 
   if (ok) {
     isSolved.value = true
+    justSolved.value = true
     markChallengeCompleted(props.id, {
       title: loc.value?.title || props.id
     })
@@ -333,6 +338,7 @@ function checkAnswer() {
 }
 
 function resetChallenge() {
+  justSolved.value = false
   checked.value = false
   lastCorrect.value = false
   selectedIndices.value = []
