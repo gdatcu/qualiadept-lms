@@ -3,11 +3,14 @@
 // built and tested only when that is provably the same, fully tested build. These tests pin every
 // rule of scripts/ci-reuse-decision.mjs: no deploy of a reused build unless every test job of the
 // source run passed, the tree is identical, the artifacts exist and the build number goes up.
+// CI fast plan 4a (30 Dec 2026): Deploy downloads the reused build from the source run itself and
+// checks the APK again, so the step outputs it reads are pinned too (outputLines).
 import { describe, it, expect } from 'vitest'
 import {
   decideReuse,
   pickSourceRun,
   run,
+  outputLines,
   REQUIRED_TEST_JOBS,
   NOT_RUN_ON_PRS,
   REQUIRED_ARTIFACTS,
@@ -304,5 +307,46 @@ describe('reuse decision: collecting the facts', () => {
       expect(r.reuse).toBe(false)
     }
     expect(calls).toEqual([])
+  })
+})
+
+// CI fast plan 4a (30 Dec 2026): Deploy downloads web-dist and the APK with run-id = source_run_id and
+// checks the APK with source_run_number + source_head_sha, before any upload. So on reuse every output
+// is set (the full 40-hex PR head, not a short SHA), and on "full pipeline" every value is empty.
+describe('reuse decision: the step outputs Deploy reads', () => {
+  const parse = (lines) => Object.fromEntries(lines.map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]))
+  const KEYS = ['reuse', 'source_run_id', 'source_run_number', 'source_head_sha', 'public_images', 'public_pdfs']
+
+  it('sets every output on reuse: the source run, its build number and the full PR head commit', async () => {
+    const { fetchImpl } = fakeFetch()
+    const r = await run({ env: ENV, fetchImpl })
+    expect(r.reuse).toBe(true)
+    const out = parse(outputLines(r))
+    expect(Object.keys(out)).toEqual(KEYS)
+    expect(out).toEqual({
+      reuse: 'true',
+      source_run_id: '9001',
+      source_run_number: '350',
+      source_head_sha: HEAD,
+      public_images: '2',
+      public_pdfs: '1'
+    })
+    expect(out.source_head_sha).toMatch(/^[0-9a-f]{40}$/)
+  })
+
+  it('leaves every value but reuse=false empty on the full pipeline, so Deploy never reads a source run', async () => {
+    const cases = [
+      await run({ env: ENV, fetchImpl: fakeFetch({ failOn: '/actions/runs/9001/jobs' }).fetchImpl }),
+      await run({ env: { ...ENV, GITHUB_EVENT_NAME: 'workflow_dispatch' }, fetchImpl: fakeFetch().fetchImpl }),
+      { ...decideReuse(facts({ live: { buildNumber: 350 } })), facts: facts({ live: { buildNumber: 350 } }) },
+      null
+    ]
+    for (const r of cases) {
+      expect(r ? r.reuse : false).toBe(false)
+      const out = parse(outputLines(r))
+      expect(Object.keys(out)).toEqual(KEYS)
+      expect(out.reuse).toBe('false')
+      for (const k of KEYS.slice(1)) expect(out[k], k).toBe('')
+    }
   })
 })
