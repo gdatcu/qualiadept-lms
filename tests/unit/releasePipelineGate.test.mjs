@@ -638,10 +638,12 @@ describe('release pipeline: no deploy unless every test job of the source run pa
       expect(s, name).toContain('github-token: ${{ github.token }}\n')
       expect(s, name).not.toContain('continue-on-error')
     }
+    // comment lines are left out: step() also returns the comment above the next step (PR #55 nit)
+    const code = (s) => s.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n')
     for (const name of ["Download this run's verified web dist (full pipeline)", "Download this run's verified release APK (full pipeline)"]) {
       const s = step(DEPLOY, name)
       expect(s, name).toContain(`if: ${OWN}\n`)
-      expect(s, name).not.toMatch(/run-id|github-token/)
+      expect(code(s), name).not.toMatch(/run-id|github-token/)
     }
     // exactly these four downloads, no other artifact source
     expect(all.filter((s) => s.includes('actions/download-artifact')).length).toBe(4)
@@ -665,7 +667,8 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     expect(checkAt).toBeLessThan(guardAt)
     const firstUpload = names.findIndex((x) => x.startsWith('Deploy Web/PWA files to Hostico') || x.startsWith('Upload latest APK'))
     expect(firstUpload).toBeGreaterThan(guardAt)
-    for (const s of all.slice(0, checkAt + 1)) expect(s).not.toMatch(/secrets\.FTP_/)
+    // PR #55 nit: no step up to and including the image/PDF guard may use an FTP secret, whatever its name
+    for (const s of all.slice(0, guardAt + 1)) expect(s, stepName(s)).not.toMatch(/secrets\.FTP_/)
   })
 
   it('skips the Build (and so every test job) only on a confirmed reuse', () => {
