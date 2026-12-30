@@ -5,7 +5,7 @@ import { inBrowser, useRoute } from 'vitepress'
 import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
 import { h, onMounted, watch, nextTick, defineAsyncComponent } from 'vue'
 import mediumZoom from 'medium-zoom'
-import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions, getPostAuthRedirect } from './utils.mjs'
+import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions, getPostAuthRedirect, kindeClientId } from './utils.mjs'
 import { SIGNED_IN_FLAG, POST_LOGOUT_KEY, getPostLogoutRedirect } from './utils.mjs'
 import { trackEvent, KINDE_SOURCE_KEY } from './analytics.mjs'
 import ArticleInteractions from './components/ArticleInteractions.vue'
@@ -216,7 +216,8 @@ export default {
                 let justReturnedFromKinde = false
                 let isNewAccount = false
                 const kinde = await createKindeClient({
-                    client_id: 'c101f3ba9cc843a9b65b250e146b995e',
+                    // P2-7: the Android app gets its own Kinde application (email code only), see kindeClientId
+                    client_id: kindeClientId(isNativeApp),
                     domain: 'https://qualiadeptlms.kinde.com',
                     redirect_uri: window.location.origin,
                     logout_uri: window.location.origin,

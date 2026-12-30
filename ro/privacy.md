@@ -6,7 +6,7 @@ aside: false
 
 # Politica de confidențialitate
 
-_Ultima actualizare: 28 decembrie 2026_
+_Ultima actualizare: 30 decembrie 2026_
 
 ## 1. Cine răspunde de datele tale
 
@@ -23,7 +23,7 @@ Operatorul datelor este:
 | Situație | Ce date | De ce | Temei (GDPR art. 6) |
 |---|---|---|---|
 | Folosești site-ul fără cont | Progresul din lecții, simulările ISTQB, favoritele și setările (de ex. tema) rămân **doar în browserul tău** | Ca să continui de unde ai rămas | Interes legitim — nu ajung la noi |
-| Îți creezi un cont | Email, nume (dacă îl introduci), date tehnice de autentificare | Crearea și securitatea contului | Executarea contractului |
+| Îți creezi un cont | Email, nume (dacă îl introduci), date tehnice de autentificare; dacă alegi „Continuă cu Google” sau „Continuă cu GitHub”, și numele, emailul și poza de profil din acel cont, plus identificatorul lui la Google sau GitHub | Crearea și securitatea contului | Executarea contractului |
 | Folosești contul | Lecții parcurse, istoric ISTQB, favorite, progresul la provocări și soluțiile de cod salvate | Salvarea progresului pe toate dispozitivele | Executarea contractului |
 | Susții un examen de certificare | Numele de pe certificat, scorul, orele, laboratoarele, data, acordul de onestitate | Emiterea și verificarea certificatului | Executarea contractului |
 | Comentezi la un articol (pe site) | Numele afișat (cel pe care îl scrii, opțional; dacă ești autentificat, numele din cont sau partea emailului dinaintea „@”), textul comentariului și data; dacă ești autentificat, și identificatorul contului | Afișarea comentariului, **public**, sub articol; identificatorul îți permite să-ți ștergi comentariul | Interes legitim |
@@ -52,6 +52,7 @@ Un certificat poate fi verificat de oricine are codul lui (link sau cod QR). Pag
 
 Alte servicii primesc date **doar când folosești funcția respectivă**, în principal adresa IP și datele cerute de funcție:
 
+- **Google (accounts.google.com) și GitHub (github.com)** — când alegi „Continuă cu Google” sau „Continuă cu GitHub” pe pagina de autentificare: îți confirmă identitatea către Kinde și îi trimit numele, emailul și poza de profil, iar ei află că te-ai autentificat la QualiAdept. Pentru asta se aplică politicile lor de confidențialitate. Opțiunea este pe site; autentificarea cu cod pe email merge și fără ea;
 - **YouTube / Google Docs** — când deschizi un video sau o prezentare inclusă într-o lecție;
 - **Compiler Explorer (godbolt.org) și JetBrains (api.kotlinlang.org)** — codul Java/Kotlin pe care îl rulezi în IDE-ul din browser;
 - **jsDelivr (cdn.jsdelivr.net)** — încărcarea mediului Python (Pyodide) pentru exercițiile Python;

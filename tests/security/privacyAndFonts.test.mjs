@@ -71,6 +71,22 @@ describe('Layer 4 — Privacy: legal pages and self-hosted fonts (P2-2)', () => 
     expect(en).toContain('- **Reactions to articles:**')
   })
 
+  it('privacy names Google and GitHub sign-in (P2-7): account data row and the feature list, in RO and EN', () => {
+    const ro = read('ro/privacy.md')
+    const en = read('en/privacy.md')
+    expect(ro).toContain('dacă alegi „Continuă cu Google” sau „Continuă cu GitHub”, și numele, emailul și poza de profil')
+    expect(ro).toContain('- **Google (accounts.google.com) și GitHub (github.com)** — când alegi „Continuă cu Google”')
+    expect(ro).toContain('autentificarea cu cod pe email merge și fără ea;')
+    expect(en).toContain('if you choose "Continue with Google" or "Continue with GitHub", also the name, email and profile picture')
+    expect(en).toContain('- **Google (accounts.google.com) and GitHub (github.com)** — when you choose "Continue with Google"')
+    expect(en).toContain('signing in with an email code works without it;')
+    // review PR #47: no promise about the Android app until it has its own Kinde client (KINDE_APP_CLIENT_ID)
+    expect(ro).not.toContain('în aplicația Android este singura')
+    expect(en).not.toContain('in the Android app it is the only way')
+    // RO diacritics with a comma below only
+    expect(ro).not.toMatch(/[şţŞŢ]/)
+  })
+
   it('footer links to the legal pages in both languages', () => {
     const config = read('.vitepress/config.mjs')
     for (const href of ['/ro/privacy.html', '/ro/terms.html', '/en/privacy.html', '/en/terms.html']) {

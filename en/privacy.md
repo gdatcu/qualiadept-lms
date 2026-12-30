@@ -6,7 +6,7 @@ aside: false
 
 # Privacy Policy
 
-_Last updated: 28 December 2026_
+_Last updated: 30 December 2026_
 
 ## 1. Who is responsible for your data
 
@@ -23,7 +23,7 @@ The data controller is:
 | Situation | Data | Why | Legal basis (GDPR Art. 6) |
 |---|---|---|---|
 | You use the site without an account | Lesson progress, ISTQB simulations, bookmarks and settings (e.g. theme) stay **only in your browser** | So you can continue where you left off | Legitimate interest — it never reaches us |
-| You create an account | Email, name (if you enter it), technical sign-in data | Creating and securing your account | Performance of a contract |
+| You create an account | Email, name (if you enter it), technical sign-in data; if you choose "Continue with Google" or "Continue with GitHub", also the name, email and profile picture from that account and its Google or GitHub identifier | Creating and securing your account | Performance of a contract |
 | You use your account | Completed lessons, ISTQB history, bookmarks, challenge progress and saved code solutions | Keeping your progress on every device | Performance of a contract |
 | You take a certification exam | Name on the certificate, score, hours, labs, date, honor code agreement | Issuing and verifying the certificate | Performance of a contract |
 | You comment on an article (on the website) | The display name (the one you type, optional; if you are signed in, your account name or the part of your email before the "@"), the comment text and the date; if you are signed in, also your account identifier | Showing the comment **publicly** under the article; the identifier lets you delete your comment | Legitimate interest |
@@ -52,6 +52,7 @@ Anyone who has a certificate's code (link or QR code) can verify it. The verific
 
 Other services receive data **only when you use that feature**, mainly your IP address and the data the feature needs:
 
+- **Google (accounts.google.com) and GitHub (github.com)** — when you choose "Continue with Google" or "Continue with GitHub" on the sign-in page: they confirm your identity to Kinde and send it your name, email and profile picture, and they learn that you signed in to QualiAdept. Their own privacy policies apply to this. The option is on the website; signing in with an email code works without it;
 - **YouTube / Google Docs** — when you open a video or presentation embedded in a lesson;
 - **Compiler Explorer (godbolt.org) and JetBrains (api.kotlinlang.org)** — the Java/Kotlin code you run in the in-browser IDE;
 - **jsDelivr (cdn.jsdelivr.net)** — loading the Python environment (Pyodide) for Python exercises;
