@@ -28,7 +28,8 @@ const sha256 = crypto.createHash('sha256').update(buffer).digest('hex')
 const metadata = buildApkMetadata({
   version: pkg.version || '1.0.0',
   buildNumber: Number(process.env.GITHUB_RUN_NUMBER || 1),
-  commit: process.env.GITHUB_SHA || 'local',
+  // APK_COMMIT (set by the workflow) is the PR head on a PR run; GITHUB_SHA is then a test merge
+  commit: process.env.APK_COMMIT || process.env.GITHUB_SHA || 'local',
   sizeBytes: buffer.length,
   sha256
 })
