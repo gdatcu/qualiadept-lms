@@ -29,12 +29,20 @@ export const CLOUD_TABLE = 'user_learning_state'
 export const PROGRESS_OWNER_KEY = 'qualiadept_progress_owner_v1'
 // P2-3 item 10: at sign-out, wait at most this long for the last save before Kinde's logout
 export const SIGN_OUT_SAVE_TIMEOUT_MS = 4000
+// P2-3 follow-up (c), 31 Dec 2026: a save or read that failed ('offline') is tried again when the browser
+// is back online or after OFFLINE_RETRY_MS, at most OFFLINE_RETRY_MAX times per page load
+export const OFFLINE_RETRY_MS = 60000
+export const OFFLINE_RETRY_MAX = 5
 
 let currentSyncStatus = 'guest' // 'guest' | 'idle' | 'syncing' | 'synced' | 'offline'
 let lastSyncedAt = null
 let debounceTimer = null
 let hasHydratedUserId = null
 let hydrateInFlight = null // P2-3 item 11: { id, promise }, one cloud read per account at a time
+let retryTimer = null
+let retryOnline = null
+let retryClient = null
+let retryCount = 0
 
 /**
  * Return currently authenticated Kinde user stored in sessionStorage (or null for guests)
@@ -47,10 +55,12 @@ export function getAuthenticatedUser() {
     const parsed = JSON.parse(raw)
     const userId = parsed?.id || parsed?.sub || parsed?.email
     if (!userId) return null
+    const firstName = typeof parsed?.given_name === 'string' ? parsed.given_name.trim() : ''
     return {
       id: String(userId).trim(),
       email: parsed?.email ? String(parsed.email).trim() : null,
-      name: parsed?.name ? String(parsed.name).trim() : null
+      name: parsed?.name ? String(parsed.name).trim() : null,
+      firstName: firstName || null
     }
   } catch {
     return null
@@ -67,10 +77,43 @@ export function getSyncState() {
   }
 }
 
+function clearOfflineRetry() {
+  if (retryTimer) {
+    clearTimeout(retryTimer)
+    retryTimer = null
+  }
+  if (retryOnline && typeof window !== 'undefined') window.removeEventListener('online', retryOnline)
+  retryOnline = null
+}
+
+// P2-3 follow-up (c): one pending retry at a time; it goes through scheduleCloudSync, so it reads the
+// account first when it was never read (item 11) and is a no-op once the user has signed out
+function armOfflineRetry(client) {
+  if (typeof window === 'undefined') return
+  if (client) retryClient = client
+  if (retryTimer || retryCount >= OFFLINE_RETRY_MAX) return
+  const fire = () => {
+    clearOfflineRetry()
+    retryCount += 1
+    scheduleCloudSync(retryClient ? { immediate: true, client: retryClient } : { immediate: true })
+  }
+  retryOnline = fire
+  window.addEventListener('online', fire)
+  retryTimer = setTimeout(fire, OFFLINE_RETRY_MS)
+}
+
+function markOffline(client) {
+  setSyncStatus('offline')
+  armOfflineRetry(client)
+}
+
 function setSyncStatus(status) {
   currentSyncStatus = status
   if (status === 'synced') {
     lastSyncedAt = new Date().toISOString()
+    clearOfflineRetry()
+    retryCount = 0
+    retryClient = null
   }
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('qualiadept-sync-status', {
@@ -386,7 +429,7 @@ export async function pushLocalStateToCloud({ user = getAuthenticatedUser(), cli
     return { ok: false, reason: 'guest' }
   }
   if (!client) {
-    setSyncStatus('offline')
+    markOffline(client)
     return { ok: false, reason: 'no_client' }
   }
   if (hasHydratedUserId !== user.id) return { ok: false, reason: 'not_loaded' }
@@ -412,14 +455,14 @@ export async function pushLocalStateToCloud({ user = getAuthenticatedUser(), cli
       )
 
     if (error) {
-      setSyncStatus('offline')
+      markOffline(client)
       return { ok: false, error }
     }
 
     setSyncStatus('synced')
     return { ok: true, state }
   } catch (err) {
-    setSyncStatus('offline')
+    markOffline(client)
     return { ok: false, error: err }
   }
 }
@@ -460,7 +503,7 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
     return { ok: true, skipped: true }
   }
   if (!client) {
-    setSyncStatus('offline')
+    markOffline(client)
     return { ok: false, reason: 'no_client' }
   }
 
@@ -475,7 +518,7 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
       .maybeSingle()
 
     if (error) {
-      setSyncStatus('offline')
+      markOffline(client)
       return { ok: false, error }
     }
 
@@ -521,7 +564,7 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
     setSyncStatus('synced')
     return { ok: true, merged: localState, fromCloud: false, replacedOtherAccount }
   } catch (err) {
-    setSyncStatus('offline')
+    markOffline(client)
     return { ok: false, error: err }
   }
 }
@@ -614,4 +657,7 @@ export function resetSyncMemory() {
   hydrateInFlight = null
   currentSyncStatus = 'guest'
   lastSyncedAt = null
+  clearOfflineRetry()
+  retryCount = 0
+  retryClient = null
 }

@@ -334,4 +334,21 @@ describe('AccountScreenMenu (mobile and app menu)', () => {
     await flushPromises()
     expect(en.find('a[href="/en/delete-account.html"]').text()).toBe('Delete account')
   })
+
+  // P2-3 follow-up (a), 31 Dec 2026: like the desktop badge, the first name with the e-mail below it
+  it('shows the first name with the e-mail below it, and only the e-mail without a first name', async () => {
+    auth.user = { ...STUDENT, firstName: 'Ana' }
+    const wrapper = mount(AccountScreenMenu)
+    await flushPromises()
+    expect(wrapper.find('[data-testid="account-screen-name"]').text()).toBe('Ana')
+    expect(wrapper.find('.qa-account-screen-email').text()).toBe('ana@exemplu.ro')
+    expect(wrapper.findAll('p').map((p) => p.classes()[0])).toEqual(['qa-account-screen-h', 'qa-account-screen-name', 'qa-account-screen-email'])
+    wrapper.unmount()
+
+    auth.user = { ...STUDENT, firstName: null }
+    const noName = mount(AccountScreenMenu)
+    await flushPromises()
+    expect(noName.find('[data-testid="account-screen-name"]').exists()).toBe(false)
+    expect(noName.find('.qa-account-screen-email').text()).toBe('ana@exemplu.ro')
+  })
 })

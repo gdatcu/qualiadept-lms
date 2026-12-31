@@ -186,6 +186,7 @@ const COPY = {
     seeCourses: 'Vezi cele {n} cursuri →',
     noteGuest: 'Cont gratuit, fără card. {free} din {n} cursuri sunt complet gratuite.',
     noteUser: 'Ești conectat: progresul tău se salvează automat.',
+    noteOffline: 'Ești conectat, dar progresul nu e salvat încă în cont. Reîncercăm automat.',
     capRole: 'QA Automation Engineer · Trainer',
     facts: [['7 ani', 'în QA automation'], ['250+', 'cursanți'], ['~200', 'interviuri tehnice'], ['{n}', 'cursuri, RO și EN']],
     pathsEyebrow: 'De unde pornești',
@@ -272,6 +273,7 @@ const COPY = {
     seeCourses: 'See all {n} courses →',
     noteGuest: 'Free account, no card. {free} of the {n} courses are completely free.',
     noteUser: "You're signed in: your progress is saved automatically.",
+    noteOffline: "You're signed in, but your progress isn't saved to your account yet. We'll retry automatically.",
     capRole: 'QA Automation Engineer · Trainer',
     facts: [['7 years', 'in QA automation'], ['250+', 'students'], ['~200', 'technical interviews'], ['{n}', 'courses, EN and RO']],
     pathsEyebrow: 'Where to start',
@@ -365,6 +367,12 @@ function fillCounts(v, k) {
   return v
 }
 const t = computed(() => fillCounts(COPY[L.value], COUNTS.value))
+// P2-3 follow-up (c), 31 Dec 2026: "saved automatically" only while sync works (idle, syncing, synced);
+// when the last save or read failed, say it is not in the account yet (cloudProgressSync retries it)
+const heroNote = computed(() => {
+  if (!syncState.value.isAuthenticated) return t.value.noteGuest
+  return syncState.value.status === 'offline' ? t.value.noteOffline : t.value.noteUser
+})
 
 const QUIZ_OPTIONS = ['18, 30, 50, 65', '17, 18, 65, 66', '0, 18, 65, 100', '16, 19, 64, 67']
 const QUIZ_CORRECT = 1
@@ -398,7 +406,7 @@ function pickAnswer(idx) {
             >{{ continueTarget ? continueTarget.label : t.continue }}</a>
             <a href="#catalog" class="txt-link">{{ t.seeCourses }}</a>
           </div>
-          <p class="hero-note">{{ syncState.isAuthenticated ? t.noteUser : t.noteGuest }}</p>
+          <p class="hero-note" data-testid="hero-note" :data-sync="syncState.status">{{ heroNote }}</p>
         </div>
         <figure class="hero-photo">
           <picture>

@@ -311,6 +311,8 @@ export default {
                         id: user.id || decoded?.sub || user.email || 'kinde_authenticated',
                         name: user.name || [user.given_name, user.family_name].filter(Boolean).join(' ') || user.email || 'Student',
                         email: user.email || decoded?.email || null,
+                        // P2-3 follow-up (a): the first name, for the mobile/app account menu (same as the desktop badge)
+                        given_name: user.given_name || decoded?.given_name || null,
                         picture: user.picture || decoded?.picture || null
                     }
                     sessionStorage.setItem('qualiadept_user', JSON.stringify(authUser))
