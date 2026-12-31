@@ -1053,6 +1053,15 @@ Este testul practic al regulii „începe de jos” din 5.3. Pornești ambele î
 
 7. **Calculează costul** fiecărei încercări cu [`model-cost-calculator.csv`](/downloads/agentic-product-engineering/session-1/model-cost-calculator.csv), completează tabelul și decide: pe care branch l-ai face merge și de ce? Ar fi meritat modelul scump?
 
+::: info ☁️ Dacă lucrezi într-un agent în cloud (de exemplu Antigravity)
+Am rulat Lab 1.3 în Antigravity, în interfața web (22.12.2026). Trei lucruri diferă față de o unealtă care rulează pe laptopul tău:
+- **Fiecare conversație pornește dintr-o clonă nouă** a repo-ului, iar branch-urile nu rămân de la o conversație la alta. Faci pașii 1–2 și încercarea în **aceeași** conversație: una pentru modelul de nivel 1, alta pentru cel de nivel 3. Pentru pasul 6 salvezi diff-ul fiecărei încercări (`git diff lab-1-3-baseline`) și le compari tu.
+- **Interfața nu afișează tokenii**, doar timpul de lucru („Worked for N s”). La tokeni scrii „necunoscut” și estimezi cu metoda din Lab 1.2.
+- **Modul „Request Review” n-a cerut aprobare** pentru `git`, `npm test` sau editări: comenzile au rulat direct în sandbox-ul din cloud. Verifică modul la fiecare conversație nouă (în pilot revenea singur la „Turbo”). Regula „nu modifica `tests/`” o verifici tu, la final, cu `git diff --stat`.
+
+În pilot, ambele modele încercate (Gemini Neon și Claude Opus 5.5, efort Medium) au reparat BUG-1 cu aceeași schimbare de o linie în `src/money.ts`, fără să atingă `tests/` și fără nicio corectură.
+:::
+
 **Rezultat așteptat.** BUG-1 este un bug mic, bine delimitat, cu un test roșu care spune exact ce trebuie să se întâmple. În astfel de condiții, și modelele de nivel 1 reușesc de multe ori să-l repare, la un cost mult mai mic. Diferențele apar de obicei în detalii: cât de mic e diff-ul, dacă agentul a respectat regula „nu modifica testele”, cât de clar explică cauza și câte corecturi i-ai cerut. Orice rezultat e valid, dacă e măsurat: dacă modelul ieftin a eșuat, ai un motiv scris pentru a urca un nivel la acest tip de task.
 
 ::: tip ✅ Verifică-te
