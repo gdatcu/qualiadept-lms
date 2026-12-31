@@ -54,6 +54,16 @@ const COURSE_META = {
 }
 
 const ARTICLE_FALLBACK_META = {
+  'anul-nou-in-productie-testare-qa': {
+    title: 'Anul Nou în producție: cum testezi un release pe care nu-l poți amâna?',
+    description: 'Un plan de test de Revelion pentru testeri: 25 de ore de miezuri ale nopții, secunde intercalare, capcana YYYY din ultima săptămână din 2026, ziua sărită de Samoa, un test de spike cu k6 și un raport cu buguri de dată ajunse deja în producție.',
+    image: `${SITE_URL}/images/articles/new-year-in-production-og-ro.jpg`
+  },
+  'new-year-in-production-qa-testing': {
+    title: 'New Year in Production: How Do You Test a Release You Can\'t Postpone?',
+    description: 'A New Year\'s Eve test plan for testers: 25 hours of midnights, leap seconds, the YYYY week-year trap in the last week of 2026, Samoa\'s skipped day, a k6 spike test and a test report of date bugs that already shipped.',
+    image: `${SITE_URL}/images/articles/new-year-in-production-og-en.jpg`
+  },
   'virtual-threads-java-interviu': {
     title: 'O singură proprietate pornește virtual threads. Interviul începe după aceea.',
     description: 'Ce se schimbă după spring.threads.virtual.enabled=true: pinning pe Java 21 față de 25, un benchmark pe JDK 25 (37,8 s față de 5,1 s), capcane cu ScopedValue și întrebările pe care le pun la interviu.',
@@ -737,6 +747,7 @@ export default defineConfig({
               text: 'Articole & Ghiduri',
               items: [
                 { text: 'Toate Articolele', link: '/ro/articles/' },
+                { text: 'Anul Nou în producție', link: '/ro/articles/anul-nou-in-productie-testare-qa' },
                 { text: 'Virtual threads la interviu', link: '/ro/articles/virtual-threads-java-interviu' },
                 { text: 'Moș Crăciun în producție', link: '/ro/articles/mos-craciun-in-productie-testare-qa' },
                 { text: 'Career Radar #01: piața QA, Java și AI', link: '/ro/articles/career-radar-01-piata-qa-java-ai' },
@@ -1188,6 +1199,7 @@ export default defineConfig({
               text: 'Articles & Guides',
               items: [
                 { text: 'All Articles', link: '/en/articles/' },
+                { text: 'New Year in Production', link: '/en/articles/new-year-in-production-qa-testing' },
                 { text: 'Virtual Threads in the Interview', link: '/en/articles/java-virtual-threads-interview' },
                 { text: 'Santa in Production', link: '/en/articles/santa-in-production-qa-testing' },
                 { text: 'Career Radar #01: QA, Java & AI Market', link: '/en/articles/career-radar-01-qa-java-ai-market' },

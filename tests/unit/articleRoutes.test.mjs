@@ -88,6 +88,15 @@ describe('Article Route Mapping & Translation Switcher Utilities', () => {
             .toBe('/ro/articles/virtual-threads-java-interviu.html')
     })
 
+    it('maps the New Year article (31 Dec 2026) in both directions, including the naive switch', () => {
+        expect(ARTICLE_LOCALE_MAP['/ro/articles/anul-nou-in-productie-testare-qa']).toBe('/en/articles/new-year-in-production-qa-testing')
+        expect(ARTICLE_LOCALE_MAP['/en/articles/new-year-in-production-qa-testing']).toBe('/ro/articles/anul-nou-in-productie-testare-qa')
+        expect(getCorrectLanguageSwitchRoute('/ro/articles/anul-nou-in-productie-testare-qa.html', '/en/articles/anul-nou-in-productie-testare-qa.html'))
+            .toBe('/en/articles/new-year-in-production-qa-testing.html')
+        expect(getCorrectLanguageSwitchRoute('/en/articles/new-year-in-production-qa-testing.html', '/ro/articles/new-year-in-production-qa-testing.html'))
+            .toBe('/ro/articles/anul-nou-in-productie-testare-qa.html')
+    })
+
     it('never returns an extensionless article URL from any locale mapping', () => {
         for (const [from, to] of Object.entries(ARTICLE_LOCALE_MAP)) {
             const naive = from.startsWith('/ro/') ? from.replace('/ro/', '/en/') : from.replace('/en/', '/ro/')

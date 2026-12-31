@@ -298,6 +298,7 @@ export function updateAuthUI({ isAuth, user, cursuriPermise = '', pathname = '/'
  */
 export const ARTICLE_LOCALE_MAP = {
     // Romanian -> English
+    '/ro/articles/anul-nou-in-productie-testare-qa': '/en/articles/new-year-in-production-qa-testing',
     '/ro/articles/virtual-threads-java-interviu': '/en/articles/java-virtual-threads-interview',
     '/ro/articles/mos-craciun-in-productie-testare-qa': '/en/articles/santa-in-production-qa-testing',
     '/ro/articles/career-radar-01-piata-qa-java-ai': '/en/articles/career-radar-01-qa-java-ai-market',
@@ -311,6 +312,7 @@ export const ARTICLE_LOCALE_MAP = {
     '/ro/articles/ghid-selectoare-playwright': '/en/articles/playwright-selector-guide',
 
     // English -> Romanian
+    '/en/articles/new-year-in-production-qa-testing': '/ro/articles/anul-nou-in-productie-testare-qa',
     '/en/articles/java-virtual-threads-interview': '/ro/articles/virtual-threads-java-interviu',
     '/en/articles/santa-in-production-qa-testing': '/ro/articles/mos-craciun-in-productie-testare-qa',
     '/en/articles/career-radar-01-qa-java-ai-market': '/ro/articles/career-radar-01-piata-qa-java-ai',
@@ -325,6 +327,8 @@ export const ARTICLE_LOCALE_MAP = {
 };
 
 export const NAIVE_SWITCH_MAP = {
+    '/en/articles/anul-nou-in-productie-testare-qa': '/en/articles/new-year-in-production-qa-testing',
+    '/ro/articles/new-year-in-production-qa-testing': '/ro/articles/anul-nou-in-productie-testare-qa',
     '/en/articles/virtual-threads-java-interviu': '/en/articles/java-virtual-threads-interview',
     '/ro/articles/java-virtual-threads-interview': '/ro/articles/virtual-threads-java-interviu',
     '/en/articles/mos-craciun-in-productie-testare-qa': '/en/articles/santa-in-production-qa-testing',

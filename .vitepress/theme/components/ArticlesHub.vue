@@ -150,6 +150,16 @@ export default {
       selectedSort: 'newest', // Default sort: latest articles first
       articlesRo: [
         {
+          title: 'Anul Nou în producție: cum testezi un release pe care nu-l poți amâna?',
+          excerpt: 'Fereastra de release de 25 de ore, secunde intercalare, capcana YYYY din ultima săptămână din 2026, ziua sărită de Samoa, un test de spike cu k6 și un raport de teste cu buguri de dată care au ajuns deja în producție.',
+          link: '/ro/articles/anul-nou-in-productie-testare-qa',
+          tags: ['Test Design', 'Performance Testing', 'QA Fundamentals'],
+          date: '2026-12-31',
+          displayDate: '31 Decembrie 2026',
+          readTime: '20 min lectură',
+          readMinutes: 20
+        },
+        {
           title: 'O singură proprietate pornește virtual threads. Interviul începe după aceea.',
           excerpt: 'Ce se schimbă după o singură proprietate Spring Boot: pinning pe Java 21 față de 25, un benchmark din lab pe JDK 25 (37,8 s față de 5,1 s), capcane cu ScopedValue, cinci verificări QA și întrebările pe care le pun la interviu.',
           link: '/ro/articles/virtual-threads-java-interviu',
@@ -261,6 +271,16 @@ export default {
         }
       ],
       articlesEn: [
+        {
+          title: 'New Year in Production: How Do You Test a Release You Can\'t Postpone?',
+          excerpt: 'A 25-hour release window, leap seconds, the YYYY trap in the last week of 2026, Samoa\'s skipped day, a k6 spike test and a test report of date bugs that already shipped.',
+          link: '/en/articles/new-year-in-production-qa-testing',
+          tags: ['Test Design', 'Performance Testing', 'QA Fundamentals'],
+          date: '2026-12-31',
+          displayDate: 'December 31, 2026',
+          readTime: '19 min read',
+          readMinutes: 19
+        },
         {
           title: 'One Property Turns On Virtual Threads. The Interview Starts After That.',
           excerpt: 'What changes after one Spring Boot property: pinning on Java 21 vs 25, a JDK 25 lab benchmark (37.8 s vs 5.1 s), ScopedValue traps, five QA checks and the interview questions I ask.',
