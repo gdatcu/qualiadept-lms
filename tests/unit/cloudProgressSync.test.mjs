@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import {
   LESSONS_STORAGE_KEY,
   ISTQB_STORAGE_KEY,
@@ -8,6 +8,9 @@ import {
   CHALLENGE_STATUS_PREFIX,
   PROGRESS_OWNER_KEY,
   SIGN_OUT_SAVE_TIMEOUT_MS,
+  OFFLINE_RETRY_MS,
+  OFFLINE_RETRY_MAX,
+  getAuthenticatedUser,
   progressOwnerTag,
   readProgressOwner,
   prepareSignOut,
@@ -425,5 +428,101 @@ describe('cloudProgressSync — whose progress this device holds (P2-3 items 10,
     expect(await prepareSignOut({ client })).toEqual({ saved: false, cleared: false })
     expect(client.upserts).toHaveLength(0)
     expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true })
+  })
+})
+
+// P2-3 follow-ups (a) and (c), 31 Dec 2026
+describe('cloudProgressSync — first name, and a retry after a failed save', () => {
+  const A = { id: 'kp_retry_a', email: 'a@example.com' }
+  const L1 = '/sessions/masterclass-qa-manual/session-1'
+  const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve() }
+
+  // a client that fails (offline) until state.failing is set to false
+  function switchableClient() {
+    const state = { failing: true, selects: 0, upserts: [] }
+    const failure = { message: 'Failed to fetch' }
+    const client = {
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => {
+          state.selects += 1
+          return state.failing ? { data: null, error: failure } : { data: null, error: null }
+        } }) }),
+        upsert: async (payload) => {
+          if (state.failing) return { data: null, error: failure }
+          state.upserts.push(payload)
+          return { data: payload, error: null }
+        }
+      })
+    }
+    return { state, client }
+  }
+
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.sessionStorage.clear()
+    resetSyncMemory()
+  })
+
+  afterEach(() => {
+    resetSyncMemory()
+    vi.useRealTimers()
+  })
+
+  it('returns the Kinde first name, trimmed, or null', () => {
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify({ id: 'kp_1', email: 'ana@exemplu.ro', name: 'Ana Pop', given_name: ' Ana ' }))
+    expect(getAuthenticatedUser().firstName).toBe('Ana')
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify({ id: 'kp_1', email: 'ana@exemplu.ro', name: 'Ana Pop', given_name: '   ' }))
+    expect(getAuthenticatedUser().firstName).toBeNull()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify({ id: 'kp_1', email: 'ana@exemplu.ro', name: 'Ana Pop' }))
+    expect(getAuthenticatedUser().firstName).toBeNull()
+  })
+
+  it('reads the account again and saves when the browser is back online', async () => {
+    vi.useFakeTimers()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    const { state, client } = switchableClient()
+    expect((await hydrateCloudProgress(A, { client })).ok).toBe(false)
+    expect(getSyncState().status).toBe('offline')
+
+    state.failing = false
+    window.dispatchEvent(new Event('online'))
+    await settle()
+    expect(state.selects).toBe(2)
+    expect(state.upserts).toHaveLength(1)
+    expect(state.upserts[0].completed_lessons).toEqual({ [L1]: true })
+    expect(getSyncState().status).toBe('synced')
+
+    // synced: nothing is pending any more
+    await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_MS * 3)
+    expect(state.selects).toBe(2)
+  })
+
+  it('without an online event it retries after OFFLINE_RETRY_MS, at most OFFLINE_RETRY_MAX times per page load', async () => {
+    vi.useFakeTimers()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    const { state, client } = switchableClient()
+    await hydrateCloudProgress(A, { client })
+    expect(state.selects).toBe(1)
+    await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_MS - 1)
+    expect(state.selects).toBe(1)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(state.selects).toBe(2)
+    for (let i = 0; i < OFFLINE_RETRY_MAX + 2; i++) await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_MS)
+    expect(state.selects).toBe(1 + OFFLINE_RETRY_MAX)
+    expect(getSyncState().status).toBe('offline')
+  })
+
+  it('does not retry after sign-out', async () => {
+    vi.useFakeTimers()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    const { state, client } = switchableClient()
+    await hydrateCloudProgress(A, { client })
+    await prepareSignOut({ user: A, client })
+    state.failing = false
+    window.dispatchEvent(new Event('online'))
+    await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_MS * 2)
+    expect(state.selects).toBe(1)
+    expect(state.upserts).toHaveLength(0)
   })
 })

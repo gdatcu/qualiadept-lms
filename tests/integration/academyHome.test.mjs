@@ -10,6 +10,7 @@ vi.mock('vitepress', () => ({
 }))
 
 import AcademyHome from '../../.vitepress/theme/components/AcademyHome.vue'
+import { pushLocalStateToCloud, resetSyncMemory } from '../../.vitepress/theme/cloudProgressSync.mjs'
 
 // P1-4 (19 Dec 2026): new home page, direction "A · Instructorul"
 describe('Layer 2 — AcademyHome (P1-4 home page)', () => {
@@ -156,6 +157,32 @@ describe('Layer 2 — AcademyHome after sign-in (P2-3)', () => {
     const en = mount(AcademyHome, { props: { lang: 'en' } })
     await tick()
     expect(en.find('[data-testid="home-continue"]').text()).toBe('Continue: Masterclass Manual QA, Session 2')
+  })
+
+  // P2-3 follow-up (c), 31 Dec 2026: "saved automatically" only while sync works
+  it('the hero note says the progress is not in the account yet when sync is offline (RO and EN)', async () => {
+    resetSyncMemory()
+    signIn()
+    const ro = mount(AcademyHome, { props: { lang: 'ro' } })
+    await tick()
+    expect(ro.find('[data-testid="hero-note"]').text()).toBe('Ești conectat: progresul tău se salvează automat.')
+
+    // a save that cannot reach the account (no client = offline) switches the note at once
+    expect(await pushLocalStateToCloud({ client: null })).toMatchObject({ ok: false, reason: 'no_client' })
+    await tick()
+    const note = ro.find('[data-testid="hero-note"]')
+    expect(note.attributes('data-sync')).toBe('offline')
+    expect(note.text()).toBe('Ești conectat, dar progresul nu e salvat încă în cont. Reîncercăm automat.')
+    const en = mount(AcademyHome, { props: { lang: 'en' } })
+    await tick()
+    expect(en.find('[data-testid="hero-note"]').text()).toBe("You're signed in, but your progress isn't saved to your account yet. We'll retry automatically.")
+
+    // signed out: the guest note again
+    resetSyncMemory()
+    window.sessionStorage.clear()
+    window.dispatchEvent(new CustomEvent('qualiadept-sync-status'))
+    await tick()
+    expect(ro.find('[data-testid="hero-note"]').text()).toContain('Cont gratuit')
   })
 
   it('without any progress the signed-in button stays as before', async () => {
