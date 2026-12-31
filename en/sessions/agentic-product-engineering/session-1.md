@@ -1055,6 +1055,15 @@ This is the practical test of the "start low" rule from 5.3. You start both atte
 
 7. **Calculate the cost** of each attempt with <a href="/downloads/agentic-product-engineering/session-1/en/model-cost-calculator.csv" download><code>model-cost-calculator.csv</code></a>, fill in the table and decide: which branch would you merge, and why? Would the expensive model have been worth it?
 
+::: info ☁️ If you work with a cloud agent (for example Antigravity)
+We ran Lab 1.3 in Antigravity, in the web interface (22.12.2026). Three things differ from a tool that runs on your laptop:
+- **Every conversation starts from a fresh clone** of the repo, and branches don't carry over from one conversation to the next. You do steps 1–2 and the attempt in the **same** conversation: one for the tier 1 model, another for the tier 3 model. For step 6 you save each attempt's diff (`git diff lab-1-3-baseline`) and compare them yourself.
+- **The interface shows no token counts**, only the working time ("Worked for N s"). Under tokens you write "unknown" and estimate with the method from Lab 1.2.
+- **"Request Review" mode didn't ask for approval** for `git`, `npm test` or edits: the commands ran directly in the cloud sandbox. Check the mode in every new conversation (in the pilot it kept switching back to "Turbo"). You check the "don't modify `tests/`" rule yourself, at the end, with `git diff --stat`.
+
+In the pilot, both models we tried (Gemini Neon and Claude Opus 5.5, Medium effort) fixed BUG-1 with the same one-line change in `src/money.ts`, without touching `tests/` and without a single correction.
+:::
+
 **Expected result.** BUG-1 is a small, well-delimited bug, with a red test that says exactly what must happen. Under such conditions, tier 1 models also often manage to fix it, at a much lower cost. The differences usually show up in the details: how small the diff is, whether the agent respected the "don't modify the tests" rule, how clearly it explains the cause and how many corrections you asked for. Any result is valid if it's measured: if the cheap model failed, you have a written reason to move up a tier for this type of task.
 
 ::: tip ✅ Check yourself

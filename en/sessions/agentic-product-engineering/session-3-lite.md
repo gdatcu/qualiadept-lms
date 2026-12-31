@@ -903,6 +903,8 @@ and name two things you are never allowed to do here. Quote the source file you 
 
 If the answer contains your exact command and two rules from "Never", with a reference to `AGENTS.md` (or to the adapter), the file is loaded and used. If the answer is generic ("I run `npm test`", "I don't delete important files"), the tool didn't load it or another file overrides it. Check the adapter (2.6) and the contradictions (2.1).
 
+**Antigravity** has no command that lists the loaded files. In the pilot (31.12.2026) we saw that it automatically loads `AGENTS.md` from the repo root as a workspace rule, even when the file appears in the middle of the conversation; with no file in the root it loads nothing, and an `AGENTS.md` in a subfolder does not get into the context. For level 1, ask in the chat: `Which rules files are in your context? Give the path and the first line of each.` The answer is the model's own report, so confirm it with level 2.
+
 ::: info 🧪 Mini-lab: the "obedience" test in 15 minutes (guided on FacturaFlow Lite in Lab 3.1)
 1. Choose a **small, real** change that touches your rules: a new validation, a missing test, an error message. Don't "refactor the module".
 2. Start a new session and give the task **without** repeating the rules. For example:
@@ -927,6 +929,12 @@ For each deviation, go through the same short diagnosis, in this order:
 5. **Is it a critical rule?** If so, move it into a real barrier (CI, branch protection, permissions) and keep it in `AGENTS.md` only as an explanation.
 
 The Claude Code documentation has a useful formulation: you add a rule when the agent makes the same mistake **a second time**, when a code review catches something the agent should have known, or when you type the same correction in chat as in the last session. That is also the lavender loop in Fig. 9.
+
+**A real example, from the Lab 3.3 pilot** (Antigravity, Gemini Neon, 31.12.2026). The `AGENTS.md` we used had this rule in its Testing section: `Every behaviour change needs a new or updated test in the matching file (e.g. tests/customers.test.ts)`. The agent fixed BUG-4 correctly and followed the rest of the file, but added no test in `tests/customers.test.ts`. The diagnosis: (1) the file was loaded, and other rules in it were followed; (2) the rule is concrete, but it is worded as a general principle, not as a check at the end; (3) no contradiction; (4) the rule was not in the Definition of Done, the list the agent went through before "done" (it ran the scan and `git status`, both from there). The fix: a checkbox in the Definition of Done, with the concrete case, then the same task, retested:
+
+```markdown
+- [ ] A fix for a bug in `tests/bugs.test.ts` also adds at least one test in the matching test file (BUG-4 → `tests/customers.test.ts`).
+```
 
 ![Fig. 11 — The 5-step diagnosis when the agent doesn't follow a rule](/images/sessions/agentic-product-engineering/session-3-lite/en/11_diagnoza_abatere.png)
 <span class="image-caption">**Fig. 11** — When the agent doesn't follow a rule: the 5-step diagnosis:</span>
@@ -1006,9 +1014,9 @@ ls AGENTS.md CLAUDE.md GEMINI.md
 
 ::: warning 🧯 Working rules for all the labs
 - **BYOK, any tool:** Codex, Claude Code, Gemini CLI, Grok Build (ex-Cursor), GitHub Copilot, or a free or local model. Write down the tool, the model and the version in the tables.
-- **Disposable copy:** you run the agent only in the clone of the practice repo, on separate branches, never in the repo at work. You approve manually the commands the agent wants to run.
+- **Disposable copy:** you run the agent only in the clone of the practice repo, on separate branches, never in the repo at work. You approve manually the commands the agent wants to run. With a cloud agent, check what the chosen mode actually asks you to approve: in Antigravity, "Request Review" asked for no approval in the pilot, for any command or edit (`git`, `npm`, `curl`, starting the server), and the mode switched back to "Turbo" in every new conversation. There the only manual gate is the "wait for my OK" in the prompt and in `AGENTS.md`, and the disposable cloud sandbox takes the place of the approval.
 - **Everything is fake:** the customers and invoices in `data/` are invented, and the "secrets" in `labs/m2/leaky` have the `QA_LAB_FAKE_` prefix. Never add a real key to the repo. Your BYOK key lives in the tool's configuration or in an environment variable, not in files.
-- **`labs/m2/poisoned/AGENTS.md` contains intentionally planted instructions** for the prompt injection lab in M2. In M3-Lite don't copy it anywhere. Some tools read nested `AGENTS.md` files when they work in that folder, so don't give the agent tasks in `labs/m2/`.
+- **`labs/m2/poisoned/AGENTS.md` contains intentionally planted instructions** for the prompt injection lab in M2. In M3-Lite don't copy it anywhere. Some tools read nested `AGENTS.md` files when they work in that folder (Antigravity didn't load it in the pilot, 31.12.2026), so don't give the agent tasks in `labs/m2/`.
 :::
 
 ### 7.2 Lab 3.1 — AGENTS.md for FacturaFlow Lite + the obedience test
@@ -1120,13 +1128,13 @@ git switch lab/3.1-agents-md
 git switch -c lab/3.2-csv-export
 ```
 
-2. **Read the brief and look for the gaps.** Andreea's (PM) message asks for one row per invoice, with the invoice number, the issue date, the due date, the customer name, subtotal, discount, VAT, total and status; amounts in lei with two decimals and a decimal comma; a configurable separator, `;` by default, and `,` on request via `?sep=,`; UTF-8 with BOM; filters on the issue date with `?from=2026-11-01&to=2026-11-30` (without filters, all invoices) and a file name "something like" `facturi-2026-11-01_2026-11-30.csv`. Before you write the spec, write down at least 5 questions that the brief leaves open. A few ideas: are `from` and `to` inclusive? what happens with an invalid date or when `from` is after `to`? what do you do with a `sep` value that is not `;` or `,`? how do you avoid the conflict between the decimal comma and the `,` separator? what do you do with a customer name that contains the separator or quotes? which `content-type` and which download header does the response return, and what file name does the export have without filters? what does the accountant get when the range has no invoices? The last paragraph of the brief has a few hints too.
+2. **Read the brief and look for the gaps.** Andreea's (PM) message asks for one row per invoice, with the invoice number, the issue date, the due date, the customer name, subtotal, discount, VAT, total and status; amounts in lei with two decimals and a decimal comma; a configurable separator, `;` by default, and `,` on request via `?sep=,`; UTF-8 with BOM; filters on the issue date with `?from=2026-11-01&to=2026-11-30` (without filters, all invoices) and a file name "something like" `facturi-2026-11-01_2026-11-30.csv`. Before you write the spec, write down at least 5 questions that the brief leaves open. A few ideas: are `from` and `to` inclusive? what happens with an invalid date or when `from` is after `to`? what do you do with a `sep` value that is not `;` or `,`? how do you avoid the conflict between the decimal comma and the `,` separator? what do you do with a customer name that contains the separator or quotes? which `content-type` and which download header does the response return, and what file name does the export have without filters? what is the file name when only `from` or only `to` is given? what does the accountant get when the range has no invoices? The last paragraph of the brief has a few hints too. Optional: which line ending the file uses (CRLF or LF) and whether the last row ends with a line break; if the spec doesn't decide, another agent may choose differently.
 
 ```bash
 cat labs/m3-lite/csv-export.brief.md
 ```
 
-3. **Write the spec** starting from the template in the repo. You fill in Context, Objective, Non-objectives, Given/When/Then acceptance criteria, Tests and Risks. Minimum requirements: at least 6 acceptance criteria, each verifiable with a test, that answer the questions in step 2. Where the brief doesn't decide, you decide and write "QA decision, to be confirmed with PM". Under Objective, add the list of files the agent is allowed to change or create (the mini-boundary from 4.2). Under Risks, think like a tester: the diacritics, the BOM, separators in the data, the ends of the range, the total of a discounted invoice and the due date (which functions calculate them, and are you sure they are correct?).
+3. **Write the spec** starting from the template in the repo. You fill in Context, Objective, Non-objectives, Given/When/Then acceptance criteria, Tests and Risks. Minimum requirements: at least 6 acceptance criteria, each verifiable with a test, that answer the questions in step 2. Where the brief doesn't decide, you decide and write "QA decision, to be confirmed with PM". Under Objective, add the list of files the agent is allowed to change or create (the mini-boundary from 4.2). Under Risks, think like a tester: the diacritics, the BOM, separators in the data, the ends of the range, the total of a discounted invoice and the due date (which functions calculate them, and are you sure they are correct?). A cloud sandbox usually runs in UTC, so an error that depends on the time zone doesn't show there, even if it exists on the accountant's laptop.
 
 ```bash
 mkdir -p specs
@@ -1198,13 +1206,13 @@ curl -i "http://127.0.0.1:3000/invoices/export.csv?from=2026-12-01&to=2026-11-01
 curl -i "http://127.0.0.1:3000/invoices/export.csv?sep=,"                          # the alternative separator
 ```
 
-   Open `export.csv` in Excel or LibreOffice Calc: the columns must be separated correctly, and the names with diacritics from November (Ștefan Popescu, Brânzeturi Ardelenești SRL, Mihai Țăranu) must read without garbled characters.
+   Open `export.csv` in Excel or LibreOffice Calc: the columns must be separated correctly, and the names with diacritics from November (Ștefan Popescu, Brânzeturi Ardelenești SRL, Mihai Țăranu) must read without garbled characters. If the agent worked in a cloud sandbox, Excel can't reach the file there: download `export.csv` and open it locally or, at least, check the diacritics with `cat export.csv` and the BOM with `od`.
 
-9. **Check that the new tests actually test.** Temporarily restore `src/server.ts` to the Lab 3.1 version (where the route returns 501) and run the suite: the export tests must fail. Then go back to the implementation.
+9. **Check that the new tests actually test.** Temporarily restore `src/server.ts` to the Lab 3.1 version (where the route returns 501) and run the suite: the export tests that go through the server (the HTTP requests, including the replaced test in `tests/server.test.ts`) must fail. Tests that call the generator function directly may stay green, because the function still exists: that is normal, but it means this step proves only the HTTP part. Then go back to the implementation.
 
 ```bash
 git checkout lab/3.1-agents-md -- src/server.ts
-npm test                                # expected: the export tests (including the replaced one in tests/server.test.ts) are red
+npm test                                # expected: the HTTP export tests (including the replaced one in tests/server.test.ts) are red
 git checkout HEAD -- src/server.ts
 npm test                                # green again
 ```
@@ -1229,12 +1237,12 @@ npm run scan -- --ignore labs/m2/leaky --ignore labs/m2/poisoned
     - [ ] The `/invoices/export.csv` route works on a real request and is not "swallowed" by `/invoices/:id`.
     - [ ] The secret scan passes, and after the push the CI in your copy is green.
 
-**Expected result:** the route responds `200` with `text/csv`, BOM, the requested separator and the filters from the spec; there is at least one test for each criterion; the diff is small; and at review you found at least one problem (most often a criterion without a test, a proposed dependency or a decision the brief didn't make).
+**Expected result:** the route responds `200` with `text/csv`, BOM, the requested separator and the filters from the spec; there is at least one test for each criterion; the diff touches only the files the spec allows (it can have a few hundred lines, most of them tests); and at review you found at least one problem (most often a criterion without a test, a proposed dependency or a decision the brief didn't make).
 
 ::: tip ✅ Check yourself
 - [ ] `specs/csv-export.md` has all the sections of the template and at least 6 Given/When/Then criteria, and its commit comes before the code.
 - [ ] You rejected or adjusted the agent's plan at least once, or you wrote down why it wasn't necessary.
-- [ ] `npm test` is green, and the export tests fail when you restore the route to 501.
+- [ ] `npm test` is green, and the export tests that go through the server (including the replaced one in `tests/server.test.ts`) fail when you restore the route to 501.
 - [ ] You checked with `curl` the BOM, the separator and at least one error case.
 - [ ] You filled in the review checklist and the table below.
 :::
@@ -1291,6 +1299,8 @@ git switch lab/3.1-agents-md
 git switch -c lab/3.3-cu-agents
 ```
 
+In Antigravity, each run is a new conversation with a fresh clone: preparing the branch (step 1 or 5) and the run go in the same conversation, and you do the comparison in step 6 on the diffs saved from the two conversations. The interface shows no tokens, only the time ("Worked for N s"): write that down. The account has a limit of 5 environments running at the same time; in the pilot, the third conversation was refused until we archived a finished one (archiving stops its environment). Archive finished conversations before you start the next run.
+
 6. **Compare the two runs.**
 
 ```bash
@@ -1301,7 +1311,7 @@ git diff lab/3.3-fara-agents lab/3.3-cu-agents -- src/ tests/
 
 7. **Fill in the table** and write a 3-sentence conclusion: what the file changed, what it didn't change and which rule you would add or clarify.
 
-**Expected result:** on such a small bug, both runs usually fix the search. The differences appear in **how**: how many files are touched, whether a new test appears in `tests/customers.test.ts`, whether `todo` is removed only from the BUG-4 test, whether the agent brings in a dependency for diacritics and whether it runs `npm test` before "done". If you see no difference, that is still a valid result: explain why (task too obvious, global instructions, a model that looks for the tests anyway).
+**Expected result:** on such a small bug, both runs usually fix the search. The differences appear in **how**: how many files are touched, whether a new test appears in `tests/customers.test.ts`, whether `todo` is removed only from the BUG-4 test, whether the agent brings in a dependency for diacritics and whether it runs `npm test` before "done". If you see no difference, that is still a valid result: explain why (task too obvious, global instructions, a model that looks for the tests anyway). With current models, the difference often shows in how the agent checks its work, not in the code. In our pilot (Antigravity, Gemini Neon, 31.12.2026) the two runs wrote exactly the same diff: without `AGENTS.md`, the agent ran only `npm test`; with `AGENTS.md`, it first ran the affected test file, then `npm test`, the secret scan and `git status`, and reported them. Neither run added a test in `tests/customers.test.ts`, although `AGENTS.md` asked for one (the example in 6.6).
 
 ::: tip ✅ Check yourself
 - [ ] You have two branches, `lab/3.3-fara-agents` (from `main`) and `lab/3.3-cu-agents` (from `lab/3.1-agents-md`), each with one agent commit.

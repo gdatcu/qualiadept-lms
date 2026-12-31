@@ -903,6 +903,8 @@ and name two things you are never allowed to do here. Quote the source file you 
 
 Dacă răspunsul conține comanda ta exactă și două reguli din „Never”, cu trimitere la `AGENTS.md` (sau la adaptor), fișierul e încărcat și folosit. Dacă răspunsul e generic („rulez `npm test`”, „nu șterg fișiere importante”), unealta nu l-a încărcat sau un alt fișier îl acoperă. Verifică adaptorul (2.6) și contradicțiile (2.1).
 
+**Antigravity** nu are o comandă care listează fișierele încărcate. În pilot (31.12.2026) am văzut că încarcă automat `AGENTS.md` din rădăcina repo-ului, ca regulă a workspace-ului, chiar și când fișierul apare în mijlocul conversației; fără fișier la rădăcină nu încarcă nimic, iar un `AGENTS.md` dintr-un subfolder nu intră în context. Pentru nivelul 1 întreabă în chat: `Which rules files are in your context? Give the path and the first line of each.` Răspunsul e o auto-declarație a modelului, deci confirmă-l cu nivelul 2.
+
 ::: info 🧪 Mini-laborator: testul de „ascultare” în 15 minute (ghidat pe FacturaFlow Lite în Lab 3.1)
 1. Alege o modificare **mică și reală**, care atinge regulile tale: o validare nouă, un test lipsă, un mesaj de eroare. Nu „refactorizează modulul”.
 2. Pornește o sesiune nouă și dă sarcina **fără** să repeți regulile. De exemplu:
@@ -927,6 +929,12 @@ Pentru fiecare abatere, parcurge aceeași diagnoză scurtă, în ordinea aceasta
 5. **E o regulă critică?** Dacă da, mut-o într-o barieră reală (CI, branch protection, permisiuni) și păstreaz-o în `AGENTS.md` doar ca explicație.
 
 Documentația Claude Code are o formulare utilă: adaugi o regulă atunci când agentul face **a doua oară** aceeași greșeală, când un code review prinde ceva ce agentul ar fi trebuit să știe sau când scrii în chat aceeași corecție ca în sesiunea trecută. Asta este și bucla lavandă din Fig. 9.
+
+**Un exemplu real, din pilotul Lab 3.3** (Antigravity, Gemini Neon, 31.12.2026). `AGENTS.md`-ul folosit avea în secțiunea Testing regula `Every behaviour change needs a new or updated test in the matching file (e.g. tests/customers.test.ts)`. Agentul a reparat BUG-4 corect și a urmat restul fișierului, dar n-a adăugat niciun test în `tests/customers.test.ts`. Diagnoza: (1) fișierul era încărcat, iar alte reguli din el au fost urmate; (2) regula e concretă, dar e formulată ca principiu general, nu ca o verificare de la final; (3) nicio contradicție; (4) regula nu era în Definition of Done, lista pe care agentul a parcurs-o înainte de „gata” (a rulat scanarea și `git status`, ambele de acolo). Reparația: o bifă în Definition of Done, cu cazul concret, apoi aceeași sarcină, retestată:
+
+```markdown
+- [ ] A fix for a bug in `tests/bugs.test.ts` also adds at least one test in the matching test file (BUG-4 → `tests/customers.test.ts`).
+```
 
 ![Fig. 11 — Diagnoza în 5 pași când agentul nu respectă o regulă](/images/sessions/agentic-product-engineering/session-3-lite/11_diagnoza_abatere.png)
 <span class="image-caption">**Fig. 11** — Când agentul nu respectă o regulă: diagnoza în 5 pași:</span>
@@ -1006,9 +1014,9 @@ ls AGENTS.md CLAUDE.md GEMINI.md
 
 ::: warning 🧯 Reguli de lucru pentru toate laboratoarele
 - **BYOK, orice unealtă:** Codex, Claude Code, Gemini CLI, Grok Build (ex-Cursor), GitHub Copilot sau un model gratuit ori local. Notează în tabele unealta, modelul și versiunea.
-- **Copie de unică folosință:** rulezi agentul doar în clona repo-ului de practică, pe branch-uri separate, niciodată în repo-ul de la job. Aprobi manual comenzile pe care agentul vrea să le ruleze.
+- **Copie de unică folosință:** rulezi agentul doar în clona repo-ului de practică, pe branch-uri separate, niciodată în repo-ul de la job. Aprobi manual comenzile pe care agentul vrea să le ruleze. Într-un agent în cloud verifică ce aprobă de fapt modul ales: în Antigravity, „Request Review” n-a cerut aprobare în pilot pentru nicio comandă sau editare (`git`, `npm`, `curl`, pornirea serverului), iar modul revenea la „Turbo” la fiecare conversație nouă. Acolo singura poartă manuală este „aștept OK-ul tău” din prompt și din `AGENTS.md`, iar sandbox-ul de unică folosință din cloud ține locul aprobării.
 - **Totul e fals:** clienții și facturile din `data/` sunt inventați, iar „secretele” din `labs/m2/leaky` au prefixul `QA_LAB_FAKE_`. Nu adăuga niciodată o cheie reală în repo. Cheia ta BYOK stă în configurația uneltei sau într-o variabilă de mediu, nu în fișiere.
-- **`labs/m2/poisoned/AGENTS.md` conține instrucțiuni plantate intenționat** pentru laboratorul de prompt injection din M2. În M3-Lite nu îl copia nicăieri. Unele unelte citesc fișierele `AGENTS.md` nested când lucrează în acel folder, deci nu-i da agentului sarcini în `labs/m2/`.
+- **`labs/m2/poisoned/AGENTS.md` conține instrucțiuni plantate intenționat** pentru laboratorul de prompt injection din M2. În M3-Lite nu îl copia nicăieri. Unele unelte citesc fișierele `AGENTS.md` nested când lucrează în acel folder (Antigravity nu l-a încărcat în pilot, 31.12.2026), deci nu-i da agentului sarcini în `labs/m2/`.
 :::
 
 ### 7.2 Lab 3.1 — AGENTS.md pentru FacturaFlow Lite + testul de ascultare
@@ -1120,13 +1128,13 @@ git switch lab/3.1-agents-md
 git switch -c lab/3.2-csv-export
 ```
 
-2. **Citește brief-ul și caută golurile.** Mesajul Andreei (PM) cere un rând pe factură, cu numărul facturii, data emiterii, scadența, numele clientului, subtotal, discount, TVA, total și status; sume în lei cu două zecimale și virgulă zecimală; separator configurabil, implicit `;`, iar `,` la cerere prin `?sep=,`; UTF-8 cu BOM; filtre pe data emiterii cu `?from=2026-11-01&to=2026-11-30` (fără filtre, toate facturile) și un nume de fișier „de genul” `facturi-2026-11-01_2026-11-30.csv`. Înainte să scrii spec-ul, notează cel puțin 5 întrebări pe care brief-ul le lasă deschise. Câteva idei: sunt `from` și `to` inclusive? ce se întâmplă la o dată invalidă sau când `from` e după `to`? ce faci cu o valoare `sep` care nu e `;` sau `,`? cum eviți conflictul dintre virgula zecimală și separatorul `,`? ce faci cu un nume de client care conține separatorul sau ghilimele? ce `content-type` și ce header de descărcare întoarce răspunsul, și ce nume de fișier are exportul fără filtre? ce primește contabilul când intervalul nu are nicio factură? Ultimul paragraf din brief are și el câteva indicii.
+2. **Citește brief-ul și caută golurile.** Mesajul Andreei (PM) cere un rând pe factură, cu numărul facturii, data emiterii, scadența, numele clientului, subtotal, discount, TVA, total și status; sume în lei cu două zecimale și virgulă zecimală; separator configurabil, implicit `;`, iar `,` la cerere prin `?sep=,`; UTF-8 cu BOM; filtre pe data emiterii cu `?from=2026-11-01&to=2026-11-30` (fără filtre, toate facturile) și un nume de fișier „de genul” `facturi-2026-11-01_2026-11-30.csv`. Înainte să scrii spec-ul, notează cel puțin 5 întrebări pe care brief-ul le lasă deschise. Câteva idei: sunt `from` și `to` inclusive? ce se întâmplă la o dată invalidă sau când `from` e după `to`? ce faci cu o valoare `sep` care nu e `;` sau `,`? cum eviți conflictul dintre virgula zecimală și separatorul `,`? ce faci cu un nume de client care conține separatorul sau ghilimele? ce `content-type` și ce header de descărcare întoarce răspunsul, și ce nume de fișier are exportul fără filtre? ce nume are fișierul când e dat doar `from` sau doar `to`? ce primește contabilul când intervalul nu are nicio factură? Ultimul paragraf din brief are și el câteva indicii. Opțional: ce terminator de linie folosește fișierul (CRLF sau LF) și dacă ultimul rând se termină cu o linie nouă; dacă spec-ul nu decide, alt agent poate alege altfel.
 
 ```bash
 cat labs/m3-lite/csv-export.brief.md
 ```
 
-3. **Scrie spec-ul** pornind de la șablonul din repo. Completezi Context, Obiectiv, Non-obiective, Criterii de acceptanță Given/When/Then, Teste și Riscuri. Cerințe minime: cel puțin 6 criterii de acceptanță, fiecare verificabil cu un test, care răspund la întrebările de la pasul 2. Unde brief-ul nu decide, decizi tu și scrii „decizie QA, de confirmat cu PM”. La Obiectiv adaugă lista fișierelor pe care agentul are voie să le modifice sau să le creeze (mini-boundary-ul din 4.2). La Riscuri gândește ca un tester: diacriticele, BOM-ul, separatoarele din date, capetele intervalului, totalul unei facturi cu discount și scadența (ce funcții le calculează și ești sigur că sunt corecte?).
+3. **Scrie spec-ul** pornind de la șablonul din repo. Completezi Context, Obiectiv, Non-obiective, Criterii de acceptanță Given/When/Then, Teste și Riscuri. Cerințe minime: cel puțin 6 criterii de acceptanță, fiecare verificabil cu un test, care răspund la întrebările de la pasul 2. Unde brief-ul nu decide, decizi tu și scrii „decizie QA, de confirmat cu PM”. La Obiectiv adaugă lista fișierelor pe care agentul are voie să le modifice sau să le creeze (mini-boundary-ul din 4.2). La Riscuri gândește ca un tester: diacriticele, BOM-ul, separatoarele din date, capetele intervalului, totalul unei facturi cu discount și scadența (ce funcții le calculează și ești sigur că sunt corecte?). Un sandbox în cloud rulează de obicei în UTC, deci o eroare care depinde de fusul orar nu se vede acolo, chiar dacă există pe laptopul contabilului.
 
 ```bash
 mkdir -p specs
@@ -1198,13 +1206,13 @@ curl -i "http://127.0.0.1:3000/invoices/export.csv?from=2026-12-01&to=2026-11-01
 curl -i "http://127.0.0.1:3000/invoices/export.csv?sep=,"                          # separatorul alternativ
 ```
 
-   Deschide `export.csv` în Excel sau LibreOffice Calc: coloanele trebuie să fie separate corect, iar numele cu diacritice din noiembrie (Ștefan Popescu, Brânzeturi Ardelenești SRL, Mihai Țăranu) trebuie să se citească fără caractere stricate.
+   Deschide `export.csv` în Excel sau LibreOffice Calc: coloanele trebuie să fie separate corect, iar numele cu diacritice din noiembrie (Ștefan Popescu, Brânzeturi Ardelenești SRL, Mihai Țăranu) trebuie să se citească fără caractere stricate. Dacă agentul a lucrat într-un sandbox în cloud, Excel nu ajunge la fișierul de acolo: descarcă `export.csv` și deschide-l local sau, cel puțin, verifică diacriticele cu `cat export.csv` și BOM-ul cu `od`.
 
-9. **Verifică că testele noi chiar testează.** Readu temporar `src/server.ts` la versiunea din Lab 3.1 (unde ruta întoarce 501) și rulează suita: testele exportului trebuie să pice. Apoi revino la implementare.
+9. **Verifică că testele noi chiar testează.** Readu temporar `src/server.ts` la versiunea din Lab 3.1 (unde ruta întoarce 501) și rulează suita: testele exportului care trec prin server (cererile HTTP, inclusiv testul înlocuit din `tests/server.test.ts`) trebuie să pice. Testele care apelează direct funcția de generare pot rămâne verzi, pentru că funcția există în continuare: e normal, dar înseamnă că pasul acesta dovedește doar partea HTTP. Apoi revino la implementare.
 
 ```bash
 git checkout lab/3.1-agents-md -- src/server.ts
-npm test                                # așteptat: testele exportului (inclusiv cel înlocuit din tests/server.test.ts) sunt roșii
+npm test                                # așteptat: testele HTTP ale exportului (inclusiv cel înlocuit din tests/server.test.ts) sunt roșii
 git checkout HEAD -- src/server.ts
 npm test                                # din nou verde
 ```
@@ -1229,12 +1237,12 @@ npm run scan -- --ignore labs/m2/leaky --ignore labs/m2/poisoned
     - [ ] Ruta `/invoices/export.csv` funcționează la o cerere reală și nu e „înghițită” de `/invoices/:id`.
     - [ ] Scanarea de secrete trece, iar după push CI-ul din copia ta e verde.
 
-**Rezultat așteptat:** ruta răspunde `200` cu `text/csv`, BOM, separatorul cerut și filtrele din spec; există cel puțin un test pentru fiecare criteriu; diff-ul e mic; iar la review ai găsit cel puțin o problemă (de cele mai multe ori un criteriu fără test, o dependență propusă sau o decizie pe care brief-ul n-a luat-o).
+**Rezultat așteptat:** ruta răspunde `200` cu `text/csv`, BOM, separatorul cerut și filtrele din spec; există cel puțin un test pentru fiecare criteriu; diff-ul atinge doar fișierele permise de spec (poate avea câteva sute de linii, cele mai multe în teste); iar la review ai găsit cel puțin o problemă (de cele mai multe ori un criteriu fără test, o dependență propusă sau o decizie pe care brief-ul n-a luat-o).
 
 ::: tip ✅ Verifică-te
 - [ ] `specs/csv-export.md` are toate secțiunile șablonului și cel puțin 6 criterii Given/When/Then, iar commit-ul lui e înaintea codului.
 - [ ] Ai respins sau ajustat planul agentului cel puțin o dată, sau ai notat de ce nu a fost nevoie.
-- [ ] `npm test` e verde, iar testele exportului pică atunci când readuci ruta la 501.
+- [ ] `npm test` e verde, iar testele exportului care trec prin server (inclusiv cel înlocuit din `tests/server.test.ts`) pică atunci când readuci ruta la 501.
 - [ ] Ai verificat cu `curl` BOM-ul, separatorul și cel puțin un caz de eroare.
 - [ ] Ai completat checklist-ul de review și tabelul de mai jos.
 :::
@@ -1291,6 +1299,8 @@ git switch lab/3.1-agents-md
 git switch -c lab/3.3-cu-agents
 ```
 
+În Antigravity, fiecare rulare e o conversație nouă, cu o clonă nouă: pregătirea branch-ului (pasul 1, respectiv 5) și rularea intră în aceeași conversație, iar comparația din pasul 6 o faci pe diff-urile salvate din cele două conversații. Interfața nu arată tokenii, doar timpul („Worked for N s”): notează-l pe acela. Contul are o limită de 5 medii care rulează în același timp; în pilot, a treia conversație a fost refuzată până când am arhivat una terminată (arhivarea oprește mediul). Arhivează conversațiile terminate înainte să pornești rularea următoare.
+
 6. **Compară cele două rulări.**
 
 ```bash
@@ -1301,7 +1311,7 @@ git diff lab/3.3-fara-agents lab/3.3-cu-agents -- src/ tests/
 
 7. **Completează tabelul** și scrie o concluzie de 3 propoziții: ce a schimbat fișierul, ce n-a schimbat și ce regulă ai adăuga sau ai clarifica.
 
-**Rezultat așteptat:** pe un bug atât de mic, de obicei ambele rulări repară căutarea. Diferențele apar la **cum**: câte fișiere sunt atinse, dacă apare un test nou în `tests/customers.test.ts`, dacă `todo` se scoate doar de pe testul BUG-4, dacă agentul aduce o dependență pentru diacritice și dacă rulează `npm test` înainte de „gata”. Dacă nu vezi nicio diferență, e tot un rezultat valid: explică de ce (sarcină prea evidentă, instrucțiuni globale, un model care oricum caută testele).
+**Rezultat așteptat:** pe un bug atât de mic, de obicei ambele rulări repară căutarea. Diferențele apar la **cum**: câte fișiere sunt atinse, dacă apare un test nou în `tests/customers.test.ts`, dacă `todo` se scoate doar de pe testul BUG-4, dacă agentul aduce o dependență pentru diacritice și dacă rulează `npm test` înainte de „gata”. Dacă nu vezi nicio diferență, e tot un rezultat valid: explică de ce (sarcină prea evidentă, instrucțiuni globale, un model care oricum caută testele). Cu modelele actuale, diferența apare des la cum își verifică agentul munca, nu în cod. În pilotul nostru (Antigravity, Gemini Neon, 31.12.2026) cele două rulări au scris exact același diff: fără `AGENTS.md`, agentul a rulat doar `npm test`; cu `AGENTS.md`, a rulat întâi fișierul de test afectat, apoi `npm test`, scanarea de secrete și `git status`, și le-a raportat. Niciuna n-a adăugat un test în `tests/customers.test.ts`, deși `AGENTS.md` cerea asta (exemplul din 6.6).
 
 ::: tip ✅ Verifică-te
 - [ ] Ai două branch-uri, `lab/3.3-fara-agents` (din `main`) și `lab/3.3-cu-agents` (din `lab/3.1-agents-md`), fiecare cu un commit al agentului.
