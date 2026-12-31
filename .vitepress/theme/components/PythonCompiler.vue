@@ -648,6 +648,8 @@ onUnmounted(() => {
   box-shadow: none !important;
   border: none !important;
   background: #121215 !important;
+  /* P2-8 (#61 nit): on a short screen the page scrolls instead of clipping the console or the sign-up card */
+  overflow-y: auto !important;
 }
 
 .py-compiler-container.is-fullscreen .py-header {
@@ -668,17 +670,20 @@ onUnmounted(() => {
   font-size: 0.95rem !important;
 }
 
+/* P2-8 (#61 nit): the console keeps its own height (about 42% of the screen, as before) and the card grows by
+   the sign-up suggestion's height, so the suggestion never squeezes the console */
 .py-compiler-container.is-fullscreen .py-console-card {
-  flex: 0 0 42% !important;
+  flex: 0 0 auto !important;
   min-height: 180px !important;
-  max-height: 48vh !important;
+  max-height: none !important;
   display: flex !important;
   flex-direction: column !important;
   border-top: 2px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 .py-compiler-container.is-fullscreen .py-tab-pane {
-  flex: 1 !important;
+  flex: 0 0 auto !important;
+  height: max(136px, calc(42vh - 44px)) !important;
   max-height: none !important;
   overflow-y: auto !important;
 }
