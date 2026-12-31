@@ -3,9 +3,11 @@
   <div
     v-if="visible && copy"
     class="qa-signup-nudge"
+    :class="{ 'qsn-lab': tone === 'lab', 'qsn-inset': inset }"
     role="status"
     :aria-label="labels.region"
     :data-moment="moment"
+    :data-tone="tone"
     data-testid="signup-nudge"
   >
     <p class="qsn-title">{{ copy.title }}</p>
@@ -24,11 +26,15 @@ import { useRoute } from 'vitepress'
 import { claimSignupNudge, isSignedInNow, nudgeCopy, nudgeLabels, nudgeSignupHref } from '../signupNudge.mjs'
 
 const props = defineProps({
-  // lesson_done | istqb_result | challenge_passed
+  // lesson_done | istqb_result | challenge_passed | lab_passed
   moment: { type: String, required: true },
   // true at the moment itself (lesson just marked done, result just graded, challenge just solved)
   when: { type: Boolean, default: false },
-  lang: { type: String, default: '' }
+  lang: { type: String, default: '' },
+  // 'page' (site colours, light or dark with the site) | 'lab' (the always-dark Python, Java/Kotlin and Linux labs)
+  tone: { type: String, default: 'page' },
+  // true inside a lab card: keeps the card off the lab's edges
+  inset: { type: Boolean, default: false }
 })
 
 const route = useRoute()
@@ -144,6 +150,45 @@ onUnmounted(() => {
   font-size: 13px;
   line-height: 1.5;
   color: var(--qa-ink-3, #5B6A85);
+}
+/* Inside a lab card */
+.qa-signup-nudge.qsn-inset {
+  margin: 12px 14px 14px;
+}
+/* Always-dark labs (Python / Java / Linux): the site's dark colours whatever the site theme */
+.qa-signup-nudge.qsn-lab {
+  border-color: rgba(238, 242, 247, 0.16);
+  border-left-color: #6EA8FF;
+  background: rgba(238, 242, 247, 0.05);
+}
+.qa-signup-nudge.qsn-lab .qsn-title {
+  color: #EEF2F7;
+}
+.qa-signup-nudge.qsn-lab .qsn-text {
+  color: #A9B4C4;
+}
+.qa-signup-nudge.qsn-lab .qsn-note {
+  color: #8492A6;
+}
+.qa-signup-nudge.qsn-lab .qsn-cta {
+  background: #2F6FE0;
+  color: #FFFFFF;
+}
+.qa-signup-nudge.qsn-lab .qsn-cta:hover {
+  background: #1262DC;
+  color: #FFFFFF;
+}
+.qa-signup-nudge.qsn-lab .qsn-later {
+  border-color: rgba(238, 242, 247, 0.28);
+  background: transparent;
+  color: #EEF2F7;
+}
+.qa-signup-nudge.qsn-lab .qsn-later:hover {
+  background: rgba(238, 242, 247, 0.08);
+}
+.qa-signup-nudge.qsn-lab .qsn-cta:focus-visible,
+.qa-signup-nudge.qsn-lab .qsn-later:focus-visible {
+  outline-color: #6EA8FF;
 }
 /* Never for signed-in learners, also before Kinde answers (early class, P2-3) */
 /* The whole selector stays inside :global(): ":global(x) .y" would compile to "x" alone and hide the page */

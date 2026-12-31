@@ -305,6 +305,9 @@
           </div>
         </div>
       </div>
+
+      <!-- P2-8: free-account suggestion after a passed test run (guests only, once, never blocking) -->
+      <SignupNudge moment="lab_passed" tone="lab" inset :when="justPassed" :lang="isEn ? 'en' : 'ro'" />
     </div>
 
     <!-- GitHub Sync Modal -->
@@ -331,6 +334,7 @@ import {
   initializeGitHubSession
 } from '../githubPortfolio.mjs'
 import GitHubSyncModal from './GitHubSyncModal.vue'
+import SignupNudge from './SignupNudge.vue'
 
 const props = defineProps({
   challengeId: { type: String, default: '' },
@@ -346,6 +350,8 @@ const props = defineProps({
 
 const route = useRoute()
 const isEn = computed(() => route.path.startsWith('/en/'))
+// P2-8: the last test run passed (sign-up suggestion for guests)
+const justPassed = ref(false)
 
 const activeLang = ref('java')
 const activeTab = ref('console')
@@ -648,6 +654,7 @@ async function compareBothLanguages() {
 async function testActiveSolution() {
   if (!hasTests.value) return
   isTesting.value = true
+  justPassed.value = false
   activeTab.value = 'tests'
 
   try {
@@ -662,6 +669,7 @@ async function testActiveSolution() {
     testReport.value = report
 
     if (report.allPassed && props.challengeId) {
+      justPassed.value = true
       markChallengeCompleted(`${props.challengeId}_${activeLang.value}`, {
         code,
         durationMs: report.durationMs,

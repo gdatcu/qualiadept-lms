@@ -14,6 +14,8 @@ import SignupNudge from '../../.vitepress/theme/components/SignupNudge.vue'
 import LessonEnd from '../../.vitepress/theme/components/LessonEnd.vue'
 import CoursePageHeader from '../../.vitepress/theme/components/CoursePageHeader.vue'
 import InteractiveChallenge from '../../.vitepress/theme/components/InteractiveChallenge.vue'
+import SecurityLab from '../../.vitepress/theme/components/SecurityLab.vue'
+import LinuxTerminal from '../../.vitepress/theme/components/LinuxTerminal.vue'
 import { INTERACTIVE_CHALLENGES } from '../../.vitepress/theme/interactiveChallengesData.mjs'
 import { SIGNUP_NUDGE_KEY } from '../../.vitepress/theme/signupNudge.mjs'
 
@@ -143,6 +145,104 @@ describe('Layer 2 — P2-8 sign-up suggestion in the page', () => {
     const again = mount(InteractiveChallenge, { props: { id, lang: 'ro' }, attachTo: document.body })
     await flush()
     expect(again.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    again.unmount()
+  })
+
+  // P2-8 follow-up (31 Dec 2026): the labs
+  const linuxLab = {
+    challengeId: 'p28-linux-errors',
+    title: 'P2-8 lab',
+    lang: 'ro',
+    initialCode: 'grep ERROR /var/log/app.log > /tmp/errors.txt',
+    testCases: [{ name: 'errors.txt exists', type: 'file_exists', expectedPath: '/tmp/errors.txt' }]
+  }
+
+  it('Linux lab (RO): a passed test run shows the dark lab card once; it stays on another tab; "Nu acum" closes it', async () => {
+    routeState.path = '/ro/sessions/linux-for-testing/session-1'
+    const w = mount(LinuxTerminal, { props: linuxLab, attachTo: document.body })
+    await flush()
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+
+    await w.find('.term-btn-test').trigger('click')
+    await flush()
+    expect(w.find('.terminal-solved-badge').exists()).toBe(true)
+    const nudge = w.find('[data-testid="signup-nudge"]')
+    expect(nudge.exists()).toBe(true)
+    expect(nudge.attributes('data-moment')).toBe('lab_passed')
+    expect(nudge.attributes('data-tone')).toBe('lab')
+    expect(nudge.classes()).toEqual(expect.arrayContaining(['qa-signup-nudge', 'qsn-lab', 'qsn-inset']))
+    expect(nudge.text()).toContain('Laborator rezolvat')
+    expect(nudge.text()).toContain('Nu acum')
+    expect(nudge.find('a').attributes('href')).toBe('/ro/auth.html?mode=register&src=nudge_lab')
+    expect(Object.keys(shown())).toEqual(['lab_passed'])
+    expect(nudge.element.contains(document.activeElement)).toBe(false)
+
+    // the card is outside the result tabs
+    await w.findAll('.tab-btn')[0].trigger('click')
+    await flush()
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(true)
+
+    await w.find('[data-testid="signup-nudge-later"]').trigger('click')
+    await flush()
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    w.unmount()
+
+    // the moment is used up: another lab passed later shows nothing
+    const again = mount(LinuxTerminal, { props: { ...linuxLab, challengeId: 'p28-linux-again' }, attachTo: document.body })
+    await flush()
+    await again.find('.term-btn-test').trigger('click')
+    await flush()
+    expect(again.find('.terminal-solved-badge').exists()).toBe(true)
+    expect(again.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    again.unmount()
+  })
+
+  it('Linux lab: signed-in learners never see it', async () => {
+    document.documentElement.classList.add('qa-signed-in')
+    const w = mount(LinuxTerminal, { props: linuxLab, attachTo: document.body })
+    await flush()
+    await w.find('.term-btn-test').trigger('click')
+    await flush()
+    expect(w.find('.terminal-solved-badge').exists()).toBe(true)
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    expect(window.localStorage.getItem(SIGNUP_NUDGE_KEY)).toBeNull()
+    w.unmount()
+  })
+
+  it('Security lab (EN): solving it shows the card at the bottom of the lab, site look; a lab solved earlier shows nothing', async () => {
+    routeState.path = '/en/sessions/security-testing-owasp/session-4'
+    const solve = async (w) => {
+      await w.find('.sl-path-input').setValue('/api/v1/reports/2088101')
+      await w.find('.sl-send-btn').trigger('click')
+      await flush()
+      expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+      await w.findAll('.sl-seg-btn')[1].trigger('click')
+      await w.find('.sl-send-btn').trigger('click')
+      await flush()
+    }
+    const w = mount(SecurityLab, { props: { id: 'sec-lab-s4-bola' }, attachTo: document.body })
+    await flush()
+    await solve(w)
+    expect(w.find('.sl-solved-pill').exists()).toBe(true)
+    const nudge = w.find('[data-testid="signup-nudge"]')
+    expect(nudge.exists()).toBe(true)
+    expect(nudge.attributes('data-moment')).toBe('lab_passed')
+    expect(nudge.attributes('data-tone')).toBe('page')
+    expect(nudge.classes()).toContain('qsn-inset')
+    expect(nudge.classes()).not.toContain('qsn-lab')
+    expect(nudge.text()).toContain('Lab solved')
+    expect(nudge.text()).toContain('Not now')
+    expect(nudge.find('a').attributes('href')).toBe('/en/auth.html?mode=register&src=nudge_lab')
+    w.unmount()
+
+    // same lab, solved earlier, solved again: no card, even with the moment not used up
+    window.localStorage.removeItem(SIGNUP_NUDGE_KEY)
+    const again = mount(SecurityLab, { props: { id: 'sec-lab-s4-bola' }, attachTo: document.body })
+    await flush()
+    expect(again.find('.sl-solved-pill').exists()).toBe(true)
+    await solve(again)
+    expect(again.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    expect(window.localStorage.getItem(SIGNUP_NUDGE_KEY)).toBeNull()
     again.unmount()
   })
 })

@@ -1,5 +1,6 @@
 // P2-8 (30 Dec 2026): a free-account suggestion for guests at the right moment.
-// Three moments: a lesson marked as completed, an ISTQB simulator result, a passed interactive challenge.
+// Four moments: a lesson marked as completed, an ISTQB simulator result, a passed interactive challenge,
+// a passed lab (Python, Java/Kotlin, Linux and Security labs: the test run that passed, 31 Dec 2026).
 // Rules: each moment is offered at most once per browser; it can be closed ("Not now"); it never
 // blocks the page (an inline card in the page flow: no backdrop, no dialog, no focus change);
 // nothing for signed-in learners; no buying wording, so the Google Play build can show it too.
@@ -15,7 +16,8 @@ export const SIGNUP_NUDGE_KEY = 'qualiadept_signup_nudges_v1'
 export const NUDGE_SOURCES = Object.freeze({
   lesson_done: 'nudge_lesson',
   istqb_result: 'nudge_istqb',
-  challenge_passed: 'nudge_challenge'
+  challenge_passed: 'nudge_challenge',
+  lab_passed: 'nudge_lab'
 })
 
 export const NUDGE_MOMENTS = Object.freeze(Object.keys(NUDGE_SOURCES))
@@ -33,6 +35,10 @@ const TEXTS = Object.freeze({
     challenge_passed: {
       title: 'Provocare rezolvată',
       text: 'Provocările rezolvate sunt salvate doar în acest browser. Cu un cont gratuit le ai pe telefon și pe laptop.'
+    },
+    lab_passed: {
+      title: 'Laborator rezolvat',
+      text: 'Laboratoarele rezolvate și codul tău sunt salvate doar în acest browser. Cu un cont gratuit le ai pe telefon și pe laptop.'
     }
   },
   en: {
@@ -47,6 +53,10 @@ const TEXTS = Object.freeze({
     challenge_passed: {
       title: 'Challenge solved',
       text: 'Solved challenges are saved in this browser only. With a free account you have them on your phone and laptop.'
+    },
+    lab_passed: {
+      title: 'Lab solved',
+      text: 'Solved labs and your code are saved in this browser only. With a free account you have them on your phone and laptop.'
     }
   }
 })

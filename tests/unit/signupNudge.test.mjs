@@ -39,9 +39,14 @@ describe('Layer 2 — P2-8 sign-up suggestion rules', () => {
     document.documentElement.className = ''
   })
 
-  it('has three moments, each with its own sign-up source', () => {
-    expect(NUDGE_MOMENTS).toEqual(['lesson_done', 'istqb_result', 'challenge_passed'])
-    expect(NUDGE_SOURCES).toEqual({ lesson_done: 'nudge_lesson', istqb_result: 'nudge_istqb', challenge_passed: 'nudge_challenge' })
+  it('has four moments, each with its own sign-up source', () => {
+    expect(NUDGE_MOMENTS).toEqual(['lesson_done', 'istqb_result', 'challenge_passed', 'lab_passed'])
+    expect(NUDGE_SOURCES).toEqual({
+      lesson_done: 'nudge_lesson',
+      istqb_result: 'nudge_istqb',
+      challenge_passed: 'nudge_challenge',
+      lab_passed: 'nudge_lab'
+    })
     for (const src of Object.values(NUDGE_SOURCES)) expect(normalizeSource(src)).toBe(src)
   })
 
@@ -51,6 +56,9 @@ describe('Layer 2 — P2-8 sign-up suggestion rules', () => {
     expect(claimSignupNudge('istqb_result')).toBe(true)
     expect(claimSignupNudge('challenge_passed')).toBe(true)
     expect(claimSignupNudge('challenge_passed')).toBe(false)
+    // a passed lab is its own moment: offered once, whatever happened with the interactive challenges
+    expect(claimSignupNudge('lab_passed')).toBe(true)
+    expect(claimSignupNudge('lab_passed')).toBe(false)
   })
 
   it('keeps only which moments were shown and the day, in this browser', () => {
@@ -115,6 +123,8 @@ describe('Layer 2 — P2-8 sign-up suggestion rules', () => {
     expect(nudgeSignupHref('lesson_done', false)).toBe('/ro/auth.html?mode=register&src=nudge_lesson')
     expect(nudgeSignupHref('istqb_result', true)).toBe('/en/auth.html?mode=register&src=nudge_istqb')
     expect(nudgeSignupHref('challenge_passed', false)).toBe('/ro/auth.html?mode=register&src=nudge_challenge')
+    expect(nudgeSignupHref('lab_passed', false)).toBe('/ro/auth.html?mode=register&src=nudge_lab')
+    expect(nudgeSignupHref('lab_passed', true)).toBe('/en/auth.html?mode=register&src=nudge_lab')
   })
 
   it('texts exist in RO and EN, use comma-below diacritics, no emoji and no buying wording (Play build)', () => {
@@ -130,6 +140,8 @@ describe('Layer 2 — P2-8 sign-up suggestion rules', () => {
     expect(all).not.toMatch(/100%|GRATUIT/)
     expect(nudgeLabels(false).cta).toBe('Creează cont gratuit')
     expect(nudgeLabels(true).cta).toBe('Create free account')
+    expect(nudgeCopy('lab_passed', false).title).toBe('Laborator rezolvat')
+    expect(nudgeCopy('lab_passed', true).title).toBe('Lab solved')
   })
 })
 
@@ -147,6 +159,38 @@ describe('Layer 2 — P2-8 wiring and "never blocking"', () => {
     expect(challenge).toContain('<SignupNudge moment="challenge_passed" :when="justSolved"')
     const check = challenge.slice(challenge.indexOf('function checkAnswer'), challenge.indexOf('function resetChallenge'))
     expect(check).toMatch(/if \(ok\) \{\s+isSolved\.value = true\s+justSolved\.value = true/)
+  })
+
+  // P2-8 follow-up (31 Dec 2026): the labs record passed challenges too
+  it('sits in the four labs, for the test run that passed: Python, Java/Kotlin and Linux (dark look), Security', () => {
+    const labs = [
+      { file: 'PythonCompiler.vue', dark: true, passed: /if \(report\.success\) \{\s+isSolved\.value = true\s+justPassed\.value = true\s+markChallengeCompleted\(/, run: 'async function testSolution' },
+      { file: 'JavaKotlinCompiler.vue', dark: true, passed: /if \(report\.allPassed && props\.challengeId\) \{\s+justPassed\.value = true\s+markChallengeCompleted\(/, run: 'async function testActiveSolution' },
+      { file: 'LinuxTerminal.vue', dark: true, passed: /if \(report\.success\) \{\s+isSolved\.value = true\s+justPassed\.value = true\s+markChallengeCompleted\(/, run: 'function gradeChallenge' },
+      { file: 'SecurityLab.vue', dark: false, passed: /&& !isSolved\.value\) \{\s+isSolved\.value = true\s+justPassed\.value = true\s+markChallengeCompleted\(/, run: 'function initFromLab' }
+    ]
+    for (const lab of labs) {
+      const vue = read(`${COMPONENTS}/${lab.file}`)
+      expect(vue, lab.file).toContain("import SignupNudge from './SignupNudge.vue'")
+      expect(vue, lab.file).toContain('const justPassed = ref(false)')
+      const tag = lab.dark
+        ? `<SignupNudge moment="lab_passed" tone="lab" inset :when="justPassed" :lang="isEn ? 'en' : 'ro'" />`
+        : `<SignupNudge moment="lab_passed" inset :when="justPassed" :lang="isEn ? 'en' : 'ro'" />`
+      expect(vue.split('<SignupNudge').length - 1, lab.file).toBe(1)
+      expect(vue, lab.file).toContain(tag)
+      // the card sits outside the result tabs, so it stays when the learner opens another tab
+      const template = vue.slice(0, vue.indexOf('<script'))
+      const tabbed = template.slice(0, template.indexOf('<SignupNudge')).match(/v-(?:else-)?if="(?:activeTab|resTab) ===[^"]*"/g) || []
+      const after = template.slice(template.indexOf('<SignupNudge')).match(/v-(?:else-)?if="(?:activeTab|resTab) ===[^"]*"/g) || []
+      expect(tabbed.length, lab.file).toBeGreaterThan(0)
+      expect(after, lab.file).toEqual([])
+      expect(vue, lab.file).toMatch(lab.passed)
+      // a new test run (or a lab reset) ends the moment
+      const runStart = vue.indexOf(lab.run)
+      expect(runStart, lab.file).toBeGreaterThan(-1)
+      const runEnd = vue.indexOf('\nfunction ', runStart + lab.run.length)
+      expect(vue.slice(runStart, runEnd > -1 ? runEnd : undefined), lab.file).toContain('justPassed.value = false')
+    }
   })
 
   it('is an inline card: no dialog, backdrop, fixed position or focus change; hidden when signed in and in print', () => {
@@ -168,6 +212,25 @@ describe('Layer 2 — P2-8 wiring and "never blocking"', () => {
     for (const sel of code.match(/[^{}]*qa-signed-in[^{}]*(?=\{)/g) || []) {
       expect(sel).toContain('.qa-signup-nudge')
     }
+  })
+
+  it('the lab look: dark colours only with tone="lab", inner margins only with inset', () => {
+    const vue = read(`${COMPONENTS}/SignupNudge.vue`)
+    expect(vue).toContain(`:class="{ 'qsn-lab': tone === 'lab', 'qsn-inset': inset }"`)
+    expect(vue).toMatch(/tone: \{ type: String, default: 'page' \}/)
+    expect(vue).toMatch(/inset: \{ type: Boolean, default: false \}/)
+    const source = vue.slice(vue.indexOf('<style scoped>') + '<style scoped>'.length, vue.indexOf('</style>'))
+    const { code, errors } = compileStyle({ source, id: 'data-v-test', scoped: true, filename: 'SignupNudge.vue' })
+    expect(errors).toEqual([])
+    const labRules = code.match(/[^{}]*qsn-lab[^{}]*(?=\{)/g) || []
+    expect(labRules.length).toBeGreaterThanOrEqual(9)
+    // every dark rule is scoped to the lab card, so the page look never changes
+    for (const sel of labRules) {
+      for (const part of sel.split(',')) expect(part).toContain('.qa-signup-nudge.qsn-lab')
+    }
+    expect(code).toMatch(/\.qa-signup-nudge\.qsn-lab \.qsn-title\[data-v-test\]\s*\{\s*color: #EEF2F7;/)
+    expect(code).toMatch(/\.qa-signup-nudge\.qsn-lab \.qsn-cta\[data-v-test\]\s*\{\s*background: #2F6FE0;/)
+    expect(code).toMatch(/\.qa-signup-nudge\.qsn-inset\[data-v-test\]\s*\{\s*margin: 12px 14px 14px;/)
   })
 
   it('privacy §2 still holds: guest settings stay only in the browser', () => {

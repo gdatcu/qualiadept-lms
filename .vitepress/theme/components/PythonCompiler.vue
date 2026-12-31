@@ -308,6 +308,9 @@
           {{ isEn ? 'Load Solution into Editor' : 'Încarcă Soluția în Editor' }}
         </button>
       </div>
+
+      <!-- P2-8: free-account suggestion after a passed test run (guests only, once, never blocking) -->
+      <SignupNudge moment="lab_passed" tone="lab" inset :when="justPassed" :lang="isEn ? 'en' : 'ro'" />
     </div>
 
     <!-- GitHub Sync & Portfolio Modal -->
@@ -327,6 +330,7 @@ import {
   markChallengeCompleted
 } from '../challengeProgress.mjs'
 import GitHubSyncModal from './GitHubSyncModal.vue'
+import SignupNudge from './SignupNudge.vue'
 import {
   getCachedGitHubUser,
   syncChallengeToGitHub,
@@ -358,6 +362,8 @@ const testReport = ref(null)
 const execDuration = ref(null)
 const isFullscreen = ref(false)
 const isSolved = ref(false)
+// P2-8: the last test run passed (sign-up suggestion for guests)
+const justPassed = ref(false)
 let autosaveTimer = null
 
 // GitHub Portfolio & Sync State
@@ -488,6 +494,7 @@ async function runCode() {
 async function testSolution() {
   if (!hasTests.value || isRunning.value || isTesting.value) return
   isTesting.value = true
+  justPassed.value = false
   activeTab.value = 'tests'
   consoleOutput.value = ''
   consoleError.value = ''
@@ -503,6 +510,7 @@ async function testSolution() {
     // Progress Tracking (Local-First + Telemetry Sync)
     if (report.success) {
       isSolved.value = true
+      justPassed.value = true
       markChallengeCompleted(effectiveChallengeId.value, {
         code: userCode.value,
         durationMs: report.durationMs,

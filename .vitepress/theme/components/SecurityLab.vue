@@ -385,6 +385,9 @@
         </div>
       </div>
     </div>
+
+    <!-- P2-8: free-account suggestion after the lab is solved here (guests only, once, never blocking) -->
+    <SignupNudge moment="lab_passed" inset :when="justPassed" :lang="isEn ? 'en' : 'ro'" />
   </section>
 </template>
 
@@ -404,6 +407,7 @@ import {
   evaluateLabAssertions
 } from '../security/finpulseEngine.mjs'
 import { isChallengeCompleted, markChallengeCompleted } from '../challengeProgress.mjs'
+import SignupNudge from './SignupNudge.vue'
 
 const props = defineProps({
   id: {
@@ -443,6 +447,8 @@ const showHint = ref(false)
 const isSending = ref(false)
 const copiedCurl = ref(false)
 const isSolved = ref(false)
+// P2-8: solved by a request on this page just now (sign-up suggestion for guests)
+const justPassed = ref(false)
 
 const reqMethod = ref('GET')
 const reqPath = ref('/')
@@ -635,6 +641,7 @@ function recordAndGrade(exchange) {
 
   if (results.length > 0 && results.every((r) => r.passed) && !isSolved.value) {
     isSolved.value = true
+    justPassed.value = true
     markChallengeCompleted(props.id, {
       title: loc.value?.title || props.id,
       durationMs: exchange.durationMs || 1
@@ -726,6 +733,7 @@ function initFromLab() {
   reqHeadersText.value = serializeHeaders(lab.value.initialRequest?.headers || {})
   reqBodyText.value = lab.value.initialRequest?.body || ''
   selectAccount(lab.value.defaultAccount || 'anon')
+  justPassed.value = false
   isSolved.value = isChallengeCompleted(props.id)
 }
 
