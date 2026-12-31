@@ -33,6 +33,10 @@ export const SIGN_OUT_SAVE_TIMEOUT_MS = 4000
 // is back online or after OFFLINE_RETRY_MS, at most OFFLINE_RETRY_MAX times per page load
 export const OFFLINE_RETRY_MS = 60000
 export const OFFLINE_RETRY_MAX = 5
+// P2-3 follow-up (d), 31 Dec 2026: a copy of another account's progress, taken when this account signed in on
+// a device that still held it, so what this account does here before its first read succeeds is kept when
+// that progress is dropped. Holds only the two one-way tags and the progress itself (no id, no e-mail).
+export const OTHER_ACCOUNT_SNAPSHOT_KEY = 'qualiadept_progress_before_signin_v1'
 
 let currentSyncStatus = 'guest' // 'guest' | 'idle' | 'syncing' | 'synced' | 'offline'
 let lastSyncedAt = null
@@ -90,6 +94,8 @@ function clearOfflineRetry() {
 // account first when it was never read (item 11) and is a no-op once the user has signed out
 function armOfflineRetry(client) {
   if (typeof window === 'undefined') return
+  // #59 nit 1: signed out (e.g. a save that failed after the sign-out time limit): nothing to retry
+  if (!getAuthenticatedUser()?.id) return
   if (client) retryClient = client
   if (retryTimer || retryCount >= OFFLINE_RETRY_MAX) return
   const fire = () => {
@@ -181,6 +187,46 @@ function heldByOtherAccount(storage, user) {
   const owner = readProgressOwner(storage)
   const tag = progressOwnerTag(user?.id)
   return Boolean(owner && tag && owner !== tag)
+}
+
+/**
+ * P2-3 follow-up (d): this account signs in on a device that holds another account's progress. Before its
+ * first read, keep a copy of that progress, once: a later read (a retry, the next page) must not take a new
+ * copy, or a lesson this account finished meanwhile would count as the other account's.
+ */
+function rememberOtherAccountProgress(storage, user) {
+  const s = resolveStorage(storage)
+  if (!s || !heldByOtherAccount(s, user)) return
+  const owner = readProgressOwner(s)
+  const me = progressOwnerTag(user?.id)
+  const kept = readOtherAccountSnapshot(s, user)
+  if (kept) return
+  try {
+    s.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({ owner, user: me, state: readLocalLearningState(s) }))
+  } catch {
+    // storage full or blocked: the other account's progress is dropped as a whole, as before
+  }
+}
+
+/** P2-3 follow-up (d): the copy, only if it was taken for this account and this device still holds that progress. */
+function readOtherAccountSnapshot(storage, user) {
+  const s = resolveStorage(storage)
+  if (!s) return null
+  try {
+    const snap = safeJsonParse(s.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY), null)
+    if (!snap || typeof snap !== 'object' || !snap.state) return null
+    if (snap.owner !== readProgressOwner(s) || snap.user !== progressOwnerTag(user?.id)) return null
+    return snap.state
+  } catch {
+    return null
+  }
+}
+
+function forgetOtherAccountSnapshot(storage) {
+  const s = resolveStorage(storage)
+  try {
+    if (s) s.removeItem(OTHER_ACCOUNT_SNAPSHOT_KEY)
+  } catch {}
 }
 
 function safeJsonParse(raw, fallback) {
@@ -359,6 +405,43 @@ export function mergeLearningStates(localState, cloudState) {
 }
 
 /**
+ * P2-3 follow-up (d): the progress in `after` that `before` did not have yet: new lessons, exam attempts,
+ * bookmarks and changed challenges, and the questions answered per chapter since `before`.
+ */
+export function progressSince(before, after) {
+  const b = before || {}
+  const a = after || {}
+  const completed_lessons = {}
+  for (const [k, v] of Object.entries(a.completed_lessons || {})) {
+    if (v && !(b.completed_lessons || {})[k]) completed_lessons[k] = true
+  }
+  const seenExams = new Set((b.istqb_stats?.history || []).map(examAttemptSignature))
+  const history = (a.istqb_stats?.history || []).filter((e) => !seenExams.has(examAttemptSignature(e)))
+  const chapterLifetime = {}
+  for (const [ch, now] of Object.entries(a.istqb_stats?.chapterLifetime || {})) {
+    const was = (b.istqb_stats?.chapterLifetime || {})[ch] || {}
+    const total = (now?.total || 0) - (was.total || 0)
+    if (total > 0) chapterLifetime[ch] = { correct: Math.max(0, (now?.correct || 0) - (was.correct || 0)), total }
+  }
+  const seenBookmarks = new Set((b.hub_bookmarks || []).map(bookmarkSignature))
+  const hub_bookmarks = (a.hub_bookmarks || []).filter((x) => !seenBookmarks.has(bookmarkSignature(x)))
+  const central = {}
+  for (const [id, v] of Object.entries(a.challenge_progress?.central || {})) {
+    if (JSON.stringify(v) !== JSON.stringify((b.challenge_progress?.central || {})[id])) central[id] = v
+  }
+  const codeSnippets = {}
+  for (const [id, code] of Object.entries(a.challenge_progress?.codeSnippets || {})) {
+    if (code !== (b.challenge_progress?.codeSnippets || {})[id]) codeSnippets[id] = code
+  }
+  return {
+    completed_lessons,
+    istqb_stats: { history, chapterLifetime },
+    hub_bookmarks,
+    challenge_progress: { central, codeSnippets }
+  }
+}
+
+/**
  * Persist merged learning state into localStorage and notify all active Vue components
  */
 export function writeLocalLearningState(state, storage = typeof window !== 'undefined' ? window.localStorage : null) {
@@ -402,7 +485,7 @@ export function clearLocalLearningState(storage) {
   const s = resolveStorage(storage)
   if (!s) return false
   try {
-    const keys = [LESSONS_STORAGE_KEY, ISTQB_STORAGE_KEY, BOOKMARKS_STORAGE_KEY, CHALLENGE_CENTRAL_KEY, LAST_LESSON_KEY, PROGRESS_OWNER_KEY]
+    const keys = [LESSONS_STORAGE_KEY, ISTQB_STORAGE_KEY, BOOKMARKS_STORAGE_KEY, CHALLENGE_CENTRAL_KEY, LAST_LESSON_KEY, PROGRESS_OWNER_KEY, OTHER_ACCOUNT_SNAPSHOT_KEY]
     for (let i = 0; i < s.length; i++) {
       const key = s.key(i)
       if (key && (key.startsWith(CHALLENGE_CODE_PREFIX) || key.startsWith(CHALLENGE_STATUS_PREFIX))) keys.push(key)
@@ -509,6 +592,7 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
 
   setSyncStatus('syncing')
   const store = resolveStorage(storage)
+  rememberOtherAccountProgress(store, user)
 
   try {
     const { data, error } = await client
@@ -527,7 +611,14 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
     // P2-3 item 10: progress left here by another account (its sign-out could not save and remove it)
     // is dropped, never merged into this account
     const replacedOtherAccount = heldByOtherAccount(store, user)
-    if (replacedOtherAccount) clearLocalLearningState(store)
+    if (replacedOtherAccount) {
+      // P2-3 follow-up (d): keep what this account did here since it signed in (e.g. offline, before this read)
+      const before = readOtherAccountSnapshot(store, user)
+      const own = before ? progressSince(before, readLocalLearningState(store)) : null
+      clearLocalLearningState(store)
+      if (own && hasAnyProgress(own)) writeLocalLearningState(own, store)
+    }
+    forgetOtherAccountSnapshot(store)
     writeProgressOwner(store, progressOwnerTag(user.id))
     // read after the cloud answered, so a lesson finished on this page meanwhile is kept
     const localState = readLocalLearningState(store)
@@ -584,6 +675,9 @@ export function scheduleCloudSync({ immediate = false, delayMs = 900, client } =
     clearTimeout(debounceTimer)
     debounceTimer = null
   }
+  // #59 nit 2: this save (or read) replaces a pending offline retry, so the two never overlap; if it fails
+  // too, it arms the retry again
+  clearOfflineRetry()
   claimUntaggedProgress(null, user)
 
   // P2-3 item 11: until this device has read the account's progress (the first read failed or is still

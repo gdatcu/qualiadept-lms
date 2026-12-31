@@ -10,6 +10,8 @@ import {
   SIGN_OUT_SAVE_TIMEOUT_MS,
   OFFLINE_RETRY_MS,
   OFFLINE_RETRY_MAX,
+  OTHER_ACCOUNT_SNAPSHOT_KEY,
+  progressSince,
   getAuthenticatedUser,
   progressOwnerTag,
   readProgressOwner,
@@ -524,5 +526,196 @@ describe('cloudProgressSync — first name, and a retry after a failed save', ()
     await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_MS * 2)
     expect(state.selects).toBe(1)
     expect(state.upserts).toHaveLength(0)
+  })
+})
+
+// P2-3 follow-up (d) + #59 nits, 31 Dec 2026
+describe('cloudProgressSync — offline sign-in on another account\'s device (follow-up d)', () => {
+  const A = { id: 'kp_device_a', email: 'a@example.com' }
+  const B = { id: 'kp_device_b', email: 'b@example.com' }
+  const L1 = '/sessions/masterclass-qa-manual/session-1'
+  const L2 = '/sessions/masterclass-qa-manual/session-2'
+  const L3 = '/sessions/masterclass-qa-manual/session-3'
+  const L5 = '/sessions/python-for-testing/session-5'
+  const offline = () => createMockSupabase({ selectError: { message: 'Failed to fetch' } })
+  const examA = { date: '2026-12-20T10:00:00Z', mode: 'blitz', score: 7, total: 10, elapsedSec: 300 }
+  const examB = { date: '2026-12-31T09:00:00Z', mode: 'blitz', score: 9, total: 10, elapsedSec: 250 }
+
+  // account A's progress, left on this device (its sign-out could not save it)
+  function leaveAccountAProgress() {
+    window.localStorage.setItem(PROGRESS_OWNER_KEY, progressOwnerTag(A.id))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true }))
+    window.localStorage.setItem(ISTQB_STORAGE_KEY, JSON.stringify({ history: [examA], chapterLifetime: { '1': { correct: 7, total: 10 } } }))
+    window.localStorage.setItem(CHALLENGE_CENTRAL_KEY, JSON.stringify({ py_a: { passed: true } }))
+    window.localStorage.setItem(CHALLENGE_CODE_PREFIX + 'py_a', 'print("a")')
+  }
+
+  // B finishes a lesson, an exam and a challenge while still offline
+  function accountBWorksOffline() {
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true, [L2]: true }))
+    window.localStorage.setItem(ISTQB_STORAGE_KEY, JSON.stringify({ history: [examB, examA], chapterLifetime: { '1': { correct: 16, total: 20 } } }))
+    window.localStorage.setItem(CHALLENGE_CENTRAL_KEY, JSON.stringify({ py_a: { passed: true }, py_b: { passed: true } }))
+    window.localStorage.setItem(CHALLENGE_CODE_PREFIX + 'py_b', 'print("b")')
+  }
+
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.sessionStorage.clear()
+    resetSyncMemory()
+  })
+
+  afterEach(() => {
+    resetSyncMemory()
+    vi.useRealTimers()
+  })
+
+  it('keeps what B did here before its first read succeeded, and drops only A\'s progress', async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    expect((await hydrateCloudProgress(B, { client: offline() })).ok).toBe(false)
+    accountBWorksOffline()
+
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L3]: true } } })
+    const res = await hydrateCloudProgress(B, { client })
+
+    expect(res.ok).toBe(true)
+    expect(res.replacedOtherAccount).toBe(true)
+    expect(res.keptLessons).toBe(1)
+    const local = readLocalLearningState()
+    expect(local.completed_lessons).toEqual({ [L2]: true, [L3]: true })
+    expect(local.istqb_stats.history).toEqual([examB])
+    expect(local.istqb_stats.chapterLifetime).toEqual({ '1': { correct: 9, total: 10 } })
+    expect(local.challenge_progress.central).toEqual({ py_b: { passed: true } })
+    expect(window.localStorage.getItem(CHALLENGE_CODE_PREFIX + 'py_a')).toBeNull()
+    expect(window.localStorage.getItem(CHALLENGE_CODE_PREFIX + 'py_b')).toBe('print("b")')
+    expect(readProgressOwner()).toBe(progressOwnerTag(B.id))
+    expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+    expect(client.upserts).toHaveLength(1)
+    const saved = client.upserts[0].payload
+    expect(saved.completed_lessons).toEqual({ [L2]: true, [L3]: true })
+    expect(saved.challenge_progress.codeSnippets).toEqual({ py_b: 'print("b")' })
+  })
+
+  it('a reload while still offline does not take a new copy (B\'s lesson stays B\'s)', async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    accountBWorksOffline()
+
+    resetSyncMemory() // the next page load: storage stays, the module starts again
+    await hydrateCloudProgress(B, { client: offline() })
+    const snap = JSON.parse(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY))
+    expect(snap.state.completed_lessons).toEqual({ [L1]: true, [L5]: true })
+    expect(JSON.stringify(snap)).not.toContain(A.id)
+    expect(JSON.stringify(snap)).not.toContain(B.id)
+
+    resetSyncMemory()
+    const client = createMockSupabase({ initialRow: null })
+    const res = await hydrateCloudProgress(B, { client })
+    expect(res.keptLessons).toBe(1)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true })
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L2]: true })
+  })
+
+  it('a copy taken for another account, or for progress no longer here, is not used', async () => {
+    leaveAccountAProgress()
+    // a copy taken for account C on this device: B must not use it
+    window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({
+      owner: progressOwnerTag(A.id), user: progressOwnerTag('kp_device_c'), state: { completed_lessons: {} }
+    }))
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    const client = createMockSupabase({ initialRow: null })
+    const res = await hydrateCloudProgress(B, { client })
+    expect(res.replacedOtherAccount).toBe(true)
+    expect(readLocalLearningState().completed_lessons).toEqual({})
+    expect(client.upserts).toHaveLength(0)
+    expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+  })
+
+  it('A signing in again on its own device forgets the copy; sign-out removes it too', async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).not.toBeNull()
+
+    resetSyncMemory()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    const res = await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: { completed_lessons: { [L1]: true } } }) })
+    expect(res.replacedOtherAccount).toBe(false)
+    expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L5]: true })
+
+    window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, '{}')
+    expect(await prepareSignOut({ client: createMockSupabase() })).toEqual({ saved: true, cleared: true })
+    expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+  })
+
+  it('progressSince keeps only what is new in every domain', () => {
+    const bm = { url: '/ro/s1', tipTitle: 'BVA', tipBody: 'Boundary values' }
+    const bm2 = { url: '/ro/s2', tipTitle: 'EP', tipBody: 'Partitions' }
+    const before = {
+      completed_lessons: { [L1]: true },
+      istqb_stats: { history: [examA], chapterLifetime: { '1': { correct: 7, total: 10 }, '2': { correct: 3, total: 4 } } },
+      hub_bookmarks: [bm],
+      challenge_progress: { central: { py_a: { passed: false } }, codeSnippets: { py_a: 'x = 1' } }
+    }
+    const after = {
+      completed_lessons: { [L1]: true, [L2]: true, [L3]: false },
+      istqb_stats: { history: [examB, examA], chapterLifetime: { '1': { correct: 15, total: 20 }, '2': { correct: 3, total: 4 }, '3': { correct: 2, total: 2 } } },
+      hub_bookmarks: [bm2, bm],
+      challenge_progress: { central: { py_a: { passed: true }, py_c: { passed: true } }, codeSnippets: { py_a: 'x = 1', py_c: 'y = 2' } }
+    }
+    expect(progressSince(before, after)).toEqual({
+      completed_lessons: { [L2]: true },
+      istqb_stats: { history: [examB], chapterLifetime: { '1': { correct: 8, total: 10 }, '3': { correct: 2, total: 2 } } },
+      hub_bookmarks: [bm2],
+      challenge_progress: { central: { py_a: { passed: true }, py_c: { passed: true } }, codeSnippets: { py_c: 'y = 2' } }
+    })
+    expect(progressSince(after, after).completed_lessons).toEqual({})
+    expect(progressSince(null, { completed_lessons: { [L2]: true } }).completed_lessons).toEqual({ [L2]: true })
+  })
+
+  // #59 nit 1
+  it('a save that fails after sign-out arms no retry', async () => {
+    vi.useFakeTimers()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: { completed_lessons: {} } }) })
+    window.sessionStorage.removeItem('qualiadept_user')
+    const res = await pushLocalStateToCloud({ user: A, client: createMockSupabase({ upsertError: { message: 'Failed to fetch' } }) })
+    expect(res.ok).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  // #59 nit 2
+  it('a progress change replaces a pending retry, so they never both run', async () => {
+    vi.useFakeTimers()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    let failing = true
+    let selects = 0
+    const upserts = []
+    const client = {
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => {
+          selects += 1
+          return failing ? { data: null, error: { message: 'Failed to fetch' } } : { data: null, error: null }
+        } }) }),
+        upsert: async (payload) => { upserts.push(payload); return { data: payload, error: null } }
+      })
+    }
+    await hydrateCloudProgress(A, { client })
+    expect(vi.getTimerCount()).toBe(1) // the pending retry
+
+    failing = false
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    scheduleCloudSync({ client })
+    expect(vi.getTimerCount()).toBe(1) // only this change's debounce; the retry is gone
+    window.dispatchEvent(new Event('online')) // would have fired the old retry
+    await vi.advanceTimersByTimeAsync(900)
+    expect(selects).toBe(2)
+    expect(upserts).toHaveLength(1)
+    expect(getSyncState().status).toBe('synced')
+    await vi.advanceTimersByTimeAsync(OFFLINE_RETRY_MS * 2)
+    expect(selects).toBe(2)
+    expect(upserts).toHaveLength(1)
   })
 })
