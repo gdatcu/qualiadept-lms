@@ -238,7 +238,7 @@ jobs:
     # Like the Build job: skipped only when the reuse job confirmed the PR's own run already tested
     # this exact tree. On PRs the reuse job is skipped, so this always runs.
     needs: reuse-tested-build
-    if: ${{ false && !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}
+    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     # Measured inside the Build job over PR runs #343-#350: checkout 37-52 s, tests 28-40 s
     timeout-minutes: 15
@@ -292,7 +292,7 @@ jobs:
     needs: build
     # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
     # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
-    if: ${{ false && !cancelled() && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 6.1 min (whole suite in one job)
     timeout-minutes: 20
@@ -393,7 +393,7 @@ jobs:
     needs: build
     # Explicit: GitHub skips a job when any job upstream (here the reuse job, skipped on PRs) was
     # skipped, unless the job says when it runs. It runs exactly when the Build job passed.
-    if: ${{ false && !cancelled() && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 5.9 min with the release builds (plus up to ~2 min when the
     # emulator cache misses and ~3 min of pauses if the Gradle build needs all 3 attempts)
@@ -808,6 +808,9 @@ jobs:
       ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
       ((needs.reuse-tested-build.result == 'success' && needs.reuse-tested-build.outputs.reuse == 'true') ||
       (needs.build.result == 'success' &&
+      needs.unit-integration-security.result == 'success' &&
+      needs.playwright-e2e-offline-a11y-security.result == 'success' &&
+      needs.android-apk-and-appium-e2e.result == 'success' &&
       needs.android-release-and-play-bundle.result == 'success')) }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 11 min (with the FTP-Deploy-Action fallback). A cut-off
