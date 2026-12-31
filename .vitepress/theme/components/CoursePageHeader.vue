@@ -715,9 +715,11 @@ watch(() => route.path, () => {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0; /* P2-4: may get narrower than the 140 px bar + text, so the bar shrinks */
 }
 .lesson-track {
   width: 140px;
+  min-width: 48px;
   height: 5px;
   border-radius: 9px;
   background: var(--qa-bg-soft);
@@ -731,6 +733,7 @@ watch(() => route.path, () => {
 .lesson-progress-pill {
   font-size: 13px;
   color: var(--qa-ink-3);
+  white-space: nowrap; /* P2-4: "2 din 16 lecții finalizate" stays on one line at 320 px */
 }
 .lesson-bar-actions {
   display: flex;

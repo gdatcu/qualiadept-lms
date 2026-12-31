@@ -110,3 +110,24 @@ describe('P2-4 — phones and tablets', () => {
     expect(py).not.toMatch(/\n\.py-btn-gh \{[^}]*var\(--vp-c-text-1\)/)
   })
 })
+
+describe('P2-4 leftovers — 320 px progress line and readable challenge labels', () => {
+  it('the lesson progress text stays on one line at 320 px: the bar shrinks instead', () => {
+    const header = read('.vitepress/theme/components/CoursePageHeader.vue')
+    expect(header).toMatch(/\.lesson-progress \{[^}]*min-width: 0;/)
+    expect(header).toMatch(/\.lesson-track \{\s*width: 140px;\s*min-width: 48px;/)
+    expect(header).toMatch(/\.lesson-progress-pill \{[^}]*white-space: nowrap;/)
+  })
+
+  it('no label or code text in the interactive challenge card is smaller than 12 px', () => {
+    // the only exception: the decorative file name in the code window's title bar (11 px, unchanged)
+    const style = read('.vitepress/theme/components/InteractiveChallenge.vue').split('<style')[1]
+    const rest = style.replace(/\.spot-filename \{[^}]*\}/, '')
+    const sizes = [...rest.matchAll(/font-size:\s*([\d.]+)px/g)].map((m) => Number(m[1]))
+    expect(sizes.length).toBeGreaterThan(20)
+    expect(sizes.filter((s) => s < 12)).toEqual([])
+    for (const sel of ['ic-mode-badge', 'ic-tag', 'ic-solved-pill', 'chip-num', 'choice-key', 'line-num']) {
+      expect(style, sel).toMatch(new RegExp('\\.' + sel + ' \\{[^}]*font-size: 12px;'))
+    }
+  })
+})

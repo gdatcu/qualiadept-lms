@@ -425,7 +425,7 @@ onUnmounted(() => {
 
 .ic-mode-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-size: 12px; /* P2-4: was 10.5px; card labels are 12px or more */
   font-weight: 800;
   letter-spacing: 0.05em;
   padding: 3px 8px;
@@ -443,13 +443,13 @@ onUnmounted(() => {
 
 .ic-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--vp-c-text-3);
 }
 
 .ic-solved-pill {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 999px;
@@ -575,7 +575,7 @@ onUnmounted(() => {
 
 .line-num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: #64748B;
   min-width: 18px;
   user-select: none;
@@ -703,7 +703,7 @@ onUnmounted(() => {
   background: #146EF5;
   color: #ffffff;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -760,7 +760,7 @@ onUnmounted(() => {
 
 .choice-key {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   width: 22px;
   height: 22px;
@@ -860,7 +860,7 @@ onUnmounted(() => {
     gap: 8px;
   }
   .line-code {
-    font-size: 11.8px;
+    font-size: 12px;
   }
   .ic-input-row {
     flex-direction: column;
