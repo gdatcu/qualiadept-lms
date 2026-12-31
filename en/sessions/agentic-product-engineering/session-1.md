@@ -22,7 +22,11 @@ By the end of this session you will be able to:
 - recognize, in three real incidents, what happens when the cost or the verification of AI output gets out of control, and what an attentive tester would have caught.
 :::
 
-> 💡 Did you know? Every code block in this session has a copy button (top-right corner). The same code, plus the working files, is in the "Download Source Code (ZIP)" archive and in the FacturaFlow Lite practice repo.
+**⏱ How long it takes:** about 60 minutes of reading. The collapsible boxes on the site (▸; open in the PDF), with the figure explanations, long examples, pilot details and solutions, add about 25 minutes if you open them. You do the labs separately; their times are in Chapter 8.
+
+::: details 💡 Did you know?
+Every code block in this session has a copy button (top-right corner). The same code, plus the working files, is in the "Download Source Code (ZIP)" archive and in the FacturaFlow Lite practice repo.
+:::
 
 Many people in QA, development and product management share the same feeling today: they have increasingly capable AI tools at hand, but they don't know exactly what to do with them. Some fear for their jobs, some tried a few times, got a weak answer and concluded that "it doesn't work on our project", and some pay for a subscription they use at half its potential. This session is **Module 1 of the kit** Agentic Product Engineering Kit (2027 Edition). The module doesn't try to convince you that AI solves everything. It does something more modest and more useful: it helps you see where you are now, understand how the way our work is measured is changing, and do the concrete calculation, in dollars and in tokens, for every task you want to delegate to an agent. At the end you will have an audit of your own workflow and your first three candidate tasks, chosen with a clear head, not out of enthusiasm.
 
@@ -54,9 +58,11 @@ Over the last few years, from learners, from colleagues on teams and from techni
 ![Fig. 1 — The 4 stages of AI adoption](/images/sessions/agentic-product-engineering/session-1/en/01_stagii_adoptie.png)
 <span class="image-caption">**Fig. 1** — The 4 stages of AI adoption and the step that moves you to the next stage:</span>
 
+::: details How to read the figure
 - **The columns:** each describes a stage, what it looks like in practice and the question you usually ask yourself there.
 - **The arrows at the bottom:** the transition step. From Fear you move to Curiosity through a small, safe experiment; from Curiosity to Experimentation through a deliberately chosen real task; from Experimentation to Systematization through a documented, measured workflow.
 - **The target of this session:** it takes you from Fear or Curiosity straight into Experimentation. Systematization comes in the following modules, when we build the agentic harness.
+:::
 
 ### 1.2 Why we jump straight into Experimentation
 
@@ -97,9 +103,11 @@ Answer the 10 statements below honestly. For each one, give yourself between **0
 ![Fig. 2 — The self-assessment score bands](/images/sessions/agentic-product-engineering/session-1/en/06_benzi_scor_autoevaluare.png)
 <span class="image-caption">**Fig. 2** — The self-assessment score bands (0–30) and the matching stage:</span>
 
+::: details How to read the figure
 - **The axis:** the total score, i.e. the sum of the 10 statements scored 0–3.
 - **The bands:** 0–7 Fear, 8–15 Curiosity, 16–23 Experimentation, 24–30 Systematization; the boundaries are the ones in the table above.
 - **The step-down rule:** if statement 5 (verification) or 6 (sensitive data) scores 0–1 points, you go down one stage, wherever the total falls.
+:::
 
 ::: warning 🕵️ The Tester's Eye: the score is not a grade
 Statements 5 and 6 matter more than they seem. A high score achieved with 0 on verification (5) or on sensitive data (6) doesn't mean Systematization; it means systematized risk. If you have 0 or 1 on either of them, consider yourself one stage lower, regardless of the total. We cover the rules on confidential data, GDPR and the EU AI Act in detail in **Module 2**.
@@ -125,8 +133,10 @@ Many of us grew up professionally in a clear model: you get tickets, you solve t
 
 When part of the execution work can be done by an agent in a few minutes, the logged hour becomes a weaker indicator of value. Not because people work less, but because the same hour can produce very different results depending on how it is used. Two examples:
 
+::: details Examples: the same work, a different way of working
 - One tester manually writes 30 test cases for a new module in 6 hours. Another tester generates a first draft with an agent in 20 minutes, then spends 2 hours verifying it, removing duplicates and adding the risk cases the agent didn't see. Both approaches can be good. But if the only measure is the number of hours, the second looks like "less work", even though it may be more valuable.
 - One developer closes 8 tickets in a sprint. Another closes 3, but one of them eliminates an entire class of bugs and shortens the pipeline by 10 minutes for the whole team. The ticket count doesn't tell the story.
+:::
 
 In short: when execution becomes cheaper, **judgment**, **verification** and **accountability for the result** become the part that matters. In this kit we call this **Product Ownership**: not the formal Product Owner role from Scrum, but the attitude of owning a deliverable end to end.
 
@@ -159,18 +169,22 @@ A **deliverable** has four properties. If one is missing, you have an activity, 
 ![Fig. 3 — The same work described in hours and in deliverables](/images/sessions/agentic-product-engineering/session-1/en/02_ore_vs_livrabile.png)
 <span class="image-caption">**Fig. 3** — The same work described in hours and in deliverables:</span>
 
+::: details How to read the figure
 - **Left:** the work is described through **time**, so it is hard to verify and hard to compare.
 - **Right:** the same work, described through **the four properties** of a deliverable: owner, Definition of Done, verification, value.
 - **The middle area:** this is where AI agents come in, in execution. The owner, the DoD and the verification stay with the human.
 - **The takeaway:** the more execution you delegate, the clearer you need to be at both ends: what you ask for and how you verify.
+:::
 
 ### 2.4 What it concretely means for a QA, a dev and a PM
 
 **For a QA.** The part that gets automated fastest is producing the first draft: test cases from requirements, test data, Gherkin scenarios, log summaries, the first draft of a bug report. The part that grows in value: risk analysis (what is worth testing and what isn't), verifying the agents' output, designing tests that catch real problems, and the release decision. A QA who can say "I verified 40 generated cases, removed 12 irrelevant ones and added 5 risk cases" has a better argument than "I wrote 33 cases".
 
+::: details For a dev and for a PM
 **For a dev.** Coding agents quickly write functions, unit tests, simple migrations and repetitive code. What remains hard: architecture, trade-offs, understanding the business context, careful review of the generated code (which looks correct and passes tests written for the same behavior). The dev increasingly becomes the one who **specifies** and **validates**, not just the one who types.
 
 **For a PM.** Agents can quickly produce story drafts, feedback syntheses, competitor analyses, prototypes. The risk is producing a lot and deciding badly. The PM's value moves toward **clear hypotheses**, **outcome metrics** and **decisions** they can argue for. A backlog of 200 generated stories is not a deliverable; a hypothesis validated with a metric is.
+:::
 
 ::: tip 💡 The QualiAdept Analogy: "The site manager, not the one with the shovel"
 On a modern construction site, an excavator digs in an hour what ten people dig in a day. Nobody measures the site manager's value by how many shovelfuls they lifted any more. They measure it by the foundation poured at the right level, inspected, on time. AI agents are the excavator. You remain the one who knows where to dig, how deep, and how to verify that the foundation is good. If the excavator digs in the wrong place, the responsibility is still yours.
@@ -198,7 +212,9 @@ For **English** text, OpenAI gives a few quick estimates (at the time of writing
 
 These are approximations, not rules. OpenAI itself stresses that other languages have different ratios between characters, words and tokens.
 
-> 📜 Historical fact: The method that many modern tokenizers rely on, **Byte Pair Encoding (BPE)**, started out as a data compression algorithm, described by Philip Gage in 1994: the most frequent pairs of symbols are replaced, step by step, with a new symbol. In 2015–2016, Rico Sennrich, Barry Haddow and Alexandra Birch adapted it for neural machine translation, to split rare words into **subwords**. That is why a word that is frequent in the training data becomes a single token, while a rare one (or one from a less represented language) breaks into several pieces.
+::: details 📜 Historical fact
+The method that many modern tokenizers rely on, **Byte Pair Encoding (BPE)**, started out as a data compression algorithm, described by Philip Gage in 1994: the most frequent pairs of symbols are replaced, step by step, with a new symbol. In 2015–2016, Rico Sennrich, Barry Haddow and Alexandra Birch adapted it for neural machine translation, to split rare words into **subwords**. That is why a word that is frequent in the training data becomes a single token, while a rare one (or one from a less represented language) breaks into several pieces.
+:::
 
 ![Photo 1 — Claude E. Shannon, the father of information theory](/images/sessions/agentic-product-engineering/session-1/photos/foto1_claude_shannon.jpg)
 <span class="image-caption">**Photo 1** — Claude E. Shannon, the mathematician who in 1948 published "A Mathematical Theory of Communication", the paper that laid the foundations of information theory and of measuring information in bits. The idea that a text can be "counted" in discrete units, on which tokens and AI bills rely today, starts here. Source: Konrad Jacobs, Erlangen (© MFO), Wikimedia Commons, license CC BY-SA 2.0 de.</span>
@@ -213,7 +229,9 @@ What we can say with caution:
 - the exact difference **depends on the model** and on the type of text (diacritics, technical terms, code and JSON tokenize differently);
 - the only correct number for your account is the one **measured** with the tokenizer of the model you use.
 
+::: details Our measured reference (Lab 1.1)
 **A reference point we measured.** On the 5 prompts from Lab 1.1 (`labs/m1/prompts.ro.md` versus `prompts.en.md`), on 22 December 2026, OpenAI's tokenizer for the GPT-6.x models counted **1,027** tokens in Romanian versus **816** in English (**+26%**), and the Gemini API **1,058** versus **866** (**+22%**). On OpenAI's older tokenizer (GPT-4) the difference was **+39%**, while the "characters / 4" estimate showed almost a tie (855 versus 858). It is a single measurement, on about 1,000 tokens: it shows the order of magnitude, it doesn't replace the number you measure on your own model.
+:::
 
 In practice: there's no need to write everything in English. For short conversations, the difference is a few cents or less. For long instructions reused hundreds of times (rule files for agents, system prompts, templates), it's worth measuring both versions and choosing in an informed way.
 
@@ -263,10 +281,12 @@ When you read a pricing page, you will come across at least four categories. The
 ![Fig. 4 — The path of a call and the four types of tokens](/images/sessions/agentic-product-engineering/session-1/en/08_fluxul_tokenilor.png)
 <span class="image-caption">**Fig. 4** — The path of a call and the four types of tokens on the bill:</span>
 
+::: details How to read the figure
 - **Input:** everything that goes to the model: the system instructions, the tool descriptions, the history, the files and your new message.
 - **Cached input:** the part at the beginning of the prompt that stays identical between calls (instructions, tools) can be read from the cache, at a much lower rate, where the provider offers this.
 - **Reasoning and output:** the model's internal "thinking" doesn't appear as text, but it is billed as output, just like the visible answer.
 - **The agentic loop:** at the next step, the output and the new message go into the history, so the input grows (exactly the effect in Fig. 5).
+:::
 
 ::: warning 🕵️ The Tester's Eye: the tokens you don't see
 Most surprises on the bill come from invisible tokens: an agent's tool descriptions and system instructions (which can reach a few thousand tokens on every call) and reasoning tokens. When you compare two tools or two models, don't compare only "what I wrote" and "what it answered". Ask for the numbers from the tool's usage display or from the provider's console, and look separately at input, cached, output and reasoning.
@@ -276,10 +296,12 @@ Most surprises on the bill come from invisible tokens: an agent's tool descripti
 
 The **context window** is the maximum number of tokens the model can work with in a single request: instructions, history, files and the answer together. A few reference points checked on 21 December 2026:
 
+::: details Context windows at the time of writing
 - The ChatGPT pricing page shows, for reasoning models, a total window of **256K** tokens on Go and Plus and **400K** on Pro; for the "Instant" model, between **27K** (Free) and **128K** (Pro). The page notes that the space available for your input is smaller than the total window, because part of it is taken by system instructions, memory and reasoning.
 - In the OpenAI API, requests with more than **272,000** input tokens move to the higher "Long" rates.
 - In the Anthropic API, Haiku 5.5 has one rate for prompts of up to **100K** tokens and another rate, 5 times higher, above that threshold.
 - Ollama, the popular tool for local models, uses a default context window of **4,096** tokens, which you can increase through configuration.
+:::
 
 The most important thing to remember, though, is **the history effect**. In a conversation or an agentic session, with every new message the model receives **everything** said so far again (or a large part of it). That means the tenth message in a session costs much more than the first, even if you wrote a single sentence.
 
@@ -290,10 +312,12 @@ Imagine a taxi that, for every new stop you tell it, first goes back to the star
 ![Fig. 5 — How the input grows in a long session](/images/sessions/agentic-product-engineering/session-1/en/03_crestere_context_sesiune.png)
 <span class="image-caption">**Fig. 5** — How the input grows in a long session (worked example):</span>
 
+::: details How to read the figure
 - **The scenario:** a base context of **8,000** tokens (instructions and files); at each step you write about **400** tokens and the model answers with about **800**.
 - **The long session (blue bars):** the input starts at **8,400** tokens at the first step and reaches **21,600** at step 12, more than 2.5 times as much for the same sentence written by you. Total for the session: **180,000** input tokens.
 - **Two short sessions (green bars):** after step 6 you ask for a summary of about 1,000 tokens and start a new session from it. Total: **142,800** input tokens, about **21%** less, for the same work.
 - **The takeaway:** short sessions aren't just cheaper. A cleaner context usually also means more accurate answers. We come back to this in Chapter 6.
+:::
 
 ::: info 🧪 Reflection Exercise
 Take a three-paragraph work email you wrote recently (or a bug description). Count the characters roughly and divide by 4: that's the "English" estimate. Now think about the prompt you send most often to an AI assistant: which part of it is **always the same** (role, rules, format) and which part **changes** every time? How much of the total could, in theory, be read from the cache?
@@ -309,6 +333,7 @@ There are three main ways to get to an AI model: a monthly **subscription** (Cha
 
 Subscriptions are the simplest way to start: you pay a fixed amount per month and get access to the app, usually also to coding tools (Claude Code, Codex, Antigravity, Cursor). The plans below were checked on the official pages on **21 December 2026**. Some pages show prices in euros for visitors from the EU, others in dollars; we kept the currency shown. Prices may not include VAT.
 
+::: details The plans table (prices shown on 21.12.2026)
 | Provider | Plan | Price shown (21.12.2026) | What a technical user should remember |
 |---|---|---|---|
 | **OpenAI (ChatGPT)** | Free / Go / Plus / Pro | Free €0 · Go €8/month · Plus €23/month · Pro from €103/month | Go may include ads. Plus brings the reasoning models and extended access to Codex. Pro has three usage levels and includes monthly API credits (according to the page, between €103 and €510, subject to eligibility conditions). |
@@ -316,6 +341,7 @@ Subscriptions are the simplest way to start: you pay a fixed amount per month an
 | **Anthropic (Claude)** | Team / Enterprise | Team Standard $25/seat/month (monthly) · Enterprise $20/seat/month + usage at API rates, minimum 20 seats | For teams: central administration, SSO, and the page states that by default content is not used for training. |
 | **Google (Gemini)** | AI Plus / AI Pro / AI Ultra | Plus €4.99/month · Pro €21.99/month · Ultra from €99.99/month (€219.99 for the tier with limits 20 times higher than Pro) | Limits in the Gemini app refresh every 5 hours, up to a weekly limit. Pro and Ultra include extended limits in Google Antigravity and AI Studio. |
 | **Cursor** | Free / Plus / Premium / Super / Ultra | $0 · $8 · $30 · $100 · $200 per month | The offer changed in autumn 2026; the official page showed these five tiers at the time of checking. Check which models and what volume each one includes before you choose. |
+:::
 
 Three things the pricing pages say explicitly and that are worth knowing:
 
@@ -347,20 +373,26 @@ The standard rates below are in **USD per 1 million tokens** (MTok), checked on 
 ![Fig. 6 — Standard price per 1M tokens by model tier](/images/sessions/agentic-product-engineering/session-1/en/09_pret_per_mtok_modele.png)
 <span class="image-caption">**Fig. 6** — Standard price per 1 million tokens, by model tier (rates checked on 21.12.2026):</span>
 
+::: details How to read the figure
 - **The blue and orange bars:** the price of input and of output for each model in the table above; the scale is logarithmic, so the 10-cent models are visible too.
 - **The output / input ratio:** for all the models in the table, output is **5 times** more expensive than input.
 - **The gap between tiers:** from tier 1 ($0.10 / $0.50) to the top of tier 3 ($8 / $40) the price grows **80 times**, on both components.
+:::
 
+::: details Discounts for certain ways of working
 Both providers offer significant discounts for certain ways of working, at the time of writing:
 
 - **Batch** (asynchronous processing, the results come later): Anthropic announces a **50%** discount; in OpenAI's Batch table, the rates are half of Standard.
 - **Prompt caching** (reusing the same beginning of a prompt): for example, for Sonnet 5.5, Anthropic shows **$0.10/MTok** for cache reads, compared with $2 for normal input, and writing to the cache has its own rate. At OpenAI, cached input for gpt-6.2-sol is also **$0.10/MTok**.
+:::
 
 ::: warning 🕵️ The Tester's Eye: thresholds and caps are edge cases
 A good tester looks for behavior at the boundary, and AI bills have many boundaries: the 100K-token threshold on Haiku 5.5, the 272K threshold for OpenAI's "Long" rates, the 5-hour and weekly limits on subscriptions. A task that crosses a threshold with a single document can multiply its price without you changing anything in the prompt. And a **budget alert** is not the same thing as a **spending limit**: the alert notifies you (sometimes with a delay), the limit stops the consumption. The Bonus Chapter shows what can happen when the two are confused.
 :::
 
+::: details Gemini API: prices and the free tier
 For the **Gemini API**, Google publishes its rates on `ai.google.dev`, with a free tier (with limits, and on condition that the data may be used to improve the products) and a paid tier. At the time of writing, the page also included rates with a change date (some change from 1 January 2027), so we didn't include them in the example below. Use the calculator with the numbers from the day you do the calculation.
+:::
 
 ### 4.3 The cost-per-task formula
 
@@ -384,10 +416,12 @@ Two practical rules:
 ![Fig. 7 — Anatomy of the cost per task](/images/sessions/agentic-product-engineering/session-1/en/04_formula_cost_task.png)
 <span class="image-caption">**Fig. 7** — Anatomy of the cost per task:</span>
 
+::: details How to read the figure
 - **Steps 1–2:** you estimate the **input** tokens (instructions + files + history) and the **output** tokens (visible answer + reasoning), then multiply each by its price per million tokens and add them up.
 - **Step 3:** you multiply by the number of **iterations** (calls) in the task and by the number of **runs per month**.
 - **Step 4:** you compare the result with the alternative: your own time, the subscription, a smaller model.
 - **The takeaway:** the biggest cost differences don't come from the choice of provider, but from the **model tier** and the **size of the context**.
+:::
 
 ### 4.4 Worked example: test cases from a user story
 
@@ -418,10 +452,12 @@ The example above is a single call. In practice, you rarely get the right result
 ![Fig. 8 — Cost per task as a function of the number of iterations](/images/sessions/agentic-product-engineering/session-1/en/10_cost_vs_iteratii.png)
 <span class="image-caption">**Fig. 8** — Cost per task as a function of the number of iterations (worked example):</span>
 
+::: details How to read the figure
 - **The solid lines:** the total cost of the task from 4.4 at five price levels, from 1 to 10 iterations, with the history resent at every step.
 - **The dotted line:** what it would cost on Sonnet 5.5 if you only multiplied the cost of the first call by the number of iterations; the gap to the solid blue line is the cost of the history.
 - **The formula used:** input_total = n × B + (p + o) × n × (n − 1) / 2, with B = 6,000, p = 300, o = 2,500; output_total = n × o. It is the variant of the Lab 1.2 formula in which your first message is included in B.
 - **The takeaway:** a prompt that works on the first try (with clear rules and format, see 6.3) saves more than any change of provider.
+:::
 
 ::: tip 💡 The comparison with a subscription
 A $20-a-month subscription would cover, at API rates, about **540** runs of this task on Sonnet 5.5 ($20 / $0.037). The comparison is only indicative: subscriptions don't have a fixed number of messages, and the limit depends on how long the sessions are. But it gives you an order of magnitude: for one person working interactively, a subscription is usually enough; for a pipeline that runs automatically hundreds or thousands of times, the API with a carefully chosen model is usually more predictable.
@@ -437,6 +473,7 @@ An **open-weights** model is a model whose weights (the files with the parameter
 - the task is **simple and repetitive** (classification, field extraction, reformatting, short summaries) and runs a very large number of times;
 - you want to **experiment offline** or learn how a model works without paying per call.
 
+::: details How much hardware you need and what it costs
 **How much hardware you need.** A useful rule of thumb for memory: a model with **N billion parameters** quantized to **b bits** needs about **N × b / 8 GB** just for the weights, plus memory for the context. For example, a 70-billion-parameter model at 4 bits needs about 35 GB for the weights; in the Ollama documentation, the example model `llama3:70b` takes **42 GB** when loaded. An 8-billion model at 4 bits needs about 4 GB for the weights and runs on many modern laptops. Ollama shows you whether the model fit into the graphics card (GPU) or spilled partly onto the processor (CPU), in which case it becomes much slower:
 
 ```bash
@@ -450,6 +487,7 @@ local monthly cost ≈ (hardware price / months of use)
                    + (power in kW × running hours per month × your electricity rate, per kWh)
                    + (your setup and maintenance hours × the cost of your hour)
 ```
+:::
 
 ![Photo 2 — Server racks in a data center](/images/sessions/agentic-product-engineering/session-1/photos/foto2_servere_wikimedia.jpg)
 <span class="image-caption">**Photo 2** — Wikimedia Foundation servers, photographed in July 2012. When you use a cloud model, you pay per token for a fraction of machines like these; when you run a local model, your laptop or server becomes the "data center", along with the cost of hardware, electricity and maintenance. Source: Victor Grigas, Wikimedia Commons, license CC BY-SA 3.0.</span>
@@ -509,10 +547,12 @@ A good electrician doesn't use the same tool for everything: a precision screwdr
 ![Fig. 9 — The task → model tier matrix](/images/sessions/agentic-product-engineering/session-1/en/05_matrice_task_model.png)
 <span class="image-caption">**Fig. 9** — The task → model tier matrix:</span>
 
+::: details How to read the figure
 - **The axes:** horizontally, the **complexity** of the task (from fixed format to open-ended reasoning); vertically, the **volume** (how many times a month you run the task).
 - **Top left (simple, high volume):** the territory of **tier 1** and, sometimes, of a **local model**.
 - **Bottom right (complex, rare):** the place for **tier 3**: you pay a lot per call, but rarely. **Top right (complex and frequent)** is the most expensive zone: that's where it's worth **splitting the task**, with the simple part on tier 1–2 and only the hard decision on tier 3.
 - **The takeaway:** choosing the model is an engineering decision, not a matter of taste. You make it based on complexity, volume and the cost of a mistake.
+:::
 
 ### 5.3 Three routing rules
 
@@ -523,10 +563,12 @@ A good electrician doesn't use the same tool for everything: a precision screwdr
 ![Fig. 10 — The decision tree for the model tier](/images/sessions/agentic-product-engineering/session-1/en/11_arbore_decizie_nivel.png)
 <span class="image-caption">**Fig. 10** — The decision tree: which model tier you choose for a task:</span>
 
+::: details How to read the figure
 - **The first question is about the data, not the model:** if the data must not leave the network, the choice moves toward a local model or an approved enterprise plan (details in Module 2).
 - **Clear rule, fixed format, automatically verifiable:** tier 1.
 - **Multi-step reasoning, a long autonomous agent or a very expensive mistake:** tier 3, with a budget limit set in advance. Everything else: tier 2.
 - **The loop at the bottom:** if the result doesn't pass verification, you move up a single tier and write down the reason (the rules in 5.3).
+:::
 
 ::: warning 🕵️ The Tester's Eye: verification can't be delegated
 Whatever the model tier, the output must be verified by someone who understands the domain. A more powerful model makes mistakes less often, but its mistakes are often more convincing. In **Module 4** we build automatic guardrails (PR risk classification, adversarial review). Until then, the rule is simple: if you can't say how you verify the result, don't delegate the task.
@@ -597,11 +639,15 @@ Notice what this template does for your cost: the fixed part (the role, the rule
 ![Fig. 11 — Anatomy of a reusable prompt](/images/sessions/agentic-product-engineering/session-1/en/12_anatomia_prompt.png)
 <span class="image-caption">**Fig. 11** — Anatomy of a reusable prompt (the template above):</span>
 
+::: details How to read the figure
 - **The title with a version:** the prompt is an artifact, like a test script; you version it in Git and know which variant produced a result.
 - **Role, Rules, Output format:** the fixed prefix, identical on every run; the rules are verifiable ("at least 2 negative cases"), not vague wishes.
 - **Input at the end:** the variable part (the story, the criteria) sits at the end, so it doesn't "break" the prefix that can be read from the cache.
+:::
 
-> 💡 Did you know? Prompt caching has a short lifetime. At Anthropic, for example, reading from the cache for Sonnet 5.5 costs **$0.10/MTok** instead of $2, and the standard cache expires after about **5 minutes** without use (check the current rules on the pricing page). Watch how the time is counted: the 5 minutes start at the **beginning** of the request that writes or reads the cache, not at the end of the response. If a long response takes 4 minutes, the next request has to go out within about a minute to still find the cache. Each use restarts the clock at no extra cost, and for longer breaks there is also a 1-hour option, with a more expensive write. So the advantage shows up with frequent runs, one after another, with the same beginning of the prompt, not with a prompt used once a day.
+::: details 💡 Did you know?
+Prompt caching has a short lifetime. At Anthropic, for example, reading from the cache for Sonnet 5.5 costs **$0.10/MTok** instead of $2, and the standard cache expires after about **5 minutes** without use (check the current rules on the pricing page). Watch how the time is counted: the 5 minutes start at the **beginning** of the request that writes or reads the cache, not at the end of the response. If a long response takes 4 minutes, the next request has to go out within about a minute to still find the cache. Each use restarts the clock at no extra cost, and for longer breaks there is also a 1-hour option, with a more expensive write. So the advantage shows up with frequent runs, one after another, with the same beginning of the prompt, not with a prompt used once a day.
+:::
 
 ### 6.4 The anti-waste checklist
 
@@ -862,6 +908,8 @@ In 3.2 we said that, for Romanian, there is no official measurement published by
    ...
    TOTAL             ...    ...             ...               ...      -
    ```
+
+::: details Optional: the exact count with your own key (BYOK)
 3. **Optional, exact count (BYOK).** If you have an Anthropic or Gemini key, the script asks the provider's API for the exact number of tokens (`count_tokens` at Anthropic, `countTokens` at Gemini). You put the key only in the current terminal session and choose the model with the `TOKEN_MODEL` variable (take the exact ID from the provider's documentation):
 
    ```bash
@@ -886,18 +934,23 @@ In 3.2 we said that, for Romanian, there is no official measurement published by
    ```text
    difference (%) = (tokens_RO − tokens_EN) / tokens_EN × 100
    ```
+:::
 
+::: details Optional: exact figures per prompt
 5. **Optional, per prompt.** You already have the offline estimates for `P1` … `P5` in the script's table. For exact numbers per prompt, paste the sections one by one into the online tokenizer, or copy a prompt into a temporary file and run `npm run tokens` on it. Note which prompt has the largest difference. Prompts with a lot of code, file names and technical terms in English tend to differ less than those with flowing text, but check against your own numbers.
 6. **Answer the open question** (3–5 sentences, in your notes file): *What did you measure for Romanian, on which model and on what date? Where do you think the difference comes from? If you had an agent instructions file used 200 times a month, would you write it in Romanian or in English, and what do you gain or lose in each case (cost, clarity for colleagues, ease of review)?*
+:::
 
 **Expected result.** We don't give you a "correct" number: precisely because there is no official measurement for Romanian, your number is the result. Based on the reference point for French in 3.2, we expect the Romanian version to come out **higher** in the exact count, but the size of the difference depends on the model. Also notice something important: the two offline estimates are rules designed for English. They reflect only the length of the text, not the way the tokenizer cuts Romanian words. On these files you will very likely see that the "characters / 4" estimate barely tells the two languages apart, and that "words × 1.3" even makes Romanian look "cheaper", because it has fewer but longer words. That is exactly why the exact count matters.
 
 ![Fig. 12 — The offline RO vs. EN estimates on the Lab 1.1 sections](/images/sessions/agentic-product-engineering/session-1/en/07_ro_vs_en_estimari_offline.png)
 <span class="image-caption">**Fig. 12** — What the script's offline estimates show on the two files in the repo:</span>
 
+::: details How to read the figure
 - **Left, "characters / 4":** on the sections `(intro)`, `P1` … `P5`, the two languages come out almost even (total 855 vs. 858, i.e. −0.3%).
 - **Right, "words × 1.3":** Romanian even looks "cheaper" (675 vs. 736, −8.3%), because it has fewer but longer words.
 - **What it doesn't show:** the way the tokenizer cuts Romanian words. For that you need the `exact` column or the online tokenizer; the chart is the reason the lab asks you for an exact number.
+:::
 
 ::: tip ✅ Check yourself
 - [ ] I ran `npm run tokens` on both files and wrote down the two offline estimates.
@@ -977,10 +1030,12 @@ This is the practical test of the "start low" rule from 5.3. You start both atte
 ![Fig. 13 — The branch structure in Lab 1.3](/images/sessions/agentic-product-engineering/session-1/en/13_lab13_branchuri.png)
 <span class="image-caption">**Fig. 13** — Lab 1.3: same starting point, same prompt, two models:</span>
 
+::: details How to read the figure
 - **`lab-1-3-baseline`:** the only common point, with the BUG-1 test enabled (`fail 1`, `todo 3`).
 - **`lab-1-3-tier1` and `lab-1-3-tier3`:** one branch and one new session for each model; neither starts from the other.
 - **The comparison:** the diff between the two fixes on `src/`, plus tokens, time, cost, corrections and the quality of the diff.
 - **The golden rule:** if the agent touched `tests/`, the attempt has failed, even if the tests are green.
+:::
 
 **Steps**
 
@@ -1055,7 +1110,8 @@ This is the practical test of the "start low" rule from 5.3. You start both atte
 
 7. **Calculate the cost** of each attempt with <a href="/downloads/agentic-product-engineering/session-1/en/model-cost-calculator.csv" download><code>model-cost-calculator.csv</code></a>, fill in the table and decide: which branch would you merge, and why? Would the expensive model have been worth it?
 
-::: info ☁️ If you work with a cloud agent (for example Antigravity)
+::: details ☁️ If you work with a cloud agent (for example Antigravity)
+
 We ran Lab 1.3 in Antigravity, in the web interface (22.12.2026). Three things differ from a tool that runs on your laptop:
 - **Every conversation starts from a fresh clone** of the repo, and branches don't carry over from one conversation to the next. You do steps 1–2 and the attempt in the **same** conversation: one for the tier 1 model, another for the tier 3 model. For step 6 you save each attempt's diff (`git diff lab-1-3-baseline`) and compare them yourself.
 - **The interface shows no token counts**, only the working time ("Worked for N s"). Under tokens you write "unknown" and estimate with the method from Lab 1.2.
@@ -1245,7 +1301,8 @@ The exercise is **done** when all the conditions below are true:
 
 The exercise is checked in two steps. First, an **automatic check** of the structure: the section titles, the number of rows in the inventory, the presence of the 7 fields for each task, the existence of a cost formula with numbers and of a date, the absence of sensitive-data patterns (email addresses, `sk-…`-style keys). Then a **human check** of the quality: whether the chosen tasks are really repetitive, whether the model tier is justified and whether the proposed verification would catch a wrong output.
 
-::: tip 💡 An example of a well-completed task
+::: details 💡 An example of a well-completed task
+
 - **Input:** user story + acceptance criteria (about 2,000 tokens) and the prompt template from 6.3 (about 4,000).
 - **Expected output:** a table with 20–25 test cases, typed positive/negative/edge, plus questions for the PO.
 - **Model tier:** 2 — Sonnet 5.5 — reason: it needs edge cases, not just reformatting.
@@ -1354,9 +1411,11 @@ You can download the complete one-page cheatsheet as a PDF from the button at th
 ![Fig. 14 — The 30-day plan after Module 1](/images/sessions/agentic-product-engineering/session-1/en/14_plan_30_zile.png)
 <span class="image-caption">**Fig. 14** — The 30-day plan after Module 1:</span>
 
+::: details How to read the figure
 - **Day 0:** the ex-01 audit, the score and the 3 candidate tasks; you start the token log.
 - **Weeks 1–3:** one delegated and measured task, the prompt saved as a versioned file, the cost calculated and compared with your plan.
 - **Week 4:** you redo the self-assessment; the score difference shows whether you have really moved into Experimentation.
+:::
 
 ### 11.4 The final checklist
 
@@ -1381,31 +1440,37 @@ The formulas in this session look simple on paper. The incidents below show what
 
 ### B.1 The almost $72,000 bill from a forgotten test (March 2020)
 
+::: details What happened (the full story and the sources)
 In March 2020, a small team at the startup Milkie Way was internally testing an automatic content-collection service on Google Cloud Run, with a Firebase database. For the test they created a new project, with a **$7 budget alert**, and the Firebase project was on the free plan. The code sent requests to other instances of the same service but had no clear stop condition, and the service kept the default settings, which allowed up to **1,000 instances** in parallel.
 
 The result, described by the founder in December 2020: within a few hours, the test made about **116 billion reads** and **33 million writes** to the database. On Friday, 27 March 2020, the team received three emails within a few minutes: the Firebase project had been automatically moved to a paid plan, the budget had been exceeded, and the card payment (the card had a $100 limit) had been declined. In the billing console, the amount grew from about 5,000 to just under **$72,000** in about two hours, and all the company's projects linked to the same card were suspended. Billing data arrived with a delay of about a day, so the alert had no way of stopping anything in time.
 
 After about ten days of discussions, Google waived the bill as a one-time gesture. The team postponed its product launch by a few months and redesigned its architecture.
+:::
 
 **The lesson for the tester:** a budget **alert** is not a spending **limit**. For any automation that consumes paid resources (including an AI agent that can get stuck in a loop), test with explicit, small limits: a maximum number of steps or instances, a cost cap set in the provider's console, an automatic stop. A good test case for an agent is precisely "what happens if it doesn't stop?".
 
 ### B.2 The A$440,000 report with invented references (2025)
 
+::: details What happened (the full story and the sources)
 In December 2024, Australia's Department of Employment and Workplace Relations (DEWR) commissioned Deloitte Australia to carry out an independent review of the system that automatically applied penalties in welfare programs. The contract was worth about **A$440,000**. The report was published on 4 July 2025.
 
 In August 2025, a researcher at the University of Sydney, Dr Christopher Rudge, pointed out that the report contained references to works that didn't exist and an invented quotation from a court ruling, and the Australian Financial Review published the errors. In the revised version, Deloitte added in an appendix that part of the work had used a tool chain based on a language model (Azure OpenAI GPT-4o), licensed by the department. Deloitte didn't say that AI had produced the errors and maintained that the report's recommendations remained valid; the department confirmed that the recommendations had not changed.
 
 Deloitte refunded the final installment of the contract: almost **A$98,000**, according to the Australian Financial Review.
+:::
 
 **The lesson for the tester:** the cost of the tokens was certainly negligible compared with the cost of the error. Any deliverable produced with the help of AI that contains verifiable claims (references, quotations, figures, links) needs systematic verification: every source opened and read, not just "it looks plausible". This is exactly the rule from 5.3: the cost of a mistake beats the cost of tokens.
 
 ### B.3 The Air Canada chatbot and the policy nobody had (decision of 14 February 2024)
 
+::: details What happened (the full story and the sources)
 In November 2022, after his grandmother's death, Jake Moffatt asked the chatbot on the Air Canada website about reduced bereavement fares. The chatbot told him he could buy the ticket at full price and claim the difference within 90 days. Moffatt bought the tickets, then claimed the difference, and the company refused, citing another page of the website, which said the discount didn't apply retroactively.
 
 Before British Columbia's Civil Resolution Tribunal, Air Canada argued, among other things, that the chatbot was a separate legal entity responsible for its own actions. The tribunal rejected the argument: the chatbot is part of the company's website, and the company is responsible for all the information on its website. The decision (Moffatt v. Air Canada, 2024 BCCRT 149) found negligent misrepresentation and ordered the company to pay **C$650.88** in damages, plus interest and fees, a total of **C$812.02**.
 
 The amount is small. The precedent isn't: it was one of the first public decisions to state clearly that a company is responsible for what its AI assistant says.
+:::
 
 **The lesson for the tester:** a customer-facing AI assistant must be tested like any other feature, with test cases derived from the company's real policies: questions to which the correct answer is "no", exceptions, deadlines, sensitive situations. If the bot can invent a rule, the company can be forced to honor it.
 
@@ -1417,34 +1482,48 @@ The reflection exercises don't have a single correct answer; below you'll find t
 
 ### A.1 The reflection exercise in Chapter 1 (the last time you used AI)
 
+::: details Show the solution
 A good answer has three numbers: the time with AI **including verification**, the estimated time without AI and the number of corrections you asked for. If you have none of them, that's not a problem: it's a sign that you're in Curiosity and that ex-01 (and the log in Lab 1.4) will give you exactly these numbers. If you have the time with AI but without verification, add it: most of the time, verification changes the conclusion.
+:::
 
 ### A.2 The reflection exercise in Chapter 2 (activities → deliverables)
 
+::: details Show the solution
 Check each rewrite with the four questions: who is accountable, what "done" means, who can verify it without asking you, and what value it has. Example: "I worked on regression" becomes "The checkout regression suite runs in CI on every PR, in under 6 minutes, with 0 flaky tests in the last 2 weeks; owner: me". If you can't fill in the verification part, you've found invisible work: write it down in section 2 of the `career-audit-template.md` template.
+:::
 
 ### A.3 The reflection exercise in Chapter 3 (characters, tokens, fixed prefix)
 
+::: details Show the solution
 A three-paragraph email usually has between 1,000 and 1,500 characters, i.e. about 250–375 tokens by the "characters / 4" rule, which is designed for English; in Romanian, the exact count usually comes out higher (3.2). For the second part, look at the example in 4.4: of the 6,000 input tokens, the team's rules (2,000) and the example of a good case (2,000) are identical on every run, so about **two thirds** of the input could be read from the cache, if you run often and keep the fixed part at the beginning (6.3).
+:::
 
 ### A.4 The reflection exercise in Chapter 4 (subscription or API)
 
+::: details Show the solution
 Per call: Haiku 5.5 = 10,000 × 0.10 / 1M + 1,500 × 0.50 / 1M = 0.001 + 0.00075 = **$0.00175**; Sonnet 5.5 = 10,000 × 2 / 1M + 1,500 × 10 / 1M = 0.02 + 0.015 = **$0.035**. Per month (50 runs): **$0.0875** on Haiku 5.5 and **$1.75** on Sonnet 5.5, for a single call per run. The $20 subscription makes sense if they work interactively, with many other tasks besides this one; the API with a spending limit makes sense if the task runs automatically, in a pipeline. What you're missing: the number of iterations per run, whether the data is allowed to go to the provider (Module 2), and what else the colleague uses on the same account.
+:::
 
 ### A.5 The reflection exercise in Chapter 5 (three tasks through the tree)
 
+::: details Show the solution
 The reference point: the mechanical task should come out at tier 1, the everyday one at tier 2, and the high-stakes one at tier 3, with a budget. If you got the same tier for all three, check the question "clear rule, fixed format, automatically verifiable?": that's usually where a task that can go down a tier is hiding. The 5-minute verification must be concrete: "I run the tests", "I compare against the risk checklist", "I open every link", not "I take a look".
+:::
 
 ### A.6 The reflection exercise in Chapter 6 (the long session and the template)
 
+::: details Show the solution
 A good summary for a new session contains: the goal of the task, the decisions already made, the relevant files, what remains to be done and the constraints ("don't modify the tests"). If your summary is longer than 15–20 lines, it probably contains history, not state. For the template, check the order: role, rules, output format and only at the end the variable input (Fig. 11).
+:::
 
 ### A.7 Hints for the labs
 
+::: details Show the hints
 - **Lab 1.1:** the percentage is calculated with English as the baseline: (RO − EN) / EN × 100. Write the model and the date next to every exact number; without them, the number can't be compared with your colleagues' numbers.
 - **Lab 1.2:** if you get a cost of dollars per task, check the division by 1,000,000 and the number of steps. Don't forget the tool's system instructions in the base context B.
 - **Lab 1.3:** start both attempts from `lab-1-3-baseline`, in new sessions, with the same prompt. Before you read the diff, check the list of touched files: if anything from `tests/` shows up, the attempt has failed.
 - **Lab 1.4:** use a decimal point in the CSV (`0.036`, not `0,036`) and mark in `observatii` whether the tokens are measured or estimated.
+:::
 
 ## What's next ➡️
 

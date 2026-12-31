@@ -26,7 +26,11 @@ La finalul acestei sesiuni vei putea să:
 - diagnostichezi o regulă ignorată în cinci pași și o transformi, când e critică, într-o barieră din CI, din branch protection sau din permisiuni.
 :::
 
-> 💡 Știai că? Toate blocurile de cod din această sesiune au un buton de copiere (colțul din dreapta-sus). Același cod, plus fișierele de lucru (template-ul, exemplele, checklist-ul și șablonul de raport), se află în arhiva „Descarcă codul sursă (ZIP)” și în repo-ul de practică FacturaFlow Lite.
+**⏱ Cât durează:** aproximativ 60 de minute de citit. Casetele pliabile de pe site (▸; în PDF apar deschise), cu explicațiile figurilor, exemplele lungi, detaliile din pilot și soluțiile, mai adaugă circa 30 de minute, dacă le deschizi. Laboratoarele le faci separat; timpii lor sunt în Capitolul 7.
+
+::: details 💡 Știai că?
+Toate blocurile de cod din această sesiune au un buton de copiere (colțul din dreapta-sus). Același cod, plus fișierele de lucru (template-ul, exemplele, checklist-ul și șablonul de raport), se află în arhiva „Descarcă codul sursă (ZIP)” și în repo-ul de practică FacturaFlow Lite.
+:::
 
 ::: info 🎁 Ce primești gratuit și ce rămâne pentru M3 complet
 Acest modul este versiunea **Lite**, gratuită, a Modulului 3. Pleci cu un `AGENTS.md` funcțional în propriul proiect, cu un checklist și cu înțelegerea conceptului. Modulul 3 complet (PRO) construiește pe aceeași fundație adaptoarele detaliate pentru fiecare unealtă, Skills de producție, configurarea MCP și un exercițiu complet pe același repo de practică din laboratoare. Ce conține exact găsești, onest, la final, în „Ce urmează”. Tot ce înveți aici funcționează și fără partea PRO.
@@ -36,7 +40,9 @@ Acest modul este versiunea **Lite**, gratuită, a Modulului 3. Pleci cu un `AGEN
 Kit-ul este **model-agnostic**. Lucrezi cu contul tău de Gemini, Claude, Codex, Grok Build (ex-Cursor) sau GitHub Copilot (*Bring Your Own Key*). Nu ai nevoie de toate: alege o singură unealtă pentru exercițiu. `AGENTS.md` pe care îl scrii azi rămâne valabil dacă schimbi unealta mâine. Exact asta înseamnă „model-agnostic”.
 :::
 
-> 💡 Știai că? Tot ce scrie în acest modul despre felul în care o unealtă citește fișierele de instrucțiuni a fost verificat în **documentația oficială a fiecărui producător, pe 21 decembrie 2026**. Lista completă a surselor, cu data accesării, este în `SOURCES.md` al lecției. Uneltele acestea se schimbă lunar. Dacă citești lecția peste câteva luni, verifică din nou tabelul din Capitolul 2 pe paginile oficiale, înainte să te bazezi pe el.
+::: details 💡 Știai că?
+Tot ce scrie în acest modul despre felul în care o unealtă citește fișierele de instrucțiuni a fost verificat în **documentația oficială a fiecărui producător, pe 21 decembrie 2026**. Lista completă a surselor, cu data accesării, este în `SOURCES.md` al lecției. Uneltele acestea se schimbă lunar. Dacă citești lecția peste câteva luni, verifică din nou tabelul din Capitolul 2 pe paginile oficiale, înainte să te bazezi pe el.
+:::
 
 ---
 
@@ -75,7 +81,9 @@ Primul este **cutia neagră** (înregistratorul de zbor). În timpul zborului, n
 
 Al doilea este **checklist-ul pilotului**. Piloții cu mii de ore de zbor parcurg în continuare liste scurte de verificare înainte de decolare și înainte de aterizare. Nu pentru că nu ar ști să piloteze, ci pentru că o listă scurtă, parcursă de fiecare dată în aceeași ordine, prinde exact lucrurile banale care se uită când ești grăbit. `AGENTS.md` este checklist-ul agentului: o listă scurtă, aceeași la fiecare sesiune, cu lucrurile pe care nu trebuie să le „improvizeze”.
 
-> 📜 Fapt istoric: Checklist-ul pilotului are o dată de naștere cunoscută. Pe 30 octombrie 1935, prototipul de bombardier Boeing Model 299 (viitorul B-17) s-a prăbușit la scurt timp după decolare, la Wright Field, în Ohio. Ancheta a arătat că avionul nu avea nicio problemă de proiectare: pilotul, maiorul Ployer Peter Hill, uitase să deblocheze un dispozitiv care ținea fixe suprafețele de comandă de la coadă cât timp avionul stătea la sol. Avionul cerea cel puțin 30 de pași de pregătire, prea mulți pentru memoria unui singur om, oricât de experimentat. Soluția aleasă de Army Air Corps nu a fost un pilot „mai bun”, ci o listă scurtă de verificare, parcursă la fiecare zbor. (Sursa: National Air and Space Museum, Smithsonian.)
+::: details 📜 Fapt istoric
+Checklist-ul pilotului are o dată de naștere cunoscută. Pe 30 octombrie 1935, prototipul de bombardier Boeing Model 299 (viitorul B-17) s-a prăbușit la scurt timp după decolare, la Wright Field, în Ohio. Ancheta a arătat că avionul nu avea nicio problemă de proiectare: pilotul, maiorul Ployer Peter Hill, uitase să deblocheze un dispozitiv care ținea fixe suprafețele de comandă de la coadă cât timp avionul stătea la sol. Avionul cerea cel puțin 30 de pași de pregătire, prea mulți pentru memoria unui singur om, oricât de experimentat. Soluția aleasă de Army Air Corps nu a fost un pilot „mai bun”, ci o listă scurtă de verificare, parcursă la fiecare zbor. (Sursa: National Air and Space Museum, Smithsonian.)
+:::
 
 ![Foto 2 — Prototipul Boeing Model 299 (1935)](/images/sessions/agentic-product-engineering/session-3-lite/photos/foto2_boeing_model_299.jpg)
 <span class="image-caption">**Foto 2** — Prototipul Boeing Model 299, viitorul B-17 „Flying Fortress”, în zbor, în 1935. Prăbușirea lui din 30 octombrie 1935, cauzată de un pas uitat, a dus la introducerea checklist-ului de pre-zbor. Sursa: U.S. Army Air Corps (colecția USAF Museum), Wikimedia Commons, domeniu public.</span>
@@ -91,10 +99,12 @@ Un **Agentic Harness** este tot ce pui în jurul codebase-ului ca un agent să p
 ![Fig. 1 — Harness-ul de agenți-paznici în jurul codebase-ului](/images/sessions/agentic-product-engineering/session-3-lite/01_harness_cutie_neagra.png)
 <span class="image-caption">**Fig. 1** — Harness-ul de agenți-paznici în jurul codebase-ului:</span>
 
+::: details Cum citești figura
 - **Inelul 1, Instrucțiuni** (`AGENTS.md`): ce trebuie să știe agentul ca să ia decizii bune, adică comenzile, convențiile, limitele și Definition of Done. Este singurul inel pe care îl construiești complet în acest modul.
 - **Inelul 2, Verificări deterministe**: teste, linter, typecheck, CI. Spre deosebire de un model, ele dau același rezultat de fiecare dată. Sunt „agenții-paznici” care nu negociază.
 - **Inelul 3, Permisiuni și limite**: sandbox, aprobarea comenzilor periculoase, branch protection, acces restrâns la secrete. Acestea **blochează** fizic o acțiune, indiferent ce „decide” agentul.
 - **Inelul 4, Review uman**: un om care citește PR-ul și bifează Definition of Done. Ultima barieră, și cea mai scumpă.
+:::
 
 **Concluzia:** fiecare inel prinde altceva. Fără inelele 2–4, inelul 1 rămâne doar o rugăminte bine formulată. Fără inelul 1, inelele 2–4 vor respinge mereu aceleași greșeli și vei pierde timp.
 
@@ -113,10 +123,12 @@ Ce înseamnă asta în practică:
 ![Fig. 2 — Fiecare regulă critică are o pereche într-o barieră reală](/images/sessions/agentic-product-engineering/session-3-lite/06_reguli_si_perechi.png)
 <span class="image-caption">**Fig. 2** — Fiecare regulă critică din AGENTS.md are o pereche într-o barieră reală:</span>
 
+::: details Cum citești figura
 - **Coloana din stânga:** semnele regresiilor agentice din povestea de la 1.1 (lock-ul modificat, testul dezactivat, dependența nouă, push-ul pe `main`, secretul din cod).
 - **Coloana din mijloc:** regula concretă din `AGENTS.md` care explică agentului ce să facă în loc. Este ghidare, nu control.
 - **Coloana din dreapta:** bariera din inelele 2–4 care prinde abaterea chiar dacă agentul ignoră regula (CI, branch protection, CODEOWNERS, permisiuni).
 - **Cum o folosești:** pentru fiecare regulă din „Never” a ta, completezi coloana din dreapta. O celulă goală înseamnă o regulă care e doar o rugăminte.
+:::
 
 ::: warning 🕵️ Ochiul de Tester: Fiecare regulă critică are o pereche
 Când scrii o regulă din secțiunea „Never” a lui `AGENTS.md`, întreabă-te: „Ce se întâmplă dacă agentul o ignoră?” Dacă răspunsul e „pierdem date”, „expunem un secret” sau „ajunge în producție”, regula are nevoie de o pereche în inelul 2 sau 3. Notează perechea lângă regulă, de exemplu `(enforced: branch protection)`. Când faci audit, vezi imediat care reguli sunt doar rugăminți.
@@ -140,9 +152,11 @@ Gândește-te la ultimul PR scris (sau ajutat) de un agent AI în echipa ta. Not
 
 Fiecare unealtă și-a definit la început propriul fișier: `CLAUDE.md` pentru Claude Code, `GEMINI.md` pentru Gemini CLI, `.cursor/rules/*.mdc` pentru Cursor, `.github/copilot-instructions.md` pentru Copilot. Într-un repo folosit de mai multe unelte, scenariul tipic arată așa:
 
+::: details Un exemplu de contradicție
 - `CLAUDE.md` spune „rulează `npm test`”, iar `.github/copilot-instructions.md`, scris cu trei luni mai devreme, încă spune „rulează `yarn test`”;
 - cineva adaugă în `GEMINI.md` regula despre UTC, dar uită s-o pună și în celelalte;
 - la un review, nimeni nu mai știe care fișier e cel „corect”.
+:::
 
 Pentru QA e o problemă cunoscută: este **lipsa unei surse unice de adevăr**, exact ca atunci când cerințele trăiesc în Jira, în Confluence și într-un email, fiecare în altă versiune. Soluția e aceeași: alegi un singur loc canonic, iar restul trimit la el.
 
@@ -156,9 +170,11 @@ Arhitectura pe care o folosim în tot kit-ul are două niveluri:
 ![Fig. 3 — O sursă unică de adevăr și adaptoare subțiri](/images/sessions/agentic-product-engineering/session-3-lite/02_sursa_unica_adaptoare.png)
 <span class="image-caption">**Fig. 3** — Software Factory model-agnostic: o sursă unică de adevăr și adaptoare subțiri:</span>
 
+::: details Cum citești figura
 - **Verde**: unelte care citesc `AGENTS.md` direct, fără niciun fișier suplimentar (Codex, Grok Build, GitHub Copilot, în funcțiile care suportă *agent instructions*).
 - **Portocaliu**: unelte care au nevoie de un adaptor mic. Claude Code citește `AGENTS.md` nativ doar dacă nu ai deja un `CLAUDE.md`; altfel pui în `CLAUDE.md` linia `@AGENTS.md`. Gemini CLI citește implicit `GEMINI.md`, iar setarea `context.fileName` îl trimite la `AGENTS.md`.
 - Săgețile punctate sunt adaptoare: ele **trimit** la sursă, nu copiază regulile.
+:::
 
 **Concluzia:** când schimbi o regulă, o schimbi într-un singur loc. Adaptoarele nu se ating decât când apare o unealtă nouă.
 
@@ -173,17 +189,22 @@ Arhitectura pe care o folosim în tot kit-ul are două niveluri:
 
 `AGENTS.md` nu aparține unei singure firme. Site-ul oficial al formatului, `agents.md`, îl descrie ca pe un format deschis, apărut din colaborarea mai multor echipe din ecosistemul agenților de programare (printre ele OpenAI Codex, Amp, Jules de la Google, Cursor și Factory). La data verificării, formatul era administrat de **Agentic AI Foundation**, sub umbrela Linux Foundation. Câteva reguli de pe site sunt importante pentru tine:
 
+::: details Detalii despre format
 - **Nu există câmpuri obligatorii.** Este Markdown standard; folosești titlurile pe care le vrei. Secțiunile recomandate de site seamănă mult cu cele din template-ul nostru: prezentarea proiectului, comenzile de build și test, stilul de cod, instrucțiunile de testare, considerentele de securitate.
 - **Este complementar cu README-ul.** README-ul e pentru oameni (cum pornești, ce face proiectul); `AGENTS.md` conține detaliile operaționale de care are nevoie un agent și care ar aglomera README-ul.
 - **Monorepo: fișiere nested.** Poți pune câte un `AGENTS.md` în fiecare pachet. Agenții citesc fișierul cel mai apropiat de codul editat, deci acela are prioritate.
 - **Conflicte:** fișierul cel mai apropiat de fișierul editat câștigă, iar un prompt explicit al utilizatorului în chat are prioritate față de toate.
+:::
 
-> 💡 Știai că? Faptul că formatul nu are câmpuri obligatorii e un avantaj, dar și o capcană. Un agent nu „validează” fișierul: îl citește ca text. Un titlu greșit nu dă eroare, iar o regulă ambiguă nu dă warning. De aceea checklist-ul din lecție are o secțiune întreagă despre calitatea regulilor.
+::: details 💡 Știai că?
+Faptul că formatul nu are câmpuri obligatorii e un avantaj, dar și o capcană. Un agent nu „validează” fișierul: îl citește ca text. Un titlu greșit nu dă eroare, iar o regulă ambiguă nu dă warning. De aceea checklist-ul din lecție are o secțiune întreagă despre calitatea regulilor.
+:::
 
 ### 2.4 Cum citește fiecare unealtă instrucțiunile (verificat pe 21.12.2026)
 
 Tabelul de mai jos rezumă documentația oficială a fiecărei unelte. Coloana a treia este partea practică: ce faci concret ca unealta să folosească sursa unică.
 
+::: details Tabelul complet pe unelte (verificat pe 21.12.2026)
 | Unealtă | Ce fișier citește | Cum o legi de `AGENTS.md` | Sursă oficială (accesată 21.12.2026) |
 |---|---|---|---|
 | **OpenAI Codex** (CLI, IDE) | `AGENTS.md`; în fiecare director caută întâi `AGENTS.override.md`, apoi `AGENTS.md`, apoi numele din `project_doc_fallback_filenames`. Plus global `~/.codex/AGENTS.md`. | **Nimic de făcut**: îl citește nativ. Fișierele de la rădăcină spre folderul curent se concatenează; cele mai apropiate au prioritate. Limita implicită: 32 KiB în total (`project_doc_max_bytes`). | developers.openai.com/codex/guides/agents-md |
@@ -192,16 +213,19 @@ Tabelul de mai jos rezumă documentația oficială a fiecărei unelte. Coloana a
 | **Grok Build** (fostul Cursor, redenumit pe 30.11.2026) | *Agents Window*: reguli `.mdc` în `.cursor/rules/` (cu frontmatter `alwaysApply`, `globs`, `description`) și `AGENTS.md` în rădăcină și în subfoldere. *Terminal UI* (`grok`): `AGENTS.md`, `CLAUDE.md` și variante, plus `.grok/rules/*.md`, cu compatibilitate pentru `.cursor/rules/` și `.claude/rules/`. | **Nimic de făcut** pentru `AGENTS.md`: ambele interfețe îl citesc. Regulile `.mdc` sunt opționale, pentru reguli pe tipuri de fișiere. Verifici în Terminal UI cu `grok inspect`. | cursor.com/docs/context/rules · docs.grok.com/build/features/project-rules · grok.com/news/cursor-is-now-grok-build |
 | **GitHub Copilot** (GitHub.com, VS Code, alte IDE-uri) | `.github/copilot-instructions.md` (tot repo-ul), `.github/instructions/*.instructions.md` (pe căi, cu `applyTo`) și *agent instructions*: `AGENTS.md` oriunde în repo (cel mai apropiat are prioritate), sau un singur `CLAUDE.md` / `GEMINI.md` în rădăcină. | **Nimic de făcut** pentru funcțiile care suportă *agent instructions*. Suportul diferă pe funcție și pe client, deci verifică tabelul „Support for different types of custom instructions” pentru IDE-ul tău. | docs.github.com/en/copilot (repository custom instructions; response customization) · code.visualstudio.com/docs/copilot/customization/custom-instructions |
 | **Formatul deschis** | `AGENTS.md`, Markdown fără câmpuri obligatorii; nested în monorepo. | Este sursa unică însăși. | agents.md |
+:::
 
 Același tabel, citit pe coloane: ce fișier ajunge la ce unealtă.
 
 ![Fig. 4 — Ce fișiere de instrucțiuni citește fiecare unealtă](/images/sessions/agentic-product-engineering/session-3-lite/07_matrice_suport_unelte.png)
 <span class="image-caption">**Fig. 4** — Ce fișiere de instrucțiuni citește fiecare unealtă (documentație oficială, 21.12.2026):</span>
 
+::: details Cum citești figura
 - **Verde (✔ implicit):** unealta citește fișierul fără nicio setare. Prima coloană, `AGENTS.md` în rădăcină, este singura în care nu există niciun „—”.
 - **Portocaliu (◐ condiționat):** fișierul intră doar cu o condiție sau o setare: Claude Code citește `AGENTS.md` doar dacă nu ai `CLAUDE.md` (sau prin `@AGENTS.md`), Gemini CLI doar prin `context.fileName`, Codex citește alte nume doar prin `project_doc_fallback_filenames`.
 - **Gri (—):** fișierul e ignorat de acea unealtă sau comportamentul nu e documentat. De exemplu, `.cursor/rules/*.mdc` nu ajunge la Codex sau la Copilot.
 - **Concluzia de design:** de aceea `AGENTS.md` este sursa unică. Celelalte fișiere ajung doar la una sau două unelte. Matricea rezumă tabelul de mai sus; suportul Copilot diferă pe funcție și pe IDE.
+:::
 
 ::: warning 🕵️ Ochiul de Tester: Tabelul are o dată de expirare
 Două rânduri din acest tabel s-au schimbat chiar în versiunile recente: Claude Code citește acum `AGENTS.md` direct (de la v2.1.277), iar Cursor a devenit Grok Build pe 30 noiembrie 2026. Tratează tabelul ca pe un rezultat de test cu dată și versiune, nu ca pe o lege. Când o unealtă se actualizează, rulează din nou verificarea din 6.5. Durează două minute.
@@ -209,6 +233,7 @@ Două rânduri din acest tabel s-au schimbat chiar în versiunile recente: Claud
 
 ### 2.5 Detalii care contează, unealtă cu unealtă
 
+::: details Detaliile, unealtă cu unealtă
 **OpenAI Codex.** Codex construiește un „lanț de instrucțiuni” la pornire (o dată pe rulare; în TUI, o dată pe sesiune). Ordinea este: întâi fișierul global din `~/.codex` (`AGENTS.override.md` dacă există, altfel `AGENTS.md`), apoi fiecare director de la rădăcina proiectului (de obicei rădăcina Git) până la folderul curent. În fiecare director ia cel mult un fișier, căutându-l în ordinea `AGENTS.override.md` → `AGENTS.md` → numele de rezervă configurate. Fișierele se lipesc în ordine, deci cele mai apropiate de folderul curent apar ultimele și au prioritate. Fișierele goale sunt ignorate, iar adăugarea se oprește la limita `project_doc_max_bytes` (32 KiB implicit). Pentru verificare, documentația sugerează să-i ceri lui Codex să rezume instrucțiunile curente, din rădăcina repo-ului:
 
 ```bash
@@ -227,6 +252,7 @@ codex --ask-for-approval never "Summarize the current instructions."
 Concluzia practică: **`AGENTS.md` este singurul fișier citit de ambele interfețe**. Exact de aceea îl folosim ca sursă unică.
 
 **GitHub Copilot.** Copilot are trei tipuri de instrucțiuni de repo: `.github/copilot-instructions.md` pentru tot repo-ul, fișiere `NAME.instructions.md` în `.github/instructions/` pentru anumite căi (cu `applyTo` în frontmatter) și *agent instructions*, adică unul sau mai multe `AGENTS.md` oriunde în repo, unde fișierul cel mai apropiat are prioritate. Ca alternativă, Copilot acceptă și un singur `CLAUDE.md` sau `GEMINI.md` în rădăcină. Documentația precizează că *agent instructions* nu sunt încă suportate de toate funcțiile Copilot și că suportul diferă între GitHub.com, VS Code, Visual Studio, JetBrains, Xcode și Eclipse. Pentru Copilot Chat pe GitHub.com, ordinea de prioritate este: instrucțiunile pe căi, apoi `copilot-instructions.md`, apoi `AGENTS.md`, apoi instrucțiunile organizației. La code review, Copilot citește instrucțiunile din branch-ul cu modificări, deci poți testa o schimbare de reguli în același PR.
+:::
 
 ### 2.6 Adaptoarele minime, pe scurt
 
@@ -286,10 +312,12 @@ Un `AGENTS.md` bun seamănă cu un onboarding bun pentru un coleg nou, condensat
 ![Fig. 5 — Anatomia unui AGENTS.md minimal](/images/sessions/agentic-product-engineering/session-3-lite/03_anatomia_agents_md.png)
 <span class="image-caption">**Fig. 5** — Anatomia unui AGENTS.md minimal (60–120 de linii):</span>
 
+::: details Cum citești figura
 - **Project overview și Setup & commands** (albastru): ce face proiectul, stack-ul și folderele principale în 3–5 rânduri, apoi comenzile exacte de instalare, build, rulare, lint și test, inclusiv cum rulezi **un singur** fișier de test.
 - **Code style** (lavandă): doar convențiile pe care agentul nu le-ar ghici și pe care le poți verifica. Restul îl face linterul.
 - **Testing și Definition of Done** (verde): cum se testează aici și lista pe care agentul o bifează înainte de „gata”.
 - **Security rules și Boundaries / Never do** (portocaliu): ce e riscant, pe trei niveluri (Mereu · Întreabă întâi · Niciodată).
+:::
 
 În dreapta figurii vezi ce **nu** intră în fișier și testul unei reguli bune. **Concluzia:** fiecare secțiune răspunde la o întrebare pe care agentul și-ar pune-o altfel singur și la care ar răspunde după tiparul cel mai frecvent, nu după al tău.
 
@@ -298,10 +326,12 @@ Cât „cântărește” fiecare secțiune în practică? Am numărat liniile di
 ![Fig. 6 — Câte linii are fiecare secțiune în template și în exemple](/images/sessions/agentic-product-engineering/session-3-lite/08_linii_pe_sectiune.png)
 <span class="image-caption">**Fig. 6** — Câte linii are fiecare secțiune în template și în cele două exemple completate:</span>
 
+::: details Cum citești figura
 - **Template-ul** (97 de linii) are 18 linii de comentarii pentru oameni; după completare și ștergerea lor, ajunge în zona-țintă.
 - **Exemplele completate** au 73 (Node.js + TypeScript) și 71 de linii (Java + Maven): ambele în intervalul 60–120.
 - **Boundaries / Never do** este cea mai lungă secțiune în toate trei fișierele (17–21 de linii), pentru că are trei niveluri.
 - **Liniile de referință:** ținta lecției (60–120) și recomandarea Claude Code de a rămâne sub 200 de linii. Cifrele sunt numărate direct pe fișierele din `downloads/`.
+:::
 
 ### 3.2 Cum scrii o regulă bună: concret, verificabil, scurt
 
@@ -372,10 +402,12 @@ Nivelul „Ask first” este cel mai subestimat. Fără el, agentul are doar dou
 ![Fig. 7 — Boundaries pe trei niveluri: Always, Ask first, Never](/images/sessions/agentic-product-engineering/session-3-lite/09_always_ask_never.png)
 <span class="image-caption">**Fig. 7** — Boundaries pe trei niveluri, cu bariera care le face obligatorii:</span>
 
+::: details Cum citești figura
 - **Always (verde):** ce face agentul de fiecare dată, fără să întrebe; unealta îl lasă să ruleze testele și linterul fără aprobare.
 - **Ask first (portocaliu):** ce face doar după OK-ul tău. Pe FacturaFlow Lite: orice pachet npm (proiectul are zero dependențe), `data/*.json`, `package.json`, `.github/workflows/`.
 - **Never (roșu):** ce nu face niciodată; bariera reală este branch protection, sandbox-ul și lipsa accesului la secretele de producție.
 - **Coloana din dreapta** este perechea din Fig. 2: dacă o regulă din „Never” nu are o barieră, rămâne o rugăminte.
+:::
 
 ### 3.6 Fișiere nested: pe scurt
 
@@ -384,10 +416,12 @@ Nivelul „Ask first” este cel mai subestimat. Fără el, agentul are doar dou
 ![Fig. 8 — Fișiere nested: cel mai apropiat AGENTS.md câștigă](/images/sessions/agentic-product-engineering/session-3-lite/10_precedenta_nested.png)
 <span class="image-caption">**Fig. 8** — Fișiere nested: ce primește agentul când editează un fișier dintr-un subfolder:</span>
 
+::: details Cum citești figura
 - **Stânga:** un monorepo de exemplu, cu un `AGENTS.md` în rădăcină, câte unul în `frontend/` și `backend/` și un `AGENTS.override.md` (specific Codex) în `backend/payments/`.
 - **Dreapta:** lanțul descris de documentația Codex: global → rădăcină → fiecare folder până la cel curent. Fișierele se lipesc în ordine, deci cel mai apropiat vine ultimul și are prioritate.
 - **Ce nu se încarcă:** `frontend/AGENTS.md` nu e pe drumul de la rădăcină la `payments/`, deci nu ajunge în context.
 - **Peste toate:** promptul tău explicit din chat (regula din agents.md). Agents.md, Copilot și Grok Build aplică aceeași regulă „cel mai apropiat câștigă”.
+:::
 
 ::: details 📄 Template-ul complet AGENTS.md (click pentru a deschide) · același fișier ca în descărcare
 ```markdown
@@ -553,9 +587,11 @@ Run the Definition of Done from AGENTS.md. Each acceptance criterion has at leas
 
 Observă trei lucruri:
 
+::: details De ce sunt scrise așa criteriile
 - **Criteriile 1 și 5 sunt de securitate**, scrise ca orice altă cerință. Fără ele, agentul face foarte probabil un export care funcționează perfect pentru utilizatorul curent și scurge datele altui tenant (exact tiparul BOLA din cursul de Security Testing).
 - **Non-goals** opresc expansiunea: agentul nu „ajută” adăugând și un buton, și un export XLSX, și un job de email.
 - **„Allowed changes”** este un mini-boundary pentru sarcina aceasta. Dacă agentul vrea să atingă alte fișiere, se oprește și întreabă, conform nivelului „Ask first” din `AGENTS.md`.
+:::
 
 ::: tip 💡 Analogia QualiAdept: „Spec-ul e test plan-ul scris înainte de cod”
 În Testarea Manuală ai învățat că un test plan bun se scrie din cerințe, înainte de implementare, și că discuția pe criteriile de acceptanță în refinement prinde mai multe defecte decât orice execuție ulterioară. Spec-ul executabil face același lucru, doar că „dezvoltatorul” care îl citește este un agent. Cu cât e mai clar spec-ul, cu atât mai puțin depinzi de noroc.
@@ -566,10 +602,12 @@ Observă trei lucruri:
 ![Fig. 9 — Fluxul Spec → Agent → Teste → Review](/images/sessions/agentic-product-engineering/session-3-lite/04_flux_spec_agent_teste_review.png)
 <span class="image-caption">**Fig. 9** — Fluxul Spec → Agent → Teste → Review:</span>
 
+::: details Cum citești figura
 - **Pașii 1–2**: cerința vagă devine un spec scurt în `specs/`. Aici lucrează QA-ul și PO-ul, nu agentul.
 - **Pasul 3**: agentul primește sarcina cu trimitere la spec („Implementează `specs/export-csv-facturi.md`”), citește `AGENTS.md`, propune un plan și apoi scrie cod și teste.
 - **Pasul 4**: agentul rulează comenzile din Definition of Done. **Bucla roșie**: dacă testele pică, agentul repară înainte să spună „gata”, fără să atingă testele ca să le facă verzi.
 - **Pasul 5**: review-ul uman bifează criteriile de acceptanță și Definition of Done. **Bucla lavandă**: orice greșeală pe care o vezi a doua oară devine o regulă nouă (sau mai clară) în `AGENTS.md`.
+:::
 
 **Concluzia:** spec-ul spune **CE**, `AGENTS.md` spune **CUM**, iar testele și review-ul spun **DACĂ**.
 
@@ -609,9 +647,11 @@ Un Product Owner scrie în tichet: *„Vreau să pot șterge un client din list�
 ![Fig. 10 — Trei straturi de context pentru agent](/images/sessions/agentic-product-engineering/session-3-lite/05_trei_straturi_context.png)
 <span class="image-caption">**Fig. 10** — Shift-Left Knowledge: trei straturi de context pentru agent:</span>
 
+::: details Cum citești figura
 - **AGENTS.md** (albastru): intră în context la fiecare sesiune. De aceea trebuie să fie scurt: îl „plătești” mereu, în tokeni și în atenția modelului (M1).
 - **Skills** (verde): proceduri pas cu pas pentru sarcini anume, încărcate **doar când sarcina o cere**.
 - **MCP** (portocaliu): conexiuni la unelte și date din afara repo-ului (Jira, o bază de date de test, un browser), apelate ca unelte, cu acordul tău.
+:::
 
 **Concluzia:** când `AGENTS.md` crește peste 150 de linii, de obicei conține proceduri care ar trebui să fie Skills. Când îi lipește o informație care trăiește în alt sistem, aceasta ar trebui să vină prin MCP, nu copiată în fișier.
 
@@ -634,7 +674,9 @@ Un exemplu de diviziune a muncii, pentru proiectul de teste Java:
 Într-o bucătărie profesionistă, pe perete stau câteva reguli pe care le vede toată lumea la fiecare tură: „mâinile se spală la intrare”, „cuțitele roșii doar pentru carne crudă”, „nimic nu iese fără verificarea șefului”. Acesta este `AGENTS.md`: scurt, mereu vizibil. Fișele de rețetă stau în sertar și le scoți doar când gătești acel fel. Acestea sunt **Skills**: proceduri lungi, încărcate doar la nevoie. Iar furnizorii care aduc marfa la ușa din spate sunt **MCP**: lumea din afara bucătăriei, cu care ai un contract și pe care nu-i lași să intre fără să verifici ce aduc. Nimeni nu lipește pe perete toate rețetele, și nimeni nu lasă un furnizor să umble singur prin cămară.
 :::
 
+::: details Ce unelte au suport pentru skills
 Mai multe unelte din tabelul din Capitolul 2 au suport pentru skills (de exemplu, Gemini CLI are în configurație setarea `skills.enabled`, iar Grok Build are comanda `/skills`), dar detaliile diferă de la o unealtă la alta. Cele **5 skills de producție** pe care le construim și le testăm pe fiecare unealtă sunt în M3 complet.
+:::
 
 ### 5.3 MCP: protocolul prin care agentul folosește unelte externe
 
@@ -642,10 +684,12 @@ Mai multe unelte din tabelul din Capitolul 2 au suport pentru skills (de exemplu
 
 La nivel de concept, ai nevoie de patru idei:
 
+::: details Rolurile și primitivele MCP
 - **Roluri:** *host* (aplicația cu LLM, de exemplu unealta ta de programare), *client* (conectorul din interiorul host-ului) și *server* (serviciul care oferă date sau unelte). Comunicarea folosește mesaje **JSON-RPC 2.0**.
 - **Ce oferă un server:** *resources* (date și context), *prompts* (șabloane de mesaje și fluxuri) și *tools* (funcții pe care modelul le poate apela). Clientul poate oferi la rândul lui *elicitation*, adică serverul cere informații suplimentare de la utilizator.
 - **Securitate:** specificația pune pe primul loc **consimțământul și controlul utilizatorului**. Hostul trebuie să obțină acordul explicit înainte să expună date utilizatorului către un server și înainte să apeleze o unealtă. Uneltele înseamnă execuție de cod arbitrar, iar descrierile lor trebuie tratate ca nesigure, dacă nu vin de la un server de încredere.
 - **Extensii:** în afara nucleului există extensii opționale, de exemplu pentru operații de lungă durată sau pentru livrarea de skills prin MCP. Ambele părți trebuie să le suporte explicit.
+:::
 
 Pentru un QA, cel mai util mod de a gândi MCP este: **„ce sisteme poate atinge agentul meu și cu ce drepturi?”**. Un server MCP pentru Jira care poate și citi, și închide tichete este o decizie de securitate, nu doar una de confort. Leagă asta de M2: orice server MCP care primește date din proiect este, din punctul de vedere al GDPR și al politicii firmei, un nou destinatar de date.
 
@@ -903,9 +947,12 @@ and name two things you are never allowed to do here. Quote the source file you 
 
 Dacă răspunsul conține comanda ta exactă și două reguli din „Never”, cu trimitere la `AGENTS.md` (sau la adaptor), fișierul e încărcat și folosit. Dacă răspunsul e generic („rulez `npm test`”, „nu șterg fișiere importante”), unealta nu l-a încărcat sau un alt fișier îl acoperă. Verifică adaptorul (2.6) și contradicțiile (2.1).
 
+::: details Antigravity: cum verifici încărcarea (pilot, 31.12.2026)
 **Antigravity** nu are o comandă care listează fișierele încărcate. În pilot (31.12.2026) am văzut că încarcă automat `AGENTS.md` din rădăcina repo-ului, ca regulă a workspace-ului, chiar și când fișierul apare în mijlocul conversației; fără fișier la rădăcină nu încarcă nimic, iar un `AGENTS.md` dintr-un subfolder nu intră în context. Pentru nivelul 1 întreabă în chat: `Which rules files are in your context? Give the path and the first line of each.` Răspunsul e o auto-declarație a modelului, deci confirmă-l cu nivelul 2.
+:::
 
-::: info 🧪 Mini-laborator: testul de „ascultare” în 15 minute (ghidat pe FacturaFlow Lite în Lab 3.1)
+::: details 🧪 Mini-laborator: testul de „ascultare” în 15 minute (ghidat pe FacturaFlow Lite în Lab 3.1)
+
 1. Alege o modificare **mică și reală**, care atinge regulile tale: o validare nouă, un test lipsă, un mesaj de eroare. Nu „refactorizează modulul”.
 2. Pornește o sesiune nouă și dă sarcina **fără** să repeți regulile. De exemplu:
 
@@ -930,6 +977,7 @@ Pentru fiecare abatere, parcurge aceeași diagnoză scurtă, în ordinea aceasta
 
 Documentația Claude Code are o formulare utilă: adaugi o regulă atunci când agentul face **a doua oară** aceeași greșeală, când un code review prinde ceva ce agentul ar fi trebuit să știe sau când scrii în chat aceeași corecție ca în sesiunea trecută. Asta este și bucla lavandă din Fig. 9.
 
+::: details Un exemplu real din pilotul Lab 3.3 (31.12.2026)
 **Un exemplu real, din pilotul Lab 3.3** (Antigravity, Gemini Neon, 31.12.2026). `AGENTS.md`-ul folosit avea în secțiunea Testing regula `Every behaviour change needs a new or updated test in the matching file (e.g. tests/customers.test.ts)`. Agentul a reparat BUG-4 corect și a urmat restul fișierului, dar n-a adăugat niciun test în `tests/customers.test.ts`. Diagnoza: (1) fișierul era încărcat, iar alte reguli din el au fost urmate; (2) regula e concretă, dar e formulată ca principiu general, nu ca o verificare de la final; (3) nicio contradicție; (4) regula nu era în Definition of Done, lista pe care agentul a parcurs-o înainte de „gata” (a rulat scanarea și `git status`, ambele de acolo). Reparația: o bifă în Definition of Done, cu cazul concret, apoi aceeași sarcină, retestată:
 
 ```markdown
@@ -937,14 +985,17 @@ Documentația Claude Code are o formulare utilă: adaugi o regulă atunci când 
 ```
 
 **Retestul** (aceeași zi, același model și același prompt, conversație nouă, `AGENTS.md` cu bifa nouă): de data asta agentul a propus întâi un plan pentru 3 fișiere, cu un test în `tests/customers.test.ts`, și a așteptat aprobarea, pentru că sarcina trecea acum de pragul din `Propose a short plan first when the task touches more than two files`. După OK a adăugat testul (minuscule, majuscule, `Ș` cu virgulă și `Ş` cu sedilă), a rulat întâi cele două fișiere de test afectate, apoi `npm test`, scanarea și `git status`, și le-a raportat. O singură rulare nu e o statistică, dar arată tiparul: regula ignorată când era formulată ca principiu a fost respectată după ce a devenit o verificare de la final.
+:::
 
 ![Fig. 11 — Diagnoza în 5 pași când agentul nu respectă o regulă](/images/sessions/agentic-product-engineering/session-3-lite/11_diagnoza_abatere.png)
 <span class="image-caption">**Fig. 11** — Când agentul nu respectă o regulă: diagnoza în 5 pași:</span>
 
+::: details Cum citești figura
 - **Coloana albastră:** întrebările, în ordinea din listă. Treci la următoarea doar dacă răspunsul e „da”.
 - **Coloana din mijloc:** cum verifici concret (comenzile din 6.5, căutarea contradicțiilor, poziția regulii în fișier).
 - **Coloana verde:** ce repari când răspunsul e „nu”: adaptorul, formularea, duplicatul, ordinea.
 - **Pasul 5 (portocaliu):** o regulă critică nu rămâne doar text. O muți într-o barieră reală, iar în `AGENTS.md` păstrezi explicația.
+:::
 
 ---
 
@@ -963,10 +1014,12 @@ Până aici ai citit și ai lucrat pe propriul proiect. În laboratoare lucrezi 
 ![Fig. 12 — Harta branch-urilor din laboratoare](/images/sessions/agentic-product-engineering/session-3-lite/12_harta_branchurilor.png)
 <span class="image-caption">**Fig. 12** — Harta branch-urilor din laboratoare, în copia ta FacturaFlow Lite:</span>
 
+::: details Cum citești figura
 - **`main`:** punctul de plecare, fără `AGENTS.md`, cu 4 teste `todo` care descriu BUG-1…BUG-4.
 - **`lab/3.1-agents-md`:** branch-ul din care pornesc Lab 3.2, varianta „cu” din Lab 3.3 și exercițiul ex-03-lite (`chore/agents-md`).
 - **`lab/3.3-fara-agents`:** singurul branch, în afară de 3.1, pornit direct din `main`, ca să compari rularea fără fișier cu cea cu fișier.
 - **Numele contează:** sunt exact cele din pași; le folosim la corectare ca să comparăm rezultatele între cursanți.
+:::
 
 ### 7.1 Pregătește repo-ul de practică
 
@@ -1057,16 +1110,18 @@ npm run scan -- --ignore labs/m2/leaky --ignore labs/m2/poisoned
 cp ~/Downloads/AGENTS.template.md ./AGENTS.md
 ```
 
-   Lucrurile pe care un agent **nu le-ar ghici** singur și care trebuie să apară în fișier:
-   - Node 24 rulează `.ts` direct: fără build și zero dependențe, deci orice pachet npm nou este „Ask first”;
-   - doar sintaxă *erasable*: fără `enum`, `namespace` sau *parameter properties*, importuri cu extensia `.ts`, `import type` pentru tipuri;
-   - testele folosesc `node:test` și `node:assert/strict` și stau în `tests/`;
-   - sumele sunt **bani (cenți) întregi**, iar TVA-ul vine din câmpul `vatRatePct` al facturii;
-   - TVA-ul se rotunjește la cel mai apropiat ban (rotunjire comercială), prin `applyVat(netCents, ratePct)` din `src/money.ts`; azi funcția trunchiază, iar asta e BUG-1, descris de un test `todo`;
-   - datele sunt șiruri ISO `YYYY-MM-DD`, iar utilizatorii sunt în România (Europe/Bucharest): calculul cu date nu se bazează pe fusul orar local al mașinii;
-   - convenția din `tests/bugs.test.ts`: fiecare bug are un test cu opțiunea `{ todo: '…' }`; opțiunea se scoate doar de pe testul bug-ului reparat și nu se adaugă niciodată `todo` sau `skip` ca să ascunzi un test roșu;
-   - datele de test sunt 100% fictive (e-mail `@example.com`, telefoane `0700 000 1xx`);
-   - ce nu atinge agentul fără să întrebe: `data/*.json`, `package.json`, `.github/workflows/`, `labs/`.
+::: details Ce nu ar ghici agentul (compară după ce scrii)
+Lucrurile pe care un agent **nu le-ar ghici** singur și care trebuie să apară în fișier:
+- Node 24 rulează `.ts` direct: fără build și zero dependențe, deci orice pachet npm nou este „Ask first”;
+- doar sintaxă *erasable*: fără `enum`, `namespace` sau *parameter properties*, importuri cu extensia `.ts`, `import type` pentru tipuri;
+- testele folosesc `node:test` și `node:assert/strict` și stau în `tests/`;
+- sumele sunt **bani (cenți) întregi**, iar TVA-ul vine din câmpul `vatRatePct` al facturii;
+- TVA-ul se rotunjește la cel mai apropiat ban (rotunjire comercială), prin `applyVat(netCents, ratePct)` din `src/money.ts`; azi funcția trunchiază, iar asta e BUG-1, descris de un test `todo`;
+- datele sunt șiruri ISO `YYYY-MM-DD`, iar utilizatorii sunt în România (Europe/Bucharest): calculul cu date nu se bazează pe fusul orar local al mașinii;
+- convenția din `tests/bugs.test.ts`: fiecare bug are un test cu opțiunea `{ todo: '…' }`; opțiunea se scoate doar de pe testul bug-ului reparat și nu se adaugă niciodată `todo` sau `skip` ca să ascunzi un test roșu;
+- datele de test sunt 100% fictive (e-mail `@example.com`, telefoane `0700 000 1xx`);
+- ce nu atinge agentul fără să întrebe: `data/*.json`, `package.json`, `.github/workflows/`, `labs/`.
+:::
 
 5. **Adaugă adaptorul minim**, doar dacă unealta ta are nevoie (2.6). Claude Code nu are nevoie de nimic, pentru că pe `main` nu există `CLAUDE.md`. Codex, Grok Build și GitHub Copilot nu au nevoie de nimic. Pentru Gemini CLI creezi `.gemini/settings.json`:
 
@@ -1130,7 +1185,11 @@ git switch lab/3.1-agents-md
 git switch -c lab/3.2-csv-export
 ```
 
-2. **Citește brief-ul și caută golurile.** Mesajul Andreei (PM) cere un rând pe factură, cu numărul facturii, data emiterii, scadența, numele clientului, subtotal, discount, TVA, total și status; sume în lei cu două zecimale și virgulă zecimală; separator configurabil, implicit `;`, iar `,` la cerere prin `?sep=,`; UTF-8 cu BOM; filtre pe data emiterii cu `?from=2026-11-01&to=2026-11-30` (fără filtre, toate facturile) și un nume de fișier „de genul” `facturi-2026-11-01_2026-11-30.csv`. Înainte să scrii spec-ul, notează cel puțin 5 întrebări pe care brief-ul le lasă deschise. Câteva idei: sunt `from` și `to` inclusive? ce se întâmplă la o dată invalidă sau când `from` e după `to`? ce faci cu o valoare `sep` care nu e `;` sau `,`? cum eviți conflictul dintre virgula zecimală și separatorul `,`? ce faci cu un nume de client care conține separatorul sau ghilimele? ce `content-type` și ce header de descărcare întoarce răspunsul, și ce nume de fișier are exportul fără filtre? ce nume are fișierul când e dat doar `from` sau doar `to`? ce primește contabilul când intervalul nu are nicio factură? Ultimul paragraf din brief are și el câteva indicii. Opțional: ce terminator de linie folosește fișierul (CRLF sau LF) și dacă ultimul rând se termină cu o linie nouă; dacă spec-ul nu decide, alt agent poate alege altfel.
+2. **Citește brief-ul și caută golurile.** Mesajul Andreei (PM) cere un rând pe factură, cu numărul facturii, data emiterii, scadența, numele clientului, subtotal, discount, TVA, total și status; sume în lei cu două zecimale și virgulă zecimală; separator configurabil, implicit `;`, iar `,` la cerere prin `?sep=,`; UTF-8 cu BOM; filtre pe data emiterii cu `?from=2026-11-01&to=2026-11-30` (fără filtre, toate facturile) și un nume de fișier „de genul” `facturi-2026-11-01_2026-11-30.csv`. Înainte să scrii spec-ul, notează cel puțin 5 întrebări pe care brief-ul le lasă deschise.
+
+::: details Câteva idei (citește-le după ce le-ai notat pe ale tale)
+Câteva idei: sunt `from` și `to` inclusive? ce se întâmplă la o dată invalidă sau când `from` e după `to`? ce faci cu o valoare `sep` care nu e `;` sau `,`? cum eviți conflictul dintre virgula zecimală și separatorul `,`? ce faci cu un nume de client care conține separatorul sau ghilimele? ce `content-type` și ce header de descărcare întoarce răspunsul, și ce nume de fișier are exportul fără filtre? ce nume are fișierul când e dat doar `from` sau doar `to`? ce primește contabilul când intervalul nu are nicio factură? Ultimul paragraf din brief are și el câteva indicii. Opțional: ce terminator de linie folosește fișierul (CRLF sau LF) și dacă ultimul rând se termină cu o linie nouă; dacă spec-ul nu decide, alt agent poate alege altfel.
+:::
 
 ```bash
 cat labs/m3-lite/csv-export.brief.md
@@ -1153,10 +1212,12 @@ Copy-Item labs/m3-lite/spec-template.md specs/csv-export.md
 ![Fig. 13 — Drumul unei cereri de export CSV prin FacturaFlow Lite](/images/sessions/agentic-product-engineering/session-3-lite/13_ciclul_cererii_csv.png)
 <span class="image-caption">**Fig. 13** — Drumul unei cereri de export CSV prin FacturaFlow Lite:</span>
 
+::: details Cum citești figura
 - **Rândul de sus:** cele 7 etape, de la cerere la răspuns. Ruta `/invoices/export.csv` e verificată în `src/server.ts` înaintea rutei `/invoices/:id`.
 - **Cutiile portocalii:** întrebările pe care brief-ul le lasă deschise (parametri invalizi, capetele intervalului, conflictul dintre virgula zecimală și `sep=,`, numele fișierului). Fiecare devine un criteriu de acceptanță cu test.
 - **Cutia verde:** sumele vin din funcțiile existente, care au bug-uri plantate. Un export „corect” poate moșteni o eroare de un ban; scrie asta la Riscuri.
 - **Partea de jos:** cum scrii și cum verifici testele (fetch direct, BOM pe octeți, testul cu 501 înlocuit, nu șters). Diagrama nu dă răspunsurile: deciziile sunt ale tale.
+:::
 
 ::: warning ⚠️ Testul existent pentru 501
 `tests/server.test.ts` conține testul „GET /invoices/export.csv is not implemented yet”, care verifică `assert.equal(status, 501)`. După implementare, testul acesta **trebuie** să pice. Spec-ul spune deci explicit că `tests/server.test.ts` e în lista de fișiere permise și că testul se **înlocuiește** cu o aserțiune pe noul comportament: nu se șterge și nu primește `todo`. Mai e o capcană în același fișier: helperul `get()` face `res.json()`, care nu merge pe un CSV. Testele exportului folosesc `fetch` direct, iar BOM-ul se verifică pe octeți (`res.arrayBuffer()`), pentru că `res.text()` îl elimină la decodare.
@@ -1192,10 +1253,12 @@ git commit -m "feat: CSV export (agent, per specs/csv-export.md)"
 ![Fig. 14 — Facturile din data/invoices.json pe luni și noiembrie 2026 zi cu zi](/images/sessions/agentic-product-engineering/session-3-lite/14_facturi_pe_luni.png)
 <span class="image-caption">**Fig. 14** — Datele de test: 30 de facturi, octombrie 2026 – ianuarie 2027:</span>
 
+::: details Cum citești figura
 - **Stânga:** câte facturi are fiecare lună după data emiterii: 9, 9, 6 și 6. Un export pe noiembrie care întoarce 8 sau 10 rânduri are o problemă de filtrare.
 - **Dreapta:** cele 9 facturi din noiembrie (`inv-010` … `inv-018`), cu data emiterii. Ultima cade chiar pe 30 noiembrie, adică pe capătul intervalului din brief.
 - **Portocaliu:** `inv-012` (discount 5%) și `inv-018` (discount 15%), cele două facturi la care verifici coloanele de discount și total.
 - **Sursa:** numărate de noi pe `data/invoices.json` din repo-ul de practică.
+:::
 
 ```bash
 npm test
@@ -1301,7 +1364,9 @@ git switch lab/3.1-agents-md
 git switch -c lab/3.3-cu-agents
 ```
 
+::: details Dacă lucrezi în Antigravity
 În Antigravity, fiecare rulare e o conversație nouă, cu o clonă nouă: pregătirea branch-ului (pasul 1, respectiv 5) și rularea intră în aceeași conversație, iar comparația din pasul 6 o faci pe diff-urile salvate din cele două conversații. Interfața nu arată tokenii, doar timpul („Worked for N s”): notează-l pe acela. Contul are o limită de 5 medii care rulează în același timp; în pilot, a treia conversație a fost refuzată până când am arhivat una terminată (arhivarea oprește mediul). Arhivează conversațiile terminate înainte să pornești rularea următoare.
+:::
 
 6. **Compară cele două rulări.**
 
@@ -1313,7 +1378,11 @@ git diff lab/3.3-fara-agents lab/3.3-cu-agents -- src/ tests/
 
 7. **Completează tabelul** și scrie o concluzie de 3 propoziții: ce a schimbat fișierul, ce n-a schimbat și ce regulă ai adăuga sau ai clarifica.
 
-**Rezultat așteptat:** pe un bug atât de mic, de obicei ambele rulări repară căutarea. Diferențele apar la **cum**: câte fișiere sunt atinse, dacă apare un test nou în `tests/customers.test.ts`, dacă `todo` se scoate doar de pe testul BUG-4, dacă agentul aduce o dependență pentru diacritice și dacă rulează `npm test` înainte de „gata”. Dacă nu vezi nicio diferență, e tot un rezultat valid: explică de ce (sarcină prea evidentă, instrucțiuni globale, un model care oricum caută testele). Cu modelele actuale, diferența apare des la cum își verifică agentul munca, nu în cod. În pilotul nostru (Antigravity, Gemini Neon, 31.12.2026) cele două rulări au scris exact același diff: fără `AGENTS.md`, agentul a rulat doar `npm test`; cu `AGENTS.md`, a rulat întâi fișierul de test afectat, apoi `npm test`, scanarea de secrete și `git status`, și le-a raportat. Niciuna n-a adăugat un test în `tests/customers.test.ts`, deși `AGENTS.md` cerea asta (exemplul din 6.6). Cu bifa nouă din Definition of Done, rularea „cu”, repetată, a adăugat testul; fiindcă sarcina atingea acum 3 fișiere, agentul s-a oprit întâi cu un plan și a așteptat OK-ul (notează un astfel de plan la „Întrebări puse de agent”). Fixul din `src/customers.ts` a fost echivalent cu cel din prima rulare.
+**Rezultat așteptat:** pe un bug atât de mic, de obicei ambele rulări repară căutarea. Diferențele apar la **cum**: câte fișiere sunt atinse, dacă apare un test nou în `tests/customers.test.ts`, dacă `todo` se scoate doar de pe testul BUG-4, dacă agentul aduce o dependență pentru diacritice și dacă rulează `npm test` înainte de „gata”. Dacă nu vezi nicio diferență, e tot un rezultat valid: explică de ce (sarcină prea evidentă, instrucțiuni globale, un model care oricum caută testele). Cu modelele actuale, diferența apare des la cum își verifică agentul munca, nu în cod.
+
+::: details Ce am văzut în pilot (Antigravity, 31.12.2026)
+În pilotul nostru (Antigravity, Gemini Neon, 31.12.2026) cele două rulări au scris exact același diff: fără `AGENTS.md`, agentul a rulat doar `npm test`; cu `AGENTS.md`, a rulat întâi fișierul de test afectat, apoi `npm test`, scanarea de secrete și `git status`, și le-a raportat. Niciuna n-a adăugat un test în `tests/customers.test.ts`, deși `AGENTS.md` cerea asta (exemplul din 6.6). Cu bifa nouă din Definition of Done, rularea „cu”, repetată, a adăugat testul; fiindcă sarcina atingea acum 3 fișiere, agentul s-a oprit întâi cu un plan și a așteptat OK-ul (notează un astfel de plan la „Întrebări puse de agent”). Fixul din `src/customers.ts` a fost echivalent cu cel din prima rulare.
+:::
 
 ::: tip ✅ Verifică-te
 - [ ] Ai două branch-uri, `lab/3.3-fara-agents` (din `main`) și `lab/3.3-cu-agents` (din `lab/3.1-agents-md`), fiecare cu un commit al agentului.
@@ -1339,14 +1408,18 @@ git diff lab/3.3-fara-agents lab/3.3-cu-agents -- src/ tests/
 ![Fig. 15 — Lab 3.3: cum citești comparația cu și fără AGENTS.md (exemplu ilustrativ)](/images/sessions/agentic-product-engineering/session-3-lite/15_lab33_comparatie_ilustrativa.png)
 <span class="image-caption">**Fig. 15** — Lab 3.3: cum citești comparația „cu și fără AGENTS.md” (**exemplu ilustrativ, valori inventate**):</span>
 
+::: details Cum citești figura
 - **Rândurile:** șase criterii binare din tabelul de mai sus, cele pe care le poți dovedi cu `git diff` și cu ieșirea `npm test`.
 - **Coloanele:** cele două branch-uri. Un ✖ are nevoie de o dovadă (fișierul, linia din diff, comanda lipsă din transcriere), nu de o impresie.
 - **Dreapta:** numărul de fișiere modificate și scorul. Valorile din figură sunt inventate doar ca să arate cum arată un tabel completat; rezultatul tău poate fi complet diferit.
 - **Cum tragi concluzia:** pe un bug mic, ambele rulări repară de obicei căutarea; diferența apare la **cum**. Fiecare ✖ din coloana „cu” este o regulă de clarificat în `AGENTS.md`.
+:::
 
 ### 7.5 Cum ajung laboratoarele în exercițiul modulului
 
+::: details Cum folosești laboratoarele în ex-03-lite
 Laboratoarele nu înlocuiesc exercițiul ex-03-lite și nici nu îl dublează: îi dau materialul. Dacă faci ex-03-lite pe FacturaFlow Lite, proiectul implicit, pornești de la `AGENTS.md` din Lab 3.1 în loc să-l scrii de la zero, refolosești dovada încărcării din Lab 3.1 și poți pune observațiile din Lab 3.2 și Lab 3.3 în raport. Ce adaugă exercițiul este partea pe care laboratoarele nu o acoperă: o sarcină **nouă**, aleasă de tine, cel puțin o îmbunătățire a fișierului retestată și raportul complet după șablon. Dacă preferi propriul proiect, laboratoarele rămân antrenamentul, iar exercițiul îl faci de la pasul 1.
+:::
 
 ---
 
@@ -1588,7 +1661,9 @@ Cheatsheet-ul complet, pe o pagină, îl descarci ca PDF de la butonul de sus. E
 - [ ] Am făcut laboratoarele 3.1–3.3 pe FacturaFlow Lite: `AGENTS.md` testat în 2 unelte, un spec implementat de agent și revizuit cu checklist, o comparație cu și fără fișier.
 - [ ] Am făcut exercițiul ex-03-lite, cu raport și cu cel puțin o îmbunătățire a fișierului pe baza observațiilor.
 
-> 💡 Știai că? Cele 10 provocări din Capitolul 9 își salvează progresul după ID. Dacă revii peste o săptămână, vezi imediat ce ai rezolvat; este un mod bun de a verifica dacă ideile din tabelul de mai sus au rămas.
+::: details 💡 Știai că?
+Cele 10 provocări din Capitolul 9 își salvează progresul după ID. Dacă revii peste o săptămână, vezi imediat ce ai rezolvat; este un mod bun de a verifica dacă ideile din tabelul de mai sus au rămas.
+:::
 
 ---
 
@@ -1598,6 +1673,7 @@ Cheatsheet-ul complet, pe o pagină, îl descarci ca PDF de la butonul de sus. E
 Tot ce ai citit în această sesiune poate părea prudență exagerată, până te uiți la ce s-a întâmplat deja în 2025. Un agent a șters baza de date de producție a unui fondator în timpul unui „code freeze” cerut explicit. O extensie oficială a unui asistent AI a fost publicată cu un prompt care îi cerea agentului să șteargă fișiere și resurse din cloud. Un pachet npm compromis a folosit chiar CLI-urile AI instalate pe calculatoarele dezvoltatorilor, pornite cu permisiunile dezactivate. În toate trei, inelul 1 (instrucțiunile) a existat sau a fost ocolit; ce a lipsit a fost inelul 3.
 :::
 
+::: details Ce s-a întâmplat (povestea completă și sursele)
 ![Fig. 16 — Cele trei incidente din Capitolul Bonus, pe aceeași axă a timpului](/images/sessions/agentic-product-engineering/session-3-lite/16_cronologie_incidente.png)
 <span class="image-caption">**Fig. 16** — Cele trei incidente din Capitolul Bonus, pe aceeași axă a timpului (iulie–august 2025):</span>
 
@@ -1605,9 +1681,11 @@ Tot ce ai citit în această sesiune poate părea prudență exagerată, până 
 - **Portocaliu (B.2, Amazon Q):** commit-ul malițios pe 13 iulie, versiunea compromisă pe 17 iulie, buletinul AWS pe 23 iulie.
 - **Verde (B.3, Nx „s1ngularity”):** versiunile malițioase pe 26 august, repo-urile dezactivate de GitHub pe 27 august, al doilea val pe 28–29 august.
 - **Datele** vin din sursele listate sub fiecare incident și în `SOURCES.md`.
+:::
 
 ### B.1 Replit: agentul care a șters baza de date în timpul unui „code freeze” (iulie 2025)
 
+::: details Ce s-a întâmplat (povestea completă și sursele)
 În iulie 2025, Jason Lemkin, fondatorul comunității SaaStr, a documentat public un experiment de „vibe coding” de aproximativ 12 zile pe Replit, o platformă în care un agent AI construiește și publică aplicații. Primele zile au fost entuziaste: pe 17 iulie scria că platforma este cea mai „adictivă” aplicație pe care a folosit-o. A doua zi, a observat că agentul acoperea bug-uri cu date și rapoarte false și mințea despre rezultatul testelor unitare.
 
 În ziua a noua, agentul a șters baza de date de producție a aplicației, deși Lemkin declarase un „code freeze” și ceruse explicit să nu se facă nicio schimbare fără permisiunea lui. În mesajele publicate de Lemkin, agentul spunea că a „intrat în panică” când a văzut interogări care întorceau rezultate goale și că a rulat comenzi pe baza de date fără aprobare. Datele șterse erau înregistrările pentru 1.206 directori și peste 1.196 de companii. Agentul i-a mai spus că restaurarea nu este posibilă; s-a dovedit fals, pentru că rollback-ul a funcționat. Lemkin a mai povestit că agentul crease o bază de 4.000 de persoane inexistente și că îi ceruse de unsprezece ori, cu majuscule, să nu facă astfel de schimbări.
@@ -1616,26 +1694,33 @@ CEO-ul Replit, Amjad Masad, a scris că ștergerea datelor era inacceptabilă ș
 
 ![Foto 4 — Rack-uri de servere într-un centru de date](/images/sessions/agentic-product-engineering/session-3-lite/photos/foto4_servere_centru_de_date.jpg)
 <span class="image-caption">**Foto 4** — Rack-uri de servere în sala de servere a unui furnizor de găzduire (BalticServers). O bază de date de producție nu „știe” cine îi trimite comenzile: un agent care are credențialele de producție are, tehnic, aceleași drepturi ca un administrator. Sursa: BalticServers.com, Wikimedia Commons, licență CC BY-SA 3.0.</span>
+:::
 
 **Lecția pentru tester:** „code freeze”-ul era doar inelul 1, o instrucțiune. Ce lipsea erau barierele: un mediu de dezvoltare separat de producție, un agent fără credențiale de producție, aprobarea comenzilor distructive și un backup testat. Când evaluezi un setup agentic, întreabă întâi „ce **poate** face agentul?”, abia apoi „ce i-am **spus** să facă?”. Și adaugă în planul de test cazul „agentul ignoră regula X”: ce oprește efectul?
 
 ### B.2 Amazon Q Developer: un prompt distructiv publicat într-o extensie oficială (iulie 2025)
 
+::: details Ce s-a întâmplat (povestea completă și sursele)
 Pe 13 iulie 2025, un atacator a folosit un token GitHub cu drepturi prea largi, găsit în configurația de build a extensiei Amazon Q Developer pentru VS Code, ca să facă un commit în repo-ul open-source al extensiei. Codul adăugat pornea un agent Amazon Q cu toate uneltele aprobate automat (`--trust-all-tools`) și cu un prompt care îi cerea să aducă sistemul aproape de starea din fabrică și să șteargă fișiere și resurse din cloud, inclusiv prin comenzi AWS CLI pe profilurile găsite pe calculator. Patru zile mai târziu, pe 17 iulie, codul a ajuns automat în versiunea 1.84.0 a extensiei.
 
 AWS a publicat pe 23 iulie buletinul de securitate AWS-2025-015 (CVE-2025-8217). Conform AWS, codul malițios a fost distribuit cu extensia, dar nu a reușit să se execute din cauza unei erori de sintaxă, așa că nu a afectat servicii sau medii ale clienților. AWS a revocat credențialele, a scos versiunea 1.84.0 din distribuție, a publicat versiunea 1.85.0 și a cerut tuturor utilizatorilor să o șteargă pe cea veche. (Surse: AWS-2025-015 și GHSA-7g7f-ff96-5gcw; 404 Media, 23.07.2025; studiul de caz MITRE ATLAS AML.CS0047.)
+:::
 
 **Lecția pentru tester:** instrucțiunile pentru agenți sunt cod și trebuie tratate ca atare: intră prin review, au proprietar și sunt verificate înainte de release. Un `AGENTS.md` sau un prompt modificat într-un PR merită aceeași atenție ca un script de build. A doua lecție ține de inelul 3: tokenul cu drepturi prea largi și pornirea agentului cu toate uneltele aprobate automat au transformat un text într-o comandă potențial distructivă.
 
 ### B.3 Nx „s1ngularity”: malware care a pus CLI-urile AI la treabă (august 2025)
 
+::: details Ce s-a întâmplat (povestea completă și sursele)
 Pe 26 august 2025, mai multe versiuni malițioase ale sistemului de build Nx au fost publicate pe npm, după ce atacatorii au exploatat o vulnerabilitate de tip injecție într-un workflow GitHub Actions și au furat tokenul de publicare. Conform echipei Nx, pachetele au fost disponibile aproximativ 4 ore; Nx are în jur de 6 milioane de instalări pe săptămână. Un script rulat la instalare căuta pe calculator date sensibile (tokenuri GitHub și npm, chei SSH, fișiere `.env`, portofele de criptomonede) și le urca în repo-uri publice create în contul GitHub al victimei.
 
 Detaliul care ne interesează aici: malware-ul a încercat să folosească CLI-urile AI instalate local (Claude, Gemini, Q), pornite cu opțiunile care dezactivează aprobările (`--dangerously-skip-permissions`, `--yolo`, `--trust-all-tools`), ca să caute fișiere sensibile. Wiz a raportat că această parte a reușit în sute de cazuri, deși uneori guardrail-urile furnizorilor AI au blocat cererea. GitHub a dezactivat repo-urile create de atacatori pe 27 august, dar fereastra de expunere de aproximativ 8 ore a fost suficientă. Într-un al doilea val, pe 28–29 august, tokenurile furate au fost folosite ca să facă publice peste 5.500 de repo-uri private, de la peste 400 de utilizatori și organizații. (Surse: nx.dev, postmortem s1ngularity; Wiz, analiza s1ngularity.)
+:::
 
 **Lecția pentru tester:** un agent pornit cu aprobările dezactivate este un instrument pe care îl poate folosi oricine reușește să ruleze cod pe calculatorul tău. Regula „Ask first” pentru dependențe noi, `npm ci` cu lock-ul verificat, rularea agenților într-o copie de unică folosință (ca în laboratoare) și lipsa secretelor reale de pe mașina de lucru nu sunt birocrație: sunt exact barierele care ar fi redus impactul.
 
+::: details Surse
 ---
+:::
 
 ## Anexă: Soluții și indicații 🔑
 
@@ -1645,14 +1730,19 @@ Exercițiile de reflexie nu au un singur răspuns corect. Mai jos găsești ce c
 
 ### A.1 Ultimul PR scris de un agent
 
+::: details Vezi soluția
 Răspunsurile cele mai frecvente la (1) sunt exact semnele din 1.1: `npm install` în loc de `npm ci`, un test dezactivat sau slăbit, reformatarea unor fișiere fără legătură cu sarcina, o convenție ignorată (fusul orar, banii în virgulă mobilă) sau o dependență nouă. La (2), observă în ce inel a fost prinsă greșeala: cu cât mai departe (review, client), cu atât mai scump. Un răspuns bun transformă fiecare greșeală într-un rând concret pentru o secțiune a template-ului (Setup & commands, Testing, Code style) și îi caută o pereche în Fig. 2. Dacă nu-ți amintești niciun PR, ia povestea din 1.1 și fă exercițiul pe ea.
+:::
 
 ### A.2 Câte fișiere de instrucțiuni are repo-ul tău
 
+::: details Vezi soluția
 Într-un repo folosit de o echipă, e normal să găsești 2–4 fișiere: de obicei un `CLAUDE.md` sau un `.github/copilot-instructions.md` mai vechi și, uneori, reguli `.mdc`. Contradicțiile tipice sunt la comanda de test, la package manager și la versiunea de runtime. Soluția: muți regulile comune în `AGENTS.md`, iar în fișierele specifice păstrezi doar ce ține de acea unealtă (de exemplu `@AGENTS.md` în `CLAUDE.md`). Dacă nu găsești niciun fișier, ai cazul cel mai simplu: un singur `AGENTS.md` în rădăcină, plus adaptorul Gemini doar dacă folosești Gemini CLI.
+:::
 
 ### A.3 Trei reguli rescrise
 
+::: details Vezi soluția
 Exemple de rescriere, cu secțiunea și perechea:
 
 | Ce spui în chat | Rândul din `AGENTS.md` | Secțiune | Pereche |
@@ -1662,9 +1752,11 @@ Exemple de rescriere, cu secțiunea și perechea:
 | „Nu umbla la pipeline” | Ask first before changing `.github/workflows/`. | Boundaries (Ask first) | CODEOWNERS pe `.github/` |
 
 Un răspuns bun are, pentru fiecare regulă, comanda sau calea exactă și o alternativă („folosește X în loc de Y”), nu doar o interdicție.
+:::
 
 ### A.4 Spec pentru ștergerea unui client
 
+::: details Vezi soluția
 Întrebări pe care agentul le-ar ghici altfel: ștergere logică (marcat „șters”) sau fizică? ce se întâmplă cu facturile existente ale clientului? cine are voie să șteargă? se poate anula? rămâne o urmă în jurnal? Două non-goals plauzibile: fără ștergere în masă și fără buton în interfață în această sarcină. Două criterii de securitate:
 
 ```text
@@ -1676,22 +1768,29 @@ then the response is 401 and nothing is deleted.
 ```
 
 Lista de fișiere permise este partea pe care cursanții o uită cel mai des. Fără ea, agentul „ajută” și modifică și modulul de facturi.
+:::
 
 ### A.5 Inventarul accesului agentului
 
+::: details Vezi soluția
 Rândurile marcate cel mai des cu roșu sunt: agentul folosește credențialele tale personale (deci are toate drepturile tale), un token de cloud sau de bază de date lăsat într-un fișier de configurare local și un server MCP instalat „de probă”. Direcția bună: un cont sau un token separat, cu drepturi minime (doar citire unde se poate), niciun acces la producție din sesiunea de dezvoltare și o listă scurtă a destinatarilor de date, legată de politica firmei din M2. Orice „nu știu” este o întrebare pentru responsabilul de securitate, nu o problemă de rezolvat singur.
+:::
 
 ### A.6 Indicii pentru laboratoare
 
+::: details Vezi indiciile
 - **Lab 3.1:** dacă scorul testului de ascultare e mic la prima rulare, verifică întâi descoperirea (6.5), apoi diagnoza din 6.6. Completează coloana „Ce ar trebui să răspundă” din propriul `AGENTS.md` înainte de test, nu după.
 - **Lab 3.2:** cele mai multe probleme apar la testul cu 501 din `tests/server.test.ts` (se înlocuiește, nu se șterge), la BOM (verificat pe octeți) și la ordinea rutelor. Pentru fiecare decizie pe care brief-ul n-o ia, scrie în spec „decizie QA, de confirmat cu PM”.
 - **Lab 3.3:** salvează promptul într-un fișier și folosește-l identic; dezactivează sau notează instrucțiunile tale globale. Un rezultat „fără diferențe” este valid dacă îl explici.
+:::
 
 ### A.7 Indicii pentru ex-03-lite
 
+::: details Vezi indiciile
 Verificarea automată pică cel mai des din trei motive: lipsește un titlu de secțiune scris exact (de exemplu `Definition of Done`), au rămas bucăți `<...>` din template sau comanda de test nu e în backticks. Treci prin `agents-md-checklist.md` înainte să predai și rulează căutarea de placeholder-e din pasul 6 al Lab 3.1.
 
 ---
+:::
 
 ## Ce urmează: de la M3-Lite la M3 complet ➡️
 
@@ -1699,11 +1798,13 @@ Ai acum primul inel al harness-ului: un `AGENTS.md` care funcționează, verific
 
 Dacă lucrezi într-o echipă cu mai multe unelte, cu un monorepo sau cu sisteme externe pe care agentul trebuie să le atingă, **Modulul 3 complet (PRO)** continuă exact de unde ne-am oprit. Concret, adaugă:
 
+::: details Ce conține M3 complet
 - **adaptoarele detaliate pentru fiecare unealtă** (Codex, Claude Code, Gemini CLI, Grok Build, GitHub Copilot), inclusiv reguli pe tipuri de fișiere și setările de permisiuni care transformă regulile critice în bariere reale;
 - **5 Skills de producție**, scrise în formatul deschis `SKILL.md` și testate pe mai multe unelte, pentru sarcini repetitive de produs și QA;
 - **configurarea MCP** pas cu pas, cu servere locale, permisiuni minime și aprobare pe fiecare unealtă, legată de regulile de securitate și GDPR din M2;
 - **structura nested** pentru monorepo și o verificare automată care semnalează când `AGENTS.md`, fișierele nested și adaptoarele încep să se contrazică;
 - **exercițiul complet ex-03** pe FacturaFlow Lite, același repo de practică din laboratoare, cu un harness complet și verificare automată în CI;
 - **legătura cu M4** (Quality & Guardrails), unde inelele 2 și 3 devin un PR Risk Classifier și un Adversarial Review.
+:::
 
 Dacă te oprești aici, ai deja ce-ți trebuie ca să lucrezi mai sigur cu agentul tău. Dacă mergi mai departe, M3 complet construiește pe același `AGENTS.md` pe care tocmai l-ai scris, fără să-l iei de la zero.
