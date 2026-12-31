@@ -804,11 +804,22 @@ describe('cloudProgressSync — P2-3 leftovers (#60 nit 1, sign-out before any r
     window.localStorage.setItem(LAST_LESSON_KEY, L2)
   }
 
+  // #63 nit: both events, always dispatched together by writeLocalLearningState (progress-updated also by a clear)
   function countSyncEvents() {
     const events = []
+    const updates = []
     const on = (e) => events.push(e.detail)
+    const onUpdate = (e) => updates.push(e.detail)
     window.addEventListener('qualiadept-cloud-synced', on)
-    return { events, stop: () => window.removeEventListener('qualiadept-cloud-synced', on) }
+    window.addEventListener('qualiadept-progress-updated', onUpdate)
+    return {
+      events,
+      updates,
+      stop: () => {
+        window.removeEventListener('qualiadept-cloud-synced', on)
+        window.removeEventListener('qualiadept-progress-updated', onUpdate)
+      }
+    }
   }
 
   beforeEach(() => {
@@ -837,6 +848,7 @@ describe('cloudProgressSync — P2-3 leftovers (#60 nit 1, sign-out before any r
     expect(res.replacedOtherAccount).toBe(true)
     expect(res.keptLessons).toBe(1)
     expect(sync.events).toHaveLength(1)
+    expect(sync.updates).toEqual([{ cleared: true }, { synced: true }])
     expect(sync.events[0].completed_lessons).toEqual({ [L2]: true, [L3]: true })
     expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true, [L3]: true })
     expect(client.upserts[0].payload.completed_lessons).toEqual({ [L2]: true, [L3]: true })
@@ -856,6 +868,7 @@ describe('cloudProgressSync — P2-3 leftovers (#60 nit 1, sign-out before any r
     expect(res.ok).toBe(true)
     expect(res.keptLessons).toBe(1)
     expect(sync.events).toHaveLength(1)
+    expect(sync.updates).toEqual([{ cleared: true }, { synced: true }])
     expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true })
     expect(readLocalLearningState().istqb_stats.history).toEqual([examB])
     expect(client.upserts).toHaveLength(1)

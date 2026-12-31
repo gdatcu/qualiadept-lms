@@ -214,6 +214,37 @@ describe('Layer 2 — P2-8 wiring and "never blocking"', () => {
     }
   })
 
+  // #61 nits (31 Dec 2026): in fullscreen on a short screen the card is reachable and never squeezes the console
+  it('fullscreen labs: the card scrolls into view (Linux, Security) and the Python console keeps its own height', () => {
+    const styleOf = (file) => {
+      const vue = read(`${COMPONENTS}/${file}`)
+      return vue.slice(vue.indexOf('<style'), vue.lastIndexOf('</style>'))
+    }
+    const rule = (css, selector) => {
+      const at = css.indexOf(selector + ' {')
+      expect(at, selector).toBeGreaterThan(-1)
+      return css.slice(at, css.indexOf('}', at))
+    }
+    expect(rule(styleOf('LinuxTerminal.vue'), '.linux-terminal-container.is-fullscreen')).toMatch(/\boverflow:\s*auto;/)
+    expect(rule(styleOf('SecurityLab.vue'), '.sec-lab-card.is-fullscreen')).toMatch(/\boverflow:\s*auto;/)
+
+    const py = styleOf('PythonCompiler.vue')
+    expect(rule(py, '.py-compiler-container.is-fullscreen')).toMatch(/overflow-y:\s*auto !important;/)
+    const card = rule(py, '.py-compiler-container.is-fullscreen .py-console-card')
+    expect(card).toMatch(/flex:\s*0 0 auto !important;/)
+    expect(card).toMatch(/max-height:\s*none !important;/)
+    expect(card).not.toMatch(/\d+vh/)
+    const pane = rule(py, '.py-compiler-container.is-fullscreen .py-tab-pane')
+    expect(pane).toMatch(/flex:\s*0 0 auto !important;/)
+    expect(pane).toMatch(/height:\s*max\(136px, calc\(42vh - 44px\)\) !important;/)
+    // the card still sits inside the console card, after the tabs
+    const tpl = read(`${COMPONENTS}/PythonCompiler.vue`)
+    const consoleAt = tpl.indexOf('<div class="py-console-card">')
+    const nudgeAt = tpl.indexOf('<SignupNudge')
+    expect(consoleAt).toBeGreaterThan(-1)
+    expect(nudgeAt).toBeGreaterThan(consoleAt)
+  })
+
   it('the lab look: dark colours only with tone="lab", inner margins only with inset', () => {
     const vue = read(`${COMPONENTS}/SignupNudge.vue`)
     expect(vue).toContain(`:class="{ 'qsn-lab': tone === 'lab', 'qsn-inset': inset }"`)

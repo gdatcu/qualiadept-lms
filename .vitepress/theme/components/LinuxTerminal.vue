@@ -537,6 +537,8 @@ function handleCliKeydown(e) {
   z-index: 9999;
   border-radius: 0;
   margin: 0;
+  /* P2-8 (#61 nit): on a short screen the sign-up card below the panels scrolls into view, never clipped (like SecurityLab) */
+  overflow: auto;
 }
 
 .terminal-header {
