@@ -772,3 +772,212 @@ describe('cloudProgressSync — offline sign-in on another account\'s device (fo
     expect(upserts).toHaveLength(1)
   })
 })
+
+// P2-3 leftovers, 31 Dec 2026: review #60 nit 1, the B-signs-out-before-any-read edge, B's last lesson
+describe('cloudProgressSync — P2-3 leftovers (#60 nit 1, sign-out before any read, last lesson)', () => {
+  const A = { id: 'kp_left_a', email: 'a@example.com' }
+  const B = { id: 'kp_left_b', email: 'b@example.com' }
+  const L1 = '/sessions/masterclass-qa-manual/session-1'
+  const L2 = '/sessions/masterclass-qa-manual/session-2'
+  const L3 = '/sessions/masterclass-qa-manual/session-3'
+  const L5 = '/sessions/python-for-testing/session-5'
+  const offline = () => createMockSupabase({ selectError: { message: 'Failed to fetch' } })
+  const examA = { date: '2026-12-20T10:00:00Z', mode: 'blitz', score: 7, total: 10, elapsedSec: 300 }
+  const examB = { date: '2026-12-31T09:00:00Z', mode: 'blitz', score: 9, total: 10, elapsedSec: 250 }
+
+  // account A's progress, left on this device (its sign-out could not save it), last lesson opened L5
+  function leaveAccountAProgress() {
+    window.localStorage.setItem(PROGRESS_OWNER_KEY, progressOwnerTag(A.id))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true }))
+    window.localStorage.setItem(ISTQB_STORAGE_KEY, JSON.stringify({ history: [examA], chapterLifetime: { '1': { correct: 7, total: 10 } } }))
+    window.localStorage.setItem(CHALLENGE_CENTRAL_KEY, JSON.stringify({ py_a: { passed: true } }))
+    window.localStorage.setItem(CHALLENGE_CODE_PREFIX + 'py_a', 'print("a")')
+    window.localStorage.setItem(LAST_LESSON_KEY, L5)
+  }
+
+  // B finishes a lesson, an exam and a challenge while still offline, and opens lesson 2
+  function accountBWorksOffline() {
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true, [L2]: true }))
+    window.localStorage.setItem(ISTQB_STORAGE_KEY, JSON.stringify({ history: [examB, examA], chapterLifetime: { '1': { correct: 16, total: 20 } } }))
+    window.localStorage.setItem(CHALLENGE_CENTRAL_KEY, JSON.stringify({ py_a: { passed: true }, py_b: { passed: true } }))
+    window.localStorage.setItem(CHALLENGE_CODE_PREFIX + 'py_b', 'print("b")')
+    window.localStorage.setItem(LAST_LESSON_KEY, L2)
+  }
+
+  function countSyncEvents() {
+    const events = []
+    const on = (e) => events.push(e.detail)
+    window.addEventListener('qualiadept-cloud-synced', on)
+    return { events, stop: () => window.removeEventListener('qualiadept-cloud-synced', on) }
+  }
+
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.sessionStorage.clear()
+    resetSyncMemory()
+  })
+
+  afterEach(() => {
+    resetSyncMemory()
+  })
+
+  // review #60 nit 1
+  it("replacing A's progress with a cloud row writes the merged state once (one sync event)", async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    accountBWorksOffline()
+
+    const sync = countSyncEvents()
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L3]: true } } })
+    const res = await hydrateCloudProgress(B, { client })
+    sync.stop()
+
+    expect(res.ok).toBe(true)
+    expect(res.replacedOtherAccount).toBe(true)
+    expect(res.keptLessons).toBe(1)
+    expect(sync.events).toHaveLength(1)
+    expect(sync.events[0].completed_lessons).toEqual({ [L2]: true, [L3]: true })
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true, [L3]: true })
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L2]: true, [L3]: true })
+  })
+
+  it("replacing A's progress with no cloud row writes B's own progress once and uploads it", async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    accountBWorksOffline()
+
+    const sync = countSyncEvents()
+    const client = createMockSupabase({ initialRow: null })
+    const res = await hydrateCloudProgress(B, { client })
+    sync.stop()
+
+    expect(res.ok).toBe(true)
+    expect(res.keptLessons).toBe(1)
+    expect(sync.events).toHaveLength(1)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true })
+    expect(readLocalLearningState().istqb_stats.history).toEqual([examB])
+    expect(client.upserts).toHaveLength(1)
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L2]: true })
+    expect(client.upserts[0].payload.challenge_progress.codeSnippets).toEqual({ py_b: 'print("b")' })
+  })
+
+  // the B-signs-out-before-any-read edge (kept from #58)
+  it("B signs out before any read: A gets back exactly its own progress, never B's lessons", async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    expect((await hydrateCloudProgress(B, { client: offline() })).ok).toBe(false)
+    accountBWorksOffline()
+    expect(await prepareSignOut({ client: offline() })).toEqual({ saved: false, cleared: false })
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+
+    resetSyncMemory()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L1]: true } } })
+    const res = await hydrateCloudProgress(A, { client })
+
+    expect(res.ok).toBe(true)
+    expect(res.replacedOtherAccount).toBe(false)
+    const local = readLocalLearningState()
+    expect(local.completed_lessons).toEqual({ [L1]: true, [L5]: true })
+    expect(local.istqb_stats.history).toEqual([examA])
+    expect(local.istqb_stats.chapterLifetime).toEqual({ '1': { correct: 7, total: 10 } })
+    expect(local.challenge_progress.central).toEqual({ py_a: { passed: true } })
+    expect(window.localStorage.getItem(CHALLENGE_CODE_PREFIX + 'py_b')).toBeNull()
+    expect(window.localStorage.getItem(CHALLENGE_CODE_PREFIX + 'py_a')).toBe('print("a")')
+    expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBe(L5)
+    expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+    expect(readProgressOwner()).toBe(progressOwnerTag(A.id))
+    for (const u of client.upserts) {
+      expect(u.payload.completed_lessons[L2]).toBeUndefined()
+      expect(u.payload.challenge_progress.codeSnippets.py_b).toBeUndefined()
+    }
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L1]: true, [L5]: true })
+  })
+
+  it('A gets its copy back at once, so a lesson A finishes before its own read succeeds is kept', async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    accountBWorksOffline()
+    await prepareSignOut({ client: offline() })
+
+    resetSyncMemory()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    expect((await hydrateCloudProgress(A, { client: offline() })).ok).toBe(false)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L5]: true })
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true, [L3]: true }))
+
+    const client = createMockSupabase({ initialRow: null })
+    const res = await hydrateCloudProgress(A, { client })
+    expect(res.ok).toBe(true)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L3]: true, [L5]: true })
+    expect(client.upserts[0].payload.completed_lessons).toEqual({ [L1]: true, [L3]: true, [L5]: true })
+  })
+
+  it('B signing in again before A still keeps what B did here (the copy is not restored for B)', async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    accountBWorksOffline()
+    await prepareSignOut({ client: offline() })
+
+    resetSyncMemory()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    const client = createMockSupabase({ initialRow: null })
+    const res = await hydrateCloudProgress(B, { client })
+    expect(res.replacedOtherAccount).toBe(true)
+    expect(res.keptLessons).toBe(1)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L2]: true })
+    expect(readProgressOwner()).toBe(progressOwnerTag(B.id))
+  })
+
+  it('a copy whose owner is not A, or that was taken for A itself, is never restored for A', async () => {
+    leaveAccountAProgress()
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true, [L5]: true, [L2]: true }))
+    window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({
+      owner: progressOwnerTag('kp_left_c'), user: progressOwnerTag(B.id), state: { completed_lessons: {} }, lastLesson: null
+    }))
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: null }) })
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L2]: true, [L5]: true })
+
+    resetSyncMemory()
+    window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({
+      owner: progressOwnerTag(A.id), user: progressOwnerTag(A.id), state: { completed_lessons: {} }, lastLesson: null
+    }))
+    await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: null }) })
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L1]: true, [L2]: true, [L5]: true })
+  })
+
+  // B's "last lesson opened" when A's progress is dropped
+  it("keeps the last lesson B opened here when A's progress is dropped, and clears A's", async () => {
+    leaveAccountAProgress()
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    await hydrateCloudProgress(B, { client: offline() })
+    expect(JSON.parse(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).lastLesson).toBe(L5)
+    accountBWorksOffline()
+    await hydrateCloudProgress(B, { client: createMockSupabase({ initialRow: null }) })
+    expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBe(L2)
+
+    // B opened nothing since signing in: the last lesson is A's and is cleared, as before
+    resetSyncMemory()
+    window.localStorage.clear()
+    leaveAccountAProgress()
+    await hydrateCloudProgress(B, { client: offline() })
+    await hydrateCloudProgress(B, { client: createMockSupabase({ initialRow: null }) })
+    expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBeNull()
+
+    // a copy from before this change (no lastLesson field): cleared, as before
+    resetSyncMemory()
+    window.localStorage.clear()
+    leaveAccountAProgress()
+    window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({
+      owner: progressOwnerTag(A.id), user: progressOwnerTag(B.id), state: readLocalLearningState()
+    }))
+    window.localStorage.setItem(LAST_LESSON_KEY, L2)
+    await hydrateCloudProgress(B, { client: createMockSupabase({ initialRow: null }) })
+    expect(window.localStorage.getItem(LAST_LESSON_KEY)).toBeNull()
+  })
+})

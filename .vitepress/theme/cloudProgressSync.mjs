@@ -12,6 +12,8 @@
  *  - On Kinde login, cloud state and pre-login local state are cleanly merged (union/dedupe) so no progress is lost.
  *  - Post-login mutations debounce-upsert silently in the background, only after the account's progress was read (P2-3 item 11).
  *  - Each device remembers whose progress it holds; sign-out saves it and removes it from the device (P2-3 item 10).
+ *  - An account that signs in on a device holding another account's progress keeps only what it did itself;
+ *    the other account gets its own progress back from the copy when it signs in here again (P2-3 leftovers).
  *  - If offline or if the Supabase table is not provisioned yet, degrades gracefully with zero UI errors.
  */
 
@@ -35,7 +37,8 @@ export const OFFLINE_RETRY_MS = 60000
 export const OFFLINE_RETRY_MAX = 5
 // P2-3 follow-up (d), 31 Dec 2026: a copy of another account's progress, taken when this account signed in on
 // a device that still held it, so what this account does here before its first read succeeds is kept when
-// that progress is dropped. Holds only the two one-way tags and the progress itself (no id, no e-mail).
+// that progress is dropped. Holds only the two one-way tags, the progress itself and the last lesson opened
+// (a lesson path; no id, no e-mail).
 export const OTHER_ACCOUNT_SNAPSHOT_KEY = 'qualiadept_progress_before_signin_v1'
 
 let currentSyncStatus = 'guest' // 'guest' | 'idle' | 'syncing' | 'synced' | 'offline'
@@ -202,7 +205,7 @@ function rememberOtherAccountProgress(storage, user) {
   const kept = readOtherAccountSnapshot(s, user)
   if (kept) return
   try {
-    s.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({ owner, user: me, state: readLocalLearningState(s) }))
+    s.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({ owner, user: me, state: readLocalLearningState(s), lastLesson: readRawLastLesson(s) }))
   } catch {
     // storage full or blocked: the other account's progress is dropped as a whole, as before
   }
@@ -214,12 +217,63 @@ function readOtherAccountSnapshot(storage, user) {
   if (!s) return null
   try {
     const snap = safeJsonParse(s.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY), null)
-    if (!snap || typeof snap !== 'object' || !snap.state) return null
+    if (!snap || typeof snap !== 'object' || !snap.state || typeof snap.state !== 'object') return null
     if (snap.owner !== readProgressOwner(s) || snap.user !== progressOwnerTag(user?.id)) return null
-    return snap.state
+    return snap
   } catch {
     return null
   }
+}
+
+/**
+ * P2-3 leftover (31 Dec 2026): another account (B) signed in on this account's (A's) device, and signed out
+ * before its first read succeeded. The device still holds A's progress plus what B did here, tagged A, and
+ * the copy of A's progress taken for B. When A signs in again, A gets back exactly its own progress (the
+ * copy) instead of taking in B's lessons. Returns true if the copy was restored.
+ */
+function restoreOwnProgressFromCopy(storage, user) {
+  const s = resolveStorage(storage)
+  const me = progressOwnerTag(user?.id)
+  if (!s || !me || readProgressOwner(s) !== me) return false
+  let snap = null
+  try {
+    snap = safeJsonParse(s.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY), null)
+  } catch {
+    return false
+  }
+  if (!snap || typeof snap !== 'object' || !snap.state || typeof snap.state !== 'object') return false
+  if (snap.owner !== me || !snap.user || snap.user === me) return false
+  if (!clearLocalLearningState(s)) return false
+  writeLocalLearningState(snap.state, s)
+  writeRawLastLesson(s, snap.lastLesson)
+  writeProgressOwner(s, me)
+  return true
+}
+
+function readRawLastLesson(storage) {
+  try {
+    const v = storage ? storage.getItem(LAST_LESSON_KEY) : null
+    return typeof v === 'string' && v ? v : null
+  } catch {
+    return null
+  }
+}
+
+function writeRawLastLesson(storage, value) {
+  if (!storage || typeof value !== 'string' || !value) return
+  try {
+    storage.setItem(LAST_LESSON_KEY, value)
+  } catch {}
+}
+
+/**
+ * P2-3 leftover (3): the last lesson opened, if it changed since the copy was taken (so this account opened
+ * it). Unknown for a copy taken before this field existed: null, it is cleared with the rest as before.
+ */
+function lastLessonOpenedSince(snap, storage) {
+  if (!snap || !Object.prototype.hasOwnProperty.call(snap, 'lastLesson')) return null
+  const now = readRawLastLesson(storage)
+  return now && now !== snap.lastLesson ? now : null
 }
 
 function forgetOtherAccountSnapshot(storage) {
@@ -592,6 +646,8 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
 
   setSyncStatus('syncing')
   const store = resolveStorage(storage)
+  // P2-3 leftover (2): before anything else, so a lesson this account finishes before its read is kept
+  restoreOwnProgressFromCopy(store, user)
   rememberOtherAccountProgress(store, user)
 
   try {
@@ -611,17 +667,26 @@ async function loadAccountProgress(user, { client = getSupabaseClient(), storage
     // P2-3 item 10: progress left here by another account (its sign-out could not save and remove it)
     // is dropped, never merged into this account
     const replacedOtherAccount = heldByOtherAccount(store, user)
+    let localState = null
     if (replacedOtherAccount) {
       // P2-3 follow-up (d): keep what this account did here since it signed in (e.g. offline, before this read)
       const before = readOtherAccountSnapshot(store, user)
-      const own = before ? progressSince(before, readLocalLearningState(store)) : null
+      const own = before ? progressSince(before.state, readLocalLearningState(store)) : null
+      // P2-3 leftover (3): and the last lesson it opened here
+      const lastLesson = lastLessonOpenedSince(before, store)
       clearLocalLearningState(store)
-      if (own && hasAnyProgress(own)) writeLocalLearningState(own, store)
+      writeRawLastLesson(store, lastLesson)
+      if (own && hasAnyProgress(own)) {
+        // review #60 nit 1: own progress goes into the merge below as it is; written here only when there is
+        // no cloud row, so the sync events fire once, for the merged state
+        localState = own
+        if (!data) writeLocalLearningState(own, store)
+      }
     }
     forgetOtherAccountSnapshot(store)
     writeProgressOwner(store, progressOwnerTag(user.id))
     // read after the cloud answered, so a lesson finished on this page meanwhile is kept
-    const localState = readLocalLearningState(store)
+    if (!localState) localState = readLocalLearningState(store)
 
     if (data) {
       const cloudState = {
