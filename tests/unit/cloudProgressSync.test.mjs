@@ -617,7 +617,7 @@ describe('cloudProgressSync — offline sign-in on another account\'s device (fo
     expect(client.upserts[0].payload.completed_lessons).toEqual({ [L2]: true })
   })
 
-  it('a copy taken for another account, or for progress no longer here, is not used', async () => {
+  it('a copy taken for another account, or of progress no longer here, is not used', async () => {
     leaveAccountAProgress()
     // a copy taken for account C on this device: B must not use it
     window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({
@@ -630,6 +630,48 @@ describe('cloudProgressSync — offline sign-in on another account\'s device (fo
     expect(readLocalLearningState().completed_lessons).toEqual({})
     expect(client.upserts).toHaveLength(0)
     expect(window.localStorage.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+
+    // review #60 nit: a copy for B, but taken of an account (A) whose progress is no longer here (C's is):
+    // were it used, C's lesson would count as B's
+    resetSyncMemory()
+    window.localStorage.clear()
+    window.localStorage.setItem(PROGRESS_OWNER_KEY, progressOwnerTag('kp_device_c'))
+    window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
+    window.localStorage.setItem(OTHER_ACCOUNT_SNAPSHOT_KEY, JSON.stringify({
+      owner: progressOwnerTag(A.id), user: progressOwnerTag(B.id), state: { completed_lessons: {} }
+    }))
+    const client2 = createMockSupabase({ initialRow: null })
+    expect((await hydrateCloudProgress(B, { client: client2 })).replacedOtherAccount).toBe(true)
+    expect(readLocalLearningState().completed_lessons).toEqual({})
+    expect(client2.upserts).toHaveLength(0)
+  })
+
+  // review #60 nit: the copy can't be written (storage full): A's progress is dropped as a whole, as before #60
+  it('if the copy cannot be written, the other account\'s progress is still dropped as a whole', async () => {
+    leaveAccountAProgress()
+    const ls = window.localStorage
+    const blocked = {
+      get length() { return ls.length },
+      key: (i) => ls.key(i),
+      getItem: (k) => ls.getItem(k),
+      removeItem: (k) => ls.removeItem(k),
+      clear: () => ls.clear(),
+      setItem: (k, v) => {
+        if (k === OTHER_ACCOUNT_SNAPSHOT_KEY) throw new Error('QuotaExceededError')
+        ls.setItem(k, v)
+      }
+    }
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(B))
+    expect((await hydrateCloudProgress(B, { client: offline(), storage: blocked })).ok).toBe(false)
+    expect(ls.getItem(OTHER_ACCOUNT_SNAPSHOT_KEY)).toBeNull()
+    accountBWorksOffline()
+
+    const client = createMockSupabase({ initialRow: { completed_lessons: { [L3]: true } } })
+    const res = await hydrateCloudProgress(B, { client, storage: blocked })
+    expect(res.ok).toBe(true)
+    expect(res.replacedOtherAccount).toBe(true)
+    expect(readLocalLearningState().completed_lessons).toEqual({ [L3]: true })
+    expect(client.upserts).toHaveLength(0)
   })
 
   it('A signing in again on its own device forgets the copy; sign-out removes it too', async () => {
@@ -677,18 +719,27 @@ describe('cloudProgressSync — offline sign-in on another account\'s device (fo
 
   // #59 nit 1
   it('a save that fails after sign-out arms no retry', async () => {
-    vi.useFakeTimers()
     window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
     await hydrateCloudProgress(A, { client: createMockSupabase({ initialRow: { completed_lessons: {} } }) })
+    const failing = createMockSupabase({ upsertError: { message: 'Failed to fetch' } })
+    const listen = vi.spyOn(window, 'addEventListener')
+    const onlineListeners = () => listen.mock.calls.filter(([type]) => type === 'online').length
+
     window.sessionStorage.removeItem('qualiadept_user')
-    const res = await pushLocalStateToCloud({ user: A, client: createMockSupabase({ upsertError: { message: 'Failed to fetch' } }) })
-    expect(res.ok).toBe(false)
-    expect(vi.getTimerCount()).toBe(0)
+    expect((await pushLocalStateToCloud({ user: A, client: failing })).ok).toBe(false)
+    expect(onlineListeners()).toBe(0)
+
+    // still signed in: the same failure does arm the retry
+    window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
+    expect((await pushLocalStateToCloud({ user: A, client: failing })).ok).toBe(false)
+    expect(onlineListeners()).toBe(1)
+    listen.mockRestore()
   })
 
   // #59 nit 2
   it('a progress change replaces a pending retry, so they never both run', async () => {
     vi.useFakeTimers()
+    const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve() }
     window.sessionStorage.setItem('qualiadept_user', JSON.stringify(A))
     let failing = true
     let selects = 0
@@ -702,14 +753,16 @@ describe('cloudProgressSync — offline sign-in on another account\'s device (fo
         upsert: async (payload) => { upserts.push(payload); return { data: payload, error: null } }
       })
     }
-    await hydrateCloudProgress(A, { client })
-    expect(vi.getTimerCount()).toBe(1) // the pending retry
+    await hydrateCloudProgress(A, { client }) // fails: a retry is pending
+    expect(selects).toBe(1)
 
     failing = false
     window.localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify({ [L1]: true }))
-    scheduleCloudSync({ client })
-    expect(vi.getTimerCount()).toBe(1) // only this change's debounce; the retry is gone
-    window.dispatchEvent(new Event('online')) // would have fired the old retry
+    scheduleCloudSync({ client }) // the user's own save, debounced
+    window.dispatchEvent(new Event('online')) // would have fired the pending retry at once
+    await settle()
+    expect(selects).toBe(1)
+
     await vi.advanceTimersByTimeAsync(900)
     expect(selects).toBe(2)
     expect(upserts).toHaveLength(1)
