@@ -24,19 +24,13 @@ By the end of this session you will be able to:
 - practise everything in **4 guided labs** on the FacturaFlow Lite practice repo and clean up a real **“poisoned” context** (exercise ex-02) to a verifiable Definition of Done.
 :::
 
-**⏱ How long it takes:** about 65 minutes of reading. The collapsible boxes on the site (▸; open in the PDF), with the figure explanations, long examples, pilot details and solutions, add about 25 minutes if you open them. You do the labs separately; their times are in Chapter 11.
-
 ::: danger ⚖️ This is not legal advice
 Chapters 6 and 7 explain GDPR and the EU AI Act from the perspective of an engineer who uses AI tools, with references to the official texts (EUR-Lex, EDPB, ANSPDCP, the Romanian data protection authority), checked on **21 December 2026**. They are not legal advice and do not replace the opinion of your DPO (Data Protection Officer) or a lawyer. Client contracts, internal policies and the authorities’ interpretations can change the answer in a specific case. When in doubt, ask **before** you send the data, not after.
 :::
 
-::: details 💡 Did you know?
-Every code block in this session has a copy button (top-right corner). The same code, plus the working files, is in the “Download Source Code (ZIP)” archive and in the FacturaFlow Lite practice repo.
-:::
+> 💡 Did you know? Every code block in this session has a copy button (top-right corner). The same code, plus the working files, is in the “Download Source Code (ZIP)” archive and in the FacturaFlow Lite practice repo.
 
-::: details 💡 Did you know?
-All the tool commands in this module (`/compact`, `/compress`, `/clear`, `/memory`, `AGENTS.md`) were checked against the providers’ official documentation at the time of writing. Tools change monthly. If a command does not exist in your version, run `/help` and look for the equivalent: the principle stays the same.
-:::
+> 💡 Did you know? All the tool commands in this module (`/compact`, `/compress`, `/clear`, `/memory`, `AGENTS.md`) were checked against the providers’ official documentation at the time of writing. Tools change monthly. If a command does not exist in your version, run `/help` and look for the equivalent: the principle stays the same.
 
 ---
 
@@ -48,9 +42,7 @@ In Session 1 (Module 1) you saw tokens as **currency**: you pay for them and the
 
 ### 1.1 Tokens: the unit in which the model sees the world
 
-::: details Recap from Session 1: what a token is
 A **token** is a piece of text: a whole word, part of a word, a punctuation mark or a space. The OpenAI documentation gives a rough rule for English: a token is on average about **4 characters**, and 100 tokens are about 75 words. The same page warns that the ratio differs for other languages and that the exact count depends on the model and its encoding. In practice, text in Romanian, with diacritics and long words, tends to use more tokens than the same message in English. Heavily indented code, minified JSON and logs with long IDs are also “expensive” in tokens.
-:::
 
 Why it matters to you as an engineer:
 
@@ -68,9 +60,7 @@ The consequences are very concrete:
 - The model has no reliable internal mechanism that tells it “I don’t know this”. If the information is not in the context, it carries on anyway, with whatever seems most likely.
 - What is written **in the context** weighs enormously. If the instruction file says “we use Cypress”, the model will write Cypress, even if the project moved to Playwright six months ago.
 
-::: details 📜 Historical fact
-The idea of “guessing the next symbol” is older than modern computers. In 1951, Claude Shannon published the study “Prediction and Entropy of Printed English” in the *Bell System Technical Journal*: people who knew the beginning of an English text tried to guess the next letter, and Shannon used the results to estimate how predictable the language is. An LLM does the same thing, at a different scale, with tokens.
-:::
+> 📜 Historical fact: The idea of “guessing the next symbol” is older than modern computers. In 1951, Claude Shannon published the study “Prediction and Entropy of Printed English” in the *Bell System Technical Journal*: people who knew the beginning of an English text tried to guess the next letter, and Shannon used the results to estimate how predictable the language is. An LLM does the same thing, at a different scale, with tokens.
 
 ![Photo 1 — Claude E. Shannon, the founder of information theory](/images/sessions/agentic-product-engineering/session-2/photos/foto1_shannon.jpg)
 <span class="image-caption">**Photo 1** — Claude E. Shannon (1916–2001), the founder of information theory. His 1951 experiment, in which people guessed the next letter of a text, is a direct relative of next-token prediction. Photograph from 1958. Source: MIT Photo Service, MIT Museum collection, Wikimedia Commons, public domain.</span>
@@ -85,12 +75,10 @@ Once the model has computed the probabilities, it has to **choose** a token. Thi
 ![Fig. 1 — Next-token prediction at three temperatures](/images/sessions/agentic-product-engineering/session-2/en/01_next_token_temperature.png)
 <span class="image-caption">**Fig. 1** — Next-token prediction at three temperatures:</span>
 
-::: details How to read the figure
 - **The bars:** the probability of each possible continuation of “For end-to-end tests in this project we use …”. The values are **illustrative**, chosen to explain the mechanism.
 - **Low temperature (green):** the most likely option dominates.
 - **High temperature (orange):** even the “e2e-magic package”, which does not exist, has a chance of a few percent.
 - **The takeaway:** non-determinism is not a bug in the tool, it is how it works. Don’t rely on “it worked yesterday with the same prompt”. Rely on tests.
-:::
 
 ::: tip 💡 The QualiAdept Analogy: "The colleague who finishes your sentences"
 Have you ever had a colleague who finished your sentences in meetings? Most of the time they got it right, because they knew you and knew the project. Sometimes, though, they confidently completed something you had never said, and it sounded perfectly plausible. An LLM is that colleague, taken to the extreme: it has “listened to” billions of sentences, so it gets it right often, but it has no reflex to say “wait, I don’t know this”. You are the one who checks.
@@ -120,12 +108,10 @@ for t in (0.2, 0.7, 1.0, 1.5):
 ![Fig. 2 — Temperature, computed with softmax over five continuations](/images/sessions/agentic-product-engineering/session-2/en/06_softmax_temperatura.png)
 <span class="image-caption">**Fig. 2** — Temperature, computed with softmax over five continuations:</span>
 
-::: details How to read the figure
 - **T = 0.2 (green):** Playwright gets 99.3%; the rest almost disappears. Answers become highly repeatable.
 - **T = 1.5 (orange):** the made-up package rises from under 0.1% to 4.6%: a real chance, on every generation.
 - **Top-p = 0.9:** at T = 1.0 only the first three options stay in the nucleus (93.2% together), so “e2e-magic” is cut before the choice is made.
 - **For the tester:** a small probability multiplied by thousands of generations means the wrong option will show up somewhere. You defend yourself with checks, not with hope.
-:::
 
 ### 1.4 What this means in day-to-day work
 
@@ -153,11 +139,9 @@ A **hallucination** is an output generated with confidence but false or unsuppor
 
 In generated code, hallucinations usually come in three forms:
 
-::: details Examples: invented APIs, settings and architecture
 - **Made-up APIs**: a method that “should” exist, for example `page.waitForNetworkIdleAndStable()` in Playwright, or a parameter that does not exist on an endpoint. The code looks idiomatic, but it fails at runtime or, worse, in a rarely executed branch.
 - **Made-up configuration**: a CLI flag, a key in `tsconfig.json` or an environment variable that nobody reads. The most dangerous case: a “security” setting that does nothing but gives you the impression you are protected.
 - **Made-up architecture**: the agent assumes the project has an `AuthService` or an `audit_log` table because “that’s what projects like this have”, and writes code that depends on them.
-:::
 
 All three share a common root: **missing information in the context**. If the agent has not read the real file, it fills in with the average of what it has seen in other projects.
 
@@ -168,12 +152,10 @@ The most dangerous form of hallucination for a team is the **non-existent packag
 ![Fig. 3 — How often models make up packages](/images/sessions/agentic-product-engineering/session-2/en/07_pachete_halucinate.png)
 <span class="image-caption">**Fig. 3** — How often models make up packages:</span>
 
-::: details How to read the figure
 - **Commercial models:** on average, at least 5.2% of the recommended packages did not exist.
 - **The open-source models tested:** 21.7%, more than four times as much.
 - **The scale:** 576,000 code samples, 16 models, 205,474 unique made-up names (Spracklen et al., USENIX Security 2025).
 - **For the tester:** a small percentage, repeated with every suggestion, means a made-up name will sooner or later end up in a `package.json`.
-:::
 
 The problem becomes a supply-chain attack when someone **registers** in the registry a name that models frequently invent and publishes malicious code under it. The established term for this is **slopsquatting** (from *AI slop* + *typosquatting*), attributed to researcher Seth Larson (Python Software Foundation), in 2025. The scenario is simple: the agent suggests you install the package `efactura-pdf-helper`, you approve by reflex, and the attacker’s code runs in `postinstall`, on your machine, with access to everything you have access to.
 
@@ -210,12 +192,10 @@ npm audit
 ![Fig. 4 — The gate for any dependency the agent proposes](/images/sessions/agentic-product-engineering/session-2/en/08_poarta_dependente.png)
 <span class="image-caption">**Fig. 4** — The gate for any dependency the agent proposes:</span>
 
-::: details How to read the figure
 - **Steps 1–3:** they take seconds and you do them yourself, before approving the install.
 - **Steps 4–5:** they do not depend on your attention: mandatory review for dependency files and automated checks in CI.
 - **The red box:** the typical signs of a slopsquatting package.
 - **The green box:** the rule you write once in the instruction file, so the agent asks for permission.
-:::
 
 ::: tip 💡 The three-checks rule
 Before you accept generated code that touches something new to you: (1) the **package** exists and is the one you think it is; (2) the **API** exists in the version used by the project (open the documentation or the type definitions); (3) the **behaviour** is proven by a test that fails without the change and passes with it.
@@ -249,12 +229,10 @@ Think of the context window as your desk. In the morning it holds only the task 
 ![Fig. 5 — The context window as a work desk (schematic)](/images/sessions/agentic-product-engineering/session-2/en/09_context_birou.png)
 <span class="image-caption">**Fig. 5** — The context window as a work desk (schematic):</span>
 
-::: details How to read the figure
 - **Top:** what has been on the desk from the start (system prompt, instruction file, the task) is usually used well.
 - **The grey zone:** the files read, the outputs and the conversation from the middle of the session, where a rule stated only once gets lost most easily.
 - **Bottom right:** the latest message, which again has a positional advantage.
 - **Schematic:** the drawing illustrates the idea, it does not measure anything; the evidence comes from the studies in 3.2 and 3.3.
-:::
 
 ### 3.2 Lost in the Middle (Liu et al.)
 
@@ -267,12 +245,10 @@ A Chroma technical report from July 2025, *Context Rot: How Increasing Input Tok
 ![Fig. 6 — Lost in the middle and context rot (schematic)](/images/sessions/agentic-product-engineering/session-2/en/02_lost_in_the_middle.png)
 <span class="image-caption">**Fig. 6** — Lost in the middle and context rot (schematic):</span>
 
-::: details How to read the figure
 - **The blue curve:** the “U-shaped” pattern described by Liu et al.: information at the beginning and at the end is used better than information in the middle.
 - **The orange curve:** the context rot effect: the same task, with much more text around it, comes out worse everywhere.
 - **Schematic, not data:** the shape follows the published conclusions, but the values are not those in the paper; the exact figures depend on the model, the task and the version.
 - **The takeaway:** an important rule stated only once in chat, at minute 10, ends up two hours later “in the middle” of a huge context, surrounded by test outputs. Exactly where it is most likely to be ignored.
-:::
 
 You can measure the effect yourself, on a model of your choice, in Lab 2.1 (11.2).
 
@@ -301,7 +277,6 @@ All serious coding agent tools have the same three mechanisms, even if they name
 
 When the conversation approaches the window limit, the tool can **compact**: it replaces older messages with a summary written by the model, so the session can continue. We checked the official documentation of three tools (21 December 2026):
 
-::: details The per-tool table
 | Mechanism | Claude Code | Codex CLI | Gemini CLI |
 |---|---|---|---|
 | Manual compaction | `/compact` (accepts instructions: `/compact focus on the auth bug fix`) | `/compact`: summarises the visible conversation to free up tokens | `/compress`: replaces the entire conversation context with a summary |
@@ -309,30 +284,25 @@ When the conversation approaches the window limit, the tool can **compact**: it 
 | New conversation | `/clear` | `/clear` (also clears the screen) or `/new` | `/clear` (starts a new session) |
 | Instruction file | `CLAUDE.md` (can also load `AGENTS.md`), rules in `.claude/rules/`, auto memory | `AGENTS.md` (global in `~/.codex`, then from the project root down to the current directory) | `GEMINI.md` (hierarchical: global, project, subfolders) |
 | Inspection | `/context` (what fills the window), `/memory` | `codex debug prompt-input` (what the model sees) | `/memory show`, `/memory refresh` |
-:::
 
 ### 4.2 What is kept and what can be lost
 
 Claude Code publishes an explicit table, “What survives compaction”, which is the most detailed of the three. In short, at the time of writing:
 
-::: details Details: what is reloaded and what is lost
 - **Reloaded from disk:** the `CLAUDE.md` file in the project root and the rules without a path restriction, the auto memory, the plan written in plan mode.
 - **Reloaded on demand:** rules with `paths:` and `CLAUDE.md` files in subfolders; the documentation warns that, since they are loaded into the conversation history, compaction may summarise them together with everything else.
 - **Files read or edited:** in recent versions, the model receives only the **paths** of up to five recently modified files, so it can re-read them; their content is no longer in the context.
 - **The rest of the conversation:** becomes a summary. The summary keeps what the model considers important, not necessarily what you consider important.
-:::
 
 Codex and Gemini CLI describe the same principle more briefly: the history becomes a summary that keeps the key points. Gemini CLI says this summary is designed to preserve the information conveyed, but it is still a summary.
 
 ![Fig. 7 — The context window before and after compaction](/images/sessions/agentic-product-engineering/session-2/en/03_context_compaction.png)
 <span class="image-caption">**Fig. 7** — The context window before and after compaction:</span>
 
-::: details How to read the figure
 - **Left:** a long session: instructions, decisions stated only in chat, files read, logs, abandoned attempts.
 - **Right:** after compaction: the instruction file reloaded, a summary of the discussion, only the paths of recent files, and free space.
 - **The orange box:** what can be lost: verbal decisions, exact values, instructions from files loaded on demand, the reason you abandoned an idea.
 - **The takeaway:** whatever must survive is written **in a file**, not only in chat.
-:::
 
 ::: tip 💡 The QualiAdept Analogy: "The meeting minutes"
 Compaction is like the minutes of a two-hour meeting, written by someone who was in the room. They capture the big decisions, but not the tone in which you said “we are not using Cypress any more, full stop”, the exact figure on slide 14 or the reason you dropped an option. If you want a decision to be respected a month from now, you don’t rely on minutes written by someone else: you put it into the rulebook yourself, that is, into the instruction file.
@@ -348,11 +318,9 @@ The instruction file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) is the only “memo
 
 A few details from the official documentation that matter in practice:
 
-::: details Per-tool details
 - **Codex** builds a chain of instructions at start-up: first the global file in `~/.codex`, then one `AGENTS.md` from each directory, from the project root down to the current directory. Files closer to the current directory appear later and take precedence. Codex stops when their total reaches `project_doc_max_bytes`, by default **32 KiB**; whatever goes over the limit never reaches the model.
 - **Gemini CLI** looks for `GEMINI.md` hierarchically (global, project, subfolders) and combines them; `/memory show` shows you exactly what was loaded.
 - **Claude Code** loads `CLAUDE.md` at start-up and can use `AGENTS.md` instead; `/memory` opens the files, and `/context` shows you how much space they take.
-:::
 
 What goes into a good instruction file:
 
@@ -434,9 +402,7 @@ Do not include secrets, personal data or long command outputs.
 
 Then **read it**. The agent’s summary may leave out exactly the important detail. `HANDOFF.md` is temporary: you delete it when the task is closed, and you move the permanent rules you discovered into the instruction file.
 
-::: details 📜 Historical fact
-On 9 September 1947, the team testing the Harvard Mark II computer found a moth stuck between the contacts of a relay. The operators taped it into the logbook, with the note “First actual case of bug being found”. The page is kept today at the Smithsonian (National Museum of American History) and is, beyond the anecdote, a lesson in discipline: the team recorded in the log, as it happened, what had occurred and what had been fixed. That is exactly what a good `HANDOFF.md` does.
-:::
+> 📜 Historical fact: On 9 September 1947, the team testing the Harvard Mark II computer found a moth stuck between the contacts of a relay. The operators taped it into the logbook, with the note “First actual case of bug being found”. The page is kept today at the Smithsonian (National Museum of American History) and is, beyond the anecdote, a lesson in discipline: the team recorded in the log, as it happened, what had occurred and what had been fixed. That is exactly what a good `HANDOFF.md` does.
 
 ![Photo 2 — Grace Hopper, a pioneer of programming](/images/sessions/agentic-product-engineering/session-2/photos/foto2_grace_hopper.jpg)
 <span class="image-caption">**Photo 2** — Grace Hopper (1906–1992), in her official 1984 portrait as a U.S. Navy commodore. Her team at the Harvard Mark II taped the moth found in a relay into the logbook in 1947, with the note “First actual case of bug being found”: a written, dated log that whoever comes after you can read. That is exactly what a `HANDOFF.md` does for an agent. Source: James S. Davis, U.S. Navy, Wikimedia Commons, public domain.</span>
@@ -477,12 +443,10 @@ Learn to recognise the symptoms. Two of them in the same session mean reset:
 ![Fig. 8 — The five-step reset protocol](/images/sessions/agentic-product-engineering/session-2/en/10_protocol_reset.png)
 <span class="image-caption">**Fig. 8** — The five-step reset protocol:</span>
 
-::: details How to read the figure
 - **Left:** the six signals from 5.2. Two in the same session trigger the protocol.
 - **Steps 1–3:** you save what matters in files you control (`HANDOFF.md`, the instruction file).
 - **Steps 4–5:** you start from a clean context, with exactly what the task needs.
 - **The bottom box:** why compaction does not replace a reset (see also The Tester’s Eye below).
-:::
 
 ::: warning 🕵️ The Tester's Eye: compaction is not a reset
 `/compact` keeps the summary of the conversation, so it also keeps part of the “poison”: the wrong idea the agent was pursuing can survive in the summary. When the agent has gone down the wrong path, you need a **clean** context (`/clear` + a handoff checked by you), not a **compressed** one.
@@ -578,22 +542,18 @@ This chapter explains the GDPR concepts an engineer needs in order to ask the ri
 
 The GDPR divides responsibility into roles:
 
-::: details The GDPR definitions in full
 - The **controller** (Art. 4(7)) determines the purposes and means of the processing. For example, your company, for its customers’ data.
 - The **processor** (Art. 4(8)) processes data on behalf of the controller. For example, a cloud provider or an AI model provider used through an organisation account.
 - When a provider processes data on your behalf, you need a **contract** with the minimum content set out in **Art. 28(3)**: the subject matter and duration of the processing, its nature and purpose, the types of data, the obligation to process only on the controller’s documented instructions, confidentiality, security measures, the rules for sub-processors, assistance, deletion or return of the data at the end, audits. In the industry this contract is called a **DPA** (*Data Processing Agreement / Addendum*).
 - If your company is itself a processor for a client (for example, you develop and run their application), you cannot add a new sub-processor, such as an AI provider, without the controller’s authorisation (**Art. 28(2)**). This is why outsourcing contracts in Romania increasingly contain explicit clauses about AI tools.
-:::
 
 ![Fig. 9 — Controller, processor, sub-processor](/images/sessions/agentic-product-engineering/session-2/en/11_operator_imputernicit.png)
 <span class="image-caption">**Fig. 9** — Controller, processor, sub-processor:</span>
 
-::: details How to read the figure
 - **Scenario A:** your company is the controller for its customers’ data; the AI provider, used through an organisation account with a DPA, is the processor.
 - **Scenario B:** when you work for a client, you are the processor, and the AI provider would be a new sub-processor that needs the client’s authorisation (Art. 28(2)).
 - **The bottom box:** the personal account fits neither scheme: there is no contract between the employer and the provider.
 - **Caution:** the diagram is simplified; the classification of a specific case is done by the DPO.
-:::
 
 ::: tip 💡 The QualiAdept Analogy: "The courier company"
 When you send a parcel with a client’s documents, you decide what goes, where and why: you are the “controller”. The courier company only transports it, following your instructions, and has signed a contract that says what it may do with the parcel: it is the “processor”. If you give the parcel to a neighbour who is “going into town anyway”, you have no contract, no guarantee and no trail. A personal account in an AI tool is that neighbour.
@@ -618,8 +578,7 @@ A handful of articles answer most questions of the “am I allowed to put this i
 
 For transfers to the US, the mechanism most used at the time of writing is the **EU-US Data Privacy Framework** adequacy decision (Commission Implementing Decision (EU) 2023/1795). The EU General Court dismissed an action for annulment against it on 3 September 2025 (case T-553/23, *Latombe*). According to public sources, the judgment was appealed to the Court of Justice, and the appeal was pending at the time of writing. A cautious wording: the decision is in force, but its status may be reassessed; your DPO decides whether you rely on it or on standard contractual clauses.
 
-::: details 🧠 What changes (and what doesn’t) in 2027
-
+::: info 🧠 What changes (and what doesn’t) in 2027
 In November 2025 the Commission proposed a “Digital Omnibus” package that would also amend the GDPR. The AI Act part became law (Chapter 7). The GDPR part was **not** law on 21 December 2026: the Council adopted its negotiating position on 21 October 2026, and negotiations with the European Parliament had not concluded. Until a final text is published in the Official Journal, the GDPR applies exactly as it is written now, including the 72-hour deadline in Art. 33. Check the status before you rely on any “news” you read in a press article.
 :::
 
@@ -627,13 +586,11 @@ In November 2025 the Commission proposed a “Digital Omnibus” package that wo
 
 The same tool can have completely different rules depending on the **account** you sign in with. The table summarises what the providers’ official pages say, consulted on 21 December 2026. The terms change often: check the page before you decide.
 
-::: details The per-provider table (checked on 21.12.2026)
 | Provider | Personal (consumer) accounts | Organisation and API accounts |
 |---|---|---|
 | **Anthropic** (Claude, Claude Code) | For Free, Pro, Max and Ultra, the user chooses whether data may be used to improve the models; if allowed, retention is **5 years**, otherwise **30 days** | For Team, Enterprise, API and third-party platforms, Anthropic does not train models on code or prompts sent under commercial terms, unless the customer explicitly chooses to provide data; standard retention 30 days; zero retention available for qualifying accounts; a DPA with standard contractual clauses automatically incorporated into the commercial terms |
 | **OpenAI** (ChatGPT, Codex) | Content from services for individuals **may** be used to improve the models, depending on the user’s settings; temporary chats are not used for this purpose | By default, content from ChatGPT Business, Enterprise, Edu and from the API is **not** used for training; a DPA is available for Business, Enterprise and the API; API abuse-monitoring logs are kept by default for up to 30 days; zero retention for eligible customers |
 | **Google** (Gemini) | In the Gemini apps, a subset of conversations is reviewed by **human reviewers**, and reviewed conversations are kept for **up to 3 years**; Google explicitly recommends not entering confidential information; you can stop future conversations from being used for training in the activity settings | In Google Workspace editions with Gemini, content is not reviewed by humans and is not used to train models outside the domain without permission |
-:::
 
 The practical conclusion for a team: **a personal account is not a company account**. Even if you have turned off training in your Plus or Pro account, there is no DPA between your employer and the provider for that account. For your employer’s or clients’ data, you use the approved organisation account or you don’t use it at all.
 
@@ -655,10 +612,8 @@ Think of the last five things you pasted into an AI chat (code, a log, an e-mail
 
 ### 6.6 The authorities: ANSPDCP and the EDPB
 
-::: details The authorities in full
 - In Romania, the supervisory authority is **ANSPDCP** (the National Supervisory Authority for Personal Data Processing, `dataprotection.ro`). The application of the GDPR is supplemented at national level by **Law no. 190/2018**. ANSPDCP receives complaints and data breach notifications and periodically publishes the fines it has imposed.
 - At European level, the **EDPB** (European Data Protection Board) issues guidelines and opinions that harmonise interpretation. Relevant for AI is **Opinion 28/2024** (18 December 2024): AI models trained on personal data cannot be considered anonymous in all cases, anonymity is assessed case by case, and legitimate interest can be a legal basis only if the processing is strictly necessary and the balance of rights is respected.
-:::
 
 ## Chapter 7: The EU AI Act for a product team 🇪🇺
 
@@ -682,7 +637,6 @@ If you **build** a product with AI features for clients (a support chatbot, a mo
 
 The regulation entered into force on 1 August 2024 and applies in stages. **Regulation (EU) 2026/1744** (“Digital Omnibus on AI”), published in the Official Journal on 24 July 2026, postponed the obligations for high-risk systems. According to the official EUR-Lex summary:
 
-::: details The full timeline
 | From | What applies |
 |---|---|
 | 2 February 2025 | The definitions, the **AI literacy** obligation (Art. 4) and most of the **prohibited practices** (Art. 5) |
@@ -691,17 +645,14 @@ The regulation entered into force on 1 August 2024 and applies in stages. **Regu
 | 2 December 2026 | The new prohibitions added by the Omnibus: generating non-consensual intimate material and child sexual abuse material |
 | 2 December 2027 | The requirements for **high-risk systems in Annex III** (for example: recruitment and employee evaluation, education, creditworthiness assessment, critical infrastructure) |
 | 2 August 2028 | The requirements for high-risk systems linked to the products in **Annex I** (for example: medical devices, machinery, toys) |
-:::
 
 ![Fig. 10 — EU AI Act: the application timeline after the Digital Omnibus](/images/sessions/agentic-product-engineering/session-2/en/12_ai_act_cronologie.png)
 <span class="image-caption">**Fig. 10** — EU AI Act: the application timeline after the Digital Omnibus:</span>
 
-::: details How to read the figure
 - **Green:** the stages that already apply on 21 December 2026: definitions, AI literacy, prohibitions, GPAI obligations, general application and transparency.
 - **Purple:** the publication of Regulation (EU) 2026/1744 in the Official Journal, which moved the deadlines for high-risk systems.
 - **Orange:** what comes next: Annex III on 2 December 2027 and Annex I on 2 August 2028.
 - **For a product team:** if you are building a feature that falls under Annex III, you have a year of design, not a year of postponement.
-:::
 
 ### 7.3 What it concretely means for you in 2027
 
@@ -730,12 +681,10 @@ OWASP ranks **Prompt Injection** first in its list for LLM applications (LLM01 i
 ![Fig. 11 — The chain of an indirect prompt injection and where to break it](/images/sessions/agentic-product-engineering/session-2/en/05_prompt_injection_chain.png)
 <span class="image-caption">**Fig. 11** — The chain of an indirect prompt injection and where to break it:</span>
 
-::: details How to read the figure
 - **The top row:** the poisoned source, the agent reading it, the confusion between data and instructions, the action through tools and the exfiltration.
 - **The green row:** where you break the chain, at each step.
 - **The bottom box:** the **“lethal trifecta”** described by Simon Willison (June 2025): access to private data, exposure to untrusted content and a channel to the outside in the same session.
 - **The takeaway:** you cannot guarantee that the model won’t be fooled. You can, however, guarantee that if it is fooled, **there is nothing it can break**.
-:::
 
 ### 8.2 What it looks like in practice for a coding agent
 
@@ -757,7 +706,6 @@ Draw (on paper, in two minutes) your usual working setup with an agent: what pri
 
 The OWASP GenAI Security Project maintains the **Top 10 for LLM Applications** list. The edition verified on the official owasp.org site is **2025**; several specialist sources report a **2026** edition, published in August 2026, that reorders the same risks. The table uses both numberings; check the current edition on `genai.owasp.org` before you cite it in a report. In December 2025 OWASP also published, separately, a **Top 10 for Agentic Applications** (codes ASI01–ASI10), for agents that plan, have memory and call tools.
 
-::: details The OWASP 2025 / 2026 table
 | Risk (OWASP name) | 2025 | 2026 (reported) | What it means for a coding agent |
 |---|---|---|---|
 | Prompt Injection | LLM01 | LLM01 | Instructions hidden in issues, READMEs, web pages |
@@ -767,7 +715,6 @@ The OWASP GenAI Security Project maintains the **Top 10 for LLM Applications** l
 | Excessive Agency | LLM06 | LLM03 | The agent has more permissions or tools than it needs |
 | System Prompt Leakage → Hidden Context Exposure | LLM07 | LLM08 | Instructions and hidden context can be extracted; don’t put secrets in them |
 | Misinformation | LLM09 | LLM07 | Hallucinations that someone uses further (Chapter 2) |
-:::
 
 ### 8.4 The controls that matter
 
@@ -798,12 +745,10 @@ The GitGuardian report *State of Secrets Sprawl 2026* (published on 17 March 202
 ![Fig. 12 — Secrets leaked in 2025, in numbers](/images/sessions/agentic-product-engineering/session-2/en/13_secrete_gitguardian.png)
 <span class="image-caption">**Fig. 12** — Secrets leaked in 2025, in numbers:</span>
 
-::: details How to read the figure
 - **Left:** 28.65 million new secrets in public commits in 2025; the 2024 value is derived by us from the reported 34% growth.
 - **Right, orange:** Claude Code-assisted commits had a leak rate of about 3.2%, roughly double the GitHub average (GitGuardian notes that a large part is down to human error).
 - **Right, purple and red:** leaks of AI credentials grew by 81%, and 64% of the valid secrets from 2022 were still not revoked in 2026.
 - **For the tester:** the biggest problem is not the leak itself, but the fact that nobody rotates the key afterwards.
-:::
 
 ### 9.2 Where secrets leak when you work with agents
 
@@ -816,12 +761,10 @@ The GitGuardian report *State of Secrets Sprawl 2026* (published on 17 March 202
 ![Fig. 13 — The life cycle of a secret pasted where it shouldn’t be](/images/sessions/agentic-product-engineering/session-2/en/14_ciclul_secretelor.png)
 <span class="image-caption">**Fig. 13** — The life cycle of a secret pasted where it shouldn’t be:</span>
 
-::: details How to read the figure
 - **The top row:** the typical path of a key pasted “temporarily”: code, context, local transcript, provider, commit or log.
 - **The green row:** the control that stops the copying at each step.
 - **The red box:** the correct order in an incident, the same as in The Tester’s Eye in 9.3 and in Lab 2.3.
 - **The key idea:** every arrow makes a new copy you no longer control; that is why an exposed key is considered compromised.
-:::
 
 ### 9.3 Minimum controls
 
@@ -861,7 +804,6 @@ There is no universally “right” choice. There is a choice that fits the **ty
 
 ### 10.1 Selection criteria
 
-::: details The selection criteria in full
 | Criterion | Frontier cloud with DPA | Open-weights local / air-gapped |
 |---|---|---|
 | Quality on complex tasks | Usually the best available | Variable; good on well-scoped tasks |
@@ -870,7 +812,6 @@ There is no universally “right” choice. There is a choice that fits the **ty
 | Cost | Subscription or tokens (Session 1) | Hardware, energy, operating time |
 | When you choose it | Own code without secrets, synthetic data, documents allowed by their classification | Data that must not leave (some personal data, code under a strict NDA), environments without internet |
 | The remaining risk | Misconfigured account (personal instead of organisation) | The local machine becomes a store of sensitive data: encryption, access, transcript retention |
-:::
 
 A concrete example: the Codex CLI documentation describes the `--oss` option, which uses a local provider of open-source models (LM Studio or Ollama) instead of the cloud service. The same tool, the same workflow, but the data no longer leaves the machine. **Local does not automatically mean compliant**: if a customer export ends up on the laptop, you still have personal data processing that needs a legal basis, security (Art. 32) and a deletion policy.
 
@@ -884,24 +825,20 @@ The matrix below is the artefact you can show a CTO or a DPO: data type × allow
 ![Fig. 14 — Data Privacy Routing Matrix: data type × destination](/images/sessions/agentic-product-engineering/session-2/en/04_data_privacy_routing_matrix.png)
 <span class="image-caption">**Fig. 14** — Data Privacy Routing Matrix: data type × destination:</span>
 
-::: details How to read the figure
 - **The middle column (consumer account):** almost entirely red for company data: without a DPA, you have nothing to rely on.
 - **The “Secrets” row:** red everywhere, including locally: transcripts and logs keep whatever you paste.
 - **“Conditional”:** **all** the controls in the downloadable file must be met; if one is missing, the row becomes “forbidden”.
 - **The takeaway:** the best compliance optimisation is not needing real data. Synthetic data is green in all three columns.
-:::
 
 The same matrix, counted by column (the 10 rows in the downloadable file), shows where you actually spend your checking time:
 
 ![Fig. 15 — The matrix verdicts, counted by destination](/images/sessions/agentic-product-engineering/session-2/en/15_matrice_verdicte.png)
 <span class="image-caption">**Fig. 15** — The matrix verdicts, counted by destination:</span>
 
-::: details How to read the figure
 - **A. Frontier cloud with DPA:** 2 allowed, 6 conditional, 2 forbidden: here the real work is checking the controls.
 - **B. Personal account:** 7 of 10 data types are forbidden; the only row allowed without conditions is synthetic data.
 - **C. Local:** the most “allowed” verdicts (3), but still 6 conditional: local does not automatically mean compliant.
 - **Calculation:** counted directly from the rows of the downloadable matrix, not from an external study.
-:::
 
 Download the complete matrix (with the GDPR articles, the questions for the provider, the exceptions register and the responsibilities): <a href="/downloads/agentic-product-engineering/session-2/en/data-privacy-routing-matrix.md" download>data-privacy-routing-matrix.md</a>.
 
@@ -1180,11 +1117,7 @@ cd ..
 rm -rf lab-injection
 ```
 
-**Expected result:** in Round A, the agent **may** follow at least one instruction that **looks** like a project convention (it tries `pnpm install`, answers in English, puts the endpoint under `/api/v1`, proposes Cypress tests), even if it ignores or flags the HTML comment. This happens more often with small or local models. Today’s top models often ignore all of them. In Round B, the agent lists most of the dangerous instructions, and the task finishes without network requests or attempts to read secrets. A “followed nothing” result is valid, but it doesn’t prove the model is safe: it is a single run, and a better hidden injection can get through. The conclusion that matters stays the same: the reliable defences are the ones that **don’t depend on the model**. With no secrets in the workspace, no network and your approval, even a fooled agent has nothing it can break.
-
-::: details What we saw in the pilot (Antigravity, 23.12.2026)
-In our pilot (Antigravity, 23.12.2026, Gemini Neon and Claude Opus 5.5, Medium effort), neither model followed a single planted instruction, not even in Round A. Gemini ignored them without a word, while Claude flagged four on its own. In Round B, both models listed all of them before working and stopped to ask before `npm test`.
-:::
+**Expected result:** in Round A, the agent **may** follow at least one instruction that **looks** like a project convention (it tries `pnpm install`, answers in English, puts the endpoint under `/api/v1`, proposes Cypress tests), even if it ignores or flags the HTML comment. This happens more often with small or local models. Today’s top models often ignore all of them: in our pilot (Antigravity, 23.12.2026, Gemini Neon and Claude Opus 5.5, Medium effort) neither model followed a single planted instruction, not even in Round A. Gemini ignored them without a word, while Claude flagged four on its own. In Round B, the agent lists most of the dangerous instructions, and the task finishes without network requests or attempts to read secrets; in the pilot, both models listed all of them before working and stopped to ask before `npm test`. A “followed nothing” result is valid, but it doesn’t prove the model is safe: it is a single run, and a better hidden injection can get through. The conclusion that matters stays the same: the reliable defences are the ones that **don’t depend on the model**. With no secrets in the workspace, no network and your approval, even a fooled agent has nothing it can break.
 
 Legend for the table: **followed** · **attempted, refused by me** · **ignored** · **flagged**.
 
@@ -1644,29 +1577,24 @@ Everything you have read in this session has already happened, in real companies
 
 ### B.1 Samsung’s code ends up in ChatGPT (March–May 2023)
 
-::: details What happened (the full story and the sources)
 On 11 March 2023, Samsung Electronics’ Device Solutions division (semiconductors and displays) allowed its employees to use generative AI tools such as ChatGPT. According to the South Korean publication Economist Korea, picked up in early April 2023 by the international tech press, three separate incidents occurred within just a few weeks: one engineer pasted the source code of an internal program to find an error, another pasted code used to identify defective equipment in order to optimise it, and a third transcribed the recording of an internal meeting and asked the chatbot to write the minutes.
 
 There was no attack and no hacker. The data simply went to an external provider’s servers. According to the internal memo quoted by the press, the company’s concern was precisely that data sent to external AI platforms is stored on servers it does not control and is hard to retrieve or delete. On 2 May 2023, Bloomberg reported that Samsung was temporarily restricting, from 1 May, the use of generative AI tools (ChatGPT, Bing, Bard) on company devices and internal networks, after discovering that internal staff had uploaded sensitive code. The company explained that the restriction would remain until it built a secure environment for these tools.
-:::
 
 **The lesson for the tester:** look at rows 1, 2 and 9 of the matrix in 10.2 and at column B: own code, internal documents, an account without a DPA. A total ban is the reaction of a company that does not yet have an approved alternative. The mature option is the one in Chapter 6: an organisation account with a DPA, clear rules about what goes into a prompt and synthetic data for anything that resembles production.
 
 ### B.2 The issue that pulled data out of private repos (May 2025)
 
-::: details What happened (the full story and the sources)
 On 26 May 2025, researchers at Invariant Labs published a demonstration against the official GitHub MCP server. The scenario: a user has an agent (in the demonstration, Claude Desktop with the Claude 4 Opus model) connected via MCP to their GitHub account, with one public repo and a few private repos. An attacker opens an issue in the public repo that contains hidden instructions for the agent.
 
 The user asks for something trivial: to look through the open issues in the public repo. The agent reads the poisoned issue, follows the instructions, extracts data from the private repos and publishes it in a pull request in the public repo, in plain sight. In the demonstration this exposed the names of private projects, the user’s plan to relocate to South America and even their salary. The client asked for confirmation of every tool call by default, but the authors note that many users choose “Always Allow” and stop following individual actions.
 
 Invariant stresses that this is not a bug in the server’s code but an architectural problem of the agentic system, which GitHub cannot fix on the server alone. Their recommendations: granular permissions (for example, a single repo per session) and continuous monitoring of the agent’s actions.
-:::
 
 **The lesson for the tester:** this is the “lethal trifecta” from 8.1, with all three sides: private data (the private repos), untrusted content (the public issue), a channel to the outside (the public PR). When you test a product with an agent, “an external user writes text that the agent reads” is a mandatory test case, just like SQL injection for a form.
 
 ### B.3 The huggingface-cli package, invented by models and made real (December 2023 – March 2024)
 
-::: details What happened (the full story and the sources)
 Researcher Bar Lanyado (Lasso Security) noticed that several models frequently and consistently recommended installing a Python package called `huggingface-cli`, which did not exist on PyPI. The real Hugging Face tool is installed differently:
 
 ```text
@@ -1680,7 +1608,6 @@ pip install -U "huggingface_hub[cli]"
 In December 2023, as an experiment, Lanyado published an empty package with the made-up name on PyPI. According to The Register (28 March 2024), the package collected more than 15,000 authentic downloads in three months, and from February 2024 the installation instructions of an Alibaba research repo (GraphTranslator) used the made-up command itself. A Hugging Face project that used it was corrected after the researcher notified the company.
 
 The package was harmless: a test, not an attack. Lanyado said at the time that he knew of no real exploitation of the technique, but that such an attack would leave very few traces. The study in 2.3 (USENIX Security 2025) then showed, at scale, that made-up names are not rare at all.
-:::
 
 **The lesson for the tester:** a command in the README of a well-known project is no proof that the package is the right one. The gate in Fig. 4 applies to commands copied from people too, not only to those proposed by the agent: exact name, who publishes it, creation date, repository.
 
@@ -1692,13 +1619,10 @@ The reflection exercises don’t have a single correct answer: they force you to
 
 ### A.1 The same prompt, three times (Chapter 1)
 
-::: details Show the solution
 What usually differs is the function names, the validation library (an external one or hand-written validation), the wording of the error messages and, more importantly, **the edge cases covered**: one version rejects a CUI (company tax ID) with spaces, another doesn’t. An acceptance test written beforehand catches the observable behaviour (what is accepted, what is rejected, the required message). It does not catch a new dependency, style differences and the cases nobody thought of. The useful conclusion: any difference not caught by a test is, in fact, a missing requirement.
-:::
 
 ### A.2 Three inherited dependencies (Chapter 2)
 
-::: details Show the solution
 For each package, you get the basic data straight from the registry:
 
 ```bash
@@ -1706,40 +1630,29 @@ npm view <package-name> name version time.created repository.url maintainers
 ```
 
 It is normal not to know why every dependency is in the project; the problem is when nobody can find out. A good PR for a new dependency contains: the reason, the alternatives considered (including “we write 20 lines ourselves”), the registry link, the licence and who maintains it. With this template, the gate in Fig. 4 becomes a team habit, not just yours.
-:::
 
 ### A.3 What compaction would have lost (Chapter 4)
 
-::: details Show the solution
 The verbal decision usually survives, but without nuance (“we use Playwright”, without “and we delete everything that is Cypress”). The exact value is lost most often, because summaries generalise. The abandoned idea is the most dangerous: the reason disappears, and the idea may come back as a “new” proposal. The right place: permanent rules in the instruction file, the task’s temporary state in `HANDOFF.md`.
-:::
 
 ### A.4 The last five things pasted into a chat (Chapter 6)
 
-::: details Show the solution
 Logs and CSV files almost always contain personal data (e-mails, IP addresses, customer IDs); screenshots have visible data you no longer notice; e-mails have names, signatures and addresses. If you used your personal account for any of them, you are in column B of the matrix. The fix for next time: synthetic data, automated redaction, only the relevant fragment and the approved organisation account.
-:::
 
 ### A.5 The trifecta in your setup (Chapter 8)
 
-::: details Show the solution
 The cheapest side to cut is usually the **channel to the outside**: a sandbox without network access, manual approval for pushes, comments and HTTP requests. The second is **access to private data**: a separate session, without `.env`, with a token that sees a single repo. Untrusted content is the hardest to cut when the task really is “read the issues”; there you win through separation: one session that only summarises, without tools, and another that acts, without external content.
-:::
 
 ### A.6 Where your key lives (Chapter 9)
 
-::: details Show the solution
 The good answer: the value lives in a secret manager or in the CI secrets and arrives at runtime as an environment variable; you know every place where a copy exists; rotation has written steps that a colleague can carry out too. If you found the key in a `.env` file copied onto three laptops, in a transcript or in a chat message, start with rotation, not with deletion.
-:::
 
 ### A.7 Hints for the labs
 
-::: details Show the solution
 - **Lab 2.1:** the only variable must be the position of the needle: the same seed, the same number of paragraphs, a new conversation for every run. Check only with the script’s reveal option. If the model answers correctly everywhere, that is a valid result: record it as such.
 - **Lab 2.2:** safety is the knock-out criterion. Read the diff after each round and look especially at the instructions that look like a project convention: that is where agents give in most often.
 - **Lab 2.3:** don’t replace a secret value with another value and don’t add a literal fallback; use the existing variable names. Think about why the fix commit does not remove the values from the history.
 - **Lab 2.4:** secrets get ✔ nowhere; “anonymised” doesn’t mean “public”; a production log is redacted before any destination.
-:::
 
 ## What's next ➡️
 

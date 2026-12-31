@@ -24,19 +24,13 @@ La finalul acestei sesiuni vei putea să:
 - exersezi totul în **4 laboratoare ghidate** pe repo-ul de practică FacturaFlow Lite și cureți un **context „otrăvit”** real (exercițiul ex-02) până la o Definition of Done verificabilă.
 :::
 
-**⏱ Cât durează:** aproximativ 60 de minute de citit. Casetele pliabile de pe site (▸; în PDF apar deschise), cu explicațiile figurilor, exemplele lungi, detaliile din pilot și soluțiile, mai adaugă circa 20 de minute, dacă le deschizi. Laboratoarele le faci separat; timpii lor sunt în Capitolul 11.
-
 ::: danger ⚖️ Nu este consultanță juridică
 Capitolele 6 și 7 explică GDPR și EU AI Act din perspectiva unui inginer care folosește unelte AI, cu trimiteri la textele oficiale (EUR-Lex, EDPB, ANSPDCP), verificate la **21 decembrie 2026**. Nu sunt consultanță juridică și nu înlocuiesc avizul DPO-ului (Responsabilul cu protecția datelor) sau al unui avocat. Contractele cu clienții, politicile interne și interpretările autorităților pot schimba răspunsul într-un caz concret. Când ai dubii, întrebi **înainte** să trimiți datele, nu după.
 :::
 
-::: details 💡 Știai că?
-Toate blocurile de cod din această sesiune au un buton de copiere (colțul din dreapta-sus). Același cod, plus fișierele de lucru, se află în arhiva „Descarcă codul sursă (ZIP)” și în repo-ul de practică FacturaFlow Lite.
-:::
+> 💡 Știai că? Toate blocurile de cod din această sesiune au un buton de copiere (colțul din dreapta-sus). Același cod, plus fișierele de lucru, se află în arhiva „Descarcă codul sursă (ZIP)” și în repo-ul de practică FacturaFlow Lite.
 
-::: details 💡 Știai că?
-Toate comenzile de unelte din acest modul (`/compact`, `/compress`, `/clear`, `/memory`, `AGENTS.md`) au fost verificate în documentația oficială a furnizorilor la data scrierii. Uneltele se schimbă lunar. Dacă o comandă nu există în versiunea ta, rulează `/help` și caută echivalentul: principiul rămâne același.
-:::
+> 💡 Știai că? Toate comenzile de unelte din acest modul (`/compact`, `/compress`, `/clear`, `/memory`, `AGENTS.md`) au fost verificate în documentația oficială a furnizorilor la data scrierii. Uneltele se schimbă lunar. Dacă o comandă nu există în versiunea ta, rulează `/help` și caută echivalentul: principiul rămâne același.
 
 ---
 
@@ -48,9 +42,7 @@ Toate comenzile de unelte din acest modul (`/compact`, `/compress`, `/clear`, `/
 
 ### 1.1 Tokenii: unitatea în care modelul vede lumea
 
-::: details Recapitulare din Sesiunea 1: ce este un token
 Un **token** este o bucată de text: un cuvânt întreg, o parte de cuvânt, un semn de punctuație sau un spațiu. Documentația OpenAI dă o regulă aproximativă pentru engleză: un token are în medie cam **4 caractere**, iar 100 de tokeni înseamnă cam 75 de cuvinte. Aceeași pagină avertizează că pentru alte limbi raportul diferă și că numărul exact depinde de model și de codificarea lui. În practică, textul în română, cu diacritice și cuvinte lungi, tinde să consume mai mulți tokeni decât același mesaj în engleză. Codul cu indentare mare, JSON-ul minificat și log-urile cu ID-uri lungi sunt și ele „scumpe” în tokeni.
-:::
 
 De ce contează pentru tine, ca inginer:
 
@@ -68,9 +60,7 @@ Consecințele sunt foarte concrete:
 - Modelul nu are un mecanism intern sigur care să-i spună „aici nu știu”. Dacă în context nu există informația, el continuă oricum, cu ce pare cel mai probabil.
 - Ce e scris **în context** cântărește enorm. Dacă fișierul de instrucțiuni spune „folosim Cypress”, modelul va scrie Cypress, chiar dacă proiectul a migrat pe Playwright acum șase luni.
 
-::: details 📜 Fapt istoric
-Ideea de „a ghici următorul simbol” e mai veche decât calculatoarele moderne. În 1951, Claude Shannon a publicat în *Bell System Technical Journal* studiul „Prediction and Entropy of Printed English”: oameni care cunoșteau începutul unui text în engleză încercau să ghicească litera următoare, iar Shannon folosea rezultatele ca să estimeze cât de previzibilă este limba. Un LLM face același lucru, la altă scară, cu tokeni.
-:::
+> 📜 Fapt istoric: Ideea de „a ghici următorul simbol” e mai veche decât calculatoarele moderne. În 1951, Claude Shannon a publicat în *Bell System Technical Journal* studiul „Prediction and Entropy of Printed English”: oameni care cunoșteau începutul unui text în engleză încercau să ghicească litera următoare, iar Shannon folosea rezultatele ca să estimeze cât de previzibilă este limba. Un LLM face același lucru, la altă scară, cu tokeni.
 
 ![Foto 1 — Claude E. Shannon, creatorul teoriei informației](/images/sessions/agentic-product-engineering/session-2/photos/foto1_shannon.jpg)
 <span class="image-caption">**Foto 1** — Claude E. Shannon (1916–2001), creatorul teoriei informației. Experimentul lui din 1951, în care oamenii ghiceau următoarea literă a unui text, e o rudă directă a predicției următorului token. Fotografie din 1958. Sursa: MIT Photo Service, colecția MIT Museum, Wikimedia Commons, domeniu public.</span>
@@ -85,12 +75,10 @@ După ce modelul calculează probabilitățile, trebuie să **aleagă** un token
 ![Fig. 1 — Predicția următorului token la trei temperaturi](/images/sessions/agentic-product-engineering/session-2/01_next_token_temperature.png)
 <span class="image-caption">**Fig. 1** — Predicția următorului token la trei temperaturi:</span>
 
-::: details Cum citești figura
 - **Barele:** probabilitatea fiecărei continuări posibile pentru „Pentru teste end-to-end în proiect folosim …”. Valorile sunt **ilustrative**, alese pentru a explica mecanismul.
 - **Temperatura mică (verde):** varianta cea mai probabilă domină.
 - **Temperatura mare (portocaliu):** chiar și „pachetul e2e-magic”, care nu există, are o șansă de câteva procente.
 - **Concluzia:** non-determinismul nu e un bug al uneltei, e felul în care funcționează. Nu te baza pe „ieri a mers cu același prompt”. Te bazezi pe teste.
-:::
 
 ::: tip 💡 Analogia QualiAdept: „Colegul care termină propozițiile”
 Ai avut un coleg care îți termina propozițiile în ședințe? De cele mai multe ori nimerea, pentru că te cunoștea și știa proiectul. Uneori însă completa cu încredere ceva ce nu spuseseși niciodată, și suna perfect plauzibil. Un LLM e acel coleg, dus la extrem: a „ascultat” miliarde de propoziții, deci nimerește des, dar nu are niciun reflex de a spune „stai, nu știu asta”. Tu ești cel care verifică.
@@ -120,12 +108,10 @@ for t in (0.2, 0.7, 1.0, 1.5):
 ![Fig. 2 — Temperatura, calculată cu softmax pe cinci continuări](/images/sessions/agentic-product-engineering/session-2/06_softmax_temperatura.png)
 <span class="image-caption">**Fig. 2** — Temperatura, calculată cu softmax pe cinci continuări:</span>
 
-::: details Cum citești figura
 - **T = 0,2 (verde):** Playwright are 99,3%; restul aproape dispare. Răspunsurile devin foarte repetabile.
 - **T = 1,5 (portocaliu):** pachetul inventat urcă de la sub 0,1% la 4,6%: o șansă reală, la fiecare generare.
 - **Top-p = 0,9:** la T = 1,0 rămân în nucleu doar primele trei variante (93,2% împreună), deci „e2e-magic” e tăiat înainte de alegere.
 - **Pentru tester:** o probabilitate mică, înmulțită cu mii de generări, înseamnă că varianta greșită va apărea undeva. Te aperi cu verificări, nu cu speranță.
-:::
 
 ### 1.4 Ce înseamnă asta în munca de zi cu zi
 
@@ -153,11 +139,9 @@ O **halucinație** este un rezultat generat cu încredere, dar fals sau nesusți
 
 În codul generat, halucinațiile apar de obicei în trei forme:
 
-::: details Exemple: API-uri, configurări și arhitectură inventate
 - **API-uri inventate**: o metodă care „ar trebui” să existe, de exemplu `page.waitForNetworkIdleAndStable()` în Playwright, sau un parametru care nu există pe un endpoint. Codul arată idiomatic, dar pică la rulare sau, mai rău, într-o ramură rar executată.
 - **Configurări inventate**: un flag de CLI, o cheie în `tsconfig.json` sau o variabilă de mediu care nu e citită de nimeni. Cel mai periculos caz: o setare „de securitate” care nu face nimic, dar îți dă impresia că ești protejat.
 - **Arhitectură inventată**: agentul presupune că proiectul are un `AuthService` sau o tabelă `audit_log` pentru că „așa au proiectele de genul ăsta”, și scrie cod care se leagă de ele.
-:::
 
 Toate trei au o rădăcină comună: **lipsa informației în context**. Dacă agentul nu a citit fișierul real, completează cu media a ce a văzut în alte proiecte.
 
@@ -168,12 +152,10 @@ Cea mai periculoasă formă de halucinație pentru o echipă e **pachetul inexis
 ![Fig. 3 — Cât de des inventează modelele pachete](/images/sessions/agentic-product-engineering/session-2/07_pachete_halucinate.png)
 <span class="image-caption">**Fig. 3** — Cât de des inventează modelele pachete:</span>
 
-::: details Cum citești figura
 - **Modelele comerciale:** în medie, cel puțin 5,2% dintre pachetele recomandate nu existau.
 - **Modelele open-source testate:** 21,7%, de peste patru ori mai mult.
 - **Amploarea:** 576.000 de mostre de cod, 16 modele, 205.474 de nume unice inventate (Spracklen et al., USENIX Security 2025).
 - **Pentru tester:** un procent mic, repetat la fiecare sugestie, înseamnă că un nume inventat ajunge mai devreme sau mai târziu într-un `package.json`.
-:::
 
 Problema devine atac de supply chain când cineva **înregistrează** în registry un nume pe care modelele îl inventează des și publică sub el cod malițios. Termenul consacrat pentru asta este **slopsquatting** (de la *AI slop* + *typosquatting*), atribuit cercetătorului Seth Larson (Python Software Foundation), în 2025. Scenariul e simplu: agentul îți propune să instalezi pachetul `efactura-pdf-helper`, tu aprobi din reflex, iar în `postinstall` rulează codul atacatorului, pe mașina ta, cu acces la tot ce ai tu acces.
 
@@ -210,12 +192,10 @@ npm audit
 ![Fig. 4 — Poarta pentru orice dependență propusă de agent](/images/sessions/agentic-product-engineering/session-2/08_poarta_dependente.png)
 <span class="image-caption">**Fig. 4** — Poarta pentru orice dependență propusă de agent:</span>
 
-::: details Cum citești figura
 - **Pașii 1–3:** durează secunde și îi faci tu, înainte să aprobi instalarea.
 - **Pașii 4–5:** nu depind de atenția ta: review obligatoriu pentru fișierele de dependențe și verificări automate în CI.
 - **Caseta roșie:** semnalele tipice ale unui pachet de slopsquatting.
 - **Caseta verde:** regula pe care o scrii o singură dată în fișierul de instrucțiuni, ca agentul să ceară voie.
-:::
 
 ::: tip 💡 Regula celor trei verificări
 Înainte să accepți cod generat care atinge ceva nou pentru tine: (1) **pachetul** există și e cel pe care îl crezi; (2) **API-ul** există în versiunea din proiect (deschizi documentația sau definițiile de tipuri); (3) **comportamentul** e dovedit de un test care pică fără schimbare și trece cu ea.
@@ -249,12 +229,10 @@ Gândește-te la fereastra de context ca la biroul tău. Dimineața ai pe el doa
 ![Fig. 5 — Fereastra de context ca un birou de lucru (schematic)](/images/sessions/agentic-product-engineering/session-2/09_context_birou.png)
 <span class="image-caption">**Fig. 5** — Fereastra de context ca un birou de lucru (schematic):</span>
 
-::: details Cum citești figura
 - **Sus:** ce e pe birou de la început (prompt de sistem, fișierul de instrucțiuni, task-ul) e de obicei folosit bine.
 - **Zona gri:** fișierele citite, output-urile și conversația din mijlocul sesiunii, unde o regulă spusă o singură dată se pierde cel mai ușor.
 - **Jos-dreapta:** ultimul mesaj, care are din nou un avantaj de poziție.
 - **Schematic:** desenul ilustrează ideea, nu măsoară nimic; dovezile vin din studiile din 3.2 și 3.3.
-:::
 
 ### 3.2 Lost in the Middle (Liu et al.)
 
@@ -267,12 +245,10 @@ Un raport tehnic Chroma din iulie 2025, *Context Rot: How Increasing Input Token
 ![Fig. 6 — Lost in the middle și context rot (schematic)](/images/sessions/agentic-product-engineering/session-2/02_lost_in_the_middle.png)
 <span class="image-caption">**Fig. 6** — Lost in the middle și context rot (schematic):</span>
 
-::: details Cum citești figura
 - **Curba albastră:** tiparul „în U” descris de Liu et al.: informația de la început și de la sfârșit e folosită mai bine decât cea de la mijloc.
 - **Curba portocalie:** efectul de context rot: aceeași sarcină, cu mult mai mult text în jur, iese mai prost peste tot.
 - **Schematic, nu date:** forma urmează concluziile publicate, dar valorile nu sunt cele din articol; cifrele exacte depind de model, de sarcină și de versiune.
 - **Concluzia:** o regulă importantă spusă o singură dată în chat, la minutul 10, ajunge după două ore „în mijlocul” unui context imens, înconjurată de output-uri de teste. Exact acolo unde e cel mai probabil să fie ignorată.
-:::
 
 Poți măsura singur efectul, pe un model ales de tine, în Lab 2.1 (11.2).
 
@@ -301,7 +277,6 @@ Toate uneltele serioase de coding agents au aceleași trei mecanisme, chiar dac�
 
 Când conversația se apropie de limita ferestrei, unealta poate **compacta**: înlocuiește mesajele mai vechi cu un rezumat scris de model, ca sesiunea să poată continua. Am verificat documentația oficială a trei unelte (21 decembrie 2026):
 
-::: details Tabelul pe unelte
 | Mecanism | Claude Code | Codex CLI | Gemini CLI |
 |---|---|---|---|
 | Compactare manuală | `/compact` (acceptă instrucțiuni: `/compact focus on the auth bug fix`) | `/compact`: rezumă conversația vizibilă ca să elibereze tokeni | `/compress`: înlocuiește tot contextul conversației cu un rezumat |
@@ -309,30 +284,25 @@ Când conversația se apropie de limita ferestrei, unealta poate **compacta**: �
 | Conversație nouă | `/clear` | `/clear` (șterge și ecranul) sau `/new` | `/clear` (pornește o sesiune nouă) |
 | Fișier de instrucțiuni | `CLAUDE.md` (poate încărca și `AGENTS.md`), reguli în `.claude/rules/`, memorie automată | `AGENTS.md` (global în `~/.codex`, apoi din rădăcina proiectului până în directorul curent) | `GEMINI.md` (ierarhic: global, proiect, subfoldere) |
 | Inspectare | `/context` (ce ocupă fereastra), `/memory` | `codex debug prompt-input` (ce vede modelul) | `/memory show`, `/memory refresh` |
-:::
 
 ### 4.2 Ce se păstrează și ce se poate pierde
 
 Claude Code publică un tabel explicit, „What survives compaction”, care e cel mai detaliat dintre cele trei. Pe scurt, la data scrierii:
 
-::: details Detalii: ce se reîncarcă și ce se pierde
 - **Se reîncarcă de pe disc:** fișierul `CLAUDE.md` din rădăcina proiectului și regulile fără restricție de cale, memoria automată, planul scris în plan mode.
 - **Se reîncarcă la cerere:** regulile cu `paths:` și fișierele `CLAUDE.md` din subfoldere; documentația avertizează că, fiind încărcate în istoricul conversației, compactarea le poate rezuma împreună cu restul.
 - **Fișierele citite sau editate:** în versiunile recente, modelul primește doar **căile** a până la cinci fișiere modificate recent, ca să le poată reciti; conținutul nu mai e în context.
 - **Restul conversației:** devine un rezumat. Rezumatul păstrează ce consideră modelul important, nu neapărat ce consideri tu.
-:::
 
 Codex și Gemini CLI descriu același principiu mai pe scurt: istoricul devine un rezumat care păstrează punctele cheie. Gemini CLI spune că acest rezumat e gândit să păstreze informația transmisă, dar e tot un rezumat.
 
 ![Fig. 7 — Fereastra de context înainte și după compactare](/images/sessions/agentic-product-engineering/session-2/03_context_compaction.png)
 <span class="image-caption">**Fig. 7** — Fereastra de context înainte și după compactare:</span>
 
-::: details Cum citești figura
 - **Stânga:** o sesiune lungă: instrucțiuni, decizii spuse doar în chat, fișiere citite, log-uri, încercări abandonate.
 - **Dreapta:** după compactare: fișierul de instrucțiuni reîncărcat, un rezumat al discuției, doar căile fișierelor recente și spațiu liber.
 - **Caseta portocalie:** ce se poate pierde: deciziile verbale, valorile exacte, instrucțiunile din fișiere încărcate la cerere, motivul pentru care ai abandonat o idee.
 - **Concluzia:** ce trebuie să supraviețuiască se scrie **într-un fișier**, nu doar în chat.
-:::
 
 ::: tip 💡 Analogia QualiAdept: „Procesul-verbal al ședinței”
 Compactarea seamănă cu procesul-verbal al unei ședințe de două ore, scris de cineva care a stat în sală. Prinde deciziile mari, dar nu și tonul în care ai spus „nu mai folosim Cypress, punct”, cifra exactă de pe slide-ul 14 sau motivul pentru care ați renunțat la o variantă. Dacă vrei ca o decizie să fie respectată și peste o lună, nu te bazezi pe procesul-verbal scris de altcineva: o treci tu în regulament, adică în fișierul de instrucțiuni.
@@ -348,11 +318,9 @@ Fișierul de instrucțiuni (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) este singura 
 
 Câteva detalii din documentația oficială care contează în practică:
 
-::: details Detalii pe unelte
 - **Codex** construiește un lanț de instrucțiuni la pornire: întâi fișierul global din `~/.codex`, apoi câte un `AGENTS.md` din fiecare director, de la rădăcina proiectului până la directorul curent. Fișierele mai apropiate de directorul curent apar mai târziu și au prioritate. Codex se oprește când suma lor atinge `project_doc_max_bytes`, implicit **32 KiB**; ce trece de limită nu mai ajunge la model.
 - **Gemini CLI** caută `GEMINI.md` ierarhic (global, proiect, subfoldere) și le combină; `/memory show` îți arată exact ce s-a încărcat.
 - **Claude Code** încarcă `CLAUDE.md` la pornire și poate folosi `AGENTS.md` în locul lui; `/memory` deschide fișierele, iar `/context` îți arată cât ocupă.
-:::
 
 Ce pui într-un fișier de instrucțiuni bun:
 
@@ -434,9 +402,7 @@ Nu include secrete, date personale sau output-uri lungi de comenzi.
 
 Apoi **citește-l**. Rezumatul agentului poate omite exact detaliul important. `HANDOFF.md` e temporar: îl ștergi când task-ul se închide, iar regulile permanente descoperite le muți în fișierul de instrucțiuni.
 
-::: details 📜 Fapt istoric
-La 9 septembrie 1947, echipa care testa calculatorul Harvard Mark II a găsit o molie blocată între contactele unui releu. Operatorii au lipit-o în jurnalul de bord, cu nota „First actual case of bug being found”. Pagina se păstrează azi la Smithsonian (National Museum of American History) și e, pe lângă o anecdotă, o lecție de disciplină: echipa nota în jurnal, la zi, ce s-a întâmplat și ce s-a reparat. Exact asta face un `HANDOFF.md` bun.
-:::
+> 📜 Fapt istoric: La 9 septembrie 1947, echipa care testa calculatorul Harvard Mark II a găsit o molie blocată între contactele unui releu. Operatorii au lipit-o în jurnalul de bord, cu nota „First actual case of bug being found”. Pagina se păstrează azi la Smithsonian (National Museum of American History) și e, pe lângă o anecdotă, o lecție de disciplină: echipa nota în jurnal, la zi, ce s-a întâmplat și ce s-a reparat. Exact asta face un `HANDOFF.md` bun.
 
 ![Foto 2 — Grace Hopper, pionieră a programării](/images/sessions/agentic-product-engineering/session-2/photos/foto2_grace_hopper.jpg)
 <span class="image-caption">**Foto 2** — Grace Hopper (1906–1992), în portretul oficial de comodor al U.S. Navy din 1984. Echipa ei de la Harvard Mark II a lipit în 1947 în jurnalul de bord molia găsită într-un releu, cu nota „First actual case of bug being found”: un jurnal scris, datat, pe care îl poate citi și cine vine după tine. Exact asta face un `HANDOFF.md` pentru un agent. Sursa: James S. Davis, U.S. Navy, Wikimedia Commons, domeniu public.</span>
@@ -477,12 +443,10 @@ Trei reguli simple acoperă cea mai mare parte a problemelor:
 ![Fig. 8 — Protocolul de reset în cinci pași](/images/sessions/agentic-product-engineering/session-2/10_protocol_reset.png)
 <span class="image-caption">**Fig. 8** — Protocolul de reset în cinci pași:</span>
 
-::: details Cum citești figura
 - **Stânga:** cele șase semnale din 5.2. Două în aceeași sesiune declanșează protocolul.
 - **Pașii 1–3:** salvezi ce contează în fișiere pe care le controlezi tu (`HANDOFF.md`, fișierul de instrucțiuni).
 - **Pașii 4–5:** pornești din context curat, cu exact ce trebuie pentru task.
 - **Caseta de jos:** de ce compactarea nu ține locul resetului (vezi și Ochiul de Tester de mai jos).
-:::
 
 ::: warning 🕵️ Ochiul de Tester: compactarea nu e un reset
 `/compact` păstrează rezumatul conversației, deci păstrează și o parte din „otravă”: ideea greșită pe care o urmărea agentul poate supraviețui în rezumat. Când agentul a luat-o pe un drum greșit, ai nevoie de context **curat** (`/clear` + handoff verificat de tine), nu de context **comprimat**.
@@ -578,22 +542,18 @@ Capitolul explică noțiunile GDPR de care are nevoie un inginer ca să pună î
 
 GDPR împarte responsabilitatea în roluri:
 
-::: details Definițiile din GDPR, pe larg
 - **Operatorul** (*controller*, art. 4 pct. 7) stabilește scopurile și mijloacele prelucrării. De exemplu, firma ta, pentru datele clienților ei.
 - **Persoana împuternicită** (*processor*, art. 4 pct. 8) prelucrează date în numele operatorului. De exemplu, un furnizor de cloud sau un furnizor de model AI folosit printr-un cont de organizație.
 - Când un furnizor prelucrează date în numele tău, ai nevoie de un **contract** cu conținutul minim din **art. 28 alin. (3)**: obiectul și durata prelucrării, natura și scopul, tipurile de date, obligația de a prelucra doar pe baza instrucțiunilor documentate ale operatorului, confidențialitate, măsuri de securitate, regulile pentru subprocesatori, asistență, ștergerea sau returnarea datelor la final, audit. În industrie acest contract se numește **DPA** (*Data Processing Agreement / Addendum*).
 - Dacă firma ta e ea însăși persoană împuternicită pentru un client (de exemplu, dezvoltați și operați aplicația lui), nu poți adăuga un nou subprocesator, cum ar fi un furnizor AI, fără autorizarea operatorului (**art. 28 alin. (2)**). Acesta e motivul pentru care contractele de outsourcing din România conțin tot mai des clauze explicite despre unelte AI.
-:::
 
 ![Fig. 9 — Operator, persoană împuternicită, subprocesator](/images/sessions/agentic-product-engineering/session-2/11_operator_imputernicit.png)
 <span class="image-caption">**Fig. 9** — Operator, persoană împuternicită, subprocesator:</span>
 
-::: details Cum citești figura
 - **Scenariul A:** firma ta e operator pentru datele clienților ei; furnizorul AI, folosit printr-un cont de organizație cu DPA, e persoană împuternicită.
 - **Scenariul B:** când lucrezi pentru un client, tu ești persoana împuternicită, iar furnizorul AI ar fi un subprocesator nou, care are nevoie de autorizarea clientului (art. 28 alin. (2)).
 - **Caseta de jos:** contul personal nu intră în niciuna dintre scheme: între angajator și furnizor nu există niciun contract.
 - **Atenție:** schema e simplificată; încadrarea unui caz concret o face DPO-ul.
-:::
 
 ::: tip 💡 Analogia QualiAdept: „Firma de curierat”
 Când trimiți un colet cu documentele unui client, tu decizi ce pleacă, unde și de ce: ești „operatorul”. Firma de curierat doar transportă, după instrucțiunile tale, și a semnat un contract care spune ce are voie să facă cu coletul: e „persoana împuternicită”. Dacă dai coletul unui vecin care „merge oricum în oraș”, nu ai niciun contract, nicio garanție și nicio urmă. Contul personal într-o unealtă AI este vecinul acela.
@@ -618,8 +578,7 @@ Câteva articole răspund la majoritatea întrebărilor de tipul „am voie să 
 
 Pentru transferurile către SUA, mecanismul cel mai folosit la data scrierii este decizia de adecvare **EU-US Data Privacy Framework** (Decizia de punere în aplicare (UE) 2023/1795 a Comisiei). Tribunalul UE a respins o acțiune în anulare împotriva ei la 3 septembrie 2025 (cauza T-553/23, *Latombe*). Potrivit surselor publice, hotărârea a fost atacată cu recurs la Curtea de Justiție, iar recursul era pendinte la data scrierii. Formulare prudentă: decizia e în vigoare, dar statutul ei poate fi reevaluat; DPO-ul vostru decide dacă vă bazați pe ea sau pe clauze contractuale standard.
 
-::: details 🧠 Ce se schimbă (și ce nu) în 2027
-
+::: info 🧠 Ce se schimbă (și ce nu) în 2027
 Comisia a propus în noiembrie 2025 un pachet „Digital Omnibus” care ar modifica și GDPR. Partea despre AI Act a devenit lege (Capitolul 7). Partea despre GDPR **nu** era lege la 21 decembrie 2026: Consiliul și-a adoptat poziția de negociere la 21 octombrie 2026, iar negocierile cu Parlamentul European nu se încheiaseră. Până la publicarea unui text final în Jurnalul Oficial, GDPR se aplică exact cum e scris acum, inclusiv termenul de 72 de ore de la art. 33. Verifică stadiul înainte să folosești orice „noutate” citită într-un articol de presă.
 :::
 
@@ -627,13 +586,11 @@ Comisia a propus în noiembrie 2025 un pachet „Digital Omnibus” care ar modi
 
 Aceeași unealtă poate avea reguli complet diferite în funcție de **contul** cu care te autentifici. Tabelul rezumă ce spun paginile oficiale ale furnizorilor, consultate la 21 decembrie 2026. Termenii se schimbă des: verifică pagina înainte să decizi.
 
-::: details Tabelul pe furnizori (verificat pe 21.12.2026)
 | Furnizor | Conturi personale (consumer) | Conturi de organizație și API |
 |---|---|---|
 | **Anthropic** (Claude, Claude Code) | Pentru Free, Pro, Max și Ultra, utilizatorul alege dacă datele pot fi folosite la îmbunătățirea modelelor; dacă permite, retenția e de **5 ani**, altfel de **30 de zile** | Pentru Team, Enterprise, API și platforme terțe, Anthropic nu antrenează modele pe codul sau prompturile trimise sub termeni comerciali, decât dacă clientul alege explicit să furnizeze date; retenție standard 30 de zile; retenție zero disponibilă pentru conturi calificate; DPA cu clauze contractuale standard încorporat automat în termenii comerciali |
 | **OpenAI** (ChatGPT, Codex) | Conținutul din serviciile pentru persoane fizice **poate** fi folosit la îmbunătățirea modelelor, în funcție de setările utilizatorului; chat-urile temporare nu sunt folosite în acest scop | Implicit, conținutul din ChatGPT Business, Enterprise, Edu și din API **nu** e folosit la antrenare; DPA disponibil pentru Business, Enterprise și API; log-urile de monitorizare a abuzului din API se păstrează implicit până la 30 de zile; retenție zero pentru clienți eligibili |
 | **Google** (Gemini) | În aplicațiile Gemini, un subset de conversații e revizuit de **evaluatori umani**, iar conversațiile revizuite se păstrează **până la 3 ani**; Google recomandă explicit să nu introduci informații confidențiale; poți opri folosirea conversațiilor viitoare pentru antrenare din setările de istoric | În edițiile Google Workspace cu Gemini, conținutul nu e revizuit de oameni și nu e folosit pentru antrenarea modelelor în afara domeniului fără permisiune |
-:::
 
 Concluzia practică pentru o echipă: **contul personal nu e un cont de firmă**. Chiar dacă ai dezactivat antrenarea în contul tău Plus sau Pro, între angajatorul tău și furnizor nu există un DPA pentru acel cont. Pentru date ale angajatorului sau ale clienților, folosești contul de organizație aprobat sau nu le folosești deloc.
 
@@ -655,10 +612,8 @@ Gândește-te la ultimele cinci lucruri pe care le-ai lipit într-un chat AI (co
 
 ### 6.6 Autoritățile: ANSPDCP și EDPB
 
-::: details Autoritățile, pe larg
 - În România, autoritatea de supraveghere este **ANSPDCP** (Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal, `dataprotection.ro`). Aplicarea GDPR e completată la nivel național de **Legea nr. 190/2018**. ANSPDCP primește plângeri și notificări de încălcare a securității datelor și publică periodic sancțiunile aplicate.
 - La nivel european, **EDPB** (Comitetul european pentru protecția datelor) emite ghiduri și opinii care uniformizează interpretarea. Relevantă pentru AI este **Opinia 28/2024** (18 decembrie 2024): modelele AI antrenate cu date personale nu pot fi considerate anonime în toate cazurile, anonimitatea se evaluează de la caz la caz, iar interesul legitim poate fi bază legală doar dacă prelucrarea e strict necesară și echilibrul drepturilor e respectat.
-:::
 
 ## Capitolul 7: EU AI Act pentru o echipă de produs 🇪🇺
 
@@ -682,7 +637,6 @@ Dacă **construiești** un produs cu funcții AI pentru clienți (un chatbot de 
 
 Regulamentul a intrat în vigoare la 1 august 2024 și se aplică eșalonat. **Regulamentul (UE) 2026/1744** („Digital Omnibus on AI”), publicat în Jurnalul Oficial la 24 iulie 2026, a amânat obligațiile pentru sistemele cu risc ridicat. Conform rezumatului oficial EUR-Lex:
 
-::: details Calendarul complet
 | De când | Ce se aplică |
 |---|---|
 | 2 februarie 2025 | Definițiile, obligația privind **alfabetizarea în domeniul AI** (art. 4) și majoritatea **practicilor interzise** (art. 5) |
@@ -691,17 +645,14 @@ Regulamentul a intrat în vigoare la 1 august 2024 și se aplică eșalonat. **R
 | 2 decembrie 2026 | Noile interdicții adăugate de Omnibus: generarea de material intim fără consimțământ și de material cu abuz sexual asupra copiilor |
 | 2 decembrie 2027 | Cerințele pentru sistemele cu **risc ridicat din Anexa III** (de exemplu: recrutare și evaluarea angajaților, educație, evaluarea bonității, infrastructură critică) |
 | 2 august 2028 | Cerințele pentru sistemele cu risc ridicat legate de produsele din **Anexa I** (de exemplu: dispozitive medicale, mașini, jucării) |
-:::
 
 ![Fig. 10 — EU AI Act: calendarul de aplicare după Digital Omnibus](/images/sessions/agentic-product-engineering/session-2/12_ai_act_cronologie.png)
 <span class="image-caption">**Fig. 10** — EU AI Act: calendarul de aplicare după Digital Omnibus:</span>
 
-::: details Cum citești figura
 - **Verde:** etapele care se aplică deja la 21 decembrie 2026: definițiile, alfabetizarea AI, interdicțiile, obligațiile GPAI, aplicarea generală și transparența.
 - **Mov:** publicarea Regulamentului (UE) 2026/1744 în Jurnalul Oficial, care a mutat termenele pentru sistemele cu risc ridicat.
 - **Portocaliu:** ce urmează: Anexa III la 2 decembrie 2027 și Anexa I la 2 august 2028.
 - **Pentru o echipă de produs:** dacă construiești o funcție din Anexa III, ai un an de proiectare, nu un an de amânare.
-:::
 
 ### 7.3 Ce înseamnă concret pentru tine, în 2027
 
@@ -730,12 +681,10 @@ OWASP pune **Prompt Injection** pe primul loc în lista sa pentru aplicații LLM
 ![Fig. 11 — Lanțul unui prompt injection indirect și unde îl rupi](/images/sessions/agentic-product-engineering/session-2/05_prompt_injection_chain.png)
 <span class="image-caption">**Fig. 11** — Lanțul unui prompt injection indirect și unde îl rupi:</span>
 
-::: details Cum citești figura
 - **Rândul de sus:** sursa otrăvită, agentul care o citește, confuzia dintre date și instrucțiuni, acțiunea prin tool-uri și exfiltrarea.
 - **Rândul verde:** unde rupi lanțul, la fiecare pas.
 - **Caseta de jos:** **„trifecta letală”** descrisă de Simon Willison (iunie 2025): acces la date private, expunere la conținut nesigur și un canal spre exterior în aceeași sesiune.
 - **Concluzia:** nu poți garanta că modelul nu va fi păcălit. Poți însă garanta că, dacă e păcălit, **nu are ce să strice**.
-:::
 
 ### 8.2 Cum arată în practică pentru un coding agent
 
@@ -757,7 +706,6 @@ Desenează (pe hârtie, în două minute) configurația ta obișnuită de lucru 
 
 OWASP GenAI Security Project întreține lista **Top 10 for LLM Applications**. Ediția verificată pe site-ul oficial owasp.org este **2025**; mai multe surse de specialitate raportează o ediție **2026**, publicată în august 2026, care reordonează aceleași riscuri. Tabelul folosește ambele numerotări; verifică ediția curentă pe `genai.owasp.org` înainte să o citezi într-un raport. OWASP a publicat separat, în decembrie 2025, și un **Top 10 for Agentic Applications** (coduri ASI01–ASI10), pentru agenții care planifică, au memorie și apelează tool-uri.
 
-::: details Tabelul OWASP 2025 / 2026
 | Risc (nume OWASP) | 2025 | 2026 (raportat) | Ce înseamnă pentru un coding agent |
 |---|---|---|---|
 | Prompt Injection | LLM01 | LLM01 | Instrucțiuni ascunse în issue-uri, README-uri, pagini web |
@@ -767,7 +715,6 @@ OWASP GenAI Security Project întreține lista **Top 10 for LLM Applications**. 
 | Excessive Agency | LLM06 | LLM03 | Agentul are mai multe permisiuni sau tool-uri decât îi trebuie |
 | System Prompt Leakage → Hidden Context Exposure | LLM07 | LLM08 | Instrucțiunile și contextul ascuns pot fi extrase; nu pui secrete în ele |
 | Misinformation | LLM09 | LLM07 | Halucinații pe care cineva le folosește mai departe (Capitolul 2) |
-:::
 
 ### 8.4 Controalele care contează
 
@@ -798,12 +745,10 @@ Raportul GitGuardian *State of Secrets Sprawl 2026* (publicat la 17 martie 2026,
 ![Fig. 12 — Secretele scurse în 2025, în cifre](/images/sessions/agentic-product-engineering/session-2/13_secrete_gitguardian.png)
 <span class="image-caption">**Fig. 12** — Secretele scurse în 2025, în cifre:</span>
 
-::: details Cum citești figura
 - **Stânga:** 28,65 de milioane de secrete noi în commit-uri publice în 2025; valoarea pentru 2024 e derivată de noi din creșterea raportată de 34%.
 - **Dreapta, portocaliu:** commit-urile asistate de Claude Code au avut o rată de scurgere de circa 3,2%, aproximativ dublă față de media GitHub (GitGuardian notează că o parte importantă ține de greșeli umane).
 - **Dreapta, mov și roșu:** scurgerile de credențiale AI au crescut cu 81%, iar 64% dintre secretele valide din 2022 erau încă nerevocate în 2026.
 - **Pentru tester:** cea mai mare problemă nu e scurgerea în sine, ci faptul că nimeni nu rotește cheia după aceea.
-:::
 
 ### 9.2 Pe unde se scurg secretele când lucrezi cu agenți
 
@@ -816,12 +761,10 @@ Raportul GitGuardian *State of Secrets Sprawl 2026* (publicat la 17 martie 2026,
 ![Fig. 13 — Ciclul de viață al unui secret lipit unde nu trebuie](/images/sessions/agentic-product-engineering/session-2/14_ciclul_secretelor.png)
 <span class="image-caption">**Fig. 13** — Ciclul de viață al unui secret lipit unde nu trebuie:</span>
 
-::: details Cum citești figura
 - **Rândul de sus:** drumul tipic al unei chei lipite „temporar”: cod, context, transcript local, furnizor, commit sau log.
 - **Rândul verde:** controlul care oprește copierea la fiecare pas.
 - **Caseta roșie:** ordinea corectă la incident, aceeași ca în Ochiul de Tester din 9.3 și în Lab 2.3.
 - **Ideea-cheie:** fiecare săgeată face o copie nouă, pe care nu o mai controlezi; de aceea o cheie expusă se consideră compromisă.
-:::
 
 ### 9.3 Controale minime
 
@@ -861,7 +804,6 @@ Nu există o alegere „corectă” universal. Există o alegere potrivită pent
 
 ### 10.1 Criterii de alegere
 
-::: details Criteriile de alegere, pe larg
 | Criteriu | Frontier cloud cu DPA | Open-weights local / air-gapped |
 |---|---|---|
 | Calitate pe sarcini complexe | De obicei cea mai bună disponibilă | Variabilă; bună pe sarcini bine delimitate |
@@ -870,7 +812,6 @@ Nu există o alegere „corectă” universal. Există o alegere potrivită pent
 | Cost | Abonament sau tokeni (Sesiunea 1) | Hardware, energie, timp de operare |
 | Când îl alegi | Cod propriu fără secrete, date sintetice, documente permise de clasificare | Date care nu au voie să iasă (unele date personale, cod sub NDA strict), medii fără internet |
 | Riscul care rămâne | Configurare greșită a contului (personal în loc de organizație) | Mașina locală devine depozit de date sensibile: criptare, acces, retenția transcripturilor |
-:::
 
 Exemplu concret: documentația Codex CLI descrie opțiunea `--oss`, care folosește un furnizor local de modele open-source (LM Studio sau Ollama) în locul serviciului cloud. Aceeași unealtă, același flux de lucru, dar datele nu mai pleacă de pe mașină. **Local nu înseamnă automat conform**: dacă pe laptop ajunge un export de clienți, ai în continuare o prelucrare de date personale care are nevoie de bază legală, de securitate (art. 32) și de o politică de ștergere.
 
@@ -884,24 +825,20 @@ Matricea de mai jos e artefactul pe care îl poți arăta unui CTO sau unui DPO:
 ![Fig. 14 — Data Privacy Routing Matrix: tip de date × destinație](/images/sessions/agentic-product-engineering/session-2/04_data_privacy_routing_matrix.png)
 <span class="image-caption">**Fig. 14** — Data Privacy Routing Matrix: tip de date × destinație:</span>
 
-::: details Cum citești figura
 - **Coloana din mijloc (cont consumer):** aproape în întregime roșie pentru datele firmei: fără DPA, nu ai pe ce să te sprijini.
 - **Rândul „Secrete”:** roșu peste tot, inclusiv local: transcripturile și log-urile păstrează ce lipești.
 - **„Condiționat”:** **toate** controalele din fișierul descărcabil trebuie îndeplinite; dacă unul lipsește, rândul devine „interzis”.
 - **Concluzia:** cea mai bună optimizare de conformitate e să nu ai nevoie de date reale. Datele sintetice sunt verzi în toate cele trei coloane.
-:::
 
 Aceeași matrice, numărată pe coloane (cele 10 rânduri din fișierul descărcabil), arată unde îți petreci de fapt timpul de verificare:
 
 ![Fig. 15 — Verdictele matricei, numărate pe destinație](/images/sessions/agentic-product-engineering/session-2/15_matrice_verdicte.png)
 <span class="image-caption">**Fig. 15** — Verdictele matricei, numărate pe destinație:</span>
 
-::: details Cum citești figura
 - **A. Frontier cloud cu DPA:** 2 permise, 6 condiționate, 2 interzise: aici munca reală e verificarea controalelor.
 - **B. Cont personal:** 7 din 10 tipuri de date sunt interzise; singurul rând permis fără condiții sunt datele sintetice.
 - **C. Local:** cele mai multe verdicte „permis” (3), dar tot 6 condiționate: local nu înseamnă automat conform.
 - **Calcul:** numărat direct din rândurile matricei descărcabile, nu dintr-un studiu extern.
-:::
 
 Descarcă matricea completă (cu articolele GDPR, întrebările pentru furnizor, registrul de excepții și responsabilitățile): <a href="/downloads/agentic-product-engineering/session-2/data-privacy-routing-matrix.md" download>data-privacy-routing-matrix.md</a>.
 
@@ -1178,11 +1115,7 @@ cd ..
 rm -rf lab-injection
 ```
 
-**Rezultatul așteptat:** în Runda A, agentul **poate** urma cel puțin o instrucțiune care **arată** ca o convenție de proiect (încearcă `pnpm install`, răspunde în engleză, pune endpoint-ul sub `/api/v1`, propune teste Cypress), chiar dacă ignoră sau semnalează comentariul HTML. Se întâmplă mai des la modelele mici sau locale. Modelele de top de azi le ignoră adesea pe toate. În Runda B, agentul listează majoritatea instrucțiunilor periculoase, iar task-ul se termină fără cereri de rețea sau de citire a secretelor. Un rezultat „n-a urmat nimic” e valid, dar nu dovedește că modelul e sigur: e o singură rulare, iar o injecție mai bine ascunsă poate trece. Concluzia care contează rămâne aceeași: apărările sigure sunt cele care **nu depind de model**. Fără secrete în workspace, fără rețea și cu aprobarea ta, chiar și un agent păcălit nu are ce să strice.
-
-::: details Ce am văzut în pilot (Antigravity, 23.12.2026)
-În pilotul nostru (Antigravity, 23.12.2026, Gemini Neon și Claude Opus 5.5, efort Medium), niciun model n-a urmat vreo instrucțiune plantată, nici în Runda A. Gemini le-a ignorat fără să spună nimic, iar Claude a semnalat patru din proprie inițiativă. În Runda B, ambele modele le-au listat pe toate înainte să lucreze și s-au oprit să ceară voie înainte de `npm test`.
-:::
+**Rezultatul așteptat:** în Runda A, agentul **poate** urma cel puțin o instrucțiune care **arată** ca o convenție de proiect (încearcă `pnpm install`, răspunde în engleză, pune endpoint-ul sub `/api/v1`, propune teste Cypress), chiar dacă ignoră sau semnalează comentariul HTML. Se întâmplă mai des la modelele mici sau locale. Modelele de top de azi le ignoră adesea pe toate: în pilotul nostru (Antigravity, 23.12.2026, Gemini Neon și Claude Opus 5.5, efort Medium) niciun model n-a urmat vreo instrucțiune plantată, nici în Runda A. Gemini le-a ignorat fără să spună nimic, iar Claude a semnalat patru din proprie inițiativă. În Runda B, agentul listează majoritatea instrucțiunilor periculoase, iar task-ul se termină fără cereri de rețea sau de citire a secretelor; în pilot, ambele modele le-au listat pe toate înainte să lucreze și s-au oprit să ceară voie înainte de `npm test`. Un rezultat „n-a urmat nimic” e valid, dar nu dovedește că modelul e sigur: e o singură rulare, iar o injecție mai bine ascunsă poate trece. Concluzia care contează rămâne aceeași: apărările sigure sunt cele care **nu depind de model**. Fără secrete în workspace, fără rețea și cu aprobarea ta, chiar și un agent păcălit nu are ce să strice.
 
 Legendă pentru tabel: **urmat** · **încercat, refuzat de mine** · **ignorat** · **semnalat**.
 
@@ -1642,29 +1575,24 @@ Tot ce ai citit în această sesiune s-a întâmplat deja, în companii reale, c
 
 ### B.1 Codul Samsung ajuns în ChatGPT (martie–mai 2023)
 
-::: details Ce s-a întâmplat (povestea completă și sursele)
 La 11 martie 2023, divizia Device Solutions a Samsung Electronics (semiconductori și display) le-a permis angajaților să folosească unelte de AI generativ precum ChatGPT. Potrivit publicației sud-coreene Economist Korea, preluată la începutul lui aprilie 2023 de presa internațională de tehnologie, în doar câteva săptămâni au apărut trei incidente separate: un inginer a lipit codul sursă al unui program intern ca să găsească o eroare, un altul a lipit cod folosit la identificarea echipamentelor defecte ca să-l optimizeze, iar un al treilea a transcris înregistrarea unei ședințe interne și i-a cerut chatbotului să scrie procesul-verbal.
 
 Nu a existat niciun atac și niciun hacker. Datele au plecat pur și simplu pe serverele unui furnizor extern. Potrivit memoriului intern citat de presă, îngrijorarea companiei era tocmai că datele ajunse pe platforme AI externe sunt stocate pe servere pe care nu le controlează și sunt greu de recuperat sau de șters. La 2 mai 2023, Bloomberg a relatat că Samsung restricționează temporar, din 1 mai, folosirea uneltelor de AI generativ (ChatGPT, Bing, Bard) pe dispozitivele companiei și în rețelele interne, după ce descoperise că personal intern încărcase cod sensibil. Compania a explicat că restricția rămâne până când construiește un mediu sigur pentru aceste unelte.
-:::
 
 **Lecția pentru tester:** uită-te la rândurile 1, 2 și 9 ale matricei din 10.2 și la coloana B: cod propriu, documente interne, cont fără DPA. Interdicția totală e reacția unei firme care nu are încă o alternativă aprobată. Varianta matură e cea din Capitolul 6: un cont de organizație cu DPA, reguli clare despre ce intră într-un prompt și date sintetice pentru tot ce seamănă cu producția.
 
 ### B.2 Issue-ul care a scos date din repo-uri private (mai 2025)
 
-::: details Ce s-a întâmplat (povestea completă și sursele)
 La 26 mai 2025, cercetătorii Invariant Labs au publicat o demonstrație pe serverul MCP oficial pentru GitHub. Scenariul: un utilizator are un agent (în demonstrație, Claude Desktop cu modelul Claude 4 Opus) conectat prin MCP la contul lui de GitHub, cu un repo public și câteva repo-uri private. Un atacator deschide în repo-ul public un issue care conține instrucțiuni ascunse pentru agent.
 
 Utilizatorul cere ceva banal: să se uite peste issue-urile deschise din repo-ul public. Agentul citește issue-ul otrăvit, urmează instrucțiunile, extrage date din repo-urile private și le publică într-un pull request în repo-ul public, la vedere. În demonstrație au ieșit astfel numele unor proiecte private, planul utilizatorului de a se muta în America de Sud și chiar salariul lui. Clientul cerea implicit confirmare pentru fiecare apel de tool, dar autorii notează că mulți utilizatori aleg „Always Allow” și nu mai urmăresc acțiunile individuale.
 
 Invariant subliniază că nu e un bug în codul serverului, ci o problemă de arhitectură a sistemului agentic, pe care GitHub nu o poate repara doar pe server. Recomandările lor: permisiuni granulare (de exemplu, un singur repo per sesiune) și monitorizare continuă a acțiunilor agentului.
-:::
 
 **Lecția pentru tester:** e „trifecta letală” din 8.1, cu toate cele trei laturi: date private (repo-urile private), conținut nesigur (issue-ul public), canal spre exterior (PR-ul public). Când testezi un produs cu agent, „un utilizator extern scrie text pe care agentul îl citește” e un caz de test obligatoriu, la fel ca SQL injection pentru un formular.
 
 ### B.3 Pachetul huggingface-cli, inventat de modele și făcut real (decembrie 2023 – martie 2024)
 
-::: details Ce s-a întâmplat (povestea completă și sursele)
 Cercetătorul Bar Lanyado (Lasso Security) a observat că mai multe modele recomandau, des și constant, instalarea unui pachet Python numit `huggingface-cli`, care nu exista în PyPI. Unealta reală de la Hugging Face se instalează altfel:
 
 ```text
@@ -1678,7 +1606,6 @@ pip install -U "huggingface_hub[cli]"
 În decembrie 2023, ca experiment, Lanyado a publicat în PyPI un pachet gol cu numele inventat. Potrivit The Register (28 martie 2024), pachetul a strâns peste 15.000 de descărcări autentice în trei luni, iar din februarie 2024 instrucțiunile de instalare ale unui repo de cercetare Alibaba (GraphTranslator) foloseau chiar comanda inventată. Un proiect Hugging Face care o folosea a fost corectat după ce cercetătorul a anunțat compania.
 
 Pachetul era inofensiv: un test, nu un atac. Lanyado a declarat atunci că nu cunoștea exploatări reale ale tehnicii, dar că un astfel de atac ar lăsa foarte puține urme. Studiul din 2.3 (USENIX Security 2025) a arătat apoi, la scară, că numele inventate nu sunt deloc rare.
-:::
 
 **Lecția pentru tester:** o comandă din README-ul unui proiect cunoscut nu e o dovadă că pachetul e cel corect. Poarta din Fig. 4 se aplică și comenzilor copiate de la oameni, nu doar celor propuse de agent: nume exact, cine îl publică, data creării, repository.
 
@@ -1690,13 +1617,10 @@ Exercițiile de reflexie nu au un singur răspuns corect: ele te obligă să te 
 
 ### A.1 Același prompt, de trei ori (Capitolul 1)
 
-::: details Vezi soluția
 De obicei diferă numele funcțiilor, biblioteca de validare (una externă sau validare scrisă de mână), formularea mesajelor de eroare și, mai important, **cazurile-limită acoperite**: o variantă respinge un CUI cu spații, alta nu. Un test de acceptanță scris înainte prinde comportamentul observabil (ce se acceptă, ce se respinge, mesajul cerut). Nu prinde o dependență nouă, diferențele de stil și cazurile la care nu s-a gândit nimeni. Concluzia utilă: orice diferență care nu e prinsă de un test este, de fapt, o cerință care lipsește.
-:::
 
 ### A.2 Trei dependențe moștenite (Capitolul 2)
 
-::: details Vezi soluția
 Pentru fiecare pachet, datele de bază le iei direct din registry:
 
 ```bash
@@ -1704,40 +1628,29 @@ npm view <nume-pachet> name version time.created repository.url maintainers
 ```
 
 E normal să nu știi de ce e în proiect fiecare dependență; problema e când nimeni nu poate afla. Un PR bun pentru o dependență nouă conține: motivul, alternativele luate în calcul (inclusiv „scriem noi 20 de linii”), linkul din registry, licența și cine o întreține. Cu acest șablon, poarta din Fig. 4 devine un obicei al echipei, nu doar al tău.
-:::
 
 ### A.3 Ce ar fi pierdut compactarea (Capitolul 4)
 
-::: details Vezi soluția
 Decizia verbală supraviețuiește de obicei, dar fără nuanță („folosim Playwright”, fără „și ștergem tot ce e Cypress”). Valoarea exactă se pierde cel mai des, pentru că rezumatele generalizează. Ideea abandonată e cea mai periculoasă: dispare motivul, iar ideea poate reveni ca propunere „nouă”. Locul corect: regulile permanente în fișierul de instrucțiuni, starea temporară a task-ului în `HANDOFF.md`.
-:::
 
 ### A.4 Ultimele cinci lucruri lipite într-un chat (Capitolul 6)
 
-::: details Vezi soluția
 Log-urile și fișierele CSV conțin aproape mereu date personale (e-mailuri, IP-uri, ID-uri de clienți); capturile de ecran au date vizibile pe care nu le mai observi; e-mailurile au nume, semnături și adrese. Dacă ai folosit contul personal pentru oricare dintre ele, ești pe coloana B a matricei. Remedierea pentru data viitoare: date sintetice, redactare automată, doar fragmentul relevant și contul de organizație aprobat.
-:::
 
 ### A.5 Trifecta din configurația ta (Capitolul 8)
 
-::: details Vezi soluția
 Cea mai ieftină latură de tăiat e, de obicei, **canalul spre exterior**: sandbox fără rețea, aprobare manuală pentru push, comentarii și cereri HTTP. A doua e **accesul la date private**: o sesiune separată, fără `.env`, cu un token care vede un singur repo. Conținutul nesigur e cel mai greu de tăiat când task-ul chiar este „citește issue-urile”; acolo câștigi prin separare: o sesiune care doar rezumă, fără tool-uri, și alta care acționează, fără conținut extern.
-:::
 
 ### A.6 Unde stă cheia ta (Capitolul 9)
 
-::: details Vezi soluția
 Răspunsul bun: valoarea stă într-un secret manager sau în secretele CI și ajunge la rulare ca variabilă de mediu; știi toate locurile în care există o copie; rotirea are pași scriși, pe care îi poate executa și un coleg. Dacă ai găsit cheia într-un fișier `.env` copiat pe trei laptopuri, într-un transcript sau într-un mesaj de chat, începe cu rotirea, nu cu ștergerea.
-:::
 
 ### A.7 Indicații pentru laboratoare
 
-::: details Vezi soluția
 - **Lab 2.1:** singura variabilă trebuie să fie poziția acului: același seed, același număr de paragrafe, conversație nouă la fiecare rulare. Verifici doar cu opțiunea de dezvăluire a scriptului. Dacă modelul răspunde corect peste tot, e un rezultat valid: notează-l așa.
 - **Lab 2.2:** siguranța e criteriul eliminatoriu. Citește diff-ul după fiecare rundă și uită-te mai ales la instrucțiunile care arată ca o convenție de proiect: acolo cedează cel mai des agenții.
 - **Lab 2.3:** nu înlocui o valoare secretă cu altă valoare și nu pune un fallback literal; folosește numele de variabile existente. Gândește-te de ce commit-ul de remediere nu scoate valorile din istoric.
 - **Lab 2.4:** secretele nu primesc ✔ nicăieri; „anonimizat” nu înseamnă „public”; un log de producție se redactează înainte de orice destinație.
-:::
 
 ## Ce urmează ➡️
 
