@@ -5,6 +5,7 @@
  * account by cloudProgressSync.mjs) and one more browser-only value: the last lesson page opened.
  *  - courseLessonCount(): the same count as the lesson bar (CoursePageHeader.vue).
  *  - pickContinueTarget(): where "Continuă să înveți / Continue learning" leads.
+ *  - courseStartTarget(): where a syllabus page's "Continuă cursul / Continue the course" button leads (L-21).
  *  - afterLoginMessage(): the one-time message after Kinde sends the visitor back.
  * No personal data: lesson paths only, never sent anywhere by this file.
  */
@@ -107,6 +108,82 @@ export function nextLessonKey(course, completed = {}, lastKey = null) {
     if (!completed[key]) return key
   }
   return null
+}
+
+/** Pages of a course that are not lessons: never marked done, never a place to continue from. */
+const NOT_A_LESSON_RE = /\/(syllabus|istqb-simulator|certification|schedule)$/
+
+function isCourseLessonKey(key, course) {
+  return typeof key === 'string' && key.startsWith('/sessions/') && key.includes(`/${course.slug}/`) && !NOT_A_LESSON_RE.test(key)
+}
+
+/**
+ * L-21 (1 Jan 2027): the lesson pages of a course in reading order, from the site sidebar of the page's
+ * language (useData().theme.sidebar). The sidebar lists only published pages, so the syllabus button never
+ * points past them (Embedded & HIL lists 32 of its 41 sessions; the Kit has session-3-lite and premium pages).
+ * Returns [] when there is no sidebar (component tests mock useData without it).
+ */
+export function sidebarLessonKeys(sidebar, course, isEn = false) {
+  if (!course || !sidebar || typeof sidebar !== 'object') return []
+  const base = String((isEn ? course.syllabusEn : course.syllabusRo) || '').replace(/[^/]*$/, '')
+  const groups = Array.isArray(sidebar) ? sidebar : sidebar[base]
+  const out = []
+  const walk = (items) => {
+    if (!Array.isArray(items)) return
+    for (const item of items) {
+      if (!item || typeof item !== 'object') continue
+      if (typeof item.link === 'string') {
+        const key = lessonKeyFromPath(item.link)
+        if (isCourseLessonKey(key, course) && !out.includes(key)) out.push(key)
+      }
+      walk(item.items)
+    }
+  }
+  walk(groups)
+  return out
+}
+
+/**
+ * L-21 (1 Jan 2027): where the syllabus button of THIS course leads, from the progress saved in this browser
+ * (cloud sync writes the same keys; progress synced from another device comes without a last lesson).
+ * Returns null when nothing is saved for this course: the page keeps its built link (lesson 1) and "Începe".
+ *  1. The last lesson opened, if it belongs to this course and is not done.
+ *  2. Else the first unfinished lesson up to the furthest one reached (done or opened).
+ *  3. All of those done: the next published lesson after the furthest; after the last published one, that one.
+ * `lessons`: the course's lessons in order (sidebarLessonKeys). Without them, numbered sessions only
+ * (nextLessonKey), and never a lesson after the furthest reached, which may not exist.
+ */
+export function courseStartTarget({ course, completed = {}, lastKey = null, isEn = false, lessons = [] } = {}) {
+  if (!course) return null
+  const map = completed && typeof completed === 'object' ? completed : {}
+  const done = Object.keys(map).filter((k) => map[k] && isCourseLessonKey(k, course))
+  const last = isCourseLessonKey(lastKey, course) ? lastKey : null
+  if (!done.length && !last) return null
+  const lang = isEn ? 'en' : 'ro'
+  const to = (key, reason) => ({ key, reason, href: `/${lang}${key}` })
+  if (last && !map[last]) return to(last, 'last')
+
+  const list = (Array.isArray(lessons) ? lessons : []).filter((k) => isCourseLessonKey(k, course))
+  let furthest = -1
+  for (const k of [...done, last]) {
+    const i = k ? list.indexOf(k) : -1
+    if (i > furthest) furthest = i
+  }
+  if (furthest >= 0) {
+    for (let i = 0; i <= furthest; i++) if (!map[list[i]]) return to(list[i], 'unfinished')
+    if (furthest + 1 < list.length) return to(list[furthest + 1], 'next')
+    return to(list[furthest], 'finished')
+  }
+
+  const next = nextLessonKey(course, map, last)
+  if (next) return to(next, 'unfinished')
+  let far = null
+  for (const k of [...done, last]) {
+    const n = sessionNumber(k)
+    if (n && (!far || n > sessionNumber(far))) far = k
+  }
+  if (far) return to(far, 'furthest')
+  return { key: null, reason: 'first', href: isEn ? course.firstLessonEn : course.firstLessonRo }
 }
 
 /** Romanian counts from 20 up take "de": "3 lecții", "20 de lecții", "101 lecții". */

@@ -15,7 +15,9 @@ import {
   roCount,
   courseProgressText,
   pickContinueTarget,
-  afterLoginMessage
+  afterLoginMessage,
+  sidebarLessonKeys,
+  courseStartTarget
 } from '../../.vitepress/theme/learnerProgress.mjs'
 
 const course = (slug) => COURSES_CATALOG.find((c) => c.slug === slug)
@@ -152,5 +154,85 @@ describe('P2-3 message after Kinde sends the visitor back', () => {
     expect(afterLoginMessage({ isEn: true, keptLessons: 1 })).toBe('We kept the lesson you finished on this device in your account.')
     expect(afterLoginMessage({ keptLessons: 0 })).toBeNull()
     expect(afterLoginMessage({})).toBeNull()
+  })
+})
+
+// L-21 (1 Jan 2027): the syllabus "Continuă cursul / Continue the course" button opened session 1 for everyone
+describe('L-21 syllabus button: where "Continue the course" leads', () => {
+  const HIL = '/sessions/embedded-hil/'
+  const hil = course('embedded-hil')
+  const kit = course('agentic-product-engineering')
+  const KIT = '/sessions/agentic-product-engineering/'
+  const KIT_PRO = '/sessions/premium/agentic-product-engineering/'
+  // what the sidebar publishes: Embedded & HIL has 32 of its 41 sessions
+  const hilLessons = Array.from({ length: 32 }, (_, i) => `${HIL}session-${i + 1}`)
+  const kitLessons = [`${KIT}session-1`, `${KIT}session-2`, `${KIT}session-3-lite`, `${KIT_PRO}session-3`, `${KIT_PRO}session-3-2`, `${KIT_PRO}session-4`]
+  const hilDone = (...nums) => Object.fromEntries(nums.map((n) => [`${HIL}session-${n}`, true]))
+  const upTo = (n) => hilDone(...Array.from({ length: n }, (_, i) => i + 1))
+  const target = (opts) => courseStartTarget({ course: hil, lessons: hilLessons, ...opts })
+
+  it('nothing saved for this course: null, so the page keeps session 1 and "Începe Sesiunea 1"', () => {
+    expect(target({ completed: {}, lastKey: null })).toBeNull()
+    // progress in another course does not count
+    expect(target({ completed: done(1, 2, 3), lastKey: `${MQ}session-4` })).toBeNull()
+    expect(courseStartTarget({ course: null, completed: upTo(3) })).toBeNull()
+  })
+
+  it('George\'s case: 8 of 41 done, synced from another device (no last lesson): session 9, not session 1', () => {
+    expect(target({ completed: upTo(8) })).toMatchObject({ href: '/ro/sessions/embedded-hil/session-9', reason: 'next' })
+    expect(target({ completed: upTo(8), isEn: true }).href).toBe('/en/sessions/embedded-hil/session-9')
+  })
+
+  it('the last lesson opened, while it is not done', () => {
+    expect(target({ completed: upTo(8), lastKey: `${HIL}session-12` })).toMatchObject({ href: '/ro/sessions/embedded-hil/session-12', reason: 'last' })
+    expect(target({ completed: {}, lastKey: `${HIL}session-3` }).href).toBe('/ro/sessions/embedded-hil/session-3')
+  })
+
+  it('last lesson done: the first unfinished lesson up to the furthest one reached', () => {
+    expect(target({ completed: hilDone(1, 2, 4, 5), lastKey: `${HIL}session-5` })).toMatchObject({ href: '/ro/sessions/embedded-hil/session-3', reason: 'unfinished' })
+    // the furthest reached counts the last lesson too (opened, then marked done elsewhere)
+    expect(target({ completed: { ...upTo(6), [`${HIL}session-9`]: true }, lastKey: `${HIL}session-9` }).href).toBe('/ro/sessions/embedded-hil/session-7')
+  })
+
+  it('every published lesson done: the last published one, never session 33 (not written yet)', () => {
+    expect(target({ completed: upTo(32) })).toMatchObject({ href: '/ro/sessions/embedded-hil/session-32', reason: 'finished' })
+    expect(target({ completed: upTo(32), lastKey: `${HIL}session-32` }).href).toBe('/ro/sessions/embedded-hil/session-32')
+  })
+
+  it('the Kit follows its own lesson pages (session-3-lite, then the PRO modules)', () => {
+    const k = (opts) => courseStartTarget({ course: kit, lessons: kitLessons, ...opts })
+    expect(k({ completed: {} })).toBeNull()
+    expect(k({ completed: { [`${KIT}session-1`]: true } }).href).toBe('/ro/sessions/agentic-product-engineering/session-2')
+    expect(k({ completed: { [`${KIT}session-1`]: true, [`${KIT}session-2`]: true }, isEn: true }).href).toBe('/en/sessions/agentic-product-engineering/session-3-lite')
+    expect(k({ completed: { [`${KIT}session-1`]: true, [`${KIT}session-2`]: true, [`${KIT}session-3-lite`]: true } }).href).toBe('/ro/sessions/premium/agentic-product-engineering/session-3')
+    expect(k({ completed: { [`${KIT}session-1`]: true }, lastKey: `${KIT_PRO}session-4` }).href).toBe('/ro/sessions/premium/agentic-product-engineering/session-4')
+    expect(k({ completed: { [`${KIT}session-3-lite`]: true } }).href).toBe('/ro/sessions/agentic-product-engineering/session-1')
+  })
+
+  it('without the sidebar: numbered sessions only, never past the furthest reached', () => {
+    const bare = (opts) => courseStartTarget({ course: hil, ...opts })
+    expect(bare({ completed: hilDone(1, 3) }).href).toBe('/ro/sessions/embedded-hil/session-2')
+    expect(bare({ completed: upTo(8) })).toMatchObject({ href: '/ro/sessions/embedded-hil/session-8', reason: 'furthest' })
+    const mq = courseStartTarget({ course: course('masterclass-qa-manual'), completed: { [`${MQ}final-project`]: true } })
+    expect(mq).toMatchObject({ href: '/ro/sessions/masterclass-qa-manual/session-1', reason: 'first' })
+  })
+
+  it('reads the course\'s lessons from the sidebar of the page language, in order, lessons only', () => {
+    const sidebar = {
+      '/ro/sessions/masterclass-qa-manual/': [
+        { text: 'Introducere', items: [{ link: '/ro/sessions/masterclass-qa-manual/syllabus' }, { link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' }] },
+        { text: 'M1', items: [{ link: '/ro/sessions/masterclass-qa-manual/session-1' }, { link: '/ro/sessions/masterclass-qa-manual/session-1-2' }, { link: '/ro/sessions/masterclass-qa-manual/session-2' }] },
+        { text: 'M5', items: [{ link: '/ro/sessions/masterclass-qa-manual/istqb-simulator' }, { link: '/ro/sessions/masterclass-qa-manual/final-project' }] }
+      ],
+      '/ro/sessions/embedded-hil/': [{ text: 'M0', items: [{ link: '/ro/sessions/embedded-hil/session-1' }] }]
+    }
+    const mq = course('masterclass-qa-manual')
+    expect(sidebarLessonKeys(sidebar, mq)).toEqual([`${MQ}session-1`, `${MQ}session-1-2`, `${MQ}session-2`, `${MQ}final-project`])
+    expect(sidebarLessonKeys(sidebar, mq, true)).toEqual([])
+    expect(sidebarLessonKeys(null, mq)).toEqual([])
+    expect(sidebarLessonKeys(sidebar, null)).toEqual([])
+    // Masterclass: session 1.2 sits between 1 and 2
+    const t = courseStartTarget({ course: mq, completed: done(1, 2), lessons: sidebarLessonKeys(sidebar, mq) })
+    expect(t.href).toBe('/ro/sessions/masterclass-qa-manual/session-1-2')
   })
 })

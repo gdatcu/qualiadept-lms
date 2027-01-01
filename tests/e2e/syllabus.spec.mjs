@@ -397,5 +397,59 @@ test.describe('Course Syllabus & PDF Link E2E Tests', () => {
     })
 })
 
+// L-21 (1 Jan 2027, live bug): with 8 of 41 Embedded & HIL lessons done, "Continuă cursul" opened session 1.
+// The button must follow the progress saved in this browser (the same keys cloud sync writes) for THIS course.
+test.describe('Syllabus course-start button follows saved progress (L-21)', () => {
+    const LESSONS = 'qualiadept_completed_lessons_v1'
+    const LAST = 'qualiadept_last_lesson_v1'
+    const hilDone = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`/sessions/embedded-hil/session-${i + 1}`, true]))
 
+    async function seed(page, completed, last = null) {
+        await page.addInitScript(([lessonsKey, lastKey, c, l]) => {
+            localStorage.setItem(lessonsKey, JSON.stringify(c))
+            if (l) localStorage.setItem(lastKey, l)
+        }, [LESSONS, LAST, completed, last])
+    }
 
+    async function openSyllabus(page, url) {
+        await page.goto(url)
+        // mounted: the header adds html.qa-syllabus on mount, then the link follows the saved progress
+        await expect(page.locator('html.qa-syllabus')).toHaveCount(1, { timeout: 20000 })
+        return page.getByTestId('course-start')
+    }
+
+    test('guest with nothing saved: "Începe Sesiunea 1" opens session 1', async ({ page }) => {
+        const start = await openSyllabus(page, '/ro/sessions/embedded-hil/syllabus')
+        await expect(start).toHaveText('Începe Sesiunea 1')
+        await expect(start).toHaveAttribute('href', '/ro/sessions/embedded-hil/session-1')
+    })
+
+    test('8 lessons done, no last lesson (synced from another device): opens session 9', async ({ page }) => {
+        await seed(page, hilDone(8))
+        const start = await openSyllabus(page, '/ro/sessions/embedded-hil/syllabus')
+        await expect(start).toHaveText('Continuă cursul')
+        await expect(start).toHaveAttribute('href', '/ro/sessions/embedded-hil/session-9')
+        await start.click()
+        await expect(page).toHaveURL(/\/ro\/sessions\/embedded-hil\/session-9(\.html)?$/)
+    })
+
+    test('English: the last lesson opened and not done comes first', async ({ page }) => {
+        await seed(page, hilDone(8), '/sessions/embedded-hil/session-12')
+        const start = await openSyllabus(page, '/en/sessions/embedded-hil/syllabus')
+        await expect(start).toHaveText('Continue the course')
+        await expect(start).toHaveAttribute('href', '/en/sessions/embedded-hil/session-12')
+    })
+
+    test('every published lesson done: the last published one, never a session not written yet', async ({ page }) => {
+        await seed(page, hilDone(32))
+        const start = await openSyllabus(page, '/ro/sessions/embedded-hil/syllabus')
+        await expect(start).toHaveAttribute('href', '/ro/sessions/embedded-hil/session-32')
+    })
+
+    test('Agentic Kit: "Continuă kit-ul" opens the next kit lesson', async ({ page }) => {
+        await seed(page, { '/sessions/agentic-product-engineering/session-1': true, '/sessions/agentic-product-engineering/session-2': true })
+        const start = await openSyllabus(page, '/ro/sessions/agentic-product-engineering/syllabus')
+        await expect(start).toHaveText('Continuă kit-ul')
+        await expect(start).toHaveAttribute('href', '/ro/sessions/agentic-product-engineering/session-3-lite')
+    })
+})
