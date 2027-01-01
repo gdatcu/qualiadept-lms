@@ -50,6 +50,12 @@ Pentru această sesiune, aplicația de la `https://tasktracker.qualiadept.eu` a 
 | 1:45–2:10 | Dialoguri native: alerta offline, bug-ul TT-61, confirm și prompt | 5.1–5.3 |
 | 2:10–2:30 | Prezentarea temei (Modulul 12, evaluare în două etape) și întrebări | 6 |
 
+<div class="qa-play-hide">
+
+🎓 Tema acestei sesiuni e verificată automat pe QualiAdept Certify (te conectezi cu GitHub): [deschide tema](https://certify.qualiadept.eu/ro/assignment/a3ff8b75-3a44-4153-91dd-41a65ff1c175).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-12" />

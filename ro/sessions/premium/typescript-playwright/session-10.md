@@ -42,6 +42,12 @@ Sesiunea live durează 2 ore și 30 de minute, iar materialul conține mai mult 
 | 1:50–2:15 | Playwright Inspector: `--debug`, Pick Locator, `page.pause()`, depanarea unui test stricat | 5.2–5.5, 5.7 |
 | 2:15–2:30 | Prezentarea temei (Modulul 10) și întrebări | 6 |
 
+<div class="qa-play-hide">
+
+🎓 Tema acestei sesiuni e verificată automat pe QualiAdept Certify (te conectezi cu GitHub): [deschide tema](https://certify.qualiadept.eu/ro/assignment/51d8683a-7ef6-4e03-bb70-7b4a1ecda368).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-10" />

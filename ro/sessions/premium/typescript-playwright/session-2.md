@@ -23,6 +23,12 @@ Mai jos regăsești prezentarea PowerPoint interactivă aferentă acestei sesiun
 
 <LessonEmbed src="https://docs.google.com/presentation/d/e/2PACX-1vQN1ShMk5SHdYpCeaflhV82kmNmivPDUEvusR0qbIW5eTG9D3Ae1LBv9OUhQnuLqLCJssgxkswuijMc/pubembed?start=false&loop=false&delayms=3000" /> 
 
+<div class="qa-play-hide">
+
+🎓 Tema acestei sesiuni e verificată automat pe QualiAdept Certify (te conectezi cu GitHub): [deschide tema](https://certify.qualiadept.eu/ro/assignment/60909da0-7fdc-47e2-aed0-1438adf94020).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-2" />

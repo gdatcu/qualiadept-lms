@@ -42,6 +42,12 @@ The live session lasts 2 hours and 30 minutes, and the material contains more th
 | 1:55–2:15 | Refactoring the M10 suite and the Zero Fragile Selectors Policy | 5.2–5.3, 5.6 |
 | 2:15–2:30 | Homework presentation (Module 11, two-stage evaluation) and questions | 6 |
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/746fd05f-eaf7-43e8-beec-c7720a2f0330).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-11" />

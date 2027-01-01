@@ -21,6 +21,12 @@ Below you will find the full recording of the live session. You can follow along
 The complete course material is available for viewing and download in PDF format using the button above.
 :::
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/d3cc23c2-49cf-4718-9bfa-69621c14ac73).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-5" />

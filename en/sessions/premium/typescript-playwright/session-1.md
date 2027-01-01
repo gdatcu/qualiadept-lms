@@ -21,6 +21,12 @@ Below you will find the full recording of the live session. You can follow along
 The PowerPoint presentation for this session is not yet available in English and is currently in preparation.
 :::
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/7f58e872-7c7e-4fcc-9d37-cb2801e213eb).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-1" />
