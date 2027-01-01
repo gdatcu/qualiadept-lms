@@ -492,6 +492,7 @@ export default defineConfig({
               text: 'Modulele PRO',
               items: [
                 { text: "Modulul 3 PRO · Sesiunea 3.1: Harness-ul complet pe toate uneltele 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Modulul 3 PRO · Sesiunea 3.2: Spec-Driven Development și 5 Skills 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-3-2' },
                 { text: "Modulul 4: Controlul calității la viteză 5x — Adversarial Review & PR Risk Classifier 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-4' },
                 { text: "Modulul 5: Vibe Fixing, Sandbox pentru non-tehnici & Migrări „la firul ierbii” 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-5' },
                 { text: "Modulul 6: Pod-ul de 3, Coherence Engineering & Human Skills 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-6' },
@@ -516,6 +517,7 @@ export default defineConfig({
               text: 'Modulele PRO',
               items: [
                 { text: "Modulul 3 PRO · Sesiunea 3.1: Harness-ul complet pe toate uneltele 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Modulul 3 PRO · Sesiunea 3.2: Spec-Driven Development și 5 Skills 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-3-2' },
                 { text: "Modulul 4: Controlul calității la viteză 5x — Adversarial Review & PR Risk Classifier 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-4' },
                 { text: "Modulul 5: Vibe Fixing, Sandbox pentru non-tehnici & Migrări „la firul ierbii” 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-5' },
                 { text: "Modulul 6: Pod-ul de 3, Coherence Engineering & Human Skills 🔒", link: '/ro/sessions/premium/agentic-product-engineering/session-6' },
@@ -944,6 +946,7 @@ export default defineConfig({
               text: 'PRO modules',
               items: [
                 { text: "Module 3 PRO · Session 3.1: The Full Harness Across Every Tool 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Module 3 PRO · Session 3.2: Spec-Driven Development and 5 Skills 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-3-2' },
                 { text: "Module 4: Quality Control at 5x Speed — Adversarial Review & PR Risk Classifier 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-4' },
                 { text: "Module 5: Vibe Fixing, Sandboxes for Non-Technical Teams & Ground-Level Migrations 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-5' },
                 { text: "Module 6: The Pod of 3, Coherence Engineering & Human Skills 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-6' },
@@ -968,6 +971,7 @@ export default defineConfig({
               text: 'PRO modules',
               items: [
                 { text: "Module 3 PRO · Session 3.1: The Full Harness Across Every Tool 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-3' },
+                { text: "Module 3 PRO · Session 3.2: Spec-Driven Development and 5 Skills 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-3-2' },
                 { text: "Module 4: Quality Control at 5x Speed — Adversarial Review & PR Risk Classifier 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-4' },
                 { text: "Module 5: Vibe Fixing, Sandboxes for Non-Technical Teams & Ground-Level Migrations 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-5' },
                 { text: "Module 6: The Pod of 3, Coherence Engineering & Human Skills 🔒", link: '/en/sessions/premium/agentic-product-engineering/session-6' },
