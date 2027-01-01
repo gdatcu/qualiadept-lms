@@ -60,12 +60,11 @@ All labs use the same project: **[FacturaFlow Lite](https://github.com/gdatcu/qu
 
 ### **⭐ PRO modules**
 
-> * **[Full Module 3: The Model-Agnostic Agentic Harness](/en/sessions/premium/agentic-product-engineering/session-3)** 🔒
->   * The complete architecture: `AGENTS.md` + adapters for Claude Code, Gemini CLI, Codex, Grok Build and GitHub Copilot, checked against current versions.
->   * Spec-Driven Development: from a vague business request to an executable spec, on FacturaFlow Lite.
->   * Shift-Left Knowledge: 5 production skills (test generation, DB migration, modular refactoring, API docs, debugging).
->   * Template configuration for MCP servers (GitHub + read-only database) and the matching safety rules.
->   * *Exercise ex-03:* install the Harness and ship the first feature end to end from the spec, with automatic checks.
+> * **[Full Module 3: The Model-Agnostic Agentic Harness](/en/sessions/premium/agentic-product-engineering/session-3)** 🔒 · 3 sessions
+>   * *Session 3.1 (available):* the full harness across every tool: adapters for Codex, Claude Code, Gemini CLI, Grok Build and GitHub Copilot, checked against current versions; permissions and a hook that turn the "Never do" rules into barriers; the nested layout for a monorepo; an automatic drift check in CI.
+>   * *Session 3.2 (in preparation):* complete Spec-Driven Development, from a vague business request to an executable spec on FacturaFlow Lite, and 5 production skills (test generation, data migration, modular refactoring, API docs, debugging).
+>   * *Session 3.3 (in preparation):* a safe MCP configuration (GitHub + read-only database) and the matching safety rules.
+>   * *Exercise ex-03*, in three parts: install the Harness (3.1) and ship the first feature end to end from the spec, with automatic checks (3.3).
 >
 > * **[Module 4: Quality Control at 5x Speed — Adversarial Review & PR Risk Classifier](/en/sessions/premium/agentic-product-engineering/session-4)** 🔒
 >   * What still holds from Clean Code (modularity, cohesion, SRP, CQRS) when agents write the code.

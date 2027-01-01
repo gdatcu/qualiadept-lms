@@ -60,12 +60,11 @@ Toate laboratoarele folosesc același proiect: **[FacturaFlow Lite](https://gith
 
 ### **⭐ Modulele PRO**
 
-> * **[Modulul 3 complet: Agentic Harness model-agnostic](/ro/sessions/premium/agentic-product-engineering/session-3)** 🔒
->   * Arhitectura completă: `AGENTS.md` + adaptoare pentru Claude Code, Gemini CLI, Codex, Grok Build și GitHub Copilot, verificate pe versiunile curente.
->   * Spec-Driven Development: de la o cerință vagă de business la un spec executabil, pe FacturaFlow Lite.
->   * Shift-Left Knowledge: 5 skill-uri de producție (generare teste, migrare DB, refactoring modular, documentare API, debugging).
->   * Configurație template pentru servere MCP (GitHub + bază de date read-only) și regulile de siguranță aferente.
->   * *Exercițiul ex-03:* instalezi Harness-ul și livrezi primul feature cap-coadă din spec, cu verificare automată.
+> * **[Modulul 3 complet: Agentic Harness model-agnostic](/ro/sessions/premium/agentic-product-engineering/session-3)** 🔒 · 3 sesiuni
+>   * *Sesiunea 3.1 (disponibilă):* harness-ul complet pe toate uneltele: adaptoare pentru Codex, Claude Code, Gemini CLI, Grok Build și GitHub Copilot, verificate pe versiunile curente; permisiuni și un hook care transformă regulile „Never do” în bariere; structura nested pentru monorepo; verificarea automată a contradicțiilor (drift) în CI.
+>   * *Sesiunea 3.2 (în pregătire):* Spec-Driven Development complet, de la o cerință vagă de business la un spec executabil pe FacturaFlow Lite, și 5 skill-uri de producție (generare teste, migrare de date, refactoring modular, documentare API, debugging).
+>   * *Sesiunea 3.3 (în pregătire):* configurație MCP sigură (GitHub + bază de date read-only) și regulile de siguranță aferente.
+>   * *Exercițiul ex-03*, în trei părți: instalezi Harness-ul (3.1) și livrezi primul feature cap-coadă din spec, cu verificare automată (3.3).
 >
 > * **[Modulul 4: Controlul calității la viteză 5x — Adversarial Review & PR Risk Classifier](/ro/sessions/premium/agentic-product-engineering/session-4)** 🔒
 >   * Ce rămâne valabil din Clean Code (modularizare, coeziune, SRP, CQRS) când codul e scris de agenți.
