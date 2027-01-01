@@ -105,10 +105,25 @@ describe('P1-8 fonts, redirects and lazy widgets', () => {
 
   it('loads the heavy lesson widgets on demand', () => {
     const theme = read('.vitepress/theme/index.mjs')
-    for (const name of ['SecurityLab', 'InteractiveChallenge', 'IstqbExamSimulator', 'PythonCompiler', 'JavaKotlinCompiler', 'LinuxTerminal', 'CertificationExam']) {
+    for (const name of ['SecurityLab', 'InteractiveChallenge', 'IstqbExamSimulator', 'JavaKotlinCompiler', 'LinuxTerminal', 'CertificationExam']) {
       expect(theme).toContain(`const ${name} = defineAsyncComponent(() => import('./components/${name}.vue'))`)
       expect(theme).not.toContain(`import ${name} from './components/${name}.vue'`)
     }
+  })
+
+  // P2-4 TBT (1 Jan 2027): the Python lab hydrates near the screen instead of at load
+  it('loads the Python lab on demand and hydrates it only near the screen', () => {
+    const theme = read('.vitepress/theme/index.mjs')
+    expect(theme).toMatch(/^import \{[^}]*\bdefineAsyncComponent\b[^}]*\bhydrateOnVisible\b[^}]*\} from 'vue'$/m)
+    expect(theme).toContain([
+      'const PythonCompiler = defineAsyncComponent({',
+      "  loader: () => import('./components/PythonCompiler.vue'),",
+      "  hydrate: hydrateOnVisible({ rootMargin: '600px 0px' })",
+      '})'
+    ].join('\n'))
+    expect(theme.match(/const PythonCompiler = /g)).toHaveLength(1)
+    expect(theme).not.toContain("import PythonCompiler from './components/PythonCompiler.vue'")
+    expect(theme).toContain("app.component('PythonCompiler', PythonCompiler)")
   })
 })
 
