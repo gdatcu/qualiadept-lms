@@ -3,7 +3,7 @@
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import { inBrowser, useRoute } from 'vitepress'
 import createKindeClient from '@kinde-oss/kinde-auth-pkce-js'
-import { h, onMounted, watch, nextTick, defineAsyncComponent } from 'vue'
+import { h, onMounted, watch, nextTick, defineAsyncComponent, hydrateOnVisible } from 'vue'
 import mediumZoom from 'medium-zoom'
 import { parseJwt, extractAllowedCourses, showToast, updateAuthUI, handleRouteGuard, updateTranslationLinks, getMappedArticleRoute, getCorrectLanguageSwitchRoute, normalizePath, ARTICLE_LOCALE_MAP, kindeAuthOptions, getPostAuthRedirect, kindeClientId } from './utils.mjs'
 import { SIGNED_IN_FLAG, POST_LOGOUT_KEY, getPostLogoutRedirect } from './utils.mjs'
@@ -34,7 +34,14 @@ import { isPlayBuild, PLAY_BUILD_CLASS } from './distribution.mjs'
 import './custom.css'
 
 // P1-8: heavy, page-specific widgets load in their own files, only on the pages that use them
-const PythonCompiler = defineAsyncComponent(() => import('./components/PythonCompiler.vue'))
+// P2-4 TBT (1 Jan 2027): a Python lab is hydrated only when it comes within 600 px of the screen.
+// Until then the page keeps the lab's server HTML (same height, no layout shift). Its code is still
+// downloaded at page load (Vue runs the loader when hydration starts), so the offline cache and the
+// Android app have it. Opened by in-site navigation, the lab mounts at once, as before.
+const PythonCompiler = defineAsyncComponent({
+  loader: () => import('./components/PythonCompiler.vue'),
+  hydrate: hydrateOnVisible({ rootMargin: '600px 0px' })
+})
 const LinuxTerminal = defineAsyncComponent(() => import('./components/LinuxTerminal.vue'))
 const JavaKotlinCompiler = defineAsyncComponent(() => import('./components/JavaKotlinCompiler.vue'))
 const GitHubSyncModal = defineAsyncComponent(() => import('./components/GitHubSyncModal.vue'))
