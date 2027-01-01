@@ -19,9 +19,14 @@
 // again before any upload; the reuse job only decides and checks the APK, it re-uploads nothing.
 // Bind the reused APK to the deployed tree (CI fast plan 5, 30 Dec 2026): the release job writes the
 // tree it built from into apk-info.json, and both APK checks require it to be the merge commit's tree.
+// Every PR reports the required checks (L-1, 1 Jan 2027): no path filter on pull_request; the `changes`
+// job skips the test layers only when every file is AGENTS.md or under .agents/ (fail-closed), and one
+// job stands for every Playwright shard, because a skipped matrix job never reports the shard names.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 
 const yml = fs.readFileSync(path.join(process.cwd(), '.github/workflows/release-pipeline.yml'), 'utf8')
 
@@ -51,10 +56,12 @@ const ANDROID = job('android-apk-and-appium-e2e')
 const RELEASE = job('android-release-and-play-bundle')
 const DEPLOY = job('deploy')
 const REUSE = job('reuse-tested-build')
+const CHANGES = job('changes')
+const SHARDS_OK = job('playwright-all-shards')
 
 describe('release pipeline: every quality layer still runs', () => {
-  it('finds the seven jobs', () => {
-    for (const b of [REUSE, BUILD, UNIT, E2E, ANDROID, RELEASE, DEPLOY]) expect(b.length).toBeGreaterThan(100)
+  it('finds the nine jobs', () => {
+    for (const b of [CHANGES, REUSE, BUILD, UNIT, E2E, SHARDS_OK, ANDROID, RELEASE, DEPLOY]) expect(b.length).toBeGreaterThan(100)
   })
 
   it('keeps every test command, unconditionally', () => {
@@ -291,7 +298,9 @@ describe('release pipeline: caches hold tools only', () => {
 // when the first one failed or hung) and the Appium + driver install. A test is never retried,
 // never allowed to fail and never skipped.
 describe('release pipeline: time limits, and retries only for plumbing', () => {
-  const JOBS = { REUSE, BUILD, UNIT, E2E, ANDROID, RELEASE, DEPLOY }
+  // every job that checks out the repository; the one check for every Playwright shard reads no files
+  const JOBS = { CHANGES, REUSE, BUILD, UNIT, E2E, ANDROID, RELEASE, DEPLOY }
+  const ALL_JOBS = { ...JOBS, SHARDS_OK }
   const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
   const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
   const stepLimit = (s) => {
@@ -312,22 +321,24 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     [ANDROID, 'Run Layer 5 Native Android Appium E2E on Emulator']
   ]
 
-  it('has exactly the seven jobs, each with a time limit of at most 60 minutes', () => {
+  it('has exactly the nine jobs, each with a time limit of at most 60 minutes', () => {
     const ids = yml
       .slice(yml.indexOf('\njobs:\n'))
       .split('\n')
       .filter((l) => /^ {2}[A-Za-z0-9_-]+:\s*$/.test(l))
       .map((l) => l.trim().slice(0, -1))
     expect(ids).toEqual([
+      'changes',
       'reuse-tested-build',
       'build',
       'unit-integration-security',
       'playwright-e2e-offline-a11y-security',
+      'playwright-all-shards',
       'android-apk-and-appium-e2e',
       'android-release-and-play-bundle',
       'deploy'
     ])
-    for (const [name, block] of Object.entries(JOBS)) {
+    for (const [name, block] of Object.entries(ALL_JOBS)) {
       const limit = jobLimit(block)
       expect(limit, name).not.toBeNull()
       expect(limit, name).toBeGreaterThanOrEqual(10)
@@ -358,7 +369,9 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       [DEPLOY, "Download the PR run's tested web dist"],
       [DEPLOY, "Download the PR run's tested release APK"],
       [DEPLOY, "Download this run's verified web dist"],
-      [DEPLOY, "Download this run's verified release APK"]
+      [DEPLOY, "Download this run's verified release APK"],
+      [CHANGES, 'Code or docs only'],
+      [SHARDS_OK, 'Check every Playwright shard passed']
     ]
     for (const [block, name] of limited) {
       const limit = stepLimit(step(block, name))
@@ -404,7 +417,7 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
       'Download the tested release APK from the PR run',
       "Check the downloaded APK is the PR run's build"
     ])
-    for (const block of Object.values(JOBS)) {
+    for (const block of Object.values(ALL_JOBS)) {
       for (const s of steps(block).filter((x) => /^ {8}continue-on-error:/m.test(x))) {
         expect(allowed.has(stepName(s)), stepName(s)).toBe(true)
       }
@@ -569,6 +582,8 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     const e2e = shards.map((n) => jobName(E2E).replace('${{ matrix.shard }}', n))
     expect([...mod.REQUIRED_TEST_JOBS].sort()).toEqual([jobName(BUILD), jobName(UNIT), ...e2e, jobName(ANDROID), jobName(RELEASE)].sort())
     expect([...mod.NOT_RUN_ON_PRS].sort()).toEqual([jobName(REUSE), jobName(DEPLOY)].sort())
+    // L-1: the two PR-only jobs must have passed in the source run too
+    expect([...mod.PR_ONLY_JOBS].sort()).toEqual([jobName(CHANGES), jobName(SHARDS_OK)].sort())
     expect(mod.WORKFLOW_PATH).toBe('.github/workflows/release-pipeline.yml')
     // the reused artifacts are exactly the ones the test jobs' run uploads
     for (const a of mod.REQUIRED_ARTIFACTS) expect(yml, a).toContain(`name: ${a}\n`)
@@ -590,7 +605,7 @@ describe('release pipeline: no deploy unless every test job of the source run pa
       expect(b[2]).toBe('      actions: read\n      contents: read\n')
     }
     expect(DEPLOY).toMatch(/\n {4}permissions:\n {6}actions: read\n {6}contents: read\n {4}steps:/)
-    for (const [name, block] of Object.entries({ BUILD, UNIT, E2E, ANDROID, RELEASE })) {
+    for (const [name, block] of Object.entries({ CHANGES, BUILD, UNIT, E2E, SHARDS_OK, ANDROID, RELEASE })) {
       expect(block, name).not.toMatch(/\n +permissions:/)
     }
     expect(yml).not.toMatch(/:\s*write\b|write-all|read-all/)
@@ -673,12 +688,15 @@ describe('release pipeline: no deploy unless every test job of the source run pa
     for (const s of all.slice(0, guardAt + 1)) expect(s, stepName(s)).not.toMatch(/secrets\.FTP_/)
   })
 
-  it('skips the Build (and so every test job) only on a confirmed reuse', () => {
-    expect(BUILD).toContain('needs: reuse-tested-build')
-    expect(BUILD).toContain("if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}")
-    // CI fast plan 4: the Layer 1, 2 & 4 job likewise
-    expect(UNIT).toContain('needs: reuse-tested-build')
-    expect(UNIT).toContain("if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}")
+  it('skips the Build (and so every test job) only on a confirmed reuse or a docs-only PR', () => {
+    // CI fast plan 4: the Layer 1, 2 & 4 job likewise. L-1: or when the changes job said code=false
+    for (const [name, block] of Object.entries({ BUILD, UNIT })) {
+      expect(block, name).toContain('    needs:\n      - reuse-tested-build\n      - changes\n    if: ')
+      expect(block, name).toContain(
+        "    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' && needs.changes.outputs.code != 'false' }}\n"
+      )
+      expect(block.split('\n').filter((l) => /^ {4}if: /.test(l)), name).toHaveLength(1)
+    }
     // CI fast plan 4a: no re-uploaded copies any more; a reused build is read from the PR run itself
     expect(yml).not.toMatch(/tested-web-dist|tested-android-release-apk/)
   })
@@ -769,5 +787,178 @@ describe('release pipeline: the Layer 1, 2 & 4 tests run beside the Build job, o
     ])
     // the test job hands nothing over: no artifact of the run comes from it
     expect(UNIT).not.toContain('upload-artifact')
+  })
+})
+
+// L-1 (1 Jan 2027): main's ruleset requires the test checks, so EVERY pull request must report them.
+// A workflow skipped by a path filter never reports its checks, so pull_request has no filter (the
+// push to main keeps it). The changes job skips the test layers only when every changed file is
+// AGENTS.md or under .agents/, and fails closed: any other file, an empty list or a git error runs
+// every layer. GitHub reports a skipped matrix job under its unexpanded name, so the shard names can't
+// be required; one job stands for every Playwright shard instead, and passes only when they all passed
+// or a docs-only PR skipped them on purpose.
+describe('release pipeline: every pull request reports the required checks', () => {
+  const steps = (block) => block.split(/\n(?= {6}- name: )/).slice(1)
+  const stepName = (s) => s.match(/^ {6}- name: (.+)$/m)[1].trim()
+  const jobName = (block) => block.match(/^ {4}name: (.+)$/m)[1].trim()
+  const needsOf = (block) => {
+    const m = block.match(/\n {4}needs:\n((?: {6}- .+\n)+)/)
+    return m ? m[1].split('\n').filter(Boolean).map((l) => l.trim().slice(2)) : null
+  }
+  // the shell script of a `run: |` step, without the YAML indentation
+  const script = (s) => {
+    const lines = s.split('\n')
+    const at = lines.findIndex((l) => l === '        run: |')
+    expect(at, 'run: |').toBeGreaterThan(0)
+    const body = []
+    for (const l of lines.slice(at + 1)) {
+      if (l.trim() === '') { body.push(''); continue }
+      if (!l.startsWith('          ')) break
+      body.push(l.slice(10))
+    }
+    return body.join('\n').trimEnd() + '\n'
+  }
+  const bash = (code, env) => {
+    const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'qw-l1-')), 'github_output')
+    fs.writeFileSync(out, '')
+    let status = 0
+    try {
+      execFileSync('bash', ['-c', code], { env: { ...process.env, GITHUB_OUTPUT: out, ...env }, stdio: 'pipe' })
+    } catch (e) {
+      status = e.status ?? 1
+    }
+    return { status, output: fs.readFileSync(out, 'utf8') }
+  }
+  const unix = process.platform !== 'win32'
+  const itUnix = unix ? it : it.skip
+
+  const on = yml.slice(0, yml.indexOf('\nconcurrency:'))
+  const PUSH = on.slice(on.indexOf('\n  push:\n'), on.indexOf('\n  pull_request:\n'))
+  const PR = on.slice(on.indexOf('\n  pull_request:\n'), on.indexOf('\n  workflow_dispatch:'))
+
+  it('runs on every pull request to main (no path filter); pushes to main keep the filter', () => {
+    expect(PR).toBe('\n  pull_request:\n    branches:\n      - main')
+    expect(PUSH).toContain('\n    paths-ignore:\n      - "AGENTS.md"\n      - ".agents/**"\n')
+    expect(PUSH.split('\n').filter((l) => /^ {6}- /.test(l)).map((l) => l.trim())).toEqual(['- main', '- "AGENTS.md"', '- ".agents/**"'])
+    expect(yml.split('paths-ignore:').length - 1).toBe(1)
+    expect(yml).not.toMatch(/^\s+paths:/m)
+  })
+
+  it('has a changes job on pull requests only, with a read-only default token and no secrets', () => {
+    expect(jobName(CHANGES)).toBe('Changed files (code or docs only)')
+    expect(CHANGES).toContain("\n    if: github.event_name == 'pull_request'\n")
+    expect(CHANGES).toContain('\n    outputs:\n      code: ${{ steps.files.outputs.code }}\n    steps:\n')
+    expect(CHANGES).not.toMatch(/\n {4}needs:/)
+    expect(CHANGES).not.toContain('secrets.')
+    for (const s of steps(CHANGES).filter((x) => x.includes('uses: actions/checkout@'))) {
+      expect(s, stepName(s)).toContain('fetch-depth: 2\n')
+      expect(s, stepName(s)).not.toMatch(/\n\s+ref:/)
+    }
+    expect(steps(CHANGES).map(stepName)).toEqual([
+      'Checkout repository',
+      'Checkout repository (second try, only if the first failed or hung)',
+      'Code or docs only'
+    ])
+    const files = step(CHANGES, 'Code or docs only')
+    expect(files).toContain('        id: files\n')
+    expect(files).not.toMatch(/\n\s+if:/)
+    expect(files).not.toContain('continue-on-error')
+  })
+
+  it('lists exactly what the PR changes, renames as a delete + an add, and fails on a git error', () => {
+    const code = script(step(CHANGES, 'Code or docs only'))
+    expect(code.split('\n')[0]).toBe('set -euo pipefail')
+    expect(code).toContain('files="$(git diff --name-only --no-renames HEAD^1 HEAD)"\n')
+    expect(code.split('>> "$GITHUB_OUTPUT"').length - 1).toBe(1)
+    expect(code).toContain('echo "code=$code" >> "$GITHUB_OUTPUT"\n')
+    // the docs list is the push filter's list, nothing more
+    const cases = code.split('\n').map((l) => l.trim()).filter((l) => /\) ;;$|\) code=/.test(l))
+    expect(cases).toEqual(['AGENTS.md|.agents/*) ;;', '*) code=true ;;'])
+  })
+
+  itUnix('says code=false only when every changed file is AGENTS.md or under .agents/ (fail-closed)', () => {
+    const code = script(step(CHANGES, 'Code or docs only'))
+    const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'qw-l1-git-'))
+    const argsFile = path.join(bin, 'args')
+    fs.writeFileSync(
+      path.join(bin, 'git'),
+      '#!/usr/bin/env bash\nprintf \'%s \' "$@" > "$FAKE_GIT_ARGS"\nif [ -n "${FAKE_GIT_FAIL:-}" ]; then exit 128; fi\nprintf \'%s\' "$FAKE_FILES"\n',
+      { mode: 0o755 }
+    )
+    const answer = (files, extra = {}) =>
+      bash(code, { PATH: bin + path.delimiter + process.env.PATH, FAKE_GIT_ARGS: argsFile, FAKE_FILES: files.join('\n'), ...extra })
+    const docsOnly = [['AGENTS.md'], ['.agents/environment.json'], ['AGENTS.md', '.agents/rules/review.md']]
+    for (const files of docsOnly) {
+      expect(answer(files), files.join(',')).toEqual({ status: 0, output: 'code=false\n' })
+    }
+    expect(fs.readFileSync(argsFile, 'utf8').trim()).toBe('diff --name-only --no-renames HEAD^1 HEAD')
+    const code_ = [
+      ['AGENTS.md', 'README.md'],
+      ['ro/index.md'], // lessons are Markdown: they are the site, so they are code here
+      ['docs/AGENTS.md'], // only the root AGENTS.md is in the push filter
+      ['.agentsx/a.json'],
+      ['AGENTS.md.bak'],
+      ['"\\303\\251.md"'], // git quotes non-ASCII names: fail closed
+      ['.github/workflows/release-pipeline.yml'],
+      []
+    ]
+    for (const files of code_) {
+      expect(answer(files), JSON.stringify(files)).toEqual({ status: 0, output: 'code=true\n' })
+    }
+    // a git error fails the job and writes no answer, so every layer runs (and the check is red)
+    const failed = answer(['AGENTS.md'], { FAKE_GIT_FAIL: '1' })
+    expect(failed.status).not.toBe(0)
+    expect(failed.output).toBe('')
+  })
+
+  it('skips only the Build and Layer 1, 2 & 4 jobs on a docs-only PR; the rest follow the Build', () => {
+    const SKIP = "needs.changes.outputs.code != 'false'"
+    for (const [name, block] of Object.entries({ BUILD, UNIT })) {
+      expect(needsOf(block), name).toEqual(['reuse-tested-build', 'changes'])
+      expect(block, name).toContain(SKIP)
+    }
+    expect(yml.split(SKIP).length - 1).toBe(2)
+    // everything else that tests or ships waits for the Build's success, never for the changes job
+    for (const [name, block] of Object.entries({ E2E, ANDROID, RELEASE, DEPLOY, REUSE })) {
+      expect(block, name).not.toContain('needs.changes')
+      expect(needsOf(block) || [], name).not.toContain('changes')
+    }
+    expect(E2E).toContain('needs: build\n')
+  })
+
+  it('stands for every Playwright shard with one PR-only job that fails unless they all passed', () => {
+    expect(jobName(SHARDS_OK)).toBe('Layers 3 & 4 — Playwright E2E, every shard passed')
+    expect(needsOf(SHARDS_OK)).toEqual(['changes', 'build', 'playwright-e2e-offline-a11y-security'])
+    expect(SHARDS_OK).toContain("\n    if: ${{ !cancelled() && github.event_name == 'pull_request' }}\n")
+    expect(SHARDS_OK).not.toMatch(/strategy:|uses:|secrets\.|continue-on-error/)
+    expect(steps(SHARDS_OK).map(stepName)).toEqual(['Check every Playwright shard passed (or a docs-only PR skipped them)'])
+    const s = steps(SHARDS_OK)[0]
+    expect(s).toContain('          CODE: ${{ needs.changes.outputs.code }}\n')
+    expect(s).toContain('          BUILD: ${{ needs.build.result }}\n')
+    expect(s).toContain('          SHARDS: ${{ needs.playwright-e2e-offline-a11y-security.result }}\n')
+    expect(s).not.toMatch(/\n {8}if:/)
+    // Deploy still needs the shard job itself, not this PR-only check
+    expect(needsOf(DEPLOY)).toContain('playwright-e2e-offline-a11y-security')
+    expect(needsOf(DEPLOY)).not.toContain('playwright-all-shards')
+  })
+
+  itUnix('passes the shard check only when every shard passed, or a docs-only PR skipped the Build', () => {
+    const code = script(steps(SHARDS_OK)[0])
+    const verdict = (SHARDS, CODE, BUILD) => bash(code, { SHARDS, CODE, BUILD }).status
+    expect(verdict('success', 'true', 'success')).toBe(0)
+    expect(verdict('success', '', 'success')).toBe(0)
+    expect(verdict('skipped', 'false', 'skipped')).toBe(0)
+    for (const [SHARDS, CODE, BUILD] of [
+      ['failure', 'true', 'success'],
+      ['cancelled', 'true', 'success'],
+      ['skipped', 'true', 'skipped'], // code changed but nothing ran
+      ['skipped', '', 'skipped'], // the changes job failed: no answer means code
+      ['skipped', 'false', 'failure'],
+      ['skipped', 'false', 'success'],
+      ['failure', 'false', 'skipped'],
+      ['', '', '']
+    ]) {
+      expect(verdict(SHARDS, CODE, BUILD), JSON.stringify([SHARDS, CODE, BUILD])).toBe(1)
+    }
   })
 })

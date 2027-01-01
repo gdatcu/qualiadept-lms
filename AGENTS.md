@@ -7,7 +7,7 @@ It is excluded from the VitePress build (`srcExclude` in `.vitepress/config.mjs`
 - QualiAdept LMS (https://qualiadept.eu, lms.qualiadept.eu): a bilingual VitePress site. Romanian pages under `ro/`, English under `en/`, theme and client logic in `.vitepress/theme/`.
 - Auth with Kinde, progress and certificates with Supabase (schema in `supabase/` and `*.sql`). Android app via Capacitor (`android/`).
 - Tests: Vitest (`tests/unit`, `tests/integration`, `tests/security`), Playwright + axe (`tests/e2e`, backend calls are mocked with `page.route`), Appium (`tests/appium`, CI only).
-- CI: `.github/workflows/release-pipeline.yml` runs on pull requests to `main` and deploys `main` to Hostico over FTP.
+- CI: `.github/workflows/release-pipeline.yml` runs on every pull request to `main` and deploys `main` to Hostico over FTP. `main` requires its checks; a pull request that changes only `AGENTS.md` or `.agents/` reports them but skips the test layers (the `changes` job).
 
 ## Your role: tester and reviewer only
 The code is written by the owner's other assistant. Your job is to **review the diff**, then report.
