@@ -19,7 +19,8 @@ function walk(dir, out = []) {
 
 const lessonFiles = ['ro', 'en']
   .flatMap((lang) => walk(path.join(ROOT, lang, 'sessions', 'premium')))
-  .filter((f) => /[\\/]session-\d+\.md$/.test(f))
+  // Sub-sessions such as Module 3 PRO's session-3-2 are premium pages too, so they are checked the same way.
+  .filter((f) => /[\\/]session-\d+(?:-\d+)?\.md$/.test(f))
 
 function withoutFences(src) {
   return src.replace(/^(`{3,}|~{3,})[\s\S]*?^\1\s*$/gm, '')
@@ -28,6 +29,11 @@ function withoutFences(src) {
 describe('Faza 1 — paid lessons are not in the public repo', () => {
   it('finds the premium lesson pages', () => {
     expect(lessonFiles.length).toBeGreaterThanOrEqual(24)
+  })
+
+  it('also finds sub-session pages such as session-3-2', () => {
+    const names = lessonFiles.map((f) => path.basename(f))
+    expect(names).toContain('session-3-2.md')
   })
 
   it('every premium session page is a shell that loads its body from the server', () => {

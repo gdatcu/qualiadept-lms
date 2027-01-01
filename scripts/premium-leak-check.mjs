@@ -31,7 +31,7 @@ for (const f of walk(path.join(DIST, 'pdfs', 'sessions', 'premium'))) {
 let chunks = 0
 for (const f of walk(path.join(DIST, 'assets'))) {
   const name = path.basename(f)
-  if (!/sessions_premium_.+_session-\d+\.md\..+\.js$/.test(name)) continue
+  if (!/sessions_premium_.+_session-\d+(?:-\d+)?\.md\..+\.js$/.test(name)) continue
   chunks++
   const size = fs.statSync(f).size
   if (size > MAX_SHELL_CHUNK) errors.push(`premium lesson page chunk too big (${size} B, paid body leaked?): ${name}`)
@@ -39,7 +39,7 @@ for (const f of walk(path.join(DIST, 'assets'))) {
 }
 
 for (const f of walk(DIST)) {
-  if (!/sessions[\\/]premium[\\/].+[\\/]session-\d+\.html$/.test(f)) continue
+  if (!/sessions[\\/]premium[\\/].+[\\/]session-\d+(?:-\d+)?\.html$/.test(f)) continue
   if (fs.readFileSync(f, 'utf8').includes('qa-premium-rendered')) errors.push(`rendered premium body inside ${path.relative(DIST, f)}`)
 }
 

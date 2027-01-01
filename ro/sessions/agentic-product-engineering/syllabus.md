@@ -62,9 +62,9 @@ Toate laboratoarele folosesc același proiect: **[FacturaFlow Lite](https://gith
 
 > * **[Modulul 3 complet: Agentic Harness model-agnostic](/ro/sessions/premium/agentic-product-engineering/session-3)** 🔒 · 3 sesiuni
 >   * *Sesiunea 3.1 (disponibilă):* harness-ul complet pe toate uneltele: adaptoare pentru Codex, Claude Code, Gemini CLI, Grok Build și GitHub Copilot, verificate pe versiunile curente; permisiuni și un hook care transformă regulile „Never do” în bariere; structura nested pentru monorepo; verificarea automată a contradicțiilor (drift) în CI.
->   * *Sesiunea 3.2 (în pregătire):* Spec-Driven Development complet, de la o cerință vagă de business la un spec executabil pe FacturaFlow Lite, și 5 skill-uri de producție (generare teste, migrare de date, refactoring modular, documentare API, debugging).
+>   * *[Sesiunea 3.2](/ro/sessions/premium/agentic-product-engineering/session-3-2) (disponibilă):* Spec-Driven Development complet, de la o cerință vagă de business la un spec executabil pe FacturaFlow Lite, și 5 skill-uri de producție (generare teste, migrare de date, refactoring modular, documentare API, debugging).
 >   * *Sesiunea 3.3 (în pregătire):* configurație MCP sigură (GitHub + bază de date read-only) și regulile de siguranță aferente.
->   * *Exercițiul ex-03*, în trei părți: instalezi Harness-ul (3.1) și livrezi primul feature cap-coadă din spec, cu verificare automată (3.3).
+>   * *Exercițiul ex-03*, în trei părți: instalezi Harness-ul (3.1), scrii spec-ul, testele roșii și skill-urile (3.2), apoi livrezi primul feature cap-coadă din spec, cu verificare automată (3.3).
 >
 > * **[Modulul 4: Controlul calității la viteză 5x — Adversarial Review & PR Risk Classifier](/ro/sessions/premium/agentic-product-engineering/session-4)** 🔒
 >   * Ce rămâne valabil din Clean Code (modularizare, coeziune, SRP, CQRS) când codul e scris de agenți.
