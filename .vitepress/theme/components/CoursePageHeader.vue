@@ -29,8 +29,8 @@
 
       <div class="ch-cta">
         <template v-if="course.freemium">
-          <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-btn ch-btn-primary" data-testid="course-start">
-            {{ completedCount > 0 ? (isEn ? 'Continue the kit' : 'Continuă kit-ul') : (isEn ? 'Start free · Module 1' : 'Începe gratuit · Modulul 1') }}
+          <a :href="courseStartHref" class="ch-btn ch-btn-primary" data-testid="course-start">
+            {{ hasCourseProgress ? (isEn ? 'Continue the kit' : 'Continuă kit-ul') : (isEn ? 'Start free · Module 1' : 'Începe gratuit · Modulul 1') }}
           </a>
           <a v-if="course.shopUrl" :href="course.shopUrl" target="_blank" rel="noopener noreferrer" class="ch-btn ch-btn-ghost qa-play-hide" data-testid="course-buy">
             {{ isEn ? 'Get PRO access' : 'Cumpără acces PRO' }}
@@ -53,8 +53,8 @@
           </span>
         </template>
         <template v-else>
-          <a :href="isEn ? course.firstLessonEn : course.firstLessonRo" class="ch-btn ch-btn-primary" data-testid="course-start">
-            {{ completedCount > 0 ? (isEn ? 'Continue the course' : 'Continuă cursul') : (isEn ? 'Start session 1' : 'Începe Sesiunea 1') }}
+          <a :href="courseStartHref" class="ch-btn ch-btn-primary" data-testid="course-start">
+            {{ hasCourseProgress ? (isEn ? 'Continue the course' : 'Continuă cursul') : (isEn ? 'Start session 1' : 'Începe Sesiunea 1') }}
           </a>
           <a
             v-if="course.slug === 'masterclass-qa-manual'"
@@ -158,7 +158,7 @@ import { useRoute, useRouter, useData } from 'vitepress'
 import { findCourseByRoute } from '../coursesCatalog.mjs'
 import { getSyncState, scheduleCloudSync } from '../cloudProgressSync.mjs'
 import { trackEvent } from '../analytics.mjs'
-import { rememberLastLesson } from '../learnerProgress.mjs'
+import { rememberLastLesson, readLastLesson, courseStartTarget, sidebarLessonKeys } from '../learnerProgress.mjs'
 
 const STORAGE_KEY = 'qualiadept_completed_lessons_v1'
 const route = useRoute()
@@ -167,6 +167,9 @@ const vpData = useData()
 const router = useRouter()
 
 const completedMap = ref({})
+// L-21: the last lesson opened (this browser only) and whether the page has mounted
+const lastLesson = ref(null)
+const isMounted = ref(false)
 const syncState = ref({ isAuthenticated: false, user: null, status: 'guest', lastSyncedAt: null })
 
 const isEn = computed(() => (route.path || '').startsWith('/en/'))
@@ -215,6 +218,22 @@ const progressPercent = computed(() => {
 })
 
 const isCurrentLessonDone = computed(() => Boolean(completedMap.value[normalizedLessonKey.value]))
+
+// L-21 (1 Jan 2027): the syllabus button continues THIS course from the saved progress. The built page
+// (and the first client render) keep lesson 1; after mount the link follows completedMap + lastLesson.
+const courseLessons = computed(() => sidebarLessonKeys(vpData?.theme?.value?.sidebar, course.value, isEn.value))
+const startTarget = computed(() => {
+  if (!isMounted.value || !course.value) return null
+  return courseStartTarget({
+    course: course.value,
+    completed: completedMap.value,
+    lastKey: lastLesson.value,
+    isEn: isEn.value,
+    lessons: courseLessons.value
+  })
+})
+const hasCourseProgress = computed(() => Boolean(startTarget.value))
+const courseStartHref = computed(() => startTarget.value?.href || (isEn.value ? course.value?.firstLessonEn : course.value?.firstLessonRo))
 
 
 // P1-5: course page header
@@ -342,6 +361,7 @@ function loadProgress() {
   } catch {
     completedMap.value = {}
   }
+  lastLesson.value = readLastLesson()
 }
 
 function refreshSyncState() {
@@ -390,6 +410,7 @@ function handleCloudSynced() {
 }
 
 onMounted(() => {
+  isMounted.value = true
   loadProgress()
   refreshSyncState()
   rememberLesson()

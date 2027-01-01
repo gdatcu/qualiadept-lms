@@ -1,12 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 
-const { routeState } = vi.hoisted(() => ({ routeState: { path: '/ro/sessions/masterclass-qa-manual/syllabus' } }))
+const { routeState, themeState } = vi.hoisted(() => ({
+  routeState: { path: '/ro/sessions/masterclass-qa-manual/syllabus' },
+  themeState: { sidebar: null }
+}))
 
 vi.mock('vitepress', () => ({
   useRoute: () => routeState,
   useRouter: () => ({ go: vi.fn() }),
-  useData: () => ({ lang: { value: 'ro' }, isDark: { value: false } })
+  useData: () => ({ lang: { value: 'ro' }, isDark: { value: false }, theme: { value: themeState } })
 }))
 
 import CoursePageHeader from '../../.vitepress/theme/components/CoursePageHeader.vue'
@@ -15,6 +18,8 @@ import CoursePageHeader from '../../.vitepress/theme/components/CoursePageHeader
 describe('Layer 2 — CoursePageHeader (P1-5 course pages)', () => {
   beforeEach(() => {
     globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({}) })
+    window.localStorage.clear()
+    themeState.sidebar = null
   })
 
   it('Romanian Masterclass page: one title, free tag, start button and ISTQB simulator', () => {
@@ -70,5 +75,69 @@ describe('Layer 2 — CoursePageHeader (P1-5 course pages)', () => {
     const w = mount(CoursePageHeader)
     expect(w.find('[data-testid="course-head"]').exists()).toBe(false)
     expect(w.find('.lesson-context-bar').exists()).toBe(true)
+  })
+
+  // L-21 (1 Jan 2027): the syllabus button continues THIS course from the saved progress
+  const LESSONS = 'qualiadept_completed_lessons_v1'
+  const LAST = 'qualiadept_last_lesson_v1'
+  const hilSidebar = (lang) => ({
+    [`/${lang}/sessions/embedded-hil/`]: [
+      { text: 'Intro', items: [{ link: `/${lang}/sessions/embedded-hil/syllabus` }] },
+      { text: 'M0-M5', items: Array.from({ length: 32 }, (_, i) => ({ link: `/${lang}/sessions/embedded-hil/session-${i + 1}` })) }
+    ]
+  })
+  const doneUpTo = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`/sessions/embedded-hil/session-${i + 1}`, true]))
+
+  it('Embedded & HIL with 8 lessons done (synced, no last lesson): "Continuă cursul" opens session 9', async () => {
+    routeState.path = '/ro/sessions/embedded-hil/syllabus'
+    themeState.sidebar = hilSidebar('ro')
+    window.localStorage.setItem(LESSONS, JSON.stringify(doneUpTo(8)))
+    const w = mount(CoursePageHeader)
+    await w.vm.$nextTick()
+    const start = w.find('[data-testid="course-start"]')
+    expect(start.text()).toBe('Continuă cursul')
+    expect(start.attributes('href')).toBe('/ro/sessions/embedded-hil/session-9')
+  })
+
+  it('English: the last lesson opened and not done comes first', async () => {
+    routeState.path = '/en/sessions/embedded-hil/syllabus'
+    themeState.sidebar = hilSidebar('en')
+    window.localStorage.setItem(LESSONS, JSON.stringify(doneUpTo(8)))
+    window.localStorage.setItem(LAST, '/sessions/embedded-hil/session-12')
+    const w = mount(CoursePageHeader)
+    await w.vm.$nextTick()
+    const start = w.find('[data-testid="course-start"]')
+    expect(start.text()).toBe('Continue the course')
+    expect(start.attributes('href')).toBe('/en/sessions/embedded-hil/session-12')
+  })
+
+  it('progress in another course leaves this one at "Începe Sesiunea 1"', async () => {
+    routeState.path = '/ro/sessions/embedded-hil/syllabus'
+    themeState.sidebar = hilSidebar('ro')
+    window.localStorage.setItem(LESSONS, JSON.stringify({ '/sessions/masterclass-qa-manual/session-1': true }))
+    window.localStorage.setItem(LAST, '/sessions/masterclass-qa-manual/session-2')
+    const w = mount(CoursePageHeader)
+    await w.vm.$nextTick()
+    const start = w.find('[data-testid="course-start"]')
+    expect(start.text()).toBe('Începe Sesiunea 1')
+    expect(start.attributes('href')).toBe('/ro/sessions/embedded-hil/session-1')
+  })
+
+  it('the Kit: "Continuă kit-ul" opens the next kit lesson (session-3-lite)', async () => {
+    routeState.path = '/ro/sessions/agentic-product-engineering/syllabus'
+    themeState.sidebar = {
+      '/ro/sessions/agentic-product-engineering/': [{ text: 'M1-M3', items: [
+        { link: '/ro/sessions/agentic-product-engineering/session-1' },
+        { link: '/ro/sessions/agentic-product-engineering/session-2' },
+        { link: '/ro/sessions/agentic-product-engineering/session-3-lite' },
+        { link: '/ro/sessions/premium/agentic-product-engineering/session-3' }
+      ] }]
+    }
+    window.localStorage.setItem(LESSONS, JSON.stringify({ '/sessions/agentic-product-engineering/session-1': true, '/sessions/agentic-product-engineering/session-2': true }))
+    const w = mount(CoursePageHeader)
+    await w.vm.$nextTick()
+    const start = w.find('[data-testid="course-start"]')
+    expect(start.text()).toBe('Continuă kit-ul')
+    expect(start.attributes('href')).toBe('/ro/sessions/agentic-product-engineering/session-3-lite')
   })
 })
