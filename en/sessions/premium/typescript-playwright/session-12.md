@@ -50,6 +50,12 @@ For this session, the app at `https://tasktracker.qualiadept.eu` received two ne
 | 1:45–2:10 | Native dialogs: the offline alert, bug TT-61, confirm and prompt | 5.1–5.3 |
 | 2:10–2:30 | Homework presentation (Module 12, two-stage evaluation) and questions | 6 |
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/a3ff8b75-3a44-4153-91dd-41a65ff1c175).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-12" />

@@ -17,6 +17,12 @@ Below you will find the full recording of the live session. You can follow along
 
 <LessonEmbed src="https://www.youtube.com/embed/a1mhXVlq9js" title="Session 6: Practical Workshop - Live Recording" />
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/48968d51-8ad1-4af1-98f1-8b499c349d88).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-6" />

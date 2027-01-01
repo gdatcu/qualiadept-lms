@@ -17,6 +17,12 @@ Below you will find the full recording of the live session. You can follow along
 
 <LessonEmbed src="https://www.youtube.com/embed/NMyG4-C9sgc" title="Session 9: Playwright Setup and Architecture - Live Recording" />
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/a58a2494-916f-4dc3-a435-4c051408d7f3).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-9" />

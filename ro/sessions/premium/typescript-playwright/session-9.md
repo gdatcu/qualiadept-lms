@@ -17,6 +17,12 @@ Mai jos regăsești înregistrarea video completă a sesiunii live. Poți urmăr
 
 <LessonEmbed src="https://www.youtube.com/embed/NMyG4-C9sgc" title="Sesiunea 9: Setup și Arhitectură Playwright - Înregistrare Live" />
 
+<div class="qa-play-hide">
+
+🎓 Tema acestei sesiuni e verificată automat pe QualiAdept Certify (te conectezi cu GitHub): [deschide tema](https://certify.qualiadept.eu/ro/assignment/a58a2494-916f-4dc3-a435-4c051408d7f3).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-9" />

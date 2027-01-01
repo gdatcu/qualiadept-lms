@@ -42,6 +42,12 @@ Sesiunea live durează 2 ore și 30 de minute, iar materialul conține mai mult 
 | 1:55–2:15 | Refactorizarea suitei M10 și Zero Fragile Selectors Policy | 5.2–5.3, 5.6 |
 | 2:15–2:30 | Prezentarea temei (Modulul 11, evaluare în două etape) și întrebări | 6 |
 
+<div class="qa-play-hide">
+
+🎓 Tema acestei sesiuni e verificată automat pe QualiAdept Certify (te conectezi cu GitHub): [deschide tema](https://certify.qualiadept.eu/ro/assignment/746fd05f-eaf7-43e8-beec-c7720a2f0330).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-11" />

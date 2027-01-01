@@ -17,6 +17,12 @@ Mai jos regăsești înregistrarea video completă a sesiunii live. Poți urmăr
 
 <LessonEmbed src="https://www.youtube.com/embed/a1mhXVlq9js" title="Sesiunea 6: Workshop Practic - Înregistrare Live" />
 
+<div class="qa-play-hide">
+
+🎓 Tema acestei sesiuni e verificată automat pe QualiAdept Certify (te conectezi cu GitHub): [deschide tema](https://certify.qualiadept.eu/ro/assignment/48968d51-8ad1-4af1-98f1-8b499c349d88).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-6" />

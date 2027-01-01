@@ -42,6 +42,12 @@ The live session lasts 2 hours and 30 minutes, and the material contains more th
 | 1:50–2:15 | Playwright Inspector: `--debug`, Pick Locator, `page.pause()`, debugging a broken test | 5.2–5.5, 5.7 |
 | 2:15–2:30 | Homework presentation (Module 10) and questions | 6 |
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/51d8683a-7ef6-4e03-bb70-7b4a1ecda368).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-10" />

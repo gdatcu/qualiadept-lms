@@ -23,6 +23,12 @@ Below you will find the interactive PowerPoint presentation for this session. Yo
 
 <LessonEmbed src="https://docs.google.com/presentation/d/e/2PACX-1vQq5feaCEDBXF4OhS_lRFmU7ghd-7J068K8qrVtAdxyCuWIsLFU8m06KvQQ2UsnIGcTmZSPihyJXMRq/pubembed?start=false&loop=false&delayms=3000" />
 
+<div class="qa-play-hide">
+
+🎓 This session's assignment is checked automatically on QualiAdept Certify (sign in with GitHub): [open the assignment](https://certify.qualiadept.eu/en/assignment/8b5c458d-4949-4720-b558-aaf76fdc0d89).
+
+</div>
+
 ---
 
 <PremiumLesson course="typescript-playwright" lesson="session-7" />
