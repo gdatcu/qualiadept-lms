@@ -16,10 +16,12 @@ import CoursePageHeader from '../../.vitepress/theme/components/CoursePageHeader
 import InteractiveChallenge from '../../.vitepress/theme/components/InteractiveChallenge.vue'
 import SecurityLab from '../../.vitepress/theme/components/SecurityLab.vue'
 import LinuxTerminal from '../../.vitepress/theme/components/LinuxTerminal.vue'
+import IstqbExamSimulator from '../../.vitepress/theme/components/IstqbExamSimulator.vue'
 import { INTERACTIVE_CHALLENGES } from '../../.vitepress/theme/interactiveChallengesData.mjs'
 import { SIGNUP_NUDGE_KEY } from '../../.vitepress/theme/signupNudge.mjs'
 
 const LESSONS_KEY = 'qualiadept_completed_lessons_v1'
+const SIMULATOR_KEY = 'qualiadept_istqb_simulator_v1'
 const shown = () => JSON.parse(window.localStorage.getItem(SIGNUP_NUDGE_KEY) || '{}')
 
 async function flush() {
@@ -116,6 +118,70 @@ describe('Layer 2 — P2-8 sign-up suggestion in the page', () => {
     await flush()
     expect(second.find('[data-testid="signup-nudge"]').exists()).toBe(false)
     second.unmount()
+  })
+
+  // #46 review nit (1 Jan 2027): the ISTQB moment through the simulator itself, not the card alone
+  const gradeOpenExam = async (w) => {
+    expect(w.find('.istqb-arena').exists()).toBe(true)
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    await w.find('.option-main-btn').trigger('click')
+    await w.find('.arena-topbar .btn-finish-exam').trigger('click')
+    await flush()
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    await w.find('.confirm-box .btn-finish-exam').trigger('click')
+    await flush()
+    expect(w.find('.istqb-results').exists()).toBe(true)
+  }
+  const gradeBlitz = async (w) => {
+    const launch = w.findAll('.btn-start-alt').find((b) => b.text().includes('Blitz'))
+    expect(launch, 'Blitz launch button').toBeTruthy()
+    await launch.trigger('click')
+    await flush()
+    await gradeOpenExam(w)
+  }
+
+  it('ISTQB simulator (EN): a graded Blitz shows the card right under the verdict, once; nothing in the lobby or during the exam', async () => {
+    routeState.path = '/en/sessions/masterclass-qa-manual/istqb-simulator'
+    const w = mount(IstqbExamSimulator, { props: { lang: 'en' }, attachTo: document.body })
+    await flush()
+    expect(w.find('.istqb-lobby').exists()).toBe(true)
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+
+    await gradeBlitz(w)
+    const nudge = w.find('[data-testid="signup-nudge"]')
+    expect(nudge.exists()).toBe(true)
+    expect(nudge.attributes('data-moment')).toBe('istqb_result')
+    expect(nudge.attributes('role')).toBe('status')
+    expect(nudge.text()).toContain('This simulation result is saved in this browser only')
+    expect(nudge.find('[data-testid="signup-nudge-cta"]').attributes('href')).toBe('/en/auth.html?mode=register&src=nudge_istqb')
+    expect(w.find('.verdict-banner').element.nextElementSibling).toBe(nudge.element)
+    expect(nudge.element.contains(document.activeElement)).toBe(false)
+    expect(Object.keys(shown())).toEqual(['istqb_result'])
+    expect(JSON.parse(window.localStorage.getItem(SIMULATOR_KEY)).history).toHaveLength(1)
+
+    await nudge.find('[data-testid="signup-nudge-later"]').trigger('click')
+    await flush()
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+
+    // a second graded simulation in the same visit: the moment is used up
+    await w.find('.verdict-actions .btn-start-primary').trigger('click')
+    await flush()
+    await gradeOpenExam(w)
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    expect(JSON.parse(window.localStorage.getItem(SIMULATOR_KEY)).history).toHaveLength(2)
+    w.unmount()
+  })
+
+  it('ISTQB simulator (RO): signed-in learners get the result and no card', async () => {
+    routeState.path = '/ro/sessions/masterclass-qa-manual/istqb-simulator'
+    document.documentElement.classList.add('qa-signed-in')
+    const w = mount(IstqbExamSimulator, { props: { lang: 'ro' }, attachTo: document.body })
+    await flush()
+    await gradeBlitz(w)
+    expect(w.find('.verdict-banner').exists()).toBe(true)
+    expect(w.find('[data-testid="signup-nudge"]').exists()).toBe(false)
+    expect(window.localStorage.getItem(SIGNUP_NUDGE_KEY)).toBeNull()
+    w.unmount()
   })
 
   it('a challenge solved by this answer shows it; a challenge solved earlier does not', async () => {
