@@ -115,12 +115,10 @@ describe('P1-8 fonts, redirects and lazy widgets', () => {
   it('loads the Python lab on demand and hydrates it only near the screen', () => {
     const theme = read('.vitepress/theme/index.mjs')
     expect(theme).toMatch(/^import \{[^}]*\bdefineAsyncComponent\b[^}]*\bhydrateOnVisible\b[^}]*\} from 'vue'$/m)
-    expect(theme).toContain([
-      'const PythonCompiler = defineAsyncComponent({',
-      "  loader: () => import('./components/PythonCompiler.vue'),",
-      "  hydrate: hydrateOnVisible({ rootMargin: '600px 0px' })",
-      '})'
-    ].join('\n'))
+    // #69 review nit (1 Jan 2027): whitespace-tolerant, so reformatting the block keeps the pin
+    expect(theme).toMatch(
+      /const\s+PythonCompiler\s*=\s*defineAsyncComponent\(\s*\{\s*loader\s*:\s*\(\s*\)\s*=>\s*import\(\s*(['"])\.\/components\/PythonCompiler\.vue\1\s*\)\s*,\s*hydrate\s*:\s*hydrateOnVisible\(\s*\{\s*rootMargin\s*:\s*(['"])600px 0px\2\s*,?\s*\}\s*\)\s*,?\s*\}\s*\)/
+    )
     expect(theme.match(/const PythonCompiler = /g)).toHaveLength(1)
     expect(theme).not.toContain("import PythonCompiler from './components/PythonCompiler.vue'")
     expect(theme).toContain("app.component('PythonCompiler', PythonCompiler)")
