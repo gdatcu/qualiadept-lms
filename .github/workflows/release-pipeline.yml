@@ -502,7 +502,8 @@ jobs:
     if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     # Measured max over runs #313-#342: 5.9 min with the release builds (plus up to ~2 min when the
-    # emulator cache misses and ~3 min of pauses if the Gradle build needs all 3 attempts)
+    # emulator cache misses and ~3 min of pauses if the Gradle build needs all 3 attempts; L-2: plus
+    # ~4-5 min when the Appium suite needs its one second attempt)
     timeout-minutes: 30
     env:
       # Gradle retries transient repository errors (HTTP 429/5xx, timeouts) itself, but the default
@@ -649,8 +650,16 @@ jobs:
           disable-animations: false
           script: echo "Clean emulator snapshot created for the cache."
 
+      # L-2 (2 Jan 2027): the Appium CI script runs the suite once and, only when that attempt
+      # failed on a known emulator/driver error (WebView context not found after the app process
+      # died, runs #300/#305; device offline; a crashed UiAutomator2 driver) and no test itself
+      # failed, runs the whole suite a second and last time (scripts/appium-retry-decision.mjs
+      # decides; an unknown error is never retried). Each attempt is limited to 4 min (a normal one
+      # takes ~1 min), so both fit in this step's limit. The script also shuts the emulator down with
+      # a bounded wait: in run #389 the tests passed but the emulator never exited after "emu kill"
+      # and the step hit its 10-min limit.
       - name: Run Layer 5 Native Android Appium E2E on Emulator
-        timeout-minutes: 10
+        timeout-minutes: 16
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
