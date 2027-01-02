@@ -22,6 +22,8 @@
 // Every PR reports the required checks (L-1, 1 Jan 2027): no path filter on pull_request; the `changes`
 // job skips the test layers only when every file is AGENTS.md or under .agents/ (fail-closed), and one
 // job stands for every Playwright shard, because a skipped matrix job never reports the shard names.
+// One Appium retry (L-2, 2 Jan 2027): the Appium suite, and only it, runs a second and last time when
+// its first attempt failed on a known emulator/driver error and no test failed; both attempts fit the step.
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -424,20 +426,82 @@ describe('release pipeline: time limits, and retries only for plumbing', () => {
     }
   })
 
-  it('never retries a test', () => {
+  // L-2 (2 Jan 2027, approved by George 1 Jan 18:12): the Appium suite is the one exception, on
+  // purpose. The emulator flakes of runs #300 and #305 ("WebView context not found" after the app
+  // process died) and #389 each cost a manual re-run of the job. scripts/run-appium-ci.sh runs the
+  // whole suite once more, once, only when scripts/appium-retry-decision.mjs finds a known
+  // emulator/driver error and no failed test (tests/unit/appiumRetryDecision.test.mjs pins those
+  // rules). Every other test step, wdio and the spec still never retry, and a test is still never
+  // allowed to fail or skipped.
+  it('never retries a test; the Appium suite gets one second attempt, only on a known emulator/driver error', () => {
     for (const [block, name] of TEST_STEPS) {
       // comment lines are left out: the comment above the next step belongs to this chunk
       const code = step(block, name).split('\n').filter((l) => !/^\s*#/.test(l)).join('\n')
       expect(code, name).not.toMatch(/for attempt|while |until |retry|retries/i)
     }
-    // The Appium script runs the suite once, at the top level (not inside a loop)
     const script = fs.readFileSync(path.join(process.cwd(), 'scripts/run-appium-ci.sh'), 'utf8')
+    // The suite command is written once, inside run_suite(), under its own time limit
     const runs = script.split('\n').filter((l) => l.includes('npm run test:appium'))
-    expect(runs).toEqual(['npm run test:appium'])
+    expect(runs).toEqual(['  timeout --kill-after=30 "${ATTEMPT_LIMIT_S}" npm run test:appium 2>&1 | tee "${log}"'])
+    const fnAt = script.indexOf('\nrun_suite() {\n')
+    expect(fnAt).toBeGreaterThan(0)
+    expect(script.indexOf('npm run test:appium')).toBeGreaterThan(fnAt)
+    expect(script.indexOf('npm run test:appium')).toBeLessThan(script.indexOf('\n}\n', fnAt))
+    // run_suite runs exactly twice at most: attempt 1, then attempt 2 only when the decision said "retry"
+    const calls = script.split('\n').filter((l) => /\brun_suite [0-9]/.test(l)).map((l) => l.trim())
+    expect(calls).toEqual(['run_suite 1 || TEST_EXIT=$?', 'run_suite 2 || TEST_EXIT=$?'])
+    expect(script).toContain('MAX_ATTEMPTS=2')
+    const first = script.indexOf('run_suite 1 || TEST_EXIT=$?')
+    const decide = script.indexOf('if REASON="$(node scripts/appium-retry-decision.mjs --attempt 1 --exit-code "${TEST_EXIT}"')
+    const second = script.indexOf('run_suite 2 || TEST_EXIT=$?')
+    const noRetry = script.indexOf('echo "[Appium CI] No second attempt: ')
+    expect(decide).toBeGreaterThan(first)
+    expect(second).toBeGreaterThan(decide)
+    expect(noRetry).toBeGreaterThan(second)
+    // both calls are at the top level of the script, not inside a loop
+    for (const l of script.split('\n').filter((x) => /\brun_suite [0-9]/.test(x))) expect(l).toMatch(/^( {0,4})run_suite /)
+    const loops = script.split('\n').filter((l) => /^\s*(for|while|until)\b/.test(l))
+    for (const l of loops) expect(l.startsWith('  ')).toBe(true) // every loop is inside a function
+    // the job ends with the LAST attempt's result, and a retry is always visible
+    expect(script.trimEnd().endsWith('exit "${TEST_EXIT}"')).toBe(true)
+    expect(script).toContain('echo "::warning::Appium E2E attempt 1/${MAX_ATTEMPTS} failed: ${REASON}.')
+    expect(script).toContain('summary "passed on attempt 2/${MAX_ATTEMPTS}; attempt 1 failed on ${REASON}"')
     const wdio = fs.readFileSync(path.join(process.cwd(), 'tests/appium/wdio.conf.mjs'), 'utf8')
     expect(wdio).not.toMatch(/specFileRetries|retries/)
     const spec = fs.readFileSync(path.join(process.cwd(), 'tests/appium/app.e2e.mjs'), 'utf8')
     expect(spec).not.toMatch(/this\.retries\(|retries:/)
+  })
+
+  it('fits both Appium attempts inside the step limit, and the step inside the job limit (L-2)', () => {
+    const script = fs.readFileSync(path.join(process.cwd(), 'scripts/run-appium-ci.sh'), 'utf8')
+    const m = script.match(/^ATTEMPT_LIMIT_S=(\d+)$/m)
+    expect(m).not.toBeNull()
+    const attempt = Number(m[1])
+    expect(attempt).toBeGreaterThanOrEqual(120) // a normal attempt takes ~1 min
+    expect(attempt).toBeLessThanOrEqual(300)
+    const stepMin = stepLimit(step(ANDROID, 'Run Layer 5 Native Android Appium E2E on Emulator'))
+    // two attempts with their 30 s kill grace, plus 6 min for the boot wait, Appium (re)starts,
+    // the recovery between the attempts and the emulator shutdown
+    expect(2 * (attempt + 30) + 360).toBeLessThanOrEqual(stepMin * 60)
+    expect(stepMin).toBeLessThan(jobLimit(ANDROID))
+  })
+
+  it('shuts the emulator down with a bounded wait after the tests, keeping their exit code (L-2, run #389)', () => {
+    const script = fs.readFileSync(path.join(process.cwd(), 'scripts/run-appium-ci.sh'), 'utf8')
+    const fn = (name) => {
+      const at = script.indexOf(`\n${name}() {\n`)
+      expect(at, name).toBeGreaterThan(0)
+      return script.slice(at, script.indexOf('\n}\n', at))
+    }
+    const stop = fn('stop_emulator')
+    expect(stop).toContain('timeout 15 "${ADB}" emu kill')
+    expect(stop).toContain('for i in $(seq 1 30); do')
+    expect(stop.indexOf('pkill -9 -f "${SDK}/emulator/"')).toBeGreaterThan(stop.indexOf('for i in $(seq 1 30); do'))
+    const cleanup = fn('cleanup')
+    expect(cleanup).toContain('local rc=$?')
+    expect(cleanup).toContain('stop_emulator')
+    expect(cleanup.trimEnd().endsWith('exit "${rc}"')).toBe(true)
+    expect(script).toContain('\ntrap cleanup EXIT\n')
   })
 
   it('retries the Appium + driver install, up to 3 attempts, then fails', () => {
