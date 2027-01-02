@@ -650,7 +650,7 @@ jobs:
           disable-animations: false
           script: echo "Clean emulator snapshot created for the cache."
 
-      # L-2 (2 Jan 2027): scripts/run-appium-ci.sh runs the suite once and, only when that attempt
+      # L-2 (2 Jan 2027): the Appium CI script runs the suite once and, only when that attempt
       # failed on a known emulator/driver error (WebView context not found after the app process
       # died, runs #300/#305; device offline; a crashed UiAutomator2 driver) and no test itself
       # failed, runs the whole suite a second and last time (scripts/appium-retry-decision.mjs
