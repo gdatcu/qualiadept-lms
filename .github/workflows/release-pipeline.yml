@@ -465,7 +465,7 @@ jobs:
       - changes
       - build
       - playwright-e2e-offline-a11y-security
-    # always(), not !cancelled() (PR #75 review): on a cancelled run this job must still run and fail.
+    # always() on purpose (PR #75 review): on a cancelled run this job must still run and fail.
     # Skipped, it would count as passed, while the cancelled shards are not required checks themselves.
     if: ${{ always() && github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
