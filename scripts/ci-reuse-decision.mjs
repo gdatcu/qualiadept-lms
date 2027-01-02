@@ -10,8 +10,9 @@
  *      PR head tree;
  *   2. the newest pull_request run of this workflow on that PR head, from this repository, passed,
  *      and in its latest attempt every test job passed (Build, the Layer 1, 2 & 4 job, every
- *      Playwright shard, Appium, release + policy check); the only other jobs are the ones that
- *      never run on a PR, skipped;
+ *      Playwright shard, Appium, release + policy check), and so did the PR-only jobs (L-1, 1 Jan
+ *      2027: `changes` found code, and the one check for every Playwright shard); the only other jobs
+ *      are the ones that never run on a PR, skipped;
  *   3. its web-dist, android-release-apk and android-play-bundle artifacts still exist (the Play
  *      bundle is only uploaded when the signing secrets were there, so the APK has the real key);
  *   4. its build number (the run number, which is the APK versionCode and apk-info buildNumber) is
@@ -46,6 +47,11 @@ export const REQUIRED_TEST_JOBS = [
   'Layer 5 — Android Debug APK & Appium E2E',
   'Layer 5 — Android Signed Release APK, Play Bundle & Policy Check'
 ]
+// Jobs that run only on a pull_request run (L-1, 1 Jan 2027: every PR reports the required checks).
+// They must be there once and have passed: `changes` found code (so no test job was skipped on
+// purpose), and the one check for every Playwright shard passed. A source run from before L-1 lacks
+// them, so it is not reused. releasePipelineGate.test.mjs pins this list against the workflow too.
+export const PR_ONLY_JOBS = ['Changed files (code or docs only)', 'Layers 3 & 4 — Playwright E2E, every shard passed']
 // Jobs that never run on a pull_request run: they must be there as skipped, nothing else
 export const NOT_RUN_ON_PRS = ["Reuse the PR's tested build? (main only)", 'Deploy Web/PWA & Latest APK to Hostico']
 export const REQUIRED_ARTIFACTS = ['web-dist', 'android-release-apk', 'android-play-bundle']
@@ -94,15 +100,17 @@ export function decideReuse(f) {
   if (!run) no('no passing pull_request run of this workflow on the PR head')
   else {
     const jobs = (f.jobs && f.jobs[run.id]) || []
-    for (const name of REQUIRED_TEST_JOBS) {
+    const mustPass = [...REQUIRED_TEST_JOBS, ...PR_ONLY_JOBS]
+    for (const name of mustPass) {
+      const kind = REQUIRED_TEST_JOBS.includes(name) ? 'test job' : 'PR-only job'
       const found = jobs.filter((j) => j.name === name)
-      if (found.length !== 1) no(`test job "${name}": ${found.length} in the source run, need 1`)
+      if (found.length !== 1) no(`${kind} "${name}": ${found.length} in the source run, need 1`)
       else if (found[0].status !== 'completed' || found[0].conclusion !== 'success') {
-        no(`test job "${name}" did not pass (${found[0].conclusion || found[0].status})`)
+        no(`${kind} "${name}" did not pass (${found[0].conclusion || found[0].status})`)
       }
     }
     for (const j of jobs) {
-      if (REQUIRED_TEST_JOBS.includes(j.name)) continue
+      if (mustPass.includes(j.name)) continue
       if (!NOT_RUN_ON_PRS.includes(j.name)) no(`unexpected job "${j.name}" in the source run`)
       else if (j.conclusion !== 'skipped') no(`job "${j.name}" ran in the source run (${j.conclusion || j.status})`)
     }

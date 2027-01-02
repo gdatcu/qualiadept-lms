@@ -7,12 +7,13 @@ on:
     paths-ignore:
       - "AGENTS.md"
       - ".agents/**"
+  # No path filter on pull requests (L-1, 1 Jan 2027): main's ruleset requires the test checks, and a
+  # workflow skipped by a path filter never reports them, so an AGENTS.md-only PR would wait forever.
+  # The `changes` job skips the test layers of such a PR instead; a skipped required check counts as
+  # passed. Pushes to main keep the filter above (nothing to deploy).
   pull_request:
     branches:
       - main
-    paths-ignore:
-      - "AGENTS.md"
-      - ".agents/**"
   workflow_dispatch:
 
 concurrency:
@@ -23,6 +24,69 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # ============================================================================
+  # EVERY PULL REQUEST REPORTS THE REQUIRED CHECKS (L-1, 1 Jan 2027)
+  # ============================================================================
+  # Pull requests only. Lists exactly what the PR changes and says code=false only when EVERY file
+  # is AGENTS.md or under .agents/ (the push filter's list above); then the Build and Layer 1, 2 & 4
+  # jobs are skipped, and with the Build every job after it. Any other file, an empty list, a git
+  # error or a failed job gives code=true or no answer at all, and every layer runs (fail-closed).
+  # This job is itself a required check. On a push to main it is skipped, so every layer runs there.
+  changes:
+    name: Changed files (code or docs only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      # Only the trees of the PR's test merge and its first parent are needed, no file contents: a
+      # shallow (2 commits), blobless checkout of one small file. The first try has a 5-minute limit
+      # and may fail; the step below tries once more, with the same settings, only when it failed or hung.
+      - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            /AGENTS.md
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout repository (second try, only if the first failed or hung)
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            /AGENTS.md
+          sparse-checkout-cone-mode: false
+
+      - name: Code or docs only
+        id: files
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          # HEAD is GitHub's test merge of the PR, HEAD^1 is main: this is exactly what the PR changes.
+          # --no-renames: a rename counts as a delete + an add, so moving code to a docs path is code.
+          files="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+          printf '%s\n' "$files"
+          code=false
+          [ -n "$files" ] || code=true
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in
+              AGENTS.md|.agents/*) ;;
+              *) code=true ;;
+            esac
+          done <<< "$files"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "code=$code"
+
   # ============================================================================
   # TEST ONCE, SHIP WHAT WAS TESTED (CI fast plan 3/3, 30 Dec 2026)
   # ============================================================================
@@ -150,9 +214,12 @@ jobs:
   build:
     name: Build — Production Site & Mobile Bundle
     # CI fast plan 3/3 (30 Dec 2026): skipped only when the reuse job confirmed that the PR's own run
-    # already built and tested this exact tree. On PRs the reuse job is skipped, so this always runs.
-    needs: reuse-tested-build
-    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}
+    # already built and tested this exact tree. On PRs the reuse job is skipped, so this always runs,
+    # unless the changes job found a docs-only PR (L-1, 1 Jan 2027; on main that job is skipped).
+    needs:
+      - reuse-tested-build
+      - changes
+    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' && needs.changes.outputs.code != 'false' }}
     runs-on: ubuntu-latest
     # CI hardening (30 Dec 2026): time limit per job (GitHub's default is 360 min; run #317 hung
     # 47 min at checkout). Measured max over runs #313-#342: 4.3 min.
@@ -236,9 +303,11 @@ jobs:
   unit-integration-security:
     name: Layers 1, 2 & 4 — Static, Unit, Security & Dependency Audit
     # Like the Build job: skipped only when the reuse job confirmed the PR's own run already tested
-    # this exact tree. On PRs the reuse job is skipped, so this always runs.
-    needs: reuse-tested-build
-    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' }}
+    # this exact tree, or on a docs-only PR (the changes job, L-1). Otherwise this always runs.
+    needs:
+      - reuse-tested-build
+      - changes
+    if: ${{ !cancelled() && needs.reuse-tested-build.outputs.reuse != 'true' && needs.changes.outputs.code != 'false' }}
     runs-on: ubuntu-latest
     # Measured inside the Build job over PR runs #343-#350: checkout 37-52 s, tests 28-40 s
     timeout-minutes: 15
@@ -381,6 +450,43 @@ jobs:
           name: playwright-report-shard-${{ matrix.shard }}
           path: playwright-report
           retention-days: 7
+
+  # ============================================================================
+  # EVERY PLAYWRIGHT SHARD, AS ONE REQUIRED CHECK (L-1, 1 Jan 2027)
+  # ============================================================================
+  # GitHub reports a skipped matrix job once, under its unexpanded name (main run 53201887121 shows
+  # "... (shard <matrix expression>/2)"), so a docs-only PR never reports "shard 1/2" or "shard 2/2"
+  # and those two names can't be required checks. This job is the required check instead. Pull
+  # requests only: it passes when every shard passed, or when the changes job found a docs-only PR
+  # and the Build (and so every shard) was skipped on purpose. Anything else fails it.
+  playwright-all-shards:
+    name: Layers 3 & 4 — Playwright E2E, every shard passed
+    needs:
+      - changes
+      - build
+      - playwright-e2e-offline-a11y-security
+    # always() on purpose (PR #75 review): on a cancelled run this job must still run and fail.
+    # Skipped, it would count as passed, while the cancelled shards are not required checks themselves.
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check every Playwright shard passed (or a docs-only PR skipped them)
+        timeout-minutes: 2
+        env:
+          CODE: ${{ needs.changes.outputs.code }}
+          BUILD: ${{ needs.build.result }}
+          SHARDS: ${{ needs.playwright-e2e-offline-a11y-security.result }}
+        run: |
+          echo "changes: code=${CODE:-none}, Build: ${BUILD:-none}, Playwright shards: ${SHARDS:-none}"
+          if [ "$SHARDS" = "success" ]; then
+            echo "Every Playwright shard passed."
+          elif [ "$CODE" = "false" ] && [ "$BUILD" = "skipped" ] && [ "$SHARDS" = "skipped" ]; then
+            echo "Docs-only pull request: the Build and every Playwright shard were skipped on purpose."
+          else
+            echo "::error::Not every Playwright shard passed (shards: ${SHARDS:-none}, code: ${CODE:-none}, Build: ${BUILD:-none})"
+            exit 1
+          fi
 
   # ============================================================================
   # LAYER 5: CAPACITOR ANDROID DEBUG BUILD & APPIUM E2E

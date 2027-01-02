@@ -7,6 +7,8 @@
 // checks the APK again, so the step outputs it reads are pinned too (outputLines).
 // CI fast plan 5 (30 Dec 2026): both APK checks also require the APK's apk-info.json tree to equal the
 // merge commit's tree (output merge_tree), so a reused APK is provably built from the deployed tree.
+// L-1 (1 Jan 2027): every PR reports the required checks, through two PR-only jobs (the changes job and
+// the one check for every Playwright shard); the source run must have both, passed (PR_ONLY_JOBS).
 import { describe, it, expect } from 'vitest'
 import {
   decideReuse,
@@ -14,6 +16,7 @@ import {
   run,
   outputLines,
   REQUIRED_TEST_JOBS,
+  PR_ONLY_JOBS,
   NOT_RUN_ON_PRS,
   REQUIRED_ARTIFACTS,
   WORKFLOW_PATH,
@@ -42,6 +45,7 @@ const prRun = (over = {}) => ({
 })
 const passedJobs = () => [
   ...REQUIRED_TEST_JOBS.map((name) => ({ name, status: 'completed', conclusion: 'success' })),
+  ...PR_ONLY_JOBS.map((name) => ({ name, status: 'completed', conclusion: 'success' })),
   ...NOT_RUN_ON_PRS.map((name) => ({ name, status: 'completed', conclusion: 'skipped' }))
 ]
 const arts = () => REQUIRED_ARTIFACTS.map((name) => ({ name, expired: false }))
@@ -102,10 +106,49 @@ describe('reuse decision: no deploy unless every test job of the source run pass
   it('refuses a source run from before CI fast plan 4 (one "Static + Build" job, tests inside)', () => {
     const old = passedJobs().filter((j) => !/^(Build — |Layers 1, 2 & 4 — )/.test(j.name))
     old.push({ name: 'Layers 1, 2 & 4 Static + Build', status: 'completed', conclusion: 'success' })
-    expect(old).toHaveLength(REQUIRED_TEST_JOBS.length - 1 + NOT_RUN_ON_PRS.length)
+    expect(old).toHaveLength(REQUIRED_TEST_JOBS.length - 1 + PR_ONLY_JOBS.length + NOT_RUN_ON_PRS.length)
     const d = decideReuse(facts({ jobs: { 9001: old } }))
     expect(d.reuse).toBe(false)
     expect(d.reasons.join('\n')).toContain('unexpected job "Layers 1, 2 & 4 Static + Build"')
+  })
+
+  // L-1: the changes job and the one check for every Playwright shard run on PRs only. A docs-only PR
+  // run (changes said "docs only", so the test jobs were skipped) or a run from before L-1 (no such
+  // jobs) is never reused.
+  for (const name of PR_ONLY_JOBS) {
+    for (const conclusion of ['failure', 'cancelled', 'skipped', null]) {
+      it(`refuses when the PR-only job "${name}" is ${conclusion}`, () => {
+        const jobs = passedJobs().map((j) => (j.name === name ? { ...j, conclusion, status: conclusion ? 'completed' : 'in_progress' } : j))
+        const d = decideReuse(facts({ jobs: { 9001: jobs } }))
+        expect(d.reuse).toBe(false)
+        expect(d.reasons.join('\n')).toContain(`PR-only job "${name}"`)
+      })
+    }
+    it(`refuses when the PR-only job "${name}" is missing or there twice`, () => {
+      expect(decideReuse(facts({ jobs: { 9001: passedJobs().filter((j) => j.name !== name) } })).reuse).toBe(false)
+      const twice = [...passedJobs(), { name, status: 'completed', conclusion: 'success' }]
+      expect(decideReuse(facts({ jobs: { 9001: twice } })).reuse).toBe(false)
+    })
+  }
+
+  it('lists the two PR-only jobs by their exact names', () => {
+    expect(PR_ONLY_JOBS).toEqual(['Changed files (code or docs only)', 'Layers 3 & 4 — Playwright E2E, every shard passed'])
+    for (const name of PR_ONLY_JOBS) {
+      expect(REQUIRED_TEST_JOBS, name).not.toContain(name)
+      expect(NOT_RUN_ON_PRS, name).not.toContain(name)
+    }
+  })
+
+  it('refuses a source run from before L-1 (no PR-only jobs)', () => {
+    const old = passedJobs().filter((j) => !PR_ONLY_JOBS.includes(j.name))
+    const d = decideReuse(facts({ jobs: { 9001: old } }))
+    expect(d.reuse).toBe(false)
+    for (const name of PR_ONLY_JOBS) expect(d.reasons.join('\n')).toContain(`PR-only job "${name}": 0 in the source run`)
+  })
+
+  it('refuses a docs-only PR run: the test jobs were skipped on purpose', () => {
+    const docs = passedJobs().map((j) => (REQUIRED_TEST_JOBS.includes(j.name) ? { ...j, conclusion: 'skipped' } : j))
+    expect(decideReuse(facts({ jobs: { 9001: docs } })).reuse).toBe(false)
   })
 
   it('refuses an unknown job (a new test job the list does not know yet)', () => {
