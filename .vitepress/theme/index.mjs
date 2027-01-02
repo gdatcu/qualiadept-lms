@@ -31,6 +31,7 @@ import { setSupabaseAccessTokenProvider } from './supabase.mjs'
 // P1-8: the Articles hub stays in the main bundle: its search must work as soon as the page shows
 import ArticlesHub from './components/ArticlesHub.vue'
 import { isPlayBuild, PLAY_BUILD_CLASS } from './distribution.mjs'
+import { syncFooterCopyright } from './footerCopyright.mjs'
 import './custom.css'
 
 // P1-8: heavy, page-specific widgets load in their own files, only on the pages that use them
@@ -128,6 +129,7 @@ export default {
                 }
                 updateTranslationLinks({ pathname: window.location.pathname, doc: document })
                 ensureAccessibleThemeToggle()
+                syncFooterCopyright(document)
             }
         })
         watch(
@@ -137,6 +139,7 @@ export default {
                 if (inBrowser) {
                     updateTranslationLinks({ pathname: window.location.pathname, doc: document })
                     ensureAccessibleThemeToggle()
+                    syncFooterCopyright(document)
                 }
             })
         )
