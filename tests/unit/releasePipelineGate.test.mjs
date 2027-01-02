@@ -929,7 +929,10 @@ describe('release pipeline: every pull request reports the required checks', () 
   it('stands for every Playwright shard with one PR-only job that fails unless they all passed', () => {
     expect(jobName(SHARDS_OK)).toBe('Layers 3 & 4 — Playwright E2E, every shard passed')
     expect(needsOf(SHARDS_OK)).toEqual(['changes', 'build', 'playwright-e2e-offline-a11y-security'])
-    expect(SHARDS_OK).toContain("\n    if: ${{ !cancelled() && github.event_name == 'pull_request' }}\n")
+    // always(), never !cancelled() (PR #75 review): a cancelled run must fail this check, not skip it
+    expect(SHARDS_OK).toContain("\n    if: ${{ always() && github.event_name == 'pull_request' }}\n")
+    expect(SHARDS_OK.split('\n').filter((l) => /^ {4}if: /.test(l))).toHaveLength(1)
+    expect(SHARDS_OK).not.toContain('!cancelled()')
     expect(SHARDS_OK).not.toMatch(/strategy:|uses:|secrets\.|continue-on-error/)
     expect(steps(SHARDS_OK).map(stepName)).toEqual(['Check every Playwright shard passed (or a docs-only PR skipped them)'])
     const s = steps(SHARDS_OK)[0]
